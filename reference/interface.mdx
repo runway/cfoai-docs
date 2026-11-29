@@ -231,7 +231,8 @@ When a run reports a choice only you can make, cfo.ai sends it to you once and t
 | A run's reason in **History** that starts **Waiting since [date] for this decision:**, followed by the decision | The Trigger was waiting on the decision when the run reported. The date is the day cfo.ai sent it, in the Trigger's time zone. The line shows on a run that reads **Delivered with gaps** or **Did not complete**. |
 
 - A run that repeats the same decision in the same words sends nothing; differences in spacing do not count. A run that reports a different decision, or the same one in other words, sends that one, and it replaces the first. A Trigger waits on one decision at a time.
-- A run that reports no decision ends the wait, and no message about the decision is sent. When the same run reports again and states that decision in the same words, the Trigger waits on it again from its original date, and nothing is sent. A later run that states it sends it again.
+- A run that reports no decision ends the wait, and no message about the decision is sent. A later run that states the decision sends it again, as a new decision with a new date.
+- A run can report more than once. When one run reports no decision and then, in a later report, states that decision again in the same words, cfo.ai puts the wait back as it was: the Trigger waits on the decision from its original date, and nothing is sent.
 - When the message could not be sent, for example because Slack was rate limiting, or because Slack had no way to reach you and you have no chat in the workspace, the Trigger does not start waiting, and the next run that reports the decision sends it.
 - When Slack gives no clear answer about whether it posted the message, or posts only the first part of a decision sent as several messages, cfo.ai treats it as sent and does not send it again.
 

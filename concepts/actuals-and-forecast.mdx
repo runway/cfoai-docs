@@ -18,7 +18,13 @@ Last close stays where it is until you or Ari move it. Connected systems keep se
 
 So to have the Model pick up last month's actuals, move Last close forward when you finish each month's close. You can change it yourself, ask Ari to change it, or schedule a [Trigger](/guides/schedule-a-trigger) that asks Ari to move it on the same day every month, after your books usually close.
 
-Ari is told to follow three rules about closed periods. It treats a period as closed only when you say it is, or when your connected accounting system gives a close or lock date for it, and never from the period's amounts or the number of entries in it. When you confirm a close that is later than Last close, it moves Last close to the end of the latest closed period without asking first, unless you asked it to leave Last close where it is, and tells you what it moved and how to undo it. With nothing to confirm the close, it leaves Last close where it is, explains what the period shows and why, and says what would confirm the close. For example, when you ask why October is empty and say that your bookkeeper closed October, Ari moves Last close from September 30 to October 31. So tell Ari when you finish a period's close.
+When you have not asked Ari to move Last close, Ari is told to follow three rules about closed periods:
+
+- A period is closed only when you say it is, or when your connected accounting system gives a close or lock date for it. Ari does not judge a period closed from its amounts or from the number of entries in it.
+- When a close is confirmed and is later than Last close, Ari moves Last close to the end of the latest closed period without asking first. It tells you what it moved and how to undo it. It does not move Last close when you asked it to leave Last close where it is.
+- With nothing to confirm the close, Ari leaves Last close where it is. It explains what the period shows and why, and says what would confirm the close.
+
+For example, when you ask why October is empty and say that your bookkeeper closed October, Ari moves Last close from September 30 to October 31. So tell Ari when you finish a period's close. These rules do not hold back a direct request. When you ask Ari to move Last close to a date, in a chat or in a Trigger's instructions, the request is your word that the period is closed.
 
 ## A change with no start date begins in the first Forecast period
 

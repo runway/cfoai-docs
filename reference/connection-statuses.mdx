@@ -14,7 +14,7 @@ The mark at the right end of a connection's row in the sidebar says whether anyt
 | --- | --- |
 | No mark | The data is in and current (**Synced**), an MCP server or API is ready (**Connected**), or a table too large for one sync is still being read (**Still loading**). |
 | Blinking orange dot | A sync is running (**Syncing**). |
-| Steady orange dot | Something is incomplete but usually needs nothing from you: the sync resumes by itself, cfo.ai must fix it, or someone else must act. Three cases do need you. A connected file that waits for a decision shows this mark, because nothing failed, and offers **Investigate with Ari**; see [Waiting for your decision](#waiting-for-your-decision). A **Partly synced** connection whose source refused access to a table offers **Reconnect**. A **Sync failed** on a source that syncs through Fivetran can stay until you select **Retry**; see [When nightly retries of a Fivetran source stop](#when-nightly-retries-of-a-fivetran-source-stop). |
+| Steady orange dot | Something is incomplete but usually needs nothing from you: the sync resumes by itself, cfo.ai must fix it, or someone else must act. Three cases do need you. A connected file that waits for a decision shows this mark, because nothing failed, and offers **Investigate with Ari**; see [Waiting for your decision](#waiting-for-your-decision). A **Partly synced** connection whose source refused access to a table offers **Reconnect**. A **Sync failed** on a source that syncs through Fivetran can stay until you select **Retry**, because the nightly refresh stops retrying most failures; see [When nightly retries of a Fivetran source stop](#when-nightly-retries-of-a-fivetran-source-stop). |
 | Red triangle | A problem you must act on. The card names it and offers the fix. |
 | Gray dot | Setup was not finished, someone stopped the latest sync, or the source was added but not connected. |
 
@@ -102,7 +102,7 @@ Two provider reports name a fix of their own:
 
 #### When nightly retries of a Fivetran source stop
 
-The nightly refresh does not retry a failing source that syncs through Fivetran without end. After the first failed night and two nightly retries, it stops asking Fivetran to sync the source. Select **Retry**, or ask Ari to sync the connection, to try again.
+For most failures, the nightly refresh does not keep retrying a source that syncs through Fivetran. What it does depends on what Fivetran reports, as the table below shows: for a generic sync failure it stops asking Fivetran after the first failed night and two nightly retries, and for most named problems it does not ask at all. Select **Retry**, or ask Ari to sync the connection, to try again.
 
 Fivetran syncs a source only when cfo.ai asks. While Fivetran still reports a problem from a failed sync, the nightly refresh keeps starting a sync of the connection each night, and that sync asks Fivetran to try again only in the cases below. In the other cases it ends without asking, and the connection keeps **Sync failed**.
 

@@ -268,7 +268,7 @@ if(Revenue > 0, `Gross Profit` / Revenue, 0)
 
 An ordering comparison with an empty value, such as `` `End Date` < date(2030, 1, 1) ``, is not true, so `if` returns the third argument. For how `=` and `<>` treat an empty value, see [Formula syntax](/reference/formula-syntax#numbers-text-and-empty-values). You can nest calls: `if(Revenue > 100, "high", if(Revenue > 50, "medium", "low"))`.
 
-The condition can be any value. A value of 0, empty text, and an empty value count as false. Any other number, any other text, and any date count as true. When the condition is an error, `if` returns that error. An error in the argument `if` does not return has no effect, so `if(1 = 1, 1, 1 / 0)` is 1.
+The condition can be any value. A value of 0, empty text, and an empty value count as false. Any other number, any other text, and any date count as true. When the condition is an error, `if` returns that error. An error in the argument that `if` does not choose has no effect: `if(1 = 1, 1, 1 / 0)` is 1.
 
 ### iferror
 

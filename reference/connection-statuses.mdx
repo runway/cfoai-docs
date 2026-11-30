@@ -102,7 +102,7 @@ Two provider reports name a fix of their own:
 
 #### When nightly retries of a Fivetran source stop
 
-For most failures, the nightly refresh does not keep retrying a source that syncs through Fivetran. What it does depends on what Fivetran reports, as the table below shows: for a generic sync failure it stops asking Fivetran after the first failed night and two nightly retries, and for most named problems it does not ask at all. Select **Retry**, or ask Ari to sync the connection, to try again.
+For most failures, the nightly refresh does not keep retrying a source that syncs through Fivetran. What it does depends on what Fivetran reports, as the table below shows: for a generic sync failure it stops asking Fivetran after the first failed night and two nightly retries, and for most named problems it does not ask at all. To try again, select **Retry** or ask Ari to sync the connection. When Fivetran asks for a new sign-in or has paused the source, select **Reconnect** instead.
 
 Fivetran syncs a source only when cfo.ai asks. While Fivetran still reports a problem from a failed sync, the nightly refresh keeps starting a sync of the connection each night, and that sync asks Fivetran to try again only in the cases below. In the other cases it ends without asking, and the connection keeps **Sync failed**.
 

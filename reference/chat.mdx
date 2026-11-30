@@ -435,12 +435,12 @@ Ari's saved memory lives in an outside service. When that service cannot answer,
 
 Work that Ari runs in the background from a chat, such as an overnight update from a connected Google Sheet, reports back to that chat when it finishes, stops, or cannot finish. When you ask Ari in that chat to stop a connected file's import, no separate report follows: Ari's answer is the report. Ari usually answers in its own words. When Ari has nothing to add, the chat shows the work's own report as Ari's reply instead of staying silent. It starts **Background work** and says whether the work finished, could not finish, or was stopped, and whether its review passed it, then names the work in quotation marks, then gives one line for each step with what it reported. The report does not count what the work changed in your Model. The report can name items by their short references, such as `#7a1`. It sends no email or Slack message. For files the work delivered, see [Download a file Ari made](#download-a-file-ari-made).
 
-When the steps' reports are longer than one report holds, 16 KB of text, the report gives the first steps and the last step, and before the last step it says what it left out. The last step stays because work usually ends with its result, such as the step that ties out each sheet of an imported workbook.
+When the steps' reports are longer than 16 KB of text, the report gives the first steps and the last step, and before the last step it says what it left out. The last step stays because work usually ends with its result, such as the step that ties out each sheet of an imported workbook.
 
 | The report reads | Meaning |
 | --- | --- |
 | **Steps [n] to [m] of [total] are left out here.**, or **Step [n] of [total] is left out here.** | The report holds nothing from these steps. Each number is the step's place among all of the work's steps. |
-| **Step [n] of [total] is shown in part.**, or **Steps [n] and [m] of [total] are shown in part.** | The report holds the start of this step's line and cut the rest. |
+| **Step [n] of [total] is shown in part.**, or **Steps [n] and [m] of [total] are shown in part.** | The report holds the start of this step's line and cuts the rest. |
 | **The rest of the report is longer than this message holds.** | Follows the lines above, before the last step. |
 
 To learn what the report left out, ask Ari in that chat, for example "Did every tie-out check in the import match?" Ari can read every step's full report from a chat that received the work's report, even after the work's later reports moved to another chat.

@@ -7,7 +7,7 @@ cfo.ai has three plans: Starter, Growth, and Enterprise. A plan is bought for a 
 
 ## Plans
 
-The plan cards show each plan's current price. Starter and Growth come in monthly and annual versions, and include no premium integrations. Starting any of these plans needs a card saved first, including a free trial; see [Free trial](#free-trial). For which integrations are standard and which are premium, see the [integrations directory](/reference/integrations#standard-and-premium-integrations). The cfo.ai MCP server works in any workspace that has started its trial or a plan, whichever plan it is; see [Connect Claude, ChatGPT, Codex, or another AI tool](/guides/connect-an-ai-client).
+The plan cards show each plan's current price. Starter and Growth come in monthly and annual versions, and include no premium integrations. Starting any of these plans needs a card saved first, including a free trial; see [Free trial](#free-trial). The one exception is the trial cfo.ai offers a workspace that Ari creates, which starts with no card; see [A trial for a workspace Ari creates](#a-trial-for-a-workspace-ari-creates). For which integrations are standard and which are premium, see the [integrations directory](/reference/integrations#standard-and-premium-integrations). The cfo.ai MCP server works in any workspace that has started its trial or a plan, whichever plan it is; see [Connect Claude, ChatGPT, Codex, or another AI tool](/guides/connect-an-ai-client).
 
 ### Starter
 
@@ -51,7 +51,7 @@ Enterprise is not chosen from its card: **Talk to sales** opens a scheduler to b
 
 ## Free trial
 
-A free trial lasts 14 days and needs a card to start. When it ends, the paid plan starts and charges the card on file, unless you cancel before the end date.
+A free trial lasts 14 days and needs a card to start. When it ends, the paid plan starts and charges the card on file, unless you cancel before the end date. A workspace that Ari creates can be offered a trial that starts with no card and ends without a charge unless you add one; see [A trial for a workspace Ari creates](#a-trial-for-a-workspace-ari-creates).
 
 | Rule | Detail |
 | --- | --- |
@@ -75,6 +75,30 @@ A free trial lasts 14 days and needs a card to start. When it ends, the paid pla
 | **This sets up a new workspace. You’re already a member of [n] others.**, with **Choose a workspace** | Plan page, under the subtitle, when you are a member of several such workspaces. **Choose a workspace** lists them under **Workspaces**; with six or more, a **Search workspaces…** field narrows the list, and workspaces that share a name also show their addresses. |
 
 The line about your other workspaces leaves out a workspace you are not a member of, one that is locked, and one that is itself waiting for its first plan. With no other workspace to offer, the plan page shows no such line. When it shows one, the **Close** button (×) in the page's corner opens the first of those workspaces. The line goes away once the page reads **Finishing setup**.
+
+### A trial for a workspace Ari creates
+
+A workspace that Ari creates for you can be offered a 14-day free trial that starts with no card. cfo.ai decides the offer once, when Ari creates the workspace, from the plan and card of the workspace you asked in. A workspace you create with **Create workspace** gets no such offer.
+
+| Rule | Detail |
+| --- | --- |
+| Who gets the offer | The new workspace, when all of these are true of the workspace you asked in at the moment Ari creates the new one: you can manage its billing, as every administrator can; its subscription is active or in a trial; it has a default payment method that has not expired; and its plan is one the plan cards offer with a price, which leaves out a custom plan and a plan that is no longer offered. |
+| Plan and length | The plan of the workspace you asked in, monthly or annual as that plan is, for 14 days. |
+| When it starts | Not when Ari creates the workspace: creating it starts no plan and charges nothing. The trial starts when you select **Continue** on the **Review the terms** page, the first time you open the new workspace. You choose no plan and add no card. |
+| Whose bill | The new workspace's own. cfo.ai only reads the card, plan, and bill of the workspace you asked in; it does not charge or change them. |
+| When it ends, with a card | If you saved a card in the new workspace's **Settings → Billing** before the end date, the paid plan starts and charges that card, as for any trial. |
+| When it ends, with no card | The trial ends and nothing is charged. The new workspace then has no plan and [locks](#when-the-workspace-locks) until an administrator chooses a plan. Because the workspace has used its trial, that plan charges the day it starts. |
+| Canceling | Cancel in the new workspace's **Settings → Billing**, as for any trial. |
+| After the offer is made | The offer stays as decided, even when the card or plan of the workspace you asked in changes later. If the offered plan is no longer on the plan cards when you accept the terms, cfo.ai asks you to choose a plan. |
+| With no offer | The new workspace opens on the plan page, and its trial needs a card, as for any new workspace. |
+
+| Message | Where |
+| --- | --- |
+| **Review the terms** / **Review the business terms once for this workspace.**, with **By clicking “Continue,” you agree to the Standard Terms and Conditions and acknowledge the Privacy Policy.** and **Continue** | The first page of a new workspace that has a trial offer. It shows no plan cards and does not mention the trial. **Continue** records your agreement and starts the trial. |
+| **Couldn’t start your free trial** / **Your agreement is saved. Please try again.** | The trial did not start. Select **Continue** again. |
+| **Your trial ends on** [date]**. Add a payment method to keep access. Without one, this workspace locks when the trial ends.**, with **Add payment method** | Above the new workspace during the trial, until a card is saved; see [Banners above the workspace](#banners-above-the-workspace). |
+
+cfo.ai tells Ari whether the new workspace was offered a trial, with its length and plan, or why it was not, so that Ari can say so in its reply. For the steps, see [Create a workspace](/guides/manage-workspaces#create-a-workspace).
 
 ## Plan chooser
 
@@ -139,7 +163,7 @@ The plan's name, with a **Trial** or **Canceled** badge when one applies, and on
 
 | Line | Meaning |
 | --- | --- |
-| **You will be charged** [amount] **when your trial ends on** [date]**.** | In a trial. The paid plan starts on that date. |
+| **You will be charged** [amount] **when your trial ends on** [date]**.** | In a trial. The paid plan starts on that date. The line reads the same in a trial with no card saved, which only [a workspace Ari creates](#a-trial-for-a-workspace-ari-creates) can have; there, nothing is charged and the trial ends on that date unless you add a card. |
 | **Your plan renews on** [date] **for** [amount] | A paid plan renewing as usual. |
 | **Your** [plan] **plan is active until** [date]**, then changes to** [plan] **at** [price]**.** | A change is scheduled. **Keep** [plan] calls it off. |
 | **Your plan was canceled and won’t renew — it ends on** [date]**.** | Canceled. For a trial, it reads **Your trial was canceled**. **Keep** [plan] restores it. |
@@ -273,7 +297,7 @@ The page reads **Choose an amount. Credits never expire.**
 
 | Banner | When | Action |
 | --- | --- | --- |
-| **Your trial ends on** [date]**. Add a payment method to keep access. Without one, this workspace locks when the trial ends.** | A trial with no usable card. Teammates who cannot change billing see **Ask a workspace admin to add a payment method so you keep access.** | **Add payment method** |
+| **Your trial ends on** [date]**. Add a payment method to keep access. Without one, this workspace locks when the trial ends.** | A trial with no usable card: no card is saved, as in [a trial for a workspace Ari creates](#a-trial-for-a-workspace-ari-creates) before you add one, or the default card has expired. Teammates who cannot change billing see **Ask a workspace admin to add a payment method so you keep access.** | **Add payment method** |
 | **Your trial ends on** [date]**. Your paid subscription starts that day, and we’ll charge the card on file.** | Three days or less before a trial with a card ends. Teammates who cannot change billing see **Your trial ends on** [date]**. This workspace’s paid subscription starts that day.** | Dismiss with the ✕. |
 | **You’ve used all the AI usage included with your trial. Start your paid plan now to refresh it, or keep using purchased usage until the trial ends on** [date]**.** | A trial's included usage is used up. Dismissing hides it for the rest of the trial; **Start paid plan** stays in Settings. Teammates who cannot change billing see **This workspace has used all the AI usage included with its trial. A workspace admin can start the paid plan now, or you can keep using purchased usage until the trial ends on** [date]**.**, with no button. | **Start paid plan** |
 | **We couldn’t process your last payment. We’ll keep retrying, or you can update your card and pay now.** | A renewal payment failed and is being retried. Teammates who cannot change billing see **We couldn’t process this workspace’s last payment. Ask a workspace admin to update billing.** | **Update payment method**, **Pay now** |
@@ -281,7 +305,7 @@ The page reads **Choose an amount. Credits never expire.**
 
 ## When the workspace locks
 
-A workspace locks when it has no plan, such as after a canceled plan ends, or when the first payment at the end of a trial fails. A workspace that has paid before stays open while a failed renewal payment is retried, under the banner in [Banners above the workspace](#banners-above-the-workspace); if the payment still fails and the subscription ends, the workspace has no plan and locks. While it is locked, nobody can open its Pages or chat with Ari, and its connected sources stop refreshing. A tab that was already open shows the locked screen as soon as cfo.ai refuses one of its requests because the workspace has no plan; you do not need to reload. A member of another workspace that can open lands there at sign-in, not on the locked one; see [Switch between workspaces](/guides/manage-workspaces#switch-between-workspaces).
+A workspace locks when it has no plan, such as after a canceled plan ends or after a trial ends with no card saved, or when the first payment at the end of a trial fails. A workspace that has paid before stays open while a failed renewal payment is retried, under the banner in [Banners above the workspace](#banners-above-the-workspace); if the payment still fails and the subscription ends, the workspace has no plan and locks. While it is locked, nobody can open its Pages or chat with Ari, and its connected sources stop refreshing. A tab that was already open shows the locked screen as soon as cfo.ai refuses one of its requests because the workspace has no plan; you do not need to reload. A member of another workspace that can open lands there at sign-in, not on the locked one; see [Switch between workspaces](/guides/manage-workspaces#switch-between-workspaces).
 
 | Screen | Who sees it | What it says |
 | --- | --- | --- |

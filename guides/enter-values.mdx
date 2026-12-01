@@ -47,11 +47,11 @@ Anything else you type in a number cell is read as a formula, such as `Revenue *
 
 In a Variable that holds text, such as Job Title, what you type is saved as words: `Finance assistant`, `N/A`, and `2026-01-01` all stay as typed. Start with `=` to enter a formula instead. A web address typed alone, such as `https://example.com/invoice`, shows as a link; see **Underlined text** in [Controls in the grid](/reference/table-blocks#controls-in-the-grid).
 
-A cell of a date Variable, such as Start Date, opens a calendar. Pick a day, or select **Edit formula** to write a formula.
+A cell of a date Variable, such as Start Date, opens a calendar. Pick a day, or select **Edit formula** to write a formula. Start the formula with `=`: a date typed there without it, such as `3/5/2026`, saves as that day, and other words save as text.
 
 A cell of a true-or-false Variable, such as Include, shows a checkbox. Select the box, or press **Space** on the cell, to check or clear it. You can also type or paste `true` or `false`. When a formula calculates the value, selecting the box opens the formula. See [Controls in the grid](/reference/table-blocks#controls-in-the-grid).
 
-A column that shows which item each row belongs to, such as each employee's Department, opens a list of the Dimension's items. Search, then pick one. To use a new item, type its name and choose **Add** with that name. The **Edit formula** button opens the formula editor.
+A column that shows which item each row belongs to, such as each employee's Department, opens a list of the Dimension's items. Search, then pick one. To use a new item, type its name and choose **Add** with that name. The **Edit formula** button opens the formula editor. Start a formula there with `=`: a name typed without it saves as that item.
 
 When an item column reads its values from a connected system, the list shows **Source** with the name of the import. Picking another item saves your choice over it, and the list then reads **Overrides source**. **View source** opens that connection, or a page headed **Connection removed** when the connection was removed; see [A removed connection's page](/reference/connection-statuses#a-removed-connections-page).
 
@@ -83,7 +83,7 @@ A cut works the way it does in Excel: the cut cells stay in place, outlined, unt
 
 A copy holds what each cell shows, so the numeric cells in a range you copy with **⌘ C** paste into Excel or Google Sheets as numbers, and text cells stay text. Pasting the same copy back into a cfo.ai table writes the formulas while you stay in the same browser tab; the exact rule is in [What you can type into a cell](/reference/table-blocks#what-you-can-type-into-a-cell). To copy a formula as text, open the cell's formula editor, or select **Copy formula** on the formula card Ari shows in the chat.
 
-You can paste a range from Excel or Google Sheets. Each pasted cell is read the way a typed entry is, so `$1,000` becomes 1000 and `(200)` becomes -200. A paste does not change a cell's format: a pasted `50%` saves 0.5 and shows in the format the cell already has. In a text Variable, text is saved exactly as copied, and a spreadsheet cell with line breaks stays one cell. Words pasted into a number cell are read as a formula, as when you type them, so a word that is not a formula shows an error such as `#VALUE!`.
+You can paste a range from Excel or Google Sheets. Each pasted cell is read the way a typed entry is, so `$1,000` becomes 1000 and `(200)` becomes -200. A paste does not change a cell's format: a pasted `50%` saves 0.5 and shows in the format the cell already has. In a text Variable, text is saved exactly as copied, and a spreadsheet cell with line breaks stays one cell. In an item column, a pasted name such as `Engineering` saves as that item, and in a date cell a pasted date such as `3/5/2026` or `Mar 5, 2026` saves as that day. Words pasted into a number cell are read as a formula, as when you type them, so a word that is not a formula shows an error such as `#VALUE!`.
 
 ## Fill neighboring cells
 

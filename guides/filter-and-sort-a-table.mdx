@@ -40,7 +40,7 @@ A filter saves the list of items to keep. An item that joins the Dimension later
 
 Right-click the item, such as **Contractors**, and choose **Filter out this item**. The table must keep at least one item, so you cannot filter out the last one.
 
-To hide several items at once, select their row names, right-click one of them, and choose **Filter selected items**. See [Menu for several selected rows](/reference/table-blocks#menu-for-several-selected-rows).
+To hide several items at once, select their row names, right-click one of them, and choose **Filter selected items**. The menu offers it when every selected row is an item, not a Variable row. See [Menu for several selected rows](/reference/table-blocks#menu-for-several-selected-rows).
 
 ## Show one product or one country without adding rows
 
@@ -89,7 +89,7 @@ To clear the filter:
 
 ## A filter Ari wrote as a formula
 
-Ari can filter an axis by a condition instead of a list of items, such as the employees whose Status is Active. The condition compares Dimension values: it can read the axis's own Dimension, a Dimension mapped from it, and another Dimension loaded from the same source table, such as an employee's Department. A condition cannot read a Variable, so rows are not chosen by their numbers this way. Two things come close. To hide rows with nothing in them, ask Ari to hide the rows whose values are all zero or empty; whether they hide also depends on your workspace's policy for empty results, and a row with a negative or small value still shows. To choose rows by a number, ask Ari to add a Dimension column whose formula reads the Variable. That gives each row one value, and a condition on the axis can compare it.
+Ari can filter an axis by a condition instead of a list of items, such as the employees whose Status is Active. The condition compares Dimension values: it can read the axis's own Dimension, a Dimension mapped from it, and another Dimension loaded from the same source table, such as an employee's Department. A condition cannot read a Variable, so rows are not chosen by their numbers this way. Two things come close. To hide rows with nothing in them, ask Ari to hide the rows whose values are all zero or empty across the table's date range. A row with a negative or small value still shows. To choose rows by a number, ask Ari to add a Dimension column whose formula reads the Variable. That gives each row one value, and a condition on the axis can compare it.
 
 When you open **Filter items** or the funnel on such an axis, the list opens with a **Filter formula** section at the top that shows the condition, read-only, above the item checkboxes. To change or remove it, select **Edit with Ari**: a request with the table and the axis attached lands in the message box for you to finish and send. The list has no field to edit the condition and no button to remove it. The checkboxes below are a separate filter, and the table shows the items that pass both. **Edit with Ari** closes the list without saving the checkboxes, so select **Save** first when you also changed a checkbox.
 
@@ -150,7 +150,7 @@ A sort applies to the whole level, so every group on the table that shows that D
 
 The Dimension's items reorder by their values in that column, and they keep that order as values change and new items arrive. This works on a column that shows values: a Variable such as Revenue, a field such as Start date, one month of a table segmented by Date, or a comparison column such as a Scenario's **Variance**. A header that groups other columns, a total column, and a formula column do not offer it, and the table needs a Dimension in its rows. One column orders the table at a time, so sorting by another column replaces the first.
 
-Each level sorts inside its parent. On a table that lists Regions with Customers under each, sorting by Revenue orders the Regions by their totals and the Customers within each Region by their own values. A row that has no value or shows an error goes last either way. Choose **Clear column sort** on the same header to return to the item order, or pick **None**, **Ascending**, **Descending**, or **Manual** under **Sort** to replace the column sort with an item order.
+Each level sorts inside its parent. On a table that lists Regions with Customers under each, sorting by Revenue orders the Regions by their totals and the Customers within each Region by their own values. A row that has no value or shows an error goes last either way. Choose **Clear column sort** on the same header to return to the standard order, A to Z. A column sort replaces a **Descending** or **Manual** order you set before, and clearing it does not bring that order back. You can also pick **None**, **Ascending**, **Descending**, or **Manual** under a Dimension's **Sort** to replace the column sort with an item order for that Dimension.
 
 The sort stays saved with the table when you add a comparison, a spacer, or another level of rows. If the sort column leaves the table, or you nest it under another column level, the rows show their item order and the Dimension's **Sort** reads **Column sort inactive** until the column comes back. The full rules are in [Column sort](/reference/table-blocks#column-sort).
 
@@ -185,7 +185,7 @@ The menu leaves out actions that cannot apply. Check which case you are in:
 </Accordion>
 
 <Accordion title="The breakdown belongs to one item only">
-  A breakdown added with **Segment by** on a single item is not a level of the whole table, so it has no filter or sort.
+  A breakdown added with **Segment by** on a single item is not a level of the whole table, so it has no **Filter items** and no **Sort**. Its items still offer **Filter out this item**.
 </Accordion>
 
 <Accordion title="There is no label row to right-click">

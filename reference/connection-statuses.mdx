@@ -526,7 +526,7 @@ A definition message can add **Location: line [N], column [N].**, and each ends 
 
 ## Messages in a chat
 
-When Ari syncs a connection, a line above the message box, in the chat where you asked for the sync, reads **Syncing** with the connection's name. A sync you start with **Sync now** shows no line in a chat. Selecting it opens a card with the run's two steps, **Sync source data** and **Run saved queries**, its progress, such as **Step 1 of 2**, and **View connection** and **Stop**. A failed run reads **Couldn't finish** and keeps the connection's own status and action. A run you stopped reads **Stopped**.
+When Ari syncs a connection, a line above the message box, in the chat where you asked for the sync, reads **Syncing** with the connection's name. Selecting it opens a card with the run's two steps, **Sync source data** and **Run saved queries**, its progress, such as **Step 1 of 2**, and **View connection** and **Stop**. A failed run reads **Couldn't finish** and keeps the connection's own status and action. A run you stopped reads **Stopped**. A sync you start with **Sync now** shows no line and no card in a chat.
 
 When Ari tells you when a sync started, failed, or finished, it reads those times on your clock, so the date it gives is your date: a sync that failed at 02:04 UTC on November 21 failed at 6:04 PM on November 20 in Pacific time. In a chat you write in, your clock is the time zone your browser reports. In a chat that cfo.ai opened for you, in the notices Ari gets about a sync, and in a background repair of a source that stopped updating, it is the time zone of the newest message you wrote anywhere in the workspace, or, when you have written none, of a Trigger you set in a time zone other than UTC. A message that a teammate or cfo.ai support wrote in your chat does not change it. When cfo.ai knows no time zone for you, Ari gives sync times in UTC.
 
@@ -534,7 +534,7 @@ When a scheduled sync finds that a source you connected stopped updating and a r
 
 When a newer version of a connected file arrives while an earlier import of it is still running or waiting, the chat that handles the import reads **Superseded tasks withdrawn: [tasks]. Their earlier questions no longer need answers. The current task is "[task]".** The new version went to that import, and older duplicate imports were withdrawn. **Its question remains open: [question]** follows when the import is still waiting for your answer.
 
-When a workspace has no active plan, a refresh you ask for answers **data syncing is paused for this workspace — choose a plan, or settle the outstanding payment, to resume syncing**, and the nightly refresh skips the workspace until it has a plan again.
+When a workspace has no active plan, a refresh you ask for answers **data syncing is paused for this workspace — choose a plan, or settle the outstanding payment, to resume syncing**, and the nightly refresh skips the workspace until it has a plan again. A sync you start with **Sync now** is refused the same way.
 
 ## Related
 

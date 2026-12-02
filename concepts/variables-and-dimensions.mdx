@@ -67,9 +67,11 @@ Alternative futures are neither. A base case, an upside, and a downside never ha
 
 ## How Ari applies the choice
 
-Ari asks one question of everything it builds: when the business adds one more department, product, or customer, what has to change? The right answer is one new item in a Dimension, plus one mapping row when the new item needs a category. Every total, table, and chart then follows on its own.
+Ari's modeling instructions make the same split. Parts of the business that exist side by side, such as departments, products, or customers, become items of one Dimension. Alternatives that cannot both happen become Scenarios.
 
-So Ari builds Payroll broken down by Department, not separate Engineering Payroll and Sales Payroll Variables. It builds Revenue by Product even when you sell one product today, so a second product is one new item that the formulas and totals already reach. It keeps base, upside, and downside cases in Scenarios, not as three Variables.
+So Ari builds Payroll broken down by Department, not separate Engineering Payroll and Sales Payroll Variables, and it keeps base, upside, and downside cases in Scenarios, not as three Variables. This matters when the business grows: a new department is one new item in the Department Dimension, and every Variable broken down by Department has a place for it.
+
+These are instructions Ari follows, not a check cfo.ai runs on your Model. A Model can still hold a separate Variable for each department when someone creates them by hand.
 
 ## Segments and addresses name one exact number
 

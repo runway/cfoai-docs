@@ -85,6 +85,8 @@ A copy holds what each cell shows, so the numeric cells in a range you copy with
 
 You can paste a range from Excel or Google Sheets. Each pasted cell is read the way a typed entry is, so `$1,000` becomes 1000 and `(200)` becomes -200. A paste does not change a cell's format: a pasted `50%` saves 0.5 and shows in the format the cell already has. In a text Variable, text is saved exactly as copied, and a spreadsheet cell with line breaks stays one cell. In an item column, a pasted name such as `Engineering` saves as that item, and in a date cell a pasted date such as `3/5/2026` or `Mar 5, 2026` saves as that day. Words pasted into a number cell are read as a formula, as when you type them, so a word that is not a formula shows an error such as `#VALUE!`.
 
+A paste fills down from the cell you start in, or fills the rows you selected. When it holds more rows than there is room for, such as eight rows pasted into a list of five stores, cfo.ai saves the rows that fit and a notice says how many did not, such as **3 pasted rows didn't fit**. Add rows, then paste the rest. A cut that does not fit moves nothing, and the cells stay cut. The notices are listed in [When a change is not saved](/reference/table-blocks#when-a-change-is-not-saved).
+
 ## Fill neighboring cells
 
 Select one cell and drag the small square at its corner across the cells next to it. Each of those cells gets the same value or formula.

@@ -1,7 +1,7 @@
 ---
 title: "Filter and sort a table"
 sidebarTitle: "Filter and sort"
-description: "Show only some of a Dimension's items on a Table block, hide one item, find and clear a filter (unfilter a row or column), filter a list by a column's value, change a filter Ari wrote as a formula, sort items A to Z, Z to A, or in your own order, and sort rows by a column's values, such as largest Revenue first."
+description: "Show only some of a Dimension's items on a Table block, hide one item, find and clear a filter (unfilter a row or column), filter a list by a column's value, change a filter Ari wrote as a formula, sort items A to Z, Z to A, or in your own order, sort rows by a column's values, such as largest Revenue first, and show the newest month first."
 ---
 
 Use a filter to show only some of a Dimension's items on a table, such as two departments out of ten, and a sort to put the items in order. Filters and sorts change only this table, and everyone who opens it sees the same view. They never change a number in your Model.
@@ -154,7 +154,22 @@ Each level sorts inside its parent. On a table that lists Regions with Customers
 
 The sort stays saved with the table when you add a comparison, a spacer, or another level of rows. If the sort column leaves the table, or you nest it under another column level, the rows show their item order and the Dimension's **Sort** reads **Column sort inactive** until the column comes back. The full rules are in [Column sort](/reference/table-blocks#column-sort).
 
-Variable rows have no sort; drag them into the order you want. Date columns always run in date order; to show fewer periods, change the table's date range.
+Variable rows have no sort; drag them into the order you want.
+
+## Show the newest period first
+
+A table's dates run oldest first unless you sort them. To put the latest month, quarter, or year first, sort Date in descending order.
+
+<Tabs>
+  <Tab title="Ask Ari">
+    > On the Revenue table, show the newest month first.
+  </Tab>
+  <Tab title="By hand">
+    Right-click one of the dates, or a cell under it, choose **Date dimension settings**, then **Sort**, then **Descending**. **Ascending** and **None** run the dates oldest first. The table setup panel has the same choices behind Date's sort button.
+  </Tab>
+</Tabs>
+
+Date has no **Manual** order. To show fewer periods, change the table's date range. The line that marks Last close stays between Actuals and Forecast, so on a table that runs newest first, Forecast is to its left.
 
 ## If Filter items or Sort is missing
 
@@ -165,7 +180,7 @@ The menu leaves out actions that cannot apply. Check which case you are in:
 </Accordion>
 
 <Accordion title="The Dimension is Date">
-  The Date axis cannot be filtered or sorted. Change the date range instead; see [Build a Table block by hand](/guides/build-a-table#set-the-dates-and-the-time-grain). A column that holds dates, such as First ARR Month, can still order the rows; see [Sort rows by a column's values](#sort-rows-by-a-columns-values).
+  The Date axis cannot be filtered. Change the date range instead; see [Build a Table block by hand](/guides/build-a-table#set-the-dates-and-the-time-grain). Its **Sort** offers **None**, **Ascending**, and **Descending**, with no **Manual**; see [Show the newest period first](#show-the-newest-period-first). A column that holds dates, such as First ARR Month, can still order the rows; see [Sort rows by a column's values](#sort-rows-by-a-columns-values).
 </Accordion>
 
 <Accordion title="The Dimension's items are dates">

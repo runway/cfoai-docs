@@ -16,6 +16,10 @@ Move Last close, your month-end date, forward after you finish each month's clos
 
     Ari changes Last close in the Scenario your chat is in. To change another Scenario, name it.
 
+    You do not have to ask for the move. When you tell Ari that a later period is closed, Ari is told to move Last close without asking first, unless you asked it to leave Last close where it is, and to tell you how to undo the move; see [Last close does not move on its own](/concepts/actuals-and-forecast#last-close-does-not-move-on-its-own).
+
+    When the Scenario's default date granularity is **Week**, **Quarter**, **Half**, or **Year**, Ari can set Last close only to the last day of one of those periods, as the picker in **Settings** does. For a week, that day is the Saturday. In a Scenario by quarter, a request for October 31, 2026 saves nothing, and Ari is told that the latest quarter end on or before that date is September 30, 2026.
+
     Ari also counts the Variables the move leaves with no formula in the months that changed side and names up to 10 of them, such as a cash balance that has only a Forecast formula. A number in those cells reads 0 and a date or text value reads empty, and a balance that reads its previous month runs forward from that 0; see [What moving Last close changes](/concepts/actuals-and-forecast#what-moving-last-close-changes).
 
     Ari is also told which Variables hold a value typed into one month that the move took out of its range, such as a number typed into September's forecast before you closed September. That number stops applying, and the cell shows what Actuals gives it. The result of the move names up to 10 such Variables with their months, so Ari can tell you which cells to check. A listed month may not have changed, because another formula may already have replaced the typed value. Both lists name only Variables you can read; see [Ari's save warnings](/reference/formula-errors#aris-save-warnings).
@@ -48,16 +52,16 @@ To keep Last close current, schedule a Trigger that asks Ari to move it each mon
 In **Settings → General → Date & Time**:
 
 - **Default date granularity** sets the period new tables show, such as **Month** or **Quarter**. It is **Month** unless you change it.
-- **Default date range** sets the first and last periods new tables show. Pick both on the calendar.
+- **Default date range** sets the first and last periods new tables show. Open its calendar and pick the first period, then the last. The range saves when you pick the last period.
 
-These defaults apply to Table blocks you create from now on. A table you already have keeps its own grain and range until you change them on the table. Like Last close, the defaults belong to the Scenario you are viewing, so set them while viewing Main to change them for your plan.
+These defaults apply to Table blocks you create from now on. A table you already have keeps its own grain and range until you change them on the table. A table you add to a Page that has its own date range starts with the Page's range, not the new default; see [The Page's date range](/concepts/pages-and-blocks#the-pages-date-range). Like Last close, the defaults belong to the Scenario you are viewing, so set them while viewing Main to change them for your plan.
 
 ## If your fiscal year does not start in January
 
 cfo.ai has no fiscal-year setting. Quarters, half-years, and years always follow the calendar, January to December. To work in a fiscal year that starts in another month, such as April:
 
 1. Keep your Model monthly. Monthly numbers are the same in any fiscal year.
-2. Set **Default date range** to start in the first month of your fiscal year, such as April, so new tables open on your year.
+2. In **Default date range**, pick the first month of your fiscal year, such as April 2026, then its last month, such as March 2027. New tables then open on your year, April 1, 2026 through March 31, 2027. A table added to a Page that has its own date range starts with that Page's range instead.
 3. Ask Ari for fiscal-year totals, naming the months, such as "Add a total for our fiscal year, April 2026 through March 2027."
 4. Tell Ari when your fiscal year starts and ask it to remember that for the workspace, so its answers use your year; see [Teach Ari your company's conventions](/guides/teach-ari).
 

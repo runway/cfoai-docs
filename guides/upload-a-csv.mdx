@@ -21,11 +21,11 @@ An upload uses no plan slot. [How imported data loads](/reference/imported-data#
 
 <Tabs>
   <Tab title="Ask Ari">
-    Attach the CSV to a chat message. The file's tile shows **Data source** and **Chat only**. A CSV starts on **Data source**, which imports it into cfo.ai as a data source when you send. Say what the file holds and which column dates the rows:
+    Attach the CSV to a chat message. The file's tile shows **Data source** and **Chat only**. A CSV starts on **Chat only**, so select **Data source**, which imports it into cfo.ai as a data source when you send. Say what the file holds and which column dates the rows:
 
     > This is our bank transactions export for 2026. Load it as a data source. The Posted Date column dates each row.
 
-    Ari tells you when the rows are in. Choose **Chat only** instead when you want Ari to read or summarize the file without loading it.
+    Ari tells you when the rows are in. Leave the tile on **Chat only** when you want Ari to read or summarize the file without loading it. If you already sent the file that way, ask Ari to load it as a data source; you do not need to attach it again.
   </Tab>
   <Tab title="By hand">
     <Steps>
@@ -39,7 +39,7 @@ An upload uses no plan slot. [How imported data loads](/reference/imported-data#
         Select **Import [N] files**, which reads **Import 1 file** for one file. cfo.ai uploads the files one after another. Each file appears under **Connections**, named after the file.
       </Step>
       <Step title="Tell Ari what the file holds">
-        Ask Ari to use the data, and name the column that dates the rows, such as an invoice date. Ari writes the saved query that brings the rows into your Model. An upload keeps one saved query: Ari's query takes the place of the **Uploaded CSV** query cfo.ai adds first, unless a formula, a table, or a value you changed already reads that first query, in which case both stay. See [Saved queries](/reference/imported-data#saved-queries).
+        Ask Ari to use the data, and name the column that dates the rows, such as an invoice date. Ari writes the saved query that brings the rows into your Model. An upload keeps one saved query: Ari's query takes the place of the starting query cfo.ai adds first, which is saved as **Uploaded CSV** and listed under the file's name, unless a formula, a table, or a value you changed already reads that first query, in which case both stay. See [Saved queries](/reference/imported-data#saved-queries).
       </Step>
     </Steps>
   </Tab>
@@ -51,7 +51,9 @@ Select the file's row in the sidebar to open its page, and select **Update file*
 
 To clear a data source whose export has become empty, upload the file with its line of column names and no rows. cfo.ai removes the rows the earlier file loaded and keeps the columns; see [CSV files](/reference/imported-data#csv-files) for when such a file loads.
 
-You can also attach a file with the same name to a chat. Ari asks before it replaces the existing data source.
+You can also attach the newer file to a chat and ask Ari to replace the data source's file with it. Ari replaces the file without asking you to confirm, and it can put the earlier file back when you ask, because the replaced file stays stored. A file whose name matches one data source replaces that data source's file. When several data sources share the name, Ari replaces nothing until you say which one you mean.
+
+To add rows to a data source, ask Ari to add them. Ari is instructed to merge the new rows with the data source's current file and replace the file with the result. The replacement is refused if someone put a newer file in place meanwhile.
 
 ## Use a CSV from another chat
 

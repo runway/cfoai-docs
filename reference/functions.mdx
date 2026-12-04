@@ -54,7 +54,7 @@ A call with the wrong number of arguments shows `#VALUE!` in its cells, and the 
 
 ## Aggregation functions
 
-Aggregation functions combine several values into one, such as every department's revenue. The values usually come from a lookup that selects several items, such as `Revenue[Department in any]`. Empty values are skipped. Most take 1 to 10 arguments; `median` takes exactly one.
+Aggregation functions combine several values into one, such as every department's revenue. The values usually come from a lookup that selects several items, such as `Revenue[Department in any]`. Empty values are skipped. Most take 1 to 10 arguments; `first` and `last` take one or more, and `median` takes exactly one.
 
 For example, when Revenue is 50 for Sales, 30 for Marketing, and 20 for Engineering:
 
@@ -112,7 +112,7 @@ min(value, value2, ...)
 min(Revenue[Department in any])
 ```
 
-It takes 1 to 10 arguments. With one argument that holds dates, it returns the earliest date; when values mix numbers and dates, the numbers decide. With several arguments, every argument must be a number.
+It takes 1 to 10 arguments. With one argument that holds dates, it returns the earliest date; when values mix numbers and dates, the numbers decide. With several arguments, every argument must be a number: a date among them is skipped, so `min` of two date arguments is empty.
 
 ### max
 
@@ -123,7 +123,7 @@ max(value, value2, ...)
 max(`Observed On`[Employee in any])
 ```
 
-It takes 1 to 10 arguments. With one argument that holds dates, it returns the latest date, so the example returns the newest observation. When values mix numbers and dates, the numbers decide. With several arguments, every argument must be a number.
+It takes 1 to 10 arguments. With one argument that holds dates, it returns the latest date, so the example returns the newest observation. When values mix numbers and dates, the numbers decide. With several arguments, every argument must be a number: a date among them is skipped.
 
 ### count
 
@@ -213,12 +213,14 @@ abs(Actual - Budget)
 
 ### sqrt
 
-`sqrt` returns the square root of a number. Use it on zero or a positive number, and guard a value that can be negative.
+`sqrt` returns the square root of a number. Use it on zero or a positive number, and guard a value that can be negative. An empty value stays empty.
 
 ```text
 sqrt(value)
 if(`Spread` >= 0, sqrt(`Spread`), 0)
 ```
+
+The square root of a negative number is not a number. It is not an error either, so `iferror` does not replace it. Test the value with `if` first, as the example does.
 
 ### ceiling
 
@@ -229,7 +231,7 @@ ceiling(number, significance)
 ceiling(`Unit Price`, 0.05)
 ```
 
-A positive number with a negative significance returns `#NUM!`.
+A positive number with a negative significance returns `#NUM!`. A significance of 0 returns 0.
 
 ### floor
 
@@ -240,7 +242,7 @@ floor(number, significance)
 floor(`Unit Price`, 0.05)
 ```
 
-A positive number with a negative significance returns `#NUM!`.
+A positive number with a negative significance returns `#NUM!`. A significance of 0 returns 0.
 
 ### round
 
@@ -251,7 +253,7 @@ round(number, num_digits)
 round(Revenue, -3)
 ```
 
-The example rounds to the nearest thousand.
+The example rounds to the nearest thousand. A half rounds away from zero: `round(2.5, 0)` is 3 and `round(-2.5, 0)` is -3.
 
 ## Conditional functions
 
@@ -266,6 +268,8 @@ if(Revenue > 0, `Gross Profit` / Revenue, 0)
 
 An ordering comparison with an empty value, such as `` `End Date` < date(2030, 1, 1) ``, is not true, so `if` returns the third argument. For how `=` and `<>` treat an empty value, see [Formula syntax](/reference/formula-syntax#numbers-text-and-empty-values). You can nest calls: `if(Revenue > 100, "high", if(Revenue > 50, "medium", "low"))`.
 
+The condition can be any value. A value of 0, empty text, and an empty value count as false. Any other number, any other text, and any date count as true. When the condition is an error, `if` returns that error. An error in the argument that `if` does not choose has no effect: `if(1 = 1, 1, 1 / 0)` is 1.
+
 ### iferror
 
 `iferror` returns a value, or a fallback when that value is an error such as a division by zero.
@@ -279,7 +283,7 @@ It takes exactly two arguments. An empty value is not an error, so `iferror` ret
 
 ## Date-part functions
 
-Date-part functions return one part of a date as a number. Each takes exactly one date, except `weekday` and `weeknum`.
+Date-part functions return one part of a date as a number. Each takes exactly one date, except `weekday` and `weeknum`. A value that is not empty and is not a date, such as a number or text that does not read as a date, returns `#VALUE!`. An empty value returns an empty value.
 
 ### year
 
@@ -330,7 +334,7 @@ weekday(date, return_type)
 weekday(Date.Day, 2)
 ```
 
-The optional return type sets the numbering: 1 (Sunday is 1, the default), 2 (Monday is 1), 3 (Monday is 0), or 11 to 17 (the week starts on Monday through Sunday).
+The optional return type sets the numbering: 1 (Sunday is 1, the default), 2 (Monday is 1), 3 (Monday is 0), or 11 to 17 (the week starts on Monday through Sunday). Any other return type returns `#VALUE!`.
 
 ### weeknum
 
@@ -341,7 +345,7 @@ weeknum(date, return_type)
 weeknum(Date.Week, 21)
 ```
 
-The optional return type sets the first day of the week: 1 (Sunday, the default), 2 (Monday), or 11 to 17 (Monday through Sunday). Return type 21 uses ISO 8601 weeks.
+The optional return type sets the first day of the week: 1 (Sunday, the default), 2 (Monday), or 11 to 17 (Monday through Sunday). Return type 21 uses ISO 8601 weeks. Any other return type returns `#VALUE!`.
 
 ### isoweeknum
 
@@ -353,7 +357,7 @@ isoweeknum(Date.Week)
 
 ## Date-truncation functions
 
-Date-truncation functions return the first day of the period that contains a date. Each takes exactly one date. Use them to line up dates from a source with the Model's periods.
+Date-truncation functions return the first day of the period that contains a date. Each takes exactly one date. An empty value, or a value that is not a date, returns an empty value. Use them to line up dates from a source with the Model's periods.
 
 ### startofday
 
@@ -414,7 +418,11 @@ dateadd(date, amount, "unit")
 dateadd(Date.Month, -1, "month")
 ```
 
-The unit must be in quotes and in lowercase: `"day"`, `"week"`, `"month"`, `"quarter"`, `"half"`, or `"year"`. The amount is a whole number; a negative amount moves back.
+The unit must be in quotes and in lowercase: `"day"`, `"week"`, `"month"`, `"quarter"`, `"half"`, or `"year"`. Any other unit, such as `"Month"` or `"months"`, returns `#VALUE!`.
+
+A negative amount moves back. Use a whole number for the amount: a fraction is dropped, so 2.7 months moves two months. A quarter counts as three months and a half-year as six before the fraction is dropped, so 1.5 quarters moves four months.
+
+A move by months, quarters, half-years, or years keeps the day of the month. When the new month is shorter, the result is its last day: one month after January 31 is the last day of February. An empty date or an empty amount returns an empty value, and so does a value that is not a date. A result outside the years 1 to 9999 returns `#NUM!`.
 
 ### datedif
 
@@ -425,7 +433,18 @@ datedif(start_date, end_date, "unit")
 datedif(`Start Date`, Date.Month, "M")
 ```
 
-The unit is `"Y"`, `"M"`, `"D"`, `"MD"`, `"YM"`, or `"YD"`. The count leaves out the end day, so add 1 to count both ends. A start date after the end date returns `#NUM!`, and a value that is not a date returns `#VALUE!`.
+The unit is one of these codes, in capital or lowercase letters. Any other unit returns `#VALUE!`.
+
+| Unit | Counts |
+| --- | --- |
+| `"Y"` | Whole years |
+| `"M"` | Whole months |
+| `"D"` | Days |
+| `"MD"` | Days, ignoring months and years |
+| `"YM"` | Whole months, ignoring years |
+| `"YD"` | Days, ignoring years |
+
+The count leaves out the end day, so add 1 to count both ends. A start date after the end date returns `#NUM!`, and a value that is not a date returns `#VALUE!`. When either date is empty, the result is empty.
 
 ### daysin
 
@@ -436,7 +455,7 @@ daysin(date, "unit")
 daysin(Date.Month, "month")
 ```
 
-The unit is one of the `dateadd` units, in quotes. Use it to spread an amount by calendar days, such as `` `Annual Fee` / 365 * daysin(Date.Month, "month") ``.
+The unit is one of the `dateadd` units, in quotes and in lowercase; any other unit returns `#VALUE!`, and so does a value that is not a date. An empty date returns an empty value. Use it to spread an amount by calendar days, such as `` `Annual Fee` / 365 * daysin(Date.Month, "month") ``.
 
 ### date
 
@@ -447,7 +466,7 @@ date(year, month, day)
 date(year(Date.Month), 12, 31)
 ```
 
-A month or day outside its range rolls into the next or previous month or year, so `date(2026, 13, 1)` is January 1, 2027. A year from 0 to 1899 has 1900 added. Unlike Excel, February 29, 1900 does not exist. A result outside the supported range returns `#NUM!`, and a value that is not a number returns `#VALUE!`.
+A month or day outside its range rolls into the next or previous month or year, so `date(2026, 13, 1)` is January 1, 2027. A year from 0 to 1899 has 1900 added. A fraction in the year, month, or day is dropped. Unlike Excel, February 29, 1900 does not exist. A year below 0 or above 9999, or a result outside the years 1 to 9999, returns `#NUM!`, and a value that is not a number returns `#VALUE!`. When the year, month, or day is empty, the result is empty.
 
 ### edate
 
@@ -458,7 +477,7 @@ edate(date, months)
 edate(`Start Date`, 3)
 ```
 
-A fraction of a month is dropped, so 2.7 moves two months.
+A fraction of a month is dropped, so 2.7 moves two months. An empty date returns an empty value, and a result outside the years 1 to 9999 returns `#NUM!`.
 
 ### eomonth
 
@@ -469,7 +488,7 @@ eomonth(date, months)
 eomonth(Date.Month, 0)
 ```
 
-Use 0 for the date's own month, 1 for the next month, and -1 for the previous month. A fraction of a month is dropped.
+Use 0 for the date's own month, 1 for the next month, and -1 for the previous month. A fraction of a month is dropped. An empty date returns an empty value, and a result outside the years 1 to 9999 returns `#NUM!`.
 
 ## Older names
 
@@ -493,10 +512,12 @@ cfo.ai has no function by these names. A formula that calls one shows `#NAME?`, 
 | `VLOOKUP`, `XLOOKUP`, `INDEX` and `MATCH` | A lookup in brackets, such as `` `List Price`$[Plan = this.Plan] ``, or a Dimension mapping; see [Map one Dimension's items to another](/guides/map-dimensions) |
 | `AND()`, `OR()`, `NOT()` | The operators `and`, `or`, and `not`: `Revenue > 0 and Margin > 0.2`. Written as a call, `AND(...)` or `OR(...)` cannot be read and shows `#VALUE!`. `not(Revenue > 0)` works, because the parentheses group the value that `not` applies to. |
 | `IFS`, `SWITCH`, `CHOOSE` | Nested `if` calls, or a separate formula for each item of a Dimension; see [Write a formula](/guides/write-a-formula#open-the-editor-in-the-right-place) |
-| `TODAY()`, `NOW()` | No current-date function. A formula calculates for every period, and `Date.Month` is the period being calculated. |
+| `TODAY()`, `NOW()` | No current-date function. A formula calculates for every period, and `Date.Month` is the period being calculated. For the Scenario's Last close date, write `` `Last close` ``; see [Last close in a formula](/reference/formula-syntax#last-close-in-a-formula). |
 | `OFFSET`, or a reference to the cell above | A period offset: `Revenue[-1]` |
 | `MOD` | The `%` operator between two numbers: `17 % 5` is 2 |
 | `POWER` | The `^` operator: `2 ^ 3` is 8 |
+| `INT` | [`floor`](#floor) with a significance of 1: `floor(7.9, 1)` is 7 and `floor(-7.9, 1)` is -8 |
+| `ISBLANK` | A comparison with `null`: `` if(`End Date` = null, 0, 1) `` |
 | `ROUNDUP`, `ROUNDDOWN` | For a number of 0 or more, [`ceiling`](#ceiling) or [`floor`](#floor) with a significance, such as `ceiling(Price, 1)`. For a negative number, swap them: `floor` rounds away from zero, as `ROUNDUP` does, so `floor(-2.5, 1)` is -3, and `ceiling` rounds toward zero, as `ROUNDDOWN` does. |
 | `SUMPRODUCT` | A Variable for the product on each item, then a `sum`: `` sum(`Line Revenue`[Product in any]) `` where `` `Line Revenue` `` is `Units * Price` |
 | Text functions such as `CONCAT`, `LEFT`, or `TEXT` | No text functions. Keep text as the values of a text Variable or as the items of a Dimension. |

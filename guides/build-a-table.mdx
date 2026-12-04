@@ -16,7 +16,7 @@ You need a desktop browser and edit access to the Page.
 
 On the Page, type **/** on an empty line and choose **Table block**, or point at the left edge of a line and select its **+** button, **Add block**. For other ways to add a block, see [Create and organize Pages and blocks](/guides/create-pages-and-blocks#add-a-block-to-a-page).
 
-The new table is blank and reads **Build your table** and **Add a row below or a column above**. It starts with the default date range and time grain of the Scenario you are viewing, months unless that Scenario uses another; see [Set Last close and date defaults](/guides/set-dates-and-last-close).
+The new table is blank and reads **Build your table** and **Add a row below or a column above**. It starts with the default time grain of the Scenario you are viewing, months unless that Scenario uses another. The choices, which include **Raw** for dates that are not grouped into periods, are listed under [Date and time](/reference/settings#date-and-time). On a Page that has its own date range, the table starts with that range; on any other Page, it starts with the Scenario's default date range. See [The Page's date range](/concepts/pages-and-blocks#the-pages-date-range) and [Set Last close and date defaults](/guides/set-dates-and-last-close).
 
 ## Create a new Variable without Ari
 
@@ -30,7 +30,7 @@ A Variable is one line of your Model, such as Revenue or Headcount. You create o
     In the search field, **Create or search**, type the new name, such as `Headcount`.
   </Step>
   <Step title="Create it">
-    Select **Create variable: Headcount**.
+    Select **Create variable: Headcount**, or press **Enter**.
   </Step>
 </Steps>
 
@@ -38,7 +38,7 @@ The Variable appears on the table, ready for values. When it is the first row of
 
 A new Variable holds numbers. To show it as currency, a percentage, or a date, see [Format and arrange a table](/guides/format-a-table). A Variable that holds text, such as notes or job titles, can be created by Ari, not by hand.
 
-Variables belong to the whole Model, not to one table. To use an existing Variable on another table, add it the same way and select its name from the results. Changing its values or formula on any table changes it everywhere.
+Variables belong to the whole Model, not to one table. To use an existing Variable on another table, add it the same way and select its name from the results with the pointer or the arrow keys, not with **Enter** alone, which creates a new Variable; see [Add rows and columns](/reference/table-blocks#add-rows-and-columns-the-create-or-search-field). Changing an existing Variable's values or formula on any table changes it everywhere.
 
 ## Add a row or column in a particular place
 
@@ -57,14 +57,14 @@ A Dimension is a list of categories, such as Department or Region.
     Select **Add row** (or **Add column**), and type the name, such as `Department`.
   </Step>
   <Step title="Create it">
-    Select **Create dimension: Department**.
+    Select **Create dimension: Department** with the pointer or the arrow keys. On a side of the table that can hold Variables, pressing **Enter** right after you type creates a Variable named Department, not a Dimension.
   </Step>
   <Step title="Choose how the table uses it">
     If cfo.ai asks, choose **List dimension items** to give each item its own row or column, or **Add as mapping** to show which item each row belongs to, such as each employee's department.
   </Step>
 </Steps>
 
-A new Dimension shows **No items** until you add some. To add items, or to split an existing row such as Revenue by Department, see [Break a number down](/guides/break-down-a-number). To change the choice later, right-click the Dimension's label row (or choose **[Dimension] dimension settings** from one of its items), then **Use as**, then **Segmentation** or **Mapping**. For mappings, see [Map one Dimension's items to another](/guides/map-dimensions).
+A new Dimension shows **No items** until you add some. To add items, or to split an existing row such as Revenue by Department, see [Break a number down](/guides/break-down-a-number). To change the choice later, right-click the Dimension's label row (or choose **[Dimension] dimension settings** from one of its items), then **Use as**, then **Segmentation** or **Mapping**. A Dimension added as a mapping shows no label row and no item rows, only a cell on each row, so right-click its row name or column header instead. For mappings, see [Map one Dimension's items to another](/guides/map-dimensions).
 
 ## Rename a row, column, or table
 
@@ -93,7 +93,7 @@ Quarter and year cells read each Variable's time rollup, which adds up or carrie
 
 ### Show quarters and years at the same time
 
-A Date axis shows one grain at a time, unless it nests a year level over months as the grain button describes above; that nesting shows years and their months in one view, not two grains side by side. To see quarters and years side by side as separate tables, use two tables that show the same Variables. A Table block's menu has no command to copy it, so ask Ari, such as "make a copy of the Hiring plan table on this Page", or add a second Table block and add the same Variables to it from the search. Then set one table to **Quarterly** and the other to **Yearly**. Both tables show the same Variables, so they always agree.
+A Date axis you build by hand shows one grain at a time. To see each year above its quarters in one table, ask Ari to nest a year level over the months, such as "add annual columns over the months on the Hiring plan table". The grain button then changes only the level under the years, so **Quarterly** shows each year's quarters. To see quarters and years as two separate tables instead, use two tables that show the same Variables. A Table block's menu has no command to copy it, so ask Ari, such as "make a copy of the Hiring plan table on this Page", or add a second Table block and add the same Variables to it from the search. Then set one table to **Quarterly** and the other to **Yearly**. Both tables show the same Variables, so they always agree.
 
 ## Remove a row or delete a Variable
 

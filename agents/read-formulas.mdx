@@ -271,7 +271,7 @@ A `read` can also carry a `mapping_warning` or `mapping_note` issue, the same on
 - `sources` is empty, and `sources_status` is `not_retained`: this explanation does not name the imported tables behind a cell.
 - An `available` explanation with no `reads` means that no saved formula computes the cell, or that its formula names nothing.
 
-The read explains a cell only when the user can read the cell's Variable and every Variable and Dimension its formula names, in the expression and in the condition. Otherwise `inputs` reads `status: "unavailable"` with `reason: "input_access_not_established"` and empty `reads`, and the read looks up no value for that cell.
+The read explains a cell only when the user can read the cell's Variable and every Variable and Dimension its formula names, in the expression and in the condition. When that access cannot be established, `inputs` reads `status: "unavailable"` with `reason: "input_access_not_established"` and empty `reads`, and the read looks up no value for that cell. Other unavailable cases carry the reasons below.
 
 An `unavailable` explanation says nothing about whether the cell has inputs. Its `reason` is one of:
 

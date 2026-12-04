@@ -20,7 +20,7 @@ Use a mapping when several labels should report as one category, such as groupin
 
     A Dimension that already holds items someone typed in by hand, and no mapping, is not mapped into on a first request: once a mapping decides its items, the typed list would no longer stand on its own, so Ari refuses and saves nothing. To keep the typed items and the values saved on them, ask Ari for a table that shows the Dimension as a mapping column filled with the existing items, such as a list of contracts with each contract's department. Ari can build that table and fill the column in one request. On a table you already have, Ari adds the Dimension as a mapping column and then fills its cells with the existing items. Or ask Ari to map into a separate Dimension. Ari can also clear the typed items first, but that deletes the values saved on them.
 
-    Ari can also do what the table cannot:
+    Ari can also do what the steps under **By hand** do not cover:
 
     - Map several items with one condition: "Map accounts 8001 and 8002 to Other Income."
     - Map by a pair of items: "Map account 6000 to Payroll for the US company and to Contractors for the UK company."
@@ -32,6 +32,8 @@ Use a mapping when several labels should report as one category, such as groupin
     > Show me how Account maps to Reporting Line, and which tables use it.
 
     Ari lists every lookup that feeds the target, with its rows, and every table that shows, groups by, or calculates from the mapping.
+
+    To check by hand, open the account menu, select **Settings**, then **Dimensions**. Each Dimension reads **Hand-made**, **Mapped**, or **Imported from** its source; see [Dimensions](/reference/settings#dimensions).
   </Tab>
   <Tab title="By hand">
     <Steps>
@@ -39,15 +41,15 @@ Use a mapping when several labels should report as one category, such as groupin
         Add a new, empty Table block to a Page; see [Create and organize Pages and blocks](/guides/create-pages-and-blocks). Select **Add row**, search for the source Dimension, such as Account, and select it. Choose **List dimension items**. Each account becomes a row, and because the table holds no Variables, it has no months.
       </Step>
       <Step title="Add the target as a mapping column">
-        Select **Add column** and type the target Dimension's name, such as Reporting Line. Select it, or select **Create dimension:** with the name to create a new one. Choose **Add as mapping**.
+        Select the **+** button at the right end of the column headers, **Add column**, and type the target Dimension's name, such as Reporting Line. Select it, or select **Create dimension:** with the name to create a new one. Choose **Add as mapping**.
       </Step>
       <Step title="Assign each row">
-        Select a cell in the mapping column. In the picker, search the target's items and choose one, or type a new name and select **Add** with that name. When the target holds only items typed in by hand and has no mapping yet, a new name is refused; pick an existing item, or ask Ari to map into a separate Dimension. The message is in [Why a change was not saved](/reference/table-blocks#why-a-change-was-not-saved).
+        Select a cell in the mapping column. In the picker, search the target's items and choose one, or type a new name and select **Add** with that name. The new name joins the target Dimension's items, including when the target held only items typed in by hand.
 
         The cell saves that row's assignment in the mapping, and every table that reads the mapping changes with it.
       </Step>
       <Step title="Repeat for each row">
-        Fill in every row you want to map. A row you leave blank stays unmapped.
+        Fill in every row you want to map. A row you leave blank stays unmapped, unless the mapping has a catch-all, which takes it.
       </Step>
     </Steps>
 
@@ -55,7 +57,7 @@ Use a mapping when several labels should report as one category, such as groupin
   </Tab>
 </Tabs>
 
-To map two companies' accounts into one reporting structure, map each company's Account Dimension into the same target; see [Model several entities and consolidate them](/guides/consolidate-entities).
+To map two companies' accounts into one reporting structure, map each company's accounts into the same target, by company and account together where one account number means different things; see [Model several entities and consolidate them](/guides/consolidate-entities).
 
 ## Related
 

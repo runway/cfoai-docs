@@ -14,7 +14,7 @@ Each Scenario has its own Last close. A new Scenario follows Main's Last close u
 
 ## Last close does not move on its own
 
-Last close stays where it is until you or Ari move it. Connected systems keep sending new data every night, but a month joins Actuals only when Last close moves past it. That is deliberate: closing a month is your decision, and a month whose books are still open would otherwise show partial numbers as Actuals.
+Last close stays where it is until you or Ari move it. A sync never moves it: connected systems keep sending new data every night, but a month joins Actuals only when Last close moves past it. That is deliberate: a month whose books are still open would otherwise show partial numbers as Actuals. Ari can move Last close without being asked, under the rules below, when it judges that a later period is closed.
 
 So to have the Model pick up last month's actuals, move Last close forward when you finish each month's close. You can change it yourself, ask Ari to change it, or schedule a [Trigger](/guides/schedule-a-trigger) that asks Ari to move it on the same day every month, after your books usually close.
 

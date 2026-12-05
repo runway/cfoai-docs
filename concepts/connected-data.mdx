@@ -25,7 +25,7 @@ Integrations and uploads only read from the source, so a number you edit in cfo.
 Take one line of your QuickBooks profit and loss: \$4,200 of software subscriptions in September 2026. It travels in three steps.
 
 1. The sync copies it into the warehouse. cfo.ai keeps a private copy of each source's tables in its data warehouse, and QuickBooks' monthly profit and loss lands there as a table, row for row.
-2. A saved query reads it. A saved query is a SQL statement that selects, cleans, and labels the rows your Model needs. cfo.ai adds standard ones for supported sources, such as **QuickBooks Profit & Loss**, and Ari writes the rest. This one puts the \$4,200 in an **Expense** column, beside the account name, the **Entity**, and the date.
+2. A saved query reads it. A saved query is a SQL statement that selects, cleans, and labels the rows your Model needs. Ari writes it after the connection's first sync. A QuickBooks connection made before late November 2026 keeps the ones cfo.ai added to it then, such as **QuickBooks Profit & Loss**. This one puts the \$4,200 in an **Expense** column, beside the account name, the **Entity**, and the date.
 3. Each column becomes a Variable or a Dimension. **Expense** becomes a Variable that adds up, segmented by the account Dimension and the Entity Dimension. Its starting formula sums the source column, so September's software subscriptions read \$4,200 on any Table block that shows Expense by account.
 
 When the next sync brings a corrected amount, the warehouse row changes, the saved query runs again, and every Page that reads Expense updates. Nothing about your formulas or tables has to change. [How imported data loads](/reference/imported-data) lists the rules for each step.

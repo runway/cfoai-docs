@@ -111,7 +111,7 @@ Use the `read` block on the table that actually shows the result:
 
 - A row or column carries its formula per range under `formulas` only where the table's saved formulas prove which formula its cells use, such as a row's own saved default. A cell that breaks its row's formula says so in the cell.
 - When the saved formulas prove no formula for any cell of a row, the row carries the reason in place of a formula, as `formulas: {"unavailable": "Stored rules do not prove the selected expression"}`. A single such cell carries the reason as `formula_unavailable`. The cells are still calculated; read the Variable's saved formulas with the `variable` block.
-- A read does not name the owner of a formula saved outside this table's rows and columns. `inherited_from` needs the engine's record of which formula each cell used, and the read does not ask for it.
+- A read does not name the owner of a formula saved outside this table's rows and columns. `inherited_from` needs the engine's record of which formula each cell used, and the read does not ask for it. A cell that a read with `include_inputs: true` explains is the exception: when the table's saved formulas settle nothing for that cell, the read looks up the formula that computes it and can state it with `inherited_from`; see [Explain one cell's inputs](#explain-one-cells-inputs).
 - A `read` adds one `read_note` issue: **The calculation did not return formula text. A value shown without a formula may still be calculated by a saved rule.** The result states this once, in `issues`; its rows and cells do not repeat it.
 - `formula_origins` returns no ranked formulas. A read that sends `"all"` or `"zeros"` returns the same rows and values, and adds two `read_note` issues: **Formula attribution is disabled for this workspace; missing formula-origin and input explanations do not mean that a cell has no formula or inputs.** and **formula origins are unavailable from the calculation service for this read**.
 - `include_edit_rules: true` adds each returned row's and column's editing rules: the actions a write accepts there, its own Actuals and Forecast defaults with ownership and writability, and its formula roles. `available_actions` lists `values` on a row or column when a typed value saves in at least one of its cells, so `values` does not mean that every cell there takes one. A cell counts when the user can edit the table in that Scenario, the cell is not imported, not a comparison cell, and not a row that only lists a formula's inputs, and its row and column together name a Variable. A row is judged on every column the table calculates, not only the ones the read returns. A typed value is saved for its own cell only: on a row that sums the rows under it, it replaces the sum in that cell, and the rows it sums keep their values.
@@ -256,14 +256,51 @@ A `read` can also carry a `mapping_warning` or `mapping_note` issue, the same on
 
 ## Explain one cell's inputs
 
-To trace a cell, read its Variable's saved formulas with the `variable` block, then `read` each Variable a formula names by its own reference.
+`include_inputs: true` adds `inputs` to a returned row. It lists the references in the formula that computes one of the row's cells, with the value each reference read there when the read can establish it. The read adds no input rows.
 
-`include_inputs: true` returns no input rows and no account of what each read returned:
+- A read whose `rows` and `columns` select exactly one cell explains that cell.
+- A broader read explains one cell in each of the first 12 returned rows whose cells belong to a Variable. The cell is in the first selected column where the row is not empty, or in the first selected column when the whole row is empty. To trace one period, name the row in `rows` and the period in `columns`.
+- `inputs.column` names the explained column, and `inputs.status` is `available` or `unavailable`.
+- `reads` lists up to 24 references, the expression's first and then the condition's, in the order the formula writes them. `omitted_reads` counts the rest.
+- Each read carries `text`, the reference as the formula writes it; `field`, `expression` or `condition`; `variable`, the reference of what it reads; `unit`, `one_modeled_cell` or `modeled_cells`; and `target`, such as `[{"kind": "offset", "amount": -1}]` for `[-1]`.
+- `activity: "active"` means the reference was read at this cell: `value` holds what it returned, and `cells` is 1.
+- `activity: "unknown"` means the read cannot say whether the reference ran. Every reference in the second or a later argument of `if`, `ifs`, `iferror`, `switch`, or `coalesce`, and every reference inside a `where` filter, reads `unknown`, with the `value` its cell holds when the read found one. The result does not say which branch ran.
+- `value_status: "not_retained"` means the read has no value for the reference. That is so for a reference that reads several cells, as inside `sum`, for one with a filter or a computed key, and for one whose cell the read did not find. `value_status: "error"` means the cell holds an error, and `value` is `null`.
+- A reference to a cell that this read did not calculate is looked up in at most 4 further calculations for each read, for at most 16 cells, and only when it names no more than one Dimension item. A reference past those limits reads `not_retained`.
+- `aggregates` lists each aggregate function the formula calls, with its `reduction`, such as `sum`, and `activity: "unknown"`.
+- `sources` is empty, and `sources_status` is `not_retained`: this explanation does not name the imported tables behind a cell.
+- An `available` explanation with no `reads` means that no saved formula computes the cell, or that its formula names nothing.
 
-- The read returns the selected rows' calculated values and adds one `read_note` issue: **Input drill-ins are disabled for this workspace; contributing-input rows are unavailable, not absent.**
+The read explains a cell only when the user can read the cell's Variable and every Variable and Dimension its formula names, in the expression and in the condition. When that access cannot be established, `inputs` reads `status: "unavailable"` with `reason: "input_access_not_established"` and empty `reads`, and the read looks up no value for that cell. Other unavailable cases carry the reasons below.
+
+An `unavailable` explanation says nothing about whether the cell has inputs. Its `reason` is one of:
+
+| `reason` | Meaning |
+| --- | --- |
+| `input_access_not_established` | The user cannot read the cell's Variable or something its formula names. |
+| `non_concrete_cell_address` | The cell's address does not name one item for each of its Dimensions. |
+| `cell_origins_unavailable` | The calculation service did not say which formula computes the cells. Every explained cell of the read carries it. |
+| `generated_source_not_retained` | A read of imported data that the engine generates computes the cell, and no saved formula does. |
+| `formula_unavailable` | A saved formula computes the cell, and the read could not load it. |
+| `formula_parse_failed` | The saved formula could not be parsed. |
+| `unsupported_origin` | The calculation service named a kind of origin this read does not know. |
+| `the calculation returned no input explanation for this cell; this does not mean the cell has no inputs` | On a read of one cell, nothing was explained for it. |
+
+- When no returned row gets `inputs`, the read adds one `read_note` issue: **Input drill-ins are disabled for this workspace; contributing-input rows are unavailable, not absent.**
+- When some rows get `inputs` and others do not, the note is **Direct input explanations were not collected for [n] rows.** It counts the returned rows without `inputs`. Select those rows in another read to explain them.
 - `include_inputs` needs `comparison: "none"`. On a time or Scenario comparison, the read answers with an invalid-input refusal that names the option, not a tool error.
 
+For a reference that reads `not_retained`, read its Variable's saved formulas with the `variable` block, then `read` that Variable by its own reference.
+
 Every `read` also reports `calculation.source`. When a value is in doubt, [Verify the calculated values](/agents/validate-and-verify#verify-the-calculated-values) says when to read again with `recalculate: true`.
+
+## Summaries of a wide row
+
+A `read` whose calculated table has 24 or more columns, or more columns than the read returns, adds `series_summary` to each returned row that holds at least two numbers or at least one error. It covers every column the read calculated, including the ones a `columns` selection or `periods: "boundaries"` left out of the result, so a first non-zero value or an outlier in the middle of a long schedule shows without paging through the columns.
+
+- `first` and `last` are the first and last number in the row; `min` and `max` are the smallest and largest, and the earliest column wins a tie. Each is `{"column", "value"}`, where `column` is the column's label, not its `ref`.
+- `first_nonzero` is the first number that is not 0, and is left out when every number is 0. `nonzero` counts the numbers that are not 0.
+- `errors` counts the cells that hold an error, and is left out when there are none. `of` is the number of columns examined, blank and text cells included.
 
 ## Read the Model at an earlier point
 

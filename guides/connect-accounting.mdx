@@ -66,7 +66,7 @@ If someone else holds admin access to your books, [send them a connect link](/gu
 
 For QuickBooks Online and Xero, your three most recent complete months load first, so Ari can start working. The rest of your history, from January 1 of last year through today, follows in the background. To bring in older years, ask Ari for a full-history import later; see [Re-import past months](/guides/refresh-data#re-import-past-months).
 
-During the load, cfo.ai copies your books into its data warehouse. Then it adds saved queries that turn them into your Model's income statement and balance sheet, such as **QuickBooks Profit & Loss** and **QuickBooks Balance Sheet**. See [How connected data reaches your Model](/concepts/connected-data).
+During the load, cfo.ai copies your books into its data warehouse. Then saved queries turn them into your Model's income statement and balance sheet. Ari writes those queries after the first sync for QuickBooks Online, NetSuite, and Rillet, and cfo.ai adds them for Xero, such as **Xero Income Statement** and **Xero Balance Sheet**. See [How connected data reaches your Model](/concepts/connected-data).
 
 ## What to do while it loads
 
@@ -93,7 +93,7 @@ If you run several companies or entities (multi-entity), connect each one as its
 
 To add another company, open the connection manager, select **Add another** on the source's card, and sign in to the next company.
 
-QuickBooks Online, Xero, and Rillet statement rows carry an **Entity** column, which names the company or subsidiary, and a **Currency** column. When a second company of the same system loads, such as a second QuickBooks Online company, its accounts and entity join the first company's Dimensions. You can then report on each company and on the group. Companies in different systems, such as one in QuickBooks Online and one in Xero, do not share Dimensions on their own. To combine them, or to line up two different charts of accounts, see [Consolidate entities](/guides/consolidate-entities).
+Xero statement rows carry an **Entity** column, which names the company, and a **Currency** column. So do the statement rows of a QuickBooks Online or Rillet connection made before late November 2026; on a newer one, ask Ari which columns name the company and the currency. When a second company of the same system loads, such as a second QuickBooks Online company, its columns that match the first company's by name and type, such as the accounts and the company, join the first company's Dimensions. You can then report on each company and on the group. Companies in different systems, such as one in QuickBooks Online and one in Xero, do not share Dimensions on their own. To combine them, or to line up two different charts of accounts, see [Consolidate entities](/guides/consolidate-entities).
 
 You cannot connect the same QuickBooks company or Xero organisation twice. If you sign in to one the workspace already holds, the card reads **[Company] is already connected**.
 

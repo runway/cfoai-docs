@@ -75,7 +75,7 @@ From top to bottom:
 | **Chats** | Your chats, newest activity first unless you sort them by **Created**, with **New chat** and a filter. Selecting a chat keeps the Page on screen. Chats from Slack and from AI assistants are left out until the filter includes them. See [The chat list](/reference/chat#the-chat-list-find-rename-and-archive-chats). |
 | **Model** | Select **Model** to open or close the section. It holds the Scenario picker (**Scenario** followed by the Scenario's name, **Main Scenario** until you pick another) and the Pages of the Scenario the picker shows. **New page** (**+**) creates a Page named **New Page** in that Scenario, with one blank Table block titled **New Table Block** on it, and opens it, and a chat you have open stays open. The section appears once the workspace has its first Page. See [Scenario and version history controls](/reference/scenarios-and-history) and [Create and organize Pages and blocks](/guides/create-pages-and-blocks). |
 | **Connections** | Your connected systems, each with its status, and **Add integration** (**+**). Pointing at the heading shows a **…** menu with **Links sent** and, once a connection can take a link, **Select connections to send a link** (**⌥ click** on such a connection's row does the same). See [Connection statuses and actions](/reference/connection-statuses) and [Send a link so someone else can connect a source](/guides/send-a-connect-link). |
-| **Ari** | Opens or closes [Ari's profile](#aris-profile). Someone who is not signed in, such as a reader of a shared link, sees **Feedback** in this row instead, which opens [Share feedback](#share-feedback). |
+| **Ari** | Opens or closes [Ari's profile](#aris-profile). A number on the row counts your chats where Ari is waiting for your answer or where its work failed. Someone who is not signed in, such as a reader of a shared link, sees **Feedback** in this row instead, which opens [Share feedback](#share-feedback). |
 | **Powered by cfo.ai** | Shown in a workspace with a brand. |
 | Your name and picture | Opens the [account menu](#account-menu). |
 
@@ -121,13 +121,65 @@ A workspace with no Pages opens the chat you already have there, such as the cha
 
 ### Ari's profile
 
-**Ari** in the sidebar, in the row above your name, opens Ari's profile. The profile shows whether Ari is working right now, and lists the tools you can connect so that you can reach Ari in Slack and Ari can read more about your business. Everyone who is signed in sees it. To close it, select **Ari** again, select **Close Ari**, or press **Esc**.
+**Ari** in the sidebar, in the row above your name, opens Ari's profile. The profile shows whether Ari is working right now and has two tabs. **Activity** lists the work Ari is doing in your chats and the changes Ari has made. **Profile** lists the tools you can connect so that you can reach Ari in Slack and Ari can read more about your business. Everyone who is signed in sees the profile. To close it, select **Ari** again, select **Close Ari**, or press **Esc**.
+
+A number on the **Ari** row and on the **Activity** tab counts your chats where Ari is waiting for your answer or where its work failed and you have not opened the chat since. Above 99 it reads **99+**. Opening that chat clears it from the count. While the number shows, the profile opens on **Activity**; the rest of the time it opens on the tab you used last.
 
 In a desktop browser, the profile opens as a pane beside the sidebar, and the sidebar folds to its narrow strip. Whenever the sidebar is folded, the strip shows Ari's picture and your own at the bottom: Ari's opens or closes the profile, and yours opens the [account menu](#account-menu). Closing the profile puts the sidebar back the way it was. In a narrow window, the profile floats over the Page. On a phone or tablet, see [Phones and tablets](#phones-and-tablets).
 
+The top of the profile shows Ari's picture, the name **Ari**, and Ari's status: **Working** while Ari is working in one of your chats, and **Available** the rest of the time.
+
+#### Activity tab: what Ari is doing and what Ari changed
+
+The **Activity** tab answers two questions: what is Ari working on for you right now, and what has Ari changed in the Model.
+
+| Section | What it shows |
+| --- | --- |
+| **Active now** | Your chats where Ari is working, is waiting for your answer, or failed and you have not opened the chat since. Chats that wait for your answer come first, then failed work, then running work. Each row has the chat's title, a time (**Now** while Ari is working, or the time Ari stopped), and a status: **Working**, **Needs you**, or **Failed**. When cfo.ai recorded where the work started, the status line adds it, such as **Working · Burn chart in Main**. Selecting a row opens that chat. A chat leaves the list when Ari finishes. With nothing to list, the section reads **Ari isn’t working on anything right now.**, with **Start a new chat** for people who can start a chat. |
+| **Changes Ari made** | What Ari saved, newest first, in every Scenario you can open, under **Today**, **Yesterday**, or the date. One row holds everything Ari saved in one Scenario for one request: a headline, the time, and a line such as **Main · 3 changes**. Selecting a row opens [a card about that work](#the-card-about-one-piece-of-aris-work). When there are more, **Load older changes** at the end of the list loads them. Before Ari has changed anything, the section reads **Ari hasn’t changed anything yet.** People who cannot open version history do not have this section. |
+
+**Changes Ari made** follows the rules of [version history](/reference/scenarios-and-history): a change that version history hides from you is left out here too. It lists Ari's changes only. Undo, redo, restore, merge, and Snapshot entries are left out, and a change that was undone stays in the list and is marked **Undone** on its card. To see changes that people made, or to undo or restore a change, open version history.
+
+| Message | Meaning |
+| --- | --- |
+| **Loading…** | The section is reading its list. |
+| **Ari’s work could not be loaded.** or **Ari’s changes could not be loaded.**, with **Retry** | The list did not load. **Retry** reads it again. |
+
+#### The card about one piece of Ari's work
+
+Selecting a row under **Changes Ari made** opens a card that says why Ari made the change, what Ari did, and what came of it. In a desktop browser the card opens beside the profile; on a phone or tablet it opens below the row. One card is open at a time. To close it, select **Close**, select the row again, press **Esc**, or click elsewhere.
+
+| Part of the card | What it shows |
+| --- | --- |
+| Top of the card | **Done**, or **Undone** for a change that was undone and not redone, with the time and the headline. |
+| **Starting point** | Where the work started, and the message that asked for it when you may see that message. Version history shows the message [to the same people](/reference/scenarios-and-history#the-message-that-asked-ari). |
+| **Steps** | The line of Ari's steps that the chat showed, which opens into each step. |
+| **Result** | The Scenario and the number of changes, such as **Main · 3 changes**, and **This change was undone.** when it was. |
+| **Open the chat** | Opens the chat that did the work. Shown only when you can open that chat. |
+
+A teammate's chat stays private. The card names the person who asked Ari, as version history does, and shows neither the chat's title nor Ari's steps.
+
+| **Starting point** reads | When |
+| --- | --- |
+| **Chat ·** [the chat's title] | The work started in a chat you can open. A chat with no title reads **Chat · Untitled chat**. |
+| **Chat · asked by** [name] | The work started in a teammate's chat that you cannot open. |
+| **Someone’s chat with Ari** | The work started in a chat you cannot open, and version history recorded no name for the person who asked. |
+| **Routine ·** [the Trigger's name] | A Trigger's run did the work, and you can open that run's chat. |
+| **A routine** | A Trigger's run did the work, and you cannot open its chat or the Trigger has since been deleted. |
+| **Where this work started isn’t available** | The chat that did the work has been deleted. |
+
+| **Steps** reads | When |
+| --- | --- |
+| **Loading Ari’s steps…** | The card is reading the steps. |
+| **Ari’s steps could not be loaded.**, with **Retry** | The steps did not load. |
+| **Only the person whose chat this was can see Ari’s steps.** | The work happened in a chat you cannot open. |
+| **Ari’s steps for this change aren’t available.** | cfo.ai cannot tell which request in the chat made the change, or that request is no longer in the chat. |
+| **Ari left no steps for this work.** | The chat recorded no steps for this request. |
+
+#### Profile tab: ways to reach Ari and tools Ari can read
+
 | Part | What it shows |
 | --- | --- |
-| Top of the profile | Ari's picture, the name **Ari**, and Ari's status: **Working** while Ari is working in one of your chats, and **Available** the rest of the time. |
 | **Contact** | **Slack**, the way to reach Ari outside the app. Until a Slack workspace is connected, the row reads **Not connected**. Once one is connected, the row shows no status, and selecting it opens the Slack section of [Settings](/reference/settings#slack). |
 | **Context** | Four tools Ari can read through their MCP servers: **Notion** (**Docs, plans, and notes**), **Linear** (**What the team is building**), **Intercom** (**What customers are saying**), and **Attio** (**Your sales pipeline**). A tool the workspace already has a connection to comes first, whatever the connection's status: its row reads **MCP**, shows the same status mark as its row under **Connections**, and opens its connection page when you select it. The rest sit under **Suggested MCPs**. Until one of the four has a working connection, a note reads **Onboard Ari to your business to work better together.** |
 
@@ -144,7 +196,7 @@ In a desktop browser, pointing at a row opens a card with the tool's status, a l
 
 Before the workspace has started its trial or a plan, the profile has no **Contact** section and offers no **Connect** or **View all**.
 
-The profile does not list Ari's chats or what Ari did in them. For that, use the **Chats** list and each chat's **Activity**; see [Chat controls and messages](/reference/chat). To connect a tool that is not one of the four, see [Give Ari access to another service with MCP or an API](/guides/give-ari-another-service).
+The profile does not list your finished chats. For those, use the **Chats** list; see [Chat controls and messages](/reference/chat). To connect a tool that is not one of the four, see [Give Ari access to another service with MCP or an API](/guides/give-ari-another-service).
 
 ## Account menu
 

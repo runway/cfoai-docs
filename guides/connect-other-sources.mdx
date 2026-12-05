@@ -60,7 +60,7 @@ The [integrations directory](/reference/integrations) lists every source and how
 
 | Source | Usual time |
 | --- | --- |
-| HR and payroll through Merge | Minutes, or hours when Merge is still building its first sync of your account. cfo.ai waits for as long as Merge reports that sync unfinished, and the card says how long it has waited. |
+| HR and payroll through Merge | Minutes, or hours when Merge is still building its first sync of your account. cfo.ai loads the employee roster only after Merge reports that sync finished, and the card says how long it has waited. The wait ends after 20 hours in which Merge reports no progress. |
 | Rippling | Minutes |
 | HubSpot, Salesforce | Minutes to an hour |
 | Stripe (Direct) | A day or more for an account with a long history, because the first sync lists every object |
@@ -78,9 +78,9 @@ You can keep working while it syncs.
 
 | Source | What lands |
 | --- | --- |
-| HR and payroll systems | An employee roster with jobs, pay, and groups such as departments, through the **HRIS Employees** saved query. Payroll systems that connect through Merge, such as Gusto, also sync each payroll run with each employee's gross and net pay; ask Ari for a saved query to bring them into your Model. Rippling syncs the roster tables, without payroll runs. |
-| HubSpot | Deals with their pipelines, stages, owners, contacts, companies, line items, and invoices, through **HubSpot Deals** |
-| Salesforce | Opportunities, accounts, and users, through **Salesforce Opportunities** |
+| HR and payroll systems | An employee roster with jobs, pay, and groups such as departments. Ari writes the saved query that brings the roster into your Model after the first sync; a connection made before late November 2026 keeps the **HRIS Employees** saved query cfo.ai added then. Payroll systems that connect through Merge, such as Gusto, also sync each payroll run with each employee's gross and net pay; ask Ari for a saved query to bring them into your Model. Rippling syncs the roster tables, without payroll runs. |
+| HubSpot | Deals with their pipelines, stages, owners, contacts, companies, line items, and invoices. Ari writes the saved queries after the first sync; a connection made before late November 2026 keeps **HubSpot Deals**, which cfo.ai added then. |
+| Salesforce | Opportunities, accounts, and users. Ari writes the saved queries after the first sync; a connection made before late November 2026 keeps **Salesforce Opportunities**, which cfo.ai added then. |
 | Databases and data warehouses | The tables they sync. cfo.ai saves one query for each synced table, which loads that table's rows, and Ari writes any other saved query you ask for. For a table whose sync marks deleted records, the query cfo.ai saves leaves those rows out. A query saved before cfo.ai added this rule keeps loading every row until you ask Ari to change it; see [Saved queries](/reference/imported-data#saved-queries). |
 | Stripe, Shopify, and other apps | The tables they sync. Ari writes the saved queries that bring them into your Model after the first sync. |
 

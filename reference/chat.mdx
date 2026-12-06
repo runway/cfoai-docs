@@ -21,7 +21,7 @@ This page lists what you see in a chat with Ari, in the order you meet it: start
 
 A mention appears in the message box as a chip. Ari reads the exact cell, row, block, or Page it points to, so you do not have to describe it. See [Ask Ari about a number](/guides/ask-about-a-number).
 
-Someone whose access does not include starting chats, such as a viewer, a guest invited to one Page, or a visitor who opened a share link, sees no **New chat** button. In the chat area they see **No chats shared with you** above the reason: **You can’t start chats with Ari in this workspace. Ask a workspace admin for access.**, or, for a signed-in address, **You’re signed in as [address], which can’t start chats with Ari in this workspace. A workspace admin can invite this address.** A chat refused for this reason shows the first sentence and no **Retry**, because sending again cannot succeed. cfo.ai starts no Welcome chat for such a person.
+Someone whose access does not include starting chats, such as a guest invited to one Page or a visitor who opened a share link, sees no **New chat** button. In the chat area they see **No chats shared with you** above the reason: **You can’t start chats with Ari in this workspace. Ask a workspace admin for access.**, or, for a signed-in address, **You’re signed in as [address], which can’t start chats with Ari in this workspace. A workspace admin can invite this address.** A chat refused for this reason shows the first sentence and no **Retry**, because sending again cannot succeed. cfo.ai starts no Welcome chat for such a person.
 
 ## Agents
 
@@ -161,7 +161,7 @@ Ari keeps working on cfo.ai's servers until it finishes, even if you close the t
 
 Ari's reasoning and actions collect in an **Activity** group under your message. The group is open while Ari works and while it is on your screen. Once you scroll past it, it closes and stays closed. Your own click to open or close it always wins, and groups in an earlier conversation start closed.
 
-While Ari thinks, its reasoning is a row in the group labeled **Thinking**, or the reasoning's own heading once it has one, and the row opens on its own as the text arrives. Close it and it stays closed. When the thinking is done, the row reads **Thoughts** or its heading, and in an earlier conversation it starts closed.
+While Ari thinks, its reasoning is a row in the group labeled **Thinking**, or the reasoning's own heading once it has one. The row starts closed. Select it to read the reasoning as it arrives; once you open or close it, it stays that way. When the thinking is done, the row reads **Thoughts** or its heading.
 
 A closed group reads as one sentence naming up to three things Ari did, such as "Searched the web, checked memory and integrations", followed by **and N more** for the rest, then the time and tokens the turn used. A group with only reasoning reads **Thought it through**. A step that was stopped reads **Cancelled**.
 
@@ -464,11 +464,11 @@ When you ask Ari to merge, delete, or revert a Scenario and to let you confirm f
 
 | Card | Button | What the button does |
 | --- | --- | --- |
-| **Merge [Scenario]** | **Merge** | Opens the [merge dialog](/reference/scenarios-and-history#merge-dialog), where you review the changes and confirm. Nothing merges until you confirm there. |
+| **Merge [Scenario]** | **Merge** | Opens the [merge dialog](/reference/scenarios-and-history#merge-dialog), where you review the changes and confirm. Nothing merges until you confirm there. The dialog names the Scenario as it is called now, even when it was renamed after Ari posted the card. After the merge, you move to the Scenario it merged into only when you were viewing the merged Scenario; otherwise you stay where you are. |
 | **Delete [Scenario]** | **Delete** | Deletes the Scenario at once, with no further question. |
 | **Revert [Scenario]**, or **Revert [Scenario] and its branches** when its child Scenarios go back too | **Revert** | Reverts the Scenario at once, with no further question. |
 
-The button turns off when the action is no longer possible, for example because the Scenario changed after Ari's summary. See [Scenario and version history controls](/reference/scenarios-and-history).
+The button turns off when the action is no longer possible, for example because the Scenario changed after Ari's summary. All three buttons are also off while you view an earlier version of the Model; select **Back to latest** first. See [Scenario and version history controls](/reference/scenarios-and-history).
 
 ### Connect Slack card
 
@@ -681,7 +681,7 @@ When Ari ends a turn in Slack with questions for you, the questions post in the 
 | **is typing…** | In a direct message, Ari is working on your message. Its reply posts in the same thread when the turn ends. |
 | **I answer with your own cfo.ai access. No cfo.ai account matches the email on your Slack profile. A cfo.ai admin can invite that email in Settings → Workspace. Once you sign in and join, I can answer.** | No cfo.ai account uses the email address on your Slack profile, or Slack gives Ari no email address for you. In a direct message, Ari answers each of your messages this way. In a channel, Ari posts it in the thread only when you @mention Ari or select one of its buttons, and does not reply or react to your other messages. When you select a button, only you see it. No chat starts. |
 | **I answer with your own cfo.ai access. Your cfo.ai account is not a member of this cfo.ai workspace. A cfo.ai admin can invite the email on your Slack profile in Settings → Workspace. Once you sign in and join, I can answer.** | Your cfo.ai account does not belong to the cfo.ai workspace this Slack workspace is connected to. Ari posts it where the row above says: in a direct message, or in a channel thread only when you @mention Ari or select one of its buttons. No chat starts. |
-| **I answer with your own cfo.ai access. Your access to this cfo.ai workspace does not include Ari chats. A cfo.ai admin can change your access in Settings → Workspace. Once they do, I can answer.** | Your cfo.ai account belongs to the workspace without the administrator role, for example because you were invited as a viewer, or you signed in to keep a Page that was shared with you by link. Ari posts it in a direct message, or in a channel thread only when you @mention Ari or select one of its buttons, and starts no chat. An administrator can make you one; see [Invite or remove teammates](/guides/invite-teammates). |
+| **I answer with your own cfo.ai access. Your access to this cfo.ai workspace does not include Ari chats. A cfo.ai admin can change your access in Settings → Workspace. Once they do, I can answer.** | Your cfo.ai account belongs to the workspace without the administrator role, for example because you were invited to view one Page, or you signed in to keep a Page that was shared with you by link. Ari posts it in a direct message, or in a channel thread only when you @mention Ari or select one of its buttons, and starts no chat. An administrator can make you one; see [Invite or remove teammates](/guides/invite-teammates). |
 | **I answer with your own cfo.ai access. This Slack connection cannot read profiles to tell who you are. A cfo.ai admin can reconnect Slack in Settings → Ari. After that, I can answer.** | The Slack connection lacks the permission to read members' profiles, so Ari cannot match anyone to a cfo.ai account. An administrator selects **Disconnect**, then **Add to Slack** again, in **Settings → Ari → Slack**. |
 | **Only the person I asked can answer this question with the buttons. Reply in this thread instead, and I can answer.** | In a channel, you selected a button on a question Ari asked someone else in a thread before the channel had one chat. Only you see this note, the question keeps its buttons, and nothing reaches Ari. A reply you write in the thread goes to the channel's chat. |
 | **This question already has an answer. Reply in this thread to change it.** | Someone selected a button on that question before you did. Only you see this note, and nothing more reaches Ari. |

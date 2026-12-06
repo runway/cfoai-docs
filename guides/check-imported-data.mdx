@@ -18,7 +18,7 @@ Ari reads your Model and the synced source side by side and names each differenc
 
 ### The connection is still loading
 
-QuickBooks Online and Xero load your three most recent complete months first and the rest of your history after, so older months can be missing for a while. Ask Ari which periods have loaded:
+QuickBooks Online and Xero load your three most recent complete months first and the rest of your history after, so older months can be missing for a while. A Xero connection's numbers reach your Model only once the whole history has loaded. Ask Ari which periods have loaded:
 
 > Which months has our QuickBooks connection loaded?
 
@@ -50,7 +50,7 @@ Ask Ari to reconcile it month by month:
 
 > Check that assets equal liabilities plus equity for every month, and name the accounts behind any gap.
 
-An amount the source did not classify loads into the statement's unclassified amount, and it stays part of the total, so Ari can name it. A Xero statement that was out of balance because many credit cards sat under **Current Liabilities** corrects itself at the next sync of an unedited **Xero Balance Sheet** query; see [Xero](/reference/integrations#xero).
+An amount the source did not classify loads into the statement's unclassified amount, and it stays part of the total, so Ari can name it. A Xero statement that is out of balance because many credit cards sit under **Current Liabilities** does not correct itself at a sync, because cfo.ai no longer updates the **Xero Balance Sheet** query it added to older connections. Ask Ari to check how the query files those accounts; see [Xero](/reference/integrations#xero).
 
 ## Trace a number to its source rows
 

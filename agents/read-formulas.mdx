@@ -157,7 +157,7 @@ Each rendered target's formulas say whether `formula` and `clear_formula` can be
 
 The field name differs by level: a rendered target's formula names it `readOnlyReason`, while a row or column that cannot be written names its own reason `read_only_reason` beside `writable: false`. Dated Actuals and Forecast defaults keep their own writability.
 
-A read also checks the user's own access. When the user may not change the table in the read's Scenario, every row, column, and default formula that would otherwise take a write reads `writable: false` with a `read_only_reason` such as **You don't have access to change this block in the Main Scenario.**, or **You don't have access to change this block in this scenario.** outside Main, and `available_actions` is empty. A row or column that was already read-only keeps its own reason. When cfo.ai cannot check the user's access, the reason reads **Whether you may change this table could not be checked just now; a write checks again.**
+A read also checks the user's own access. When the user may not change the table in the read's Scenario, every row, column, and default formula that would otherwise take a write reads `writable: false` with a `read_only_reason` such as **You don't have access to change this block in the Main Scenario.**, or **You don't have access to change this block in this scenario.** outside Main, and a row's or column's `available_actions` is empty. A row or column that was already read-only keeps its own reason. When cfo.ai cannot check the user's access, the reason reads **Whether you may change this table could not be checked just now; a write checks again.**
 
 ### Error cells counted over every selected row
 

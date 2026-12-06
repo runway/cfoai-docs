@@ -8,7 +8,7 @@ Settings holds the workspace's options and your own preferences. To open it, sel
 | Section | Who sees it | What it holds |
 | --- | --- | --- |
 | **General** | Everyone who can open Settings | The workspace name and brand, date defaults and Last close, how every table shows negative numbers, and your appearance |
-| **Workspace** | Administrators | Inviting, removing, and listing administrators |
+| **Workspace** | Administrators | Inviting administrators, and listing and removing administrators and any viewers the workspace still has |
 | **Profile** | Everyone who can open Settings | Your name and sign-in email |
 | **Ari** | Everyone who can open Settings | Ari's thinking animation, sound, notifications, and Slack |
 | **Connections** | Everyone who can open Settings, once the workspace has started its trial or a plan | The cfo.ai MCP server address, and the MCP servers and APIs Ari can call |
@@ -17,7 +17,7 @@ Settings holds the workspace's options and your own preferences. To open it, sel
 | **Billing** | Workspaces billed in the app | Plan, payment methods, billing recipient, billing history, and cancellation |
 | **Usage** | Workspaces billed in the app | AI usage, extra usage, spend limit, auto-reload, and integration slots |
 
-Administrators can open Settings, and only they see **Workspace**. A workspace billed outside the app has no **Billing** or **Usage** section.
+Administrators can open Settings, and only they see **Workspace**. A [viewer](/reference/glossary#viewer) cannot open Settings: a viewer's account menu has no **Settings**, so a viewer sees none of these sections and sets color mode from **Appearance** in the account menu. A workspace billed outside the app has no **Billing** or **Usage** section.
 
 ## General
 
@@ -148,12 +148,12 @@ Ari can build or change a theme of your own. Ari cannot set **Color mode**, choo
 | --- | --- |
 | **Could not add admin. Please try again.** | The administrator invitation could not be created. |
 
-Every invitation is for an administrator. What an administrator can do is in [Administrators](/concepts/sharing-and-access#administrators). cfo.ai has no editor role, no list of Pages that limits what a teammate can open, and no user groups.
+Every new invitation is for an administrator. What an administrator can do is in [Administrators](/concepts/sharing-and-access#administrators). cfo.ai has no editor role, no list of Pages that limits what a teammate can open, and no user groups.
 
 What cfo.ai does not do here, and what to do instead:
 
 - You cannot invite a viewer, a teammate who reads the whole workspace and changes nothing. To let someone read without editing, share a link, or ask Ari to invite one person to view one Page; see [Sharing and access](/concepts/sharing-and-access).
-- A workspace that already has a viewer keeps them. A viewer reads every Page, table, and Scenario and cannot change anything or start a chat with Ari, and an action cfo.ai refuses reads **Your viewer role does not allow this action. A workspace admin can help or change your role.** To make a viewer an administrator, add their address under **Invite admin**. You cannot change an administrator into a viewer.
+- A workspace that already has a viewer keeps them. A viewer reads every Page, table, and Scenario, including Pages made after they joined, and can download a Page as Excel. A viewer cannot change anything: they cannot edit a Page, create a Scenario, add or change a connection, invite people, manage billing, or start a chat with Ari. An action cfo.ai refuses reads **Your viewer role does not allow this action. A workspace admin can help or change your role.** To make a viewer an administrator, add their address under **Invite admin**. You cannot change an administrator into a viewer.
 - Settings does not list a guest you invited by email to view one Page, or that guest's pending invitation. Ask Ari to list everyone in the workspace, to cancel a guest's invitation, or to remove a guest; see [Invite one person by email to view a Page](/guides/share-a-page#invite-one-person-by-email-to-view-a-page).
 
 ### Admins

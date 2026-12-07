@@ -56,7 +56,8 @@ The **Integrations** tab of the connection manager holds the same catalog. Open 
 | **Filter integrations** | Shows **All integrations**, or one type: **Accounting**, **CRM**, **Data upload**, **Data Warehouse**, **HR & Payroll**, **Recruiting**, **Support & Ticketing**, or **Other** |
 | **Sort integrations** | **Relevance**, **A–Z**, or **Z–A**. **Relevance** shows a **Featured** group first: QuickBooks Online, Xero, Rillet, Gusto, Rippling, Google Sheets, Justworks, HubSpot, and Salesforce. The other sources follow. In each group, sources you already connected come first; after them, the **Featured** group keeps the order above and the other sources are alphabetical. |
 | **List view**, **Grid view** | Changes how the cards are laid out |
-| **“[your search]” isn’t in the catalogue yet. I can build it for you, though.**, with **Build this for me** | Shown beside Ari's icon when your search matches no source and no MCP connector. **Build this for me**, which carries a **Preview** label, opens a chat with the message **Help me connect [your search] to this workspace.** There Ari sets up a connection to a system with no integration; see [A source with no integration](#a-source-with-no-integration). People who cannot add connections see **No integrations found** instead, and so does anyone whose filter hides every match. While the workspace's AI usage is blocked, the button is unavailable and the line under it reads **Ari is unavailable.** followed by the reason. |
+| **No results for "[your search]"**, with **Ask Ari to connect [your search]** | Shown when your search matches no source and no MCP connector. **Ask Ari to connect [your search]** opens a chat with the message **Help me connect [your search] to this workspace.** There Ari checks whether an integration or MCP connector already covers the system, and otherwise sets up a connection to it; see [A source with no integration](#a-source-with-no-integration). The **MCP** and **API** tabs show the same line and button when a search there finds nothing to connect. When a filter hides every match, the directory reads **No integrations found** instead. While the workspace's AI usage is blocked, the button is unavailable and the line under it reads **Ari is unavailable.**, the reason, and **A workspace admin can check billing and usage in Settings.** If the chat cannot start, the line reads **Could not start a connection conversation. Try again.** |
+| **Failed to load integrations.**, with **Retry** | The list of integrations could not be read. **Retry** reads it again without closing the connection manager, and reads **Retrying…** meanwhile. When only the sync status could not be read, the integrations stay listed under **Failed to load sync status.**, with its own **Retry**. |
 
 [Connection statuses and actions](/reference/connection-statuses#directory-cards) explains each card's button.
 
@@ -463,15 +464,18 @@ Each connector signs in with OAuth, except Brex, which takes a bearer token.
 | --- | --- |
 | Payments | Stripe, PayPal, Square, Mercado Pago |
 | Banking & Spend | Mercury (accounts, balances, transactions, cards, statements, and invoices), Ramp (card transactions, reimbursements, bills, spend limits, and Treasury balances), Brex, Expensify, Plaid (Plaid dashboard diagnostics, not bank data) |
+| Accounting | Xero (invoices, contacts, bank transactions, and financial reports) |
 | Accounting & Tax | Avalara AvaTax, Avalara Returns, Numeric |
 | HR & Payroll | Gusto, Deel |
 | Equity & Compliance | Carta, Vanta |
 | Market Data | Alpha Vantage, Morningstar |
 | CRM & Sales | Intercom, Close, Attio |
 | Productivity & Docs | Notion, Linear, Atlassian (Jira & Confluence), Airtable, monday.com |
-| Data & Analytics | Supabase, ThoughtSpot |
+| Data & Analytics | Supabase, ThoughtSpot, and a read-only connector for a model in the earlier modeling app at v2.cfo.ai, listed under that app's name |
 
-cfo.ai does not check a tool's answer against the output format, the output schema, that its MCP server declares for the tool. This holds for a listed connector and for a server you add yourself. Ari receives the answer's text and data as the server sent them, with the connection's credentials removed, so a tool still answers when its server's declared format is out of date.
+cfo.ai does not check a tool's answer against the output format, the output schema, that its MCP server declares for the tool. This holds for a listed connector and for a server you add yourself. Ari receives the answer's text and data as the server sent them, with the connection's credentials removed, so a tool still answers when its server's declared format is out of date. cfo.ai also does not check what Ari sends against the input format the server declares: the server checks it, and when the server refuses a request, Ari receives the server's own explanation.
+
+Xero's aged receivables and aged payables reports need a Xero permission, `accounting.reports.aged.read`, that cfo.ai's own Xero app cannot request. With the catalog's sign-in, Xero refuses those two reports. Ari is told that the permission is missing and that asking again cannot help.
 
 ### Rippling MCP server
 
@@ -512,9 +516,9 @@ When no integration, MCP server, or API can bring a system's data in, Ari can bu
 
 | Fact | Value |
 | --- | --- |
-| How to start | Ask Ari in a chat, or search the directory and select **Build this for me** |
+| How to start | Ask Ari in a chat, or search the directory and select **Ask Ari to connect [your search]** |
 | Who can set one up | A workspace admin. Anyone else sees **A workspace admin must connect this service.** on Ari's card. |
-| Sign-in | A username and password, with an authenticator setup key when the source asks for codes from an authenticator app; or one API key or token; or none, for public APIs. Ari can also build the script on an MCP server you already connected, when every tool the script calls is set to **Allow**. |
+| Sign-in | A username and password, with an authenticator setup key when the source asks for codes from an authenticator app; or one API key or token; or the values the source needs, such as an API key and an account ID, each in its own field; or none, for public APIs. Ari can also build the script on an MCP server you already connected, when every tool the script calls is set to **Allow**. |
 | Address | A public `https://` address with a host name: the site of the sign-in page for a portal, or the base address for an API |
 | What the script can reach | The source's own domain and its subdomains, over `https`. For public data, up to eight public API addresses, read without a login, key, or cookie. |
 | What lands | One data source for each table, replaced whole by every fetch |

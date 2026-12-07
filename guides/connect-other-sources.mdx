@@ -103,7 +103,7 @@ You need to be a workspace admin, and you need a login or key for the source. Wh
         Ari first checks whether an integration, an MCP server, or an API already carries the source, and uses that when one does.
       </Step>
       <Step title="Enter the login or key on the card">
-        Ari posts a card titled **Connect [source]** that shows the source's address. For a login, fill in **Username** and **Password**. Fill in **Authenticator setup key (optional)** only when the source asks for a code from an authenticator app. For a key, fill in **Key**. Then select **Connect**; the card reads **Connection added**. Type the login or key only on the card, never in the chat.
+        Ari posts a card titled **Connect [source]** that shows the source's address. For a login, fill in **Username** and **Password**. Fill in **Authenticator setup key (optional)** only when the source asks for a code from an authenticator app. For a key, fill in **Key**. For a source that needs several values, such as an API key and an account ID, the card shows one field for each and names the domains the values are sent to. Then select **Connect**; the card reads **Connection added**. Type the login or key only on the card, never in the chat.
       </Step>
       <Step title="Let Ari fetch">
         Ari starts the fetch as background work, and you can keep working. It signs in to the source, fetches the records you named, checks them, and loads each table as a data source. The chat gets Ari's report when the fetch finishes or stops.
@@ -121,11 +121,11 @@ You need to be a workspace admin, and you need a login or key for the source. Wh
       <Step title="Search the directory">
         In the sidebar, point at **Connections** and select **+** (**Add integration**). On the **Integrations** tab, type the system's name in **Search integrations**.
       </Step>
-      <Step title="Select Build this for me">
-        When nothing matches and no filter hides a match, Ari offers to build the integration: **“[what you searched for]” isn’t in the catalogue yet. I can build it for you, though.** Select **Build this for me** under it. A chat opens with the message **Help me connect [what you searched for] to this workspace.** If the directory reads **No integrations found** instead, clear the filter; people who cannot add connections do not get the offer. The button is unavailable while the workspace's AI usage is blocked; see [The directory in the app](/reference/integrations#the-directory-in-the-app).
+      <Step title="Select Ask Ari to connect">
+        When nothing matches and no filter hides a match, the directory reads **No results for "[what you searched for]"**. Select **Ask Ari to connect [what you searched for]** under it. A chat opens with the message **Help me connect [what you searched for] to this workspace.** If the directory reads **No integrations found** instead, clear the filter. The button is unavailable while the workspace's AI usage is blocked; see [The directory in the app](/reference/integrations#the-directory-in-the-app).
       </Step>
       <Step title="Answer Ari and continue on the card">
-        Ari asks which product it is and what data you want from it, then posts the card. Continue from the second step of the **Ask Ari** tab.
+        Ari checks whether an integration or MCP connector already covers the system. When none does, answer Ari's questions, and Ari posts the card. Continue from the second step of the **Ask Ari** tab.
       </Step>
     </Steps>
   </Tab>

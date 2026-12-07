@@ -14,7 +14,7 @@ If the service has no MCP server and no API definition, Ari can fetch its data o
 
 - You need permission to manage connections. Someone without it sees **A workspace admin must connect this service.**
 - For an MCP server: the service's MCP address, and a sign-in to the service, a token, or an API key. Many common servers are in the catalog with their address filled in.
-- For an API: an API key, or a username and password for an API that signs in with Basic authentication, unless the API needs none, and an OpenAPI 3 or Swagger 2.0 definition, as JSON or YAML, for an API that is not in the catalog. When someone else holds the key to a listed API, ask Ari for a link they can enter it on; see [Send a link so someone else can enter an API key](/guides/send-a-connect-link#send-a-link-so-someone-else-can-enter-an-api-key).
+- For an API: an API key, or a username and password for an API that signs in with Basic authentication, unless the API needs none, and an OpenAPI 3 or Swagger 2.0 definition for an API that is not in the catalog: JSON or YAML at an address, or JSON when you paste it. When someone else holds the key to a listed API, ask Ari for a link they can enter it on; see [Send a link so someone else can enter an API key](/guides/send-a-connect-link#send-a-link-so-someone-else-can-enter-an-api-key).
 - MCP servers and APIs use no plan slot, with or without a sync setup.
 
 ## Connect a service
@@ -25,7 +25,7 @@ If the service has no MCP server and no API definition, Ari can fetch its data o
 
     > Connect Mercury's MCP server so you can read our bank balances.
 
-    Ari reads the provider's official documentation and posts a card titled **Connect [service]**. The card shows the service's logo, its address, how it signs in, such as **MCP token** for a server that takes a token, **API key in the X-API-Key header** for a server that takes an API key in a header, or **API key**, **Username and password, or API key**, or **No sign-in required** for an API, and a **Connection instructions** link. Select **Connect**. A service that uses OAuth opens its sign-in window; one that takes a token or key shows a secure field on the card. An API that signs in with Basic authentication shows two fields: **Username**, already filled in when Ari proposed one, and **Password or API key**. Leave **Username** blank when the API key is the username. A service that needs more than one secret, such as a bearer token and an `AccessKey` header, shows one more secure field for each, labeled with the header's name, and a field left blank is refused with **The [name] field is required.** What you type there goes to cfo.ai's connection service, not to Ari or the chat. Never paste a key into a chat message.
+    Ari reads the provider's official documentation and posts a card titled **Connect [service]**. The card shows the service's logo, its address, how it signs in, such as **MCP token** for a server that takes a token, **API key in the X-API-Key header** for a server that takes an API key in a header, or **API key**, **Username and password, or API key**, **Values**, or **No sign-in required** for an API, and a **Connection instructions** link. Select **Connect**. A service that uses OAuth opens its sign-in window; one that takes a token or key shows a secure field on the card. An API that signs in with Basic authentication shows two fields: **Username**, already filled in when Ari proposed one, and **Password or API key**. Leave **Username** blank when the API key is the username. A service that needs more than one secret, such as a bearer token and an `AccessKey` header, shows one more secure field for each, labeled with the header's name, and a field left blank is refused with **The [name] field is required.** What you type there goes to cfo.ai's connection service, not to Ari or the chat. Never paste a key into a chat message.
 
     Before Ari offers a Connect card for a server that signs in with OAuth, it checks whether the provider accepts cfo.ai as an app. When the provider accepts only apps registered with it in advance, the card adds two fields, **Client ID** and **Client secret**, for an OAuth app your workspace registered with the provider, and names the redirect URL that app must allow; see [Sign in with your own OAuth app](#sign-in-with-your-own-oauth-app). A check that cannot finish within ten seconds offers the usual card.
 
@@ -37,14 +37,14 @@ If the service has no MCP server and no API definition, Ari can fetch its data o
         In the sidebar, point at **Connections**, select **+** (**Add integration**), and choose the **MCP** or **API** tab. You can also go to **Settings → Connections**.
       </Step>
       <Step title="Connect a listed service">
-        Search the catalog and select **Connect** on the service's card. An OAuth service opens its sign-in window; a service that uses a token or key asks for it.
+        Search the catalog and select **Connect** on the service's card. An OAuth service opens its sign-in window; a service that uses a token or key asks for it. If the search finds nothing, the tab reads **No results for "[your search]"** and offers **Ask Ari to connect [your search]**, which opens a chat where Ari sets the service up.
       </Step>
       <Step title="Or add one manually">
         Select **Add manually**. For an MCP server, **Add MCP server** asks for a **Name** and the **MCP URL**. Under **Advanced**, choose the **Authentication**: **OAuth**, **Bearer token**, or **API key header**, which also takes a **Header name**, such as `X-API-Key`, and the **API key**. With **OAuth**, **Use my own OAuth client** signs in with an app you registered with the provider; see [Sign in with your own OAuth app](#sign-in-with-your-own-oauth-app).
 
         For an API, **Add API** asks for a **Display name**, the **Authentication** (**Bearer token**, **API key header**, **Basic authentication**, or **No authentication**), the **API key**, and the **OpenAPI specification**, as a **Specification URL** or with **Paste JSON**. With **Basic authentication**, the form adds a **Username** field and the key field reads **Password or API key**; leave **Username** blank when the API key is the username. The address may start with `http://`: cfo.ai fetches the definition at its `https://` address and never over plain HTTP. A specification that declares several servers also needs the **Base URL** under **Advanced**.
 
-        When the definition loads, the dialog's title changes to **API connected**, counts the operations it imported, and lists the ones it could not import or kept without a response schema, each with its reason; [Connection statuses and actions](/reference/connection-statuses#messages-about-mcp-servers-and-apis) lists those labels. **Done** or **Esc** closes the dialog.
+        When every operation in the definition loads, the dialog closes and a notice reads **API connected**. When cfo.ai could not import some operations, or kept some without a response schema, the dialog stays open: its title changes to **API connected**, it counts the operations it imported, and it lists the others, each with its reason; [Connection statuses and actions](/reference/connection-statuses#messages-about-mcp-servers-and-apis) lists those labels. **Copy full report** copies the list. **Done** or **Esc** closes the dialog.
       </Step>
       <Step title="Check that it connected">
         The service appears in the list with its status, such as **Ready for Ari**. Ask Ari a question that needs it.
@@ -77,11 +77,11 @@ cfo.ai stores the client secret encrypted on the connection and never sends it t
 
 ### Rippling's MCP server
 
-Add Rippling's server with **Add manually**. The dialog shows a **Rippling setup** note with three requirements:
+Add Rippling's server with **Add manually**. Once the **MCP URL** you type is on `mcpgateway.rippling.com`, the dialog shows a **Rippling setup** note with three requirements:
 
 - Copy your Remote MCP server URL from **IT → My IT → MCP connectors → Rippling MCP**.
 - Ask a Rippling admin to assign you access in **IT → MCP Gateway → Rippling MCP → Access assignments**.
-- Make sure your company has an active Rippling AI trial or subscription, or its tools return no data.
+- Your company needs an active Rippling AI trial or subscription to access Rippling data through cfo.ai.
 
 ### NetSuite's MCP server
 
@@ -106,7 +106,7 @@ Ari can also call a path the API's specification leaves out. A read (`GET` or `H
 To change them, open the service's connection page: select its row in the sidebar, or select **Manage** on the service in **Settings → Connections** or on the **MCP** or **API** tab. The page's **Available actions** section groups an MCP server's tools as **View information** and **Change or delete**, and its **Endpoints** section groups an API's endpoints as **Read endpoints** and **Write/delete endpoints**. One button sets them for you:
 
 - For an MCP server, **Reset permissions**: **View information** tools to **Allow**, and **Change or delete** tools to **Ask first**.
-- For an API, **Auto-classify**: reads to **Allow**, writes to **Ask first**, and deletes to **Block**.
+- For an API, **Auto-classify**: reads to **Allow**, writes to **Ask first**, and deletes to **Block**. It replaces every permission you set by hand on that API.
 
 You can also ask Ari to change a permission, for example "Ask me before you create an issue in Linear" or "Stop asking before you read our Mercury balances." A change that makes Ari stricter saves at once: **Allow** to **Ask first**, or anything to **Block**. A change that gives Ari more room saves nothing until a person presses the button on the card Ari posts, such as **Always allow**. That covers setting a tool or endpoint to **Allow**, taking one off **Block**, returning one to its default, and resetting the whole connection. The card appears only in a chat in the cfo.ai web app. [Permission change card](/reference/chat#permission-change-card) lists each card and who can press it.
 
@@ -137,7 +137,7 @@ When a service changes its address, or you set up its authentication the wrong w
     Ari changes the name, provider name, address, and authentication type of a connection you added with a key or token, and only the name of one that signs in through the provider. A new key or token goes through the secure form Ari hands you, never through the chat: a card headed **Edit** followed by the connection's name, whose **Review changes** button opens the form, and nothing is saved until you submit it.
   </Tab>
   <Tab title="By hand">
-    In **Settings → Connections**, open the service's **…** menu and select **Edit configuration**. Change the fields you need and save. To replace a key, type it in **Replacement API key**; leave that field blank to keep the saved one. An API on **Basic authentication** has a **Username** field and a **Replacement password or API key** field. cfo.ai does not show a saved username, so to change the password of a connection saved with a username, type the username again with the new password. An API connection with more secrets than its key asks for each of them again when you change the **Base URL** or the **Authentication**; renaming the connection, or replacing only its key, keeps them as they are. A connection that signs in through the provider takes a new name only. Every field and its messages are listed in [Settings](/reference/settings#connections).
+    In **Settings → Connections**, open the service's **…** menu and select **Edit configuration**. Change the fields you need and save. To replace a key, type it in **Replacement API key**, or in **Replacement header value** for a connection on **API key header**; leave that field blank to keep the saved one. An API on **Basic authentication** has a **Username** field and a **Replacement password or API key** field. cfo.ai does not show a saved username, so to change the password of a connection saved with a username, type the username again with the new password. An API connection with more secrets than its key asks for each of them again when you change the **Base URL** or the **Authentication**; renaming the connection, or replacing only its key, keeps them as they are. A connection that signs in through the provider takes a new name only. Every field and its messages are listed in [Settings](/reference/settings#connections).
   </Tab>
 </Tabs>
 

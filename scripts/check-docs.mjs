@@ -9,8 +9,8 @@ const DEFAULT_LOGO_SHA256 =
   "ce96c268d5ac58b770445388de7f6a8991b3e925db6f4d3d2046206cb9129494";
 const FORBIDDEN_LINK =
   /https?:\/\/(?:[^/\s]+\.)?(?:notion\.so|runwaydev\.com|docs\.runway\.com)|https?:\/\/localhost\b/gi;
-const LEGACY_TERM =
-  /\b(?:metrics?|drivers?|properties)\b|(?<!\bcash\s)\brunway\b/gi;
+const LEGACY_TERM = /\b(?:metrics?|properties)\b/i;
+const LEGACY_RUNWAY_TERM = /\bdrivers?\b|(?<!\bcash\s)\brunway\b/i;
 const LOCAL_ASSET = /(?:!\[[^\]]*]\(|\bsrc=["'])(\/(?:images|logo)\/[^)"']+)/g;
 
 function finding(code, file, message) {
@@ -230,7 +230,10 @@ export async function checkRepository(
       );
     }
     FORBIDDEN_LINK.lastIndex = 0;
-    if (LEGACY_TERM.test(contents)) {
+    if (
+      LEGACY_TERM.test(contents) ||
+      (page !== "guides/move-from-older-runway" && LEGACY_RUNWAY_TERM.test(contents))
+    ) {
       findings.push(
         finding(
           "legacy-terminology",
@@ -239,7 +242,6 @@ export async function checkRepository(
         )
       );
     }
-    LEGACY_TERM.lastIndex = 0;
     const mathLine = lineWithUnescapedDollarPair(contents);
     if (mathLine !== null) {
       findings.push(

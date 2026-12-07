@@ -13,6 +13,7 @@ If the service has no MCP server and no API definition, Ari can fetch its data o
 ## Before you start
 
 - You need permission to manage connections. Someone without it sees **A workspace admin must connect this service.**
+- The workspace must have started its free trial or a plan. Before that, **Settings** has no **Connections** tab.
 - For an MCP server: the service's MCP address, and a sign-in to the service, a token, or an API key. Many common servers are in the catalog with their address filled in.
 - For an API: an API key, or a username and password for an API that signs in with Basic authentication, unless the API needs none, and an OpenAPI 3 or Swagger 2.0 definition for an API that is not in the catalog: JSON or YAML at an address, or JSON when you paste it. When someone else holds the key to a listed API, ask Ari for a link they can enter it on; see [Send a link so someone else can enter an API key](/guides/send-a-connect-link#send-a-link-so-someone-else-can-enter-an-api-key).
 - MCP servers and APIs use no plan slot, with or without a sync setup.
@@ -44,7 +45,7 @@ If the service has no MCP server and no API definition, Ari can fetch its data o
 
         For an API, **Add API** asks for a **Display name**, the **Authentication** (**Bearer token**, **API key header**, **Basic authentication**, or **No authentication**), the **API key**, and the **OpenAPI specification**, as a **Specification URL** or with **Paste JSON**. With **Basic authentication**, the form adds a **Username** field and the key field reads **Password or API key**; leave **Username** blank when the API key is the username. The address may start with `http://`: cfo.ai fetches the definition at its `https://` address and never over plain HTTP. A specification that declares several servers also needs the **Base URL** under **Advanced**.
 
-        When every operation in the definition loads, the dialog closes and a notice reads **API connected**. When cfo.ai could not import some operations, or kept some without a response schema, the dialog stays open: its title changes to **API connected**, it counts the operations it imported, and it lists the others, each with its reason; [Connection statuses and actions](/reference/connection-statuses#messages-about-mcp-servers-and-apis) lists those labels. **Copy full report** copies the list. **Done** or **Esc** closes the dialog.
+        When every operation in the definition loads, the dialog closes and a notice reads **API connected**. When cfo.ai could not import some operations, or kept some without a response schema, the dialog stays open: its title changes to **API connected**, it counts the operations it imported, and it lists the others, each with its reason. [Connection statuses and actions](/reference/connection-statuses#messages-about-mcp-servers-and-apis) lists those labels and the dialog's buttons.
       </Step>
       <Step title="Check that it connected">
         The service appears in the list with its status, such as **Ready for Ari**. Ask Ari a question that needs it.

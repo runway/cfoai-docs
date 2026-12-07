@@ -232,7 +232,7 @@ export async function checkRepository(
     FORBIDDEN_LINK.lastIndex = 0;
     if (
       LEGACY_TERM.test(contents) ||
-      (page !== "guides/move-from-older-runway" && LEGACY_RUNWAY_TERM.test(contents))
+      (page !== "guides/move-from-v2" && LEGACY_RUNWAY_TERM.test(contents))
     ) {
       findings.push(
         finding(

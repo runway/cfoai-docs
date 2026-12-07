@@ -130,7 +130,7 @@ Keep Ari, the human interface, and external agents connected to the same Model. 
 - Call Ari an AI finance coworker when describing its role. Use concrete examples to explain what that means.
 - Use `Model`, `Scenario`, `Snapshot`, `Variable`, `Dimension`, `Dimension item`, `Page`, `Table block`, `Canvas block`, and `Text block` for their product concepts. Product names in the Terminology section of `runway/cfoai`'s `agent_docs/product-context.md` win when this list and that section disagree.
 - A Variable's saved calculation is a formula, not a rule. An entry in a Dimension is an item, not a member.
-- Use `Runway` and `drivers` only when referring to the older app and its terminology in the [migration guide](/guides/move-from-older-runway).
+- Use `Runway` and `drivers` only when referring to the older app and its terminology in the migration guide.
 - Ordinary financial phrases such as `cash runway` remain correct when they describe how long cash will last.
 - Never use `Metric`, `Driver`, or `Property` as a customer-facing name for a Variable.
 

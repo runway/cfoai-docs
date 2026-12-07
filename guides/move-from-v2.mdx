@@ -1,0 +1,26 @@
+---
+title: "Move from the older Runway app"
+description: "Connect the older Runway app (Runway v2 at v2.cfo.ai) in Settings so Ari can read your pages, drivers, formulas, and values and rebuild them in your workspace's Model in cfo.ai."
+---
+
+To migrate pages and reports from the older Runway app (Runway v2 at `v2.cfo.ai`), connect **Runway v2** in Settings and ask Ari to rebuild them in your workspace's Model in cfo.ai. You need a Runway account before you start.
+
+<Steps>
+  <Step title="Connect Runway v2 in Settings">
+    In **Settings → Connections**, open the **MCP** tab. Find the **Runway v2** card, select **Connect**, and sign in with your Runway account. The connection is read-only. For general connection help, see [Connect a service](/guides/give-ari-another-service#connect-a-service).
+  </Step>
+
+  <Step title="Ask Ari to rebuild your pages and reports">
+    During a migration from old Runway, ask Ari to read the pages, reports, or drivers you want to bring over and rebuild them in your workspace's Model in cfo.ai.
+
+    > Read my revenue report page and its drivers, formulas, and values from Runway v2, then rebuild it in my workspace's Model.
+  </Step>
+</Steps>
+
+## What the Runway v2 connection reads
+
+The **Runway v2** connection links cfo.ai to the older Runway app running at `v2.cfo.ai` through the MCP server at `https://runway-api.cfo.ai/mcp`. It is read-only and gives Ari read tools for your old Runway pages, drivers, formulas, and values. For more on the MCP server, see [Runway's AI tools documentation](https://runway-docs.cfo.ai/ai/connecting-ai-tools).
+
+## File exports
+
+You can also use file exports as an alternative to the **Runway v2** connection. If you are bringing spreadsheet files into cfo.ai, see [the spreadsheet import guide](/guides/import-a-spreadsheet-model).

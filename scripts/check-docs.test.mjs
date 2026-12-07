@@ -89,7 +89,7 @@ test("accepts cash runway as ordinary financial language", async () => {
 
 test("allows the older app's own terms only in the Runway migration guide", async () => {
   const fixture = baseFixture();
-  const guide = "guides/move-from-older-runway";
+  const guide = "guides/move-from-v2";
   const config = JSON.parse(fixture["docs.json"]);
   config.navigation.pages.push(guide);
   fixture["docs.json"] = JSON.stringify(config);

@@ -14,7 +14,7 @@ A link works for 7 days, until someone finishes it, or until you turn it off. It
 
     > Make a link our founder can use to connect QuickBooks and Ramp.
 
-    Ari posts a card with the link, **Copy link**, and **Anyone with the link can connect [sources] for [workspace]**. Copy it and send it however you like; cfo.ai sends nothing itself. For a link that only members of your workspace can open, say so, and the card reads **Workspace members only**.
+    Ari posts a card titled **Share this link** that names the sources, with the link, **Copy link**, and **Anyone with the link can connect these for [workspace] · Expires [date]**. For one source it reads **this** in place of **these**. Copy it and send it however you like; cfo.ai sends nothing itself. For a link that only members of your workspace can open, say so, and the card reads **Workspace members only**.
   </Tab>
   <Tab title="By hand">
     <Steps>
@@ -41,7 +41,7 @@ A link works for 7 days, until someone finishes it, or until you turn it off. It
 
 When a connection shows **Finish setup** or **Reconnect** and the sign-in it needs is not yours, select **Send link** beside that button on the connection's page; its tooltip reads **For someone else with the [source] sign-in**. The connection's hover card in the sidebar offers the same as **Send them a link**. The link continues that same connection, so nothing is duplicated, and the connection's row in your sidebar updates when they finish.
 
-To put several such connections in one link, point at **Connections** in the sidebar, open its **…** menu, and choose **Select connections to send a link**; the item appears once a connection can take a link. Holding **⌥** (**Alt**) while you click such a connection starts the same picking. Tick the connections and select **Send link**; the dialog is headed **Send a link for N connections**.
+To put several such connections in one link, point at **Connections** in the sidebar, open its **…** menu, and choose **Select connections to send a link**; the item appears once a connection can take a link. Holding **⌥** (**Alt**) while you click such a connection starts the same picking. Tick the connections and select **Send**; the dialog is headed **Send a link for N connections**.
 
 ## Send a link so someone else can enter an API key
 
@@ -60,13 +60,13 @@ Ari posts the same card as for any connect link. Whoever opens the link sees a p
 
 ## What the person sees
 
-The page is headed **Connect data to [workspace]**, or **Connect data to cfo.ai** in a workspace without a brand, and reads **Anyone with this link can connect [source] for [workspace]**. A link for one new source opens that source's sign-in at once; a link for several shows one card per source. When they are done, the page reads **All connected. You can close this page.** A link for a lost connection is headed **Reconnect [source]** with **This connection stopped syncing. Sign in again to restore access.**
+A link for one new source is headed **Connect [source]**, such as **Connect QuickBooks Online**, and opens that source's sign-in at once. When the person finishes, the page reads **[Source] connected** and **Your data is importing now. You can close this page.** A link for several sources is headed **Connect data to [workspace]**, or **Connect data to cfo.ai** in a workspace without a brand. It shows one card per source and a count, such as **1 of 3 connected**, and reads **All connected. You can close this page.** when every source is connected. Both pages read **Anyone with this link can connect [source] for [workspace] · Link expires [date]**. A link for a lost connection is headed **Reconnect [source]** with **This connection stopped syncing. Sign in again to restore access.**
 
 ## See the links you sent, and turn one off
 
-Point at **Connections** in the sidebar, open its **…** menu, and choose **Links sent**. The dialog lists every link anyone in the workspace made, newest first under **Today**, **Yesterday**, or **Earlier this week**. Each row names the link's sources and says who made it (**You**, a teammate's name, **Ari**, or **[name] via Ari**), when it was sent, **Opened** once someone has opened it, and when it expires, such as **You · Sent Nov 3 · Expires Nov 10**. Its state reads **Waiting**, **1 of 3 connected**, **Connected** or **All connected**, **Expired [date]**, or **Turned off [date]**. **Sent by** and **Show** filter the list, and **Done** closes it. With nothing waiting, the dialog reads **No links are waiting. A link you or Ari send shows here until it’s finished, expires, or is turned off.**
+Point at **Connections** in the sidebar, open its **…** menu, and choose **Links sent**. The dialog opens on the links that still work, made by anyone in the workspace, newest first under **Today**, **Yesterday**, or **Earlier this week**. Each row names the link's sources and says who made it (**You**, a teammate's name, **Ari**, or **[name] via Ari**), when it was sent, **Opened** once someone has opened it, and when it expires, such as **You · Sent Nov 3 · Expires Nov 10**. Its state reads **Waiting**, or **1 of 3 connected** on a link for several sources. To also list links whose every source connected in the last 7 days, set **Show** to **All**; they read **Connected** or **All connected**. A link that expired or was turned off leaves this list. **Sent by** (**Anyone** or **Me**), **Show** (**Still waiting** or **All**), and the search field narrow the list, and **Done** closes it. With nothing waiting, the dialog reads **No links are waiting. A link you or Ari send shows here until it’s finished, expires, or is turned off.**
 
-A connection's own page also lists the links that name it under **Links sent**, with **A link works until it expires, someone finishes it, or you turn it off.**
+A connection's own page also lists the links that name it under **Links sent**, with **A link works until it expires, someone finishes it, or you turn it off.** This list keeps links that ended, which read **Expired [date]** or **Turned off [date]**.
 
 To stop a link, ask Ari or turn it off in **Links sent**. Only someone who may change the workspace's connections can make or turn off a link.
 
@@ -77,7 +77,7 @@ To stop a link, ask Ari or turn it off in **Links sent**. Only someone who may c
     Ari needs the link itself. It can turn off a link it made earlier in the same chat, or one whose address you paste into the chat, up to 50 links in one request. Ari tells you whether it turned each link off or the link had already ended. It also tells you which links it could not find and which you may not turn off, and when a request names only such links, Ari turns nothing off. Ari can turn off only a link that you could turn off in **Links sent**. Sources the link already connected stay connected. Ari cannot list the links your workspace sent; open **Links sent** for that.
   </Tab>
   <Tab title="By hand">
-    In **Links sent**, select **Turn off** on the link's row and confirm **Turn off this link? Whoever has it can’t use it anymore.** with **Turn off link**. When part of the link was already used, the question adds which sources stay connected. The row then reads **Turned off just now**, and a sign-in under way on that link stops too. Someone who may not change the workspace's connections reads **You can’t add sources to this workspace. Ask an admin for access.**
+    In **Links sent**, select **Turn off** on the link's row and confirm **Turn off this link? Whoever has it can’t use it anymore.** with **Turn off link**. When part of the link was already used, the question adds which sources stay connected. The row then reads **Turned off just now**, and a sign-in under way on that link stops too. If you can no longer change a connection the link names, the row reads **You can no longer change what this link connects.** and the link stays on.
   </Tab>
 </Tabs>
 
@@ -89,10 +89,11 @@ To stop a link, ask Ari or turn it off in **Links sent**. Only someone who may c
 
 Every message the dialog can show is in [Messages when you make a connect link](/reference/connection-statuses#messages-when-you-make-a-connect-link).
 - **Couldn’t turn off the link. Try again.** The request did not reach cfo.ai. **This link no longer exists.** means it was already removed.
+- The person says the link no longer works. Their page reads **Link expired**, **Link turned off**, or **Already connected**. Make a new link; a link cannot be turned back on.
 
 ## Related
 
 - [Connect QuickBooks, Xero, NetSuite, or Rillet](/guides/connect-accounting)
-- [Fix a connection that stopped syncing](/guides/fix-a-connection)
+- [Fix a connection that needs attention](/guides/fix-a-connection)
 - [Connection statuses and actions](/reference/connection-statuses)
 - [Limits](/reference/limits#connections-syncs-and-uploads)

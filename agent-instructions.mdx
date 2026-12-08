@@ -64,7 +64,7 @@ The browser shows a cfo.ai page headed **Connect CFO.ai**. Tell the user to chec
 
 ## Understand the Model before changing it
 
-The server sends cfo.ai's modeling instructions when the client connects. Read them first. They name `inspect_memory`, which searches the rules people saved for the workspace; search it before work those rules could govern, such as how the company names or defines a figure. Then read the built-in skill that covers the work, with `inspect_skills`:
+The server sends cfo.ai's modeling instructions when the client connects. Read them first. They name `inspect_memory`, which searches the user's private memories and the workspace's shared memories, where people save the workspace's rules. Search it before work those rules could govern, such as how the company names or defines a figure, and apply a private memory only for that user. Then read the built-in skill that covers the work, with `inspect_skills`:
 
 - `build-model` before you create or change model logic, Variables, Dimensions, or saved tables.
 - `formula-reference` for formula syntax, operators, and the functions a formula can call.

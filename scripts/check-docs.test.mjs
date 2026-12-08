@@ -87,6 +87,27 @@ test("accepts cash runway as ordinary financial language", async () => {
   }
 });
 
+test("allows the older app's own terms only in the Runway migration guide", async () => {
+  const fixture = baseFixture();
+  const guide = "guides/move-from-v2";
+  const config = JSON.parse(fixture["docs.json"]);
+  config.navigation.pages.push(guide);
+  fixture["docs.json"] = JSON.stringify(config);
+  fixture[`${guide}.mdx`] =
+    '---\ntitle: "Move from the older Runway app"\ndescription: "Guide."\n---\nRead your drivers from Runway v2.';
+  fixture["index.mdx"] += "\n\nRead your drivers from Runway v2.";
+  const root = await writeFixture(fixture);
+  try {
+    const { findings } = await checkRepository(root, { expectedLogoSha256: null });
+    assert.deepEqual(
+      findings.map(({ code, file }) => ({ code, file })),
+      [{ code: "legacy-terminology", file: "index.mdx" }]
+    );
+  } finally {
+    await rm(root, { force: true, recursive: true });
+  }
+});
+
 test("accepts escaped dollar signs and dollar signs in backtick and tilde code", async () => {
   const fixture = baseFixture();
   fixture["index.mdx"] = [

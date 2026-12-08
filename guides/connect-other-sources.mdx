@@ -60,7 +60,7 @@ The [integrations directory](/reference/integrations) lists every source and how
 
 | Source | Usual time |
 | --- | --- |
-| HR and payroll through Merge | Minutes, or hours when Merge is still building its first sync of your account. cfo.ai waits for as long as Merge reports that sync unfinished, and the card says how long it has waited. |
+| HR and payroll through Merge | Minutes, or hours when Merge is still building its first sync of your account. cfo.ai loads the employee roster only after Merge reports that sync finished, and the card says how long it has waited. The wait ends after 20 hours in which Merge reports no progress. |
 | Rippling | Minutes |
 | HubSpot, Salesforce | Minutes to an hour |
 | Stripe (Direct) | A day or more for an account with a long history, because the first sync lists every object |
@@ -78,9 +78,9 @@ You can keep working while it syncs.
 
 | Source | What lands |
 | --- | --- |
-| HR and payroll systems | An employee roster with jobs, pay, and groups such as departments, through the **HRIS Employees** saved query. Payroll systems that connect through Merge, such as Gusto, also sync each payroll run with each employee's gross and net pay; ask Ari for a saved query to bring them into your Model. Rippling syncs the roster tables, without payroll runs. |
-| HubSpot | Deals with their pipelines, stages, owners, contacts, companies, line items, and invoices, through **HubSpot Deals** |
-| Salesforce | Opportunities, accounts, and users, through **Salesforce Opportunities** |
+| HR and payroll systems | An employee roster with jobs, pay, and groups such as departments. Ari writes the saved queries that bring the roster into your Model after the first sync; a connection made before late November 2026 keeps the one cfo.ai added then, **HRIS Employees**. Payroll systems that connect through Merge, such as Gusto, also sync each payroll run with each employee's gross and net pay; ask Ari for a saved query to bring them into your Model. Rippling syncs the roster tables, without payroll runs. |
+| HubSpot | Deals with their pipelines, stages, owners, contacts, companies, line items, and invoices. Ari writes the saved queries after the first sync; a connection made before late November 2026 keeps the one cfo.ai added then, **HubSpot Deals**. |
+| Salesforce | Opportunities, accounts, and users. Ari writes the saved queries after the first sync; a connection made before late November 2026 keeps the one cfo.ai added then, **Salesforce Opportunities**. |
 | Databases and data warehouses | The tables they sync. cfo.ai saves one query for each synced table, which loads that table's rows, and Ari writes any other saved query you ask for. For a table whose sync marks deleted records, the query cfo.ai saves leaves those rows out. A query saved before cfo.ai added this rule keeps loading every row until you ask Ari to change it; see [Saved queries](/reference/imported-data#saved-queries). |
 | Stripe, Shopify, and other apps | The tables they sync. Ari writes the saved queries that bring them into your Model after the first sync. |
 
@@ -103,7 +103,7 @@ You need to be a workspace admin, and you need a login or key for the source. Wh
         Ari first checks whether an integration, an MCP server, or an API already carries the source, and uses that when one does.
       </Step>
       <Step title="Enter the login or key on the card">
-        Ari posts a card titled **Connect [source]** that shows the source's address. For a login, fill in **Username** and **Password**. Fill in **Authenticator setup key (optional)** only when the source asks for a code from an authenticator app. For a key, fill in **Key**. Then select **Connect**; the card reads **Connection added**. Type the login or key only on the card, never in the chat.
+        Ari posts a card titled **Connect [source]** that shows the source's address. For a login, fill in **Username** and **Password**. Fill in **Authenticator setup key (optional)** only when the source asks for a code from an authenticator app. For a key, fill in **Key**. For a source that needs several values, such as an API key and an account ID, the card shows one field for each and names the domains the values are sent to. Then select **Connect**; the card reads **Connection added**. Type the login or key only on the card, never in the chat.
       </Step>
       <Step title="Let Ari fetch">
         Ari starts the fetch as background work, and you can keep working. It signs in to the source, fetches the records you named, checks them, and loads each table as a data source. The chat gets Ari's report when the fetch finishes or stops.
@@ -121,11 +121,11 @@ You need to be a workspace admin, and you need a login or key for the source. Wh
       <Step title="Search the directory">
         In the sidebar, point at **Connections** and select **+** (**Add integration**). On the **Integrations** tab, type the system's name in **Search integrations**.
       </Step>
-      <Step title="Select Build this for me">
-        When nothing matches and no filter hides a match, Ari offers to build the integration: **“[what you searched for]” isn’t in the catalogue yet. I can build it for you, though.** Select **Build this for me** under it. A chat opens with the message **Help me connect [what you searched for] to this workspace.** If the directory reads **No integrations found** instead, clear the filter; people who cannot add connections do not get the offer. The button is unavailable while the workspace's AI usage is blocked; see [The directory in the app](/reference/integrations#the-directory-in-the-app).
+      <Step title="Select Ask Ari to connect">
+        When nothing matches and no filter hides a match, select **Ask Ari to connect [what you searched for]** under the search box. A chat opens with your request to connect that system. If the directory reads **No integrations found** instead, clear the filter. [The directory in the app](/reference/integrations#the-directory-in-the-app) lists every line this step can show, including the one that appears while the workspace's AI usage is blocked.
       </Step>
       <Step title="Answer Ari and continue on the card">
-        Ari asks which product it is and what data you want from it, then posts the card. Continue from the second step of the **Ask Ari** tab.
+        Ari checks whether an integration or MCP connector already covers the system. When none does, answer Ari's questions, and Ari posts the card. Continue from the second step of the **Ask Ari** tab.
       </Step>
     </Steps>
   </Tab>

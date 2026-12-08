@@ -10,7 +10,7 @@ cfo.ai adds numbers up in five places, and each one follows its own arithmetic. 
 | --- | --- | --- |
 | Breakdown total | A parent row above its breakdown, such as Revenue above its products | A formula saved with the table that adds up the rows directly beneath it |
 | Summary column | A total column at the start of a group of columns, or at its end when the table puts totals after details, headed **SUM**, **LAST**, or **TOTAL**, for example | A summary of the cells shown in the group, on that table only; no formula is saved |
-| Time rollup | Quarter, half-year, and year cells | A formula of the Variable's own at each coarser grain: the sum, last value, or average of its months |
+| Time rollup | Quarter, half-year, and year cells, and month cells for a Variable kept by week or day | A formula of the Variable's own at each coarser grain: the sum, last value, or average of the periods that hold its values, which are its months, or its weeks or days |
 | Source aggregation | A Variable that reads a connected system | How the source's rows in one period combine into one value |
 | Filter total | A table filtered to several items of a Dimension that is not a date and is not on its rows, columns, or a breakdown | The chosen items added up, in every cell of that table only; no formula is saved, and the cells cannot be edited. See [Item filter](/reference/table-blocks#item-filter). |
 
@@ -55,13 +55,13 @@ For a full-year total, the two most useful summaries differ. **Sum** adds the mo
 
 ## Time rollups: how months become quarters and years
 
-A formula written for months fills month cells only. Quarter, half-year, and year cells read the Variable's **time rollup**: a formula of its own at each coarser grain that combines the months.
+A formula written for months fills month cells only. Quarter, half-year, and year cells read the Variable's **time rollup**: a formula of its own at each coarser grain that combines the months. A Variable whose values sit in weeks or days, such as weekly cash balances imported into a monthly Model, has no month values to combine. When Ari gives such a Variable a rollup, its months, quarters, half-years, and years combine its own weeks or days.
 
 | Rollup | What a quarter or year shows | Fits |
 | --- | --- | --- |
-| **SUM** | The months added up | Flows, such as revenue and expenses |
-| **LAST** | The last month's value | Balances and counts, such as cash and headcount |
-| **AVERAGE** | The average of the months | Means, such as average deal size |
+| **SUM** | The months added up, or the weeks or days of a Variable kept by week or day | Flows, such as revenue and expenses |
+| **LAST** | The last month's value, or the last week's or day's | Balances and counts, such as cash and headcount |
+| **AVERAGE** | The average of the months, or of the weeks or days | Means, such as average deal size |
 
 **LAST** keeps a missing closing month empty instead of borrowing an earlier month's value.
 

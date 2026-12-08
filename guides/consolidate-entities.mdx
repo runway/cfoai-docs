@@ -15,7 +15,13 @@ Before you start, connect each entity's books. Connect each QuickBooks Online co
     The group total adds up the entities. For a balance sheet and cash flow statement too, see [Get your P&L, balance sheet, and cash flow statement](/guides/build-financial-statements).
   </Step>
   <Step title="Check that the entities share Dimensions">
-    Every row of a QuickBooks Online or Xero company's statements carries **Entity**, the company's name, and **Currency**. When another company from the same accounting system loads for the first time, its Entity and Currency columns join the Dimensions the first company created. One Entity Dimension then lists every company. Rillet's statements carry one set of rows for each subsidiary, with Entity naming the subsidiary. NetSuite's statements have no Entity or Currency column: the **NetSuite Income Statement** names each row's subsidiary in **Subsidiary** and the transaction's currency in **Currency Name**, and the **NetSuite Balance Sheet** names the subsidiary in **SUBS_NAME**, a column its query writes without quotes, so the warehouse returns it in capitals, and has no currency column.
+    Ari writes the saved queries of a new QuickBooks Online, NetSuite, or Rillet connection, so the column that names the company, and the one that names the currency, can differ between workspaces. Ask Ari:
+
+    > Which column names the company and the currency in each of our statements?
+
+    The statements of a QuickBooks Online, Xero, or Rillet connection made before late November 2026 carry **Entity**, the company's name, and **Currency** on every row. Those older Rillet statements carry one set of rows for each subsidiary, with Entity naming the subsidiary. The statements of a NetSuite connection made before late November 2026 have no Entity or Currency column: the **NetSuite Income Statement** names each row's subsidiary in **Subsidiary** and the transaction's currency in **Currency Name**, and the **NetSuite Balance Sheet** names the subsidiary in **SUBS_NAME**, a column its query writes without quotes, so the warehouse returns it in capitals, and has no currency column.
+
+    When another company from the same accounting system loads for the first time, its columns that match the first company's by name and type, such as Entity and Currency, join the Dimensions the first company created. One Entity Dimension then lists every company, unless two companies share a name, as the next paragraph explains.
 
     Companies in different accounting systems, such as one in QuickBooks Online and one in Xero, get separate Dimensions. A QuickBooks Online or Xero company with the same name as one already connected does not join the existing Entity Dimension; it gets an Entity Dimension of its own, so rename one company in its accounting system before connecting it. Two Rillet subsidiaries with the same name share one Entity item, because one connection carries both. To combine two compatible Dimensions, ask Ari:
 
@@ -31,7 +37,7 @@ Before you start, connect each entity's books. Connect each QuickBooks Online co
     See [Map one Dimension's items to another](/guides/map-dimensions).
   </Step>
   <Step title="Convert currencies, if your entities use more than one">
-    cfo.ai does not convert currencies on its own. Amounts load in the currency the source reports them in, so a total across companies that report in different currencies adds unlike numbers. NetSuite is the exception: its two statements load each amount already converted to the parent subsidiary's currency at NetSuite's own consolidated exchange rates, so do not convert them again unless your reporting currency differs from the parent subsidiary's; see [NetSuite SuiteAnalytics](/reference/integrations#netsuite-suiteanalytics). For amounts that are not yet in your reporting currency, ask Ari to convert them at a rate you choose:
+    cfo.ai does not convert currencies on its own. Amounts load in the currency the source reports them in, so a total across companies that report in different currencies adds unlike numbers. A NetSuite connection made before late November 2026 is the exception: its two statements load each amount already converted to the parent subsidiary's currency at NetSuite's own consolidated exchange rates, so do not convert them again unless your reporting currency differs from the parent subsidiary's; see [NetSuite SuiteAnalytics](/reference/integrations#netsuite-suiteanalytics). On a newer NetSuite connection, ask Ari which currency its statements' amounts are in before you convert anything. For amounts that are not yet in your reporting currency, ask Ari to convert them at a rate you choose:
 
     > Convert the UK company's results from GBP to USD at 1.27, and show the group total in USD.
 
@@ -48,11 +54,11 @@ Before you start, connect each entity's books. Connect each QuickBooks Online co
 
 ## Have Ari walk you through consolidation step by step
 
-When your workspace has the built-in **Entity consolidation** Skill turned on, ask Ari to set up consolidation and it works in three steps, stopping after the first two for you to confirm:
+When your workspace has the built-in **Entity consolidation** Skill turned on, ask Ari to set up consolidation and it works in three steps. It stops after the first two for you to confirm, unless you approved all three steps when you asked:
 
 > Set up consolidation for our two companies.
 
-1. Ari matches each company's accounts to one shared chart of accounts and gives each intercompany account its own line. It asks you only about matches the data leaves open, and it replies with a link to the mapping table, where you can review and change the matching.
+1. Ari matches each company's accounts to one shared chart of accounts and gives each intercompany account its own line. When one account mixes intercompany and outside balances, Ari asks you how to split it. It asks you only about matches the data leaves open, and it replies with a link to the mapping table, where you can review and change the matching.
 2. Ari adds an **Eliminations** table that cancels each intercompany line with a formula, with a row that shows the difference when two companies recorded different amounts. If a difference is not zero, Ari asks you how to treat it before it goes on.
 3. Ari builds a **Consolidated income statement** and a **Consolidated balance sheet** on a Page named **Consolidation**.
 

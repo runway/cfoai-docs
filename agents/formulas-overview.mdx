@@ -20,13 +20,14 @@ Two tools cover formula work. Each takes one action block named for the action.
 | Create or change a formula on a visible row, column, or cell | `edit_table_blocks` with an `update` block | [Create and update formulas](/agents/write-formulas) |
 | Build a new table and its formulas | `edit_table_blocks` with a `create` block | [Create and update formulas](/agents/write-formulas) |
 | Save a Variable's own formula with no table | `edit_table_blocks` `update` with a `variables` entry and no table `target` | [Create and update formulas](/agents/write-formulas#save-a-variables-formula-without-a-table) |
+| Replace or delete one saved formula, or move a Variable's formula to a new condition, by its reference | `edit_table_blocks` `update` with a `rules` entry | [Create and update formulas](/agents/write-formulas#replace-a-saved-formula-and-keep-its-scope) |
 | Get an answer from what is already saved | `inspect_table_blocks` reads only | [Analyze saved values without changing the Model](/agents/analyze-without-saving) |
 
 A question that existing values can answer stays read-only. A new calculated result needs a visible, saved formula. The user's request is the authorization to create it; a change that is easy to undo from the changelog needs no separate confirmation.
 
 ## Start from the visible table
 
-Read the relevant Table block once, reuse the row and column references it returns, and send related edits together. The server derives the Variable, the formula's scope, and its Date grain from that visible target, and the read tells you whether each cell is writable, so you never build those yourself. The range of a row or column formula limited to Actuals or to Forecast is the one you name: `default_formulas.actuals` or `default_formulas.forecast`. The periods the table shows do not choose it. A timeless `formula` applies in both ranges; see [Where a timeless formula is written](/agents/write-formulas#where-a-timeless-formula-is-written).
+Read the relevant Table block once, reuse the row and column references it returns, and send related edits together. The server derives the Variable, the formula's scope, and its Date grain from that visible target, so you never build those yourself. The read marks each row and column `writable`, and gives a `read_only_reason` on one that takes no write. The range of a row or column formula limited to Actuals or to Forecast is the one you name: `default_formulas.actuals` or `default_formulas.forecast`. The periods the table shows do not choose it. A timeless `formula` applies in both ranges; see [Where a timeless formula is written](/agents/write-formulas#where-a-timeless-formula-is-written).
 
 When the work has no table yet, read the existing Variables and Dimensions first, and reuse their returned references, such as `Revenue#3f2`, when you compose a formula.
 

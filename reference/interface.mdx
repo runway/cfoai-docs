@@ -1,7 +1,7 @@
 ---
 title: "The cfo.ai interface"
 sidebarTitle: "Interface"
-description: "Every part of the cfo.ai app and what it does: the sign-in page and its code messages, the sidebar and its Page list, Ari's profile, the account menu and workspace switcher, the Triggers page, the Help center and how to contact support, workspace search, the Page header, the Share panel and its Export tab (export to Excel), Download spreadsheet and Share messages, Canvas and chart blocks, and the phone and tablet layout."
+description: "Every part of the cfo.ai app and what it does: the sign-in page and its code messages, the sidebar and its Page list, Ari's profile, the account menu and workspace switcher, the Triggers page, the Help center and how to contact support, workspace search, the Page header, the Share panel and its Export tab (export to Excel), Download spreadsheet and Share messages, Canvas blocks, and the phone and tablet layout."
 ---
 
 The cfo.ai app has a navigation sidebar on the left and the chat or Page you are working in beside it. This page describes each part in the order you meet it, starting with signing in, with every label and message. It describes a desktop browser; for phones and tablets, see [Phones and tablets](#phones-and-tablets). For keyboard shortcuts, see [Keyboard shortcuts](/reference/keyboard-shortcuts).
@@ -75,11 +75,11 @@ From top to bottom:
 | **Chats** | Your chats, newest activity first unless you sort them by **Created**, with **New chat** and a filter. Selecting a chat keeps the Page on screen. Chats from Slack and from AI assistants are left out until the filter includes them. See [The chat list](/reference/chat#the-chat-list-find-rename-and-archive-chats). |
 | **Model** | Select **Model** to open or close the section. It holds the Scenario picker (**Scenario** followed by the Scenario's name, **Main Scenario** until you pick another) and the Pages of the Scenario the picker shows. **New page** (**+**) creates a Page named **New Page** in that Scenario, with one blank Table block titled **New Table Block** on it, and opens it, and a chat you have open stays open. The section appears once the workspace has its first Page. See [Scenario and version history controls](/reference/scenarios-and-history) and [Create and organize Pages and blocks](/guides/create-pages-and-blocks). |
 | **Connections** | Your connected systems, each with its status, and **Add integration** (**+**). Pointing at the heading shows a **…** menu with **Links sent** and, once a connection can take a link, **Select connections to send a link** (**⌥ click** on such a connection's row does the same). See [Connection statuses and actions](/reference/connection-statuses) and [Send a link so someone else can connect a source](/guides/send-a-connect-link). |
-| **Ari** | Opens or closes [Ari's profile](#aris-profile). Someone who is not signed in, such as a reader of a shared link, sees **Feedback** in this row instead, which opens [Share feedback](#share-feedback). |
+| **Ari** | Opens or closes [Ari's profile](#aris-profile). A number on the row counts your chats where Ari is waiting for your answer, and those where its work failed and you have not opened the chat since. Someone who is not signed in, such as a reader of a shared link, sees **Feedback** in this row instead, which opens [Share feedback](#share-feedback). |
 | **Powered by cfo.ai** | Shown in a workspace with a brand. |
 | Your name and picture | Opens the [account menu](#account-menu). |
 
-The sidebar lists the Pages of the Scenario of the Page on screen. When that Page or its Scenario changes, for example when you open a link, press Back, or follow Ari, the Scenario picker and the Page list change with it. Picking a Scenario in the sidebar's picker only changes the list: the Page on screen stays in its own Scenario until you select a Page from the list, and no Page is highlighted while the list shows a different Scenario. With no Page on screen, the sidebar keeps the Scenario it last showed in this browser.
+The sidebar lists the Pages of the Scenario of the Page on screen. When that Page or its Scenario changes, for example when you open a link, press Back, or follow Ari, the Scenario picker and the Page list change with it. Picking a Scenario in the sidebar's picker lists that Scenario's Pages, and with no chat open it also switches the Page on screen to that Scenario; see [Scenario picker](/reference/scenarios-and-history#scenario-picker). With no Page on screen, the sidebar keeps the Scenario it last showed in this browser.
 
 In a desktop browser, **Chats** and **Model** each grow with their rows up to a height limit, and a longer list scrolls inside its section. **Chats** starts tall enough for 8 chats, and **Model** for the Scenario picker and about 12 Pages. Drag a section's bottom edge to change its height; pointing at the edge shows **Drag to resize. Double-click to restore the default height.** With the edge selected, **↑** and **↓** resize it by about one row, and **Enter** restores the default. A section cannot be shorter than about two rows. The edge appears only when the section fills its limit or is at least one row taller than the smallest size; a closed section has none. The heights are saved in your browser and apply to every workspace you open in it. The drawer on a phone or tablet scrolls as one list and has no edges to drag.
 
@@ -87,7 +87,7 @@ In a desktop browser, **Chats** and **Model** each grow with their rows up to a 
 
 | Control | What it does |
 | --- | --- |
-| A Page row | Opens the Page and keeps the chat you have open; see [Open Pages and chats from the sidebar](#open-pages-and-chats-from-the-sidebar). Pointing at it shows **New subpage**, **Mention page in chat**, and **Delete page**. A Page with subpages always shows an arrow after its name, **Expand subpages** or **Collapse subpages**; a Page without subpages has no arrow. A name too long for the row is cut short before the arrow. |
+| A Page row | Opens the Page and keeps the chat you have open; see [Open Pages and chats from the sidebar](#open-pages-and-chats-from-the-sidebar). Pointing at it, or moving keyboard focus to it, shows **New subpage**, **Mention page in chat**, and **Delete page**. A Page with subpages always shows an arrow after its name, **Expand subpages** or **Collapse subpages**; a Page without subpages has no arrow. A name too long for the row is cut short before the arrow. |
 
 | Message | Meaning |
 | --- | --- |
@@ -121,19 +121,71 @@ A workspace with no Pages opens the chat you already have there, such as the cha
 
 ### Ari's profile
 
-**Ari** in the sidebar, in the row above your name, opens Ari's profile. The profile shows whether Ari is working right now, and lists the tools you can connect so that you can reach Ari in Slack and Ari can read more about your business. Everyone who is signed in sees it. To close it, select **Ari** again, select **Close Ari**, or press **Esc**.
+**Ari** in the sidebar, in the row above your name, opens Ari's profile. The profile shows whether Ari is working right now and has two tabs. **Activity** lists the work Ari is doing in your chats and the changes Ari has made. **Profile** lists the tools you can connect so that you can reach Ari in Slack and Ari can read more about your business. Everyone who is signed in sees the profile. When **Profile** would hold nothing for you, because no tool is connected and you may not connect one, the profile shows **Activity** alone, with no tabs. To close it, select **Ari** again, select **Close Ari**, or press **Esc**.
+
+A number on the **Ari** row and on the **Activity** tab counts your chats where Ari is waiting for your answer, and those where its work failed and you have not opened the chat since. Above 99 it reads **99+**. Opening that chat clears it from the count. While the number shows, the profile opens on **Activity**; the rest of the time it opens on the tab you used last.
 
 In a desktop browser, the profile opens as a pane beside the sidebar, and the sidebar folds to its narrow strip. Whenever the sidebar is folded, the strip shows Ari's picture and your own at the bottom: Ari's opens or closes the profile, and yours opens the [account menu](#account-menu). Closing the profile puts the sidebar back the way it was. In a narrow window, the profile floats over the Page. On a phone or tablet, see [Phones and tablets](#phones-and-tablets).
 
+The top of the profile shows Ari's picture, the name **Ari**, and Ari's status: **Working** while Ari is working in one of your chats, and **Available** the rest of the time.
+
+#### Activity tab: what Ari is doing and what Ari changed
+
+The **Activity** tab answers two questions: what is Ari working on for you right now, and what has Ari changed in the Model.
+
+| Section | What it shows |
+| --- | --- |
+| **Active now** | Your chats where Ari is working, is waiting for your answer, or failed and you have not opened the chat since. Chats that wait for your answer come first, then failed work, then running work. Each row has the chat's title, a time (**Now** while Ari is working, or the time Ari stopped), and a status: **Working**, **Needs you**, or **Failed**. When cfo.ai recorded where the work started, the status line adds it, such as **Working · Burn chart in Main**. Selecting a row opens that chat. A chat leaves the list when Ari finishes without needing you. Failed work stays until you open the chat. With nothing to list, the section reads **Ari isn’t working on anything right now.**, with **Start a new chat** for people who can start a chat. |
+| **Changes Ari made** | What Ari saved, newest first, in every Scenario you can open, under **Today**, **Yesterday**, or the date. One row holds everything Ari saved in one Scenario for one request: a headline, the time, and a line such as **Main · 3 changes**. Selecting a row opens [a card about that work](#the-card-about-one-piece-of-aris-work). When there are more, **Load older changes** at the end of the list loads them. Before Ari has changed anything, the section reads **Ari hasn’t changed anything yet.** People who cannot open version history do not have this section. |
+
+**Changes Ari made** follows the rules of [version history](/reference/scenarios-and-history): a change that version history hides from you is left out here too. It lists Ari's changes only. Undo, redo, restore, merge, and Snapshot entries are left out, and a change that was undone stays in the list and is marked **Undone** on its card. To see changes that people made, or to undo or restore a change, open version history.
+
+| Message | Meaning |
+| --- | --- |
+| **Loading…** | The section is reading its list. |
+| **Ari’s work could not be loaded.** or **Ari’s changes could not be loaded.**, with **Retry** | The list did not load. **Retry** reads it again. |
+
+#### The card about one piece of Ari's work
+
+Selecting a row under **Changes Ari made** opens a card that says why Ari made the change, what Ari did, and what came of it. In a desktop browser the card opens beside the profile; on a phone or tablet it opens below the row. One card is open at a time. To close it, select **Close**, select the row again, press **Esc**, or click elsewhere.
+
+| Part of the card | What it shows |
+| --- | --- |
+| Top of the card | **Done**, or **Undone** for a change that was undone and not redone, with the time and the headline. |
+| **Starting point** | Where the work started, and the message that asked for it when you may see that message. Version history shows the message [to the same people](/reference/scenarios-and-history#the-message-that-asked-ari). |
+| **Steps** | The line of Ari's steps that the chat showed, which opens into each step. |
+| **Result** | The Scenario and the number of changes, such as **Main · 3 changes**, and **This change was undone.** when it was. |
+| **Open the chat** | Opens the chat that did the work. Shown only when you can open that chat. |
+
+A teammate's chat stays private. The card names the person who asked Ari, as version history does, and shows neither the chat's title nor Ari's steps.
+
+| **Starting point** reads | When |
+| --- | --- |
+| **Chat ·** [the chat's title] | The work started in a chat you can open. A chat with no title reads **Chat · Untitled chat**. |
+| **Chat · asked by** [name] | The work started in a teammate's chat that you cannot open. |
+| **Someone’s chat with Ari** | The work started in a chat you cannot open, and version history recorded no name for the person who asked. |
+| **Routine ·** [the Trigger's name] | A Trigger's run did the work, and you can open that run's chat. |
+| **A routine** | A Trigger's run did the work, and you cannot open its chat or the Trigger has since been deleted. |
+| **Where this work started isn’t available** | The chat that did the work has been deleted. |
+
+| **Steps** reads | When |
+| --- | --- |
+| **Loading Ari’s steps…** | The card is reading the steps. |
+| **Ari’s steps could not be loaded.**, with **Retry** | The steps did not load. |
+| **Only the person whose chat this was can see Ari’s steps.** | The work happened in a chat you cannot open. |
+| **Ari’s steps for this change aren’t available.** | cfo.ai cannot tell which request in the chat made the change, or that request is no longer in the chat. |
+| **Ari left no steps for this work.** | The chat recorded no steps for this request. |
+
+#### Profile tab: ways to reach Ari and tools Ari can read
+
 | Part | What it shows |
 | --- | --- |
-| Top of the profile | Ari's picture, the name **Ari**, and Ari's status: **Working** while Ari is working in one of your chats, and **Available** the rest of the time. |
-| **Contact** | **Slack**, the way to reach Ari outside the app. Until a Slack workspace is connected, the row reads **Not connected**. Once one is connected, the row shows no status, and selecting it opens the Slack section of [Settings](/reference/settings#slack). |
-| **Context** | Four tools Ari can read through their MCP servers: **Notion** (**Docs, plans, and notes**), **Linear** (**What the team is building**), **Intercom** (**What customers are saying**), and **Attio** (**Your sales pipeline**). A tool the workspace already has a connection to comes first, whatever the connection's status: its row reads **MCP**, shows the same status mark as its row under **Connections**, and opens its connection page when you select it. The rest sit under **Suggested MCPs**. Until one of the four has a working connection, a note reads **Onboard Ari to your business to work better together.** |
+| **Contact** | **Slack**, the way to reach Ari outside the app. Until a Slack workspace is connected, the row reads **Not connected** for people who may connect Slack, and other people see no **Slack** row. Once one is connected, the row shows no status, and selecting it opens the Slack section of [Settings](/reference/settings#slack). |
+| **Context** | Four tools Ari can read through their MCP servers: **Notion** (**Docs, plans, and notes**), **Linear** (**What the team is building**), **Intercom** (**What customers are saying**), and **Attio** (**Your sales pipeline**). A tool the workspace already has a connection to comes first, whatever the connection's status: its row reads **MCP**, shows the same status mark as its row under **Connections**, and opens its connection page when you select it. The rest sit under **Suggested MCPs**, which only people who may add connections see; anyone else sees no **Context** section. Until one of the four has a working connection, people who may add connections see a note that reads **Onboard Ari to your business to work better together.** |
 
 | Control or message | Meaning |
 | --- | --- |
-| **Connect** | On a row that is not connected. Opens that tool's sign-in window at once. For Slack it is the same sign-in as **Add to Slack** in Settings. It is offered only to people who may make that connection. |
+| **Connect** | On a row that is not connected. Opens that tool's sign-in window at once. For Slack it is the same sign-in as **Add to Slack** in Settings. A row that is not connected shows only to people who may make that connection, so it always has **Connect**. |
 | A spinner with **Cancel** | The sign-in window is open. **Cancel** closes it, and for an MCP server it removes the unfinished connection. Each tool signs in on its own, so you can start another one meanwhile. Closing the profile cancels every sign-in still open. |
 | **View all** | Opens the **MCP** tab of the connection picker, with every MCP server in the catalog. Offered to people who may add connections. |
 | **Checking…** | The profile is reading the workspace's connections. |
@@ -144,7 +196,7 @@ In a desktop browser, pointing at a row opens a card with the tool's status, a l
 
 Before the workspace has started its trial or a plan, the profile has no **Contact** section and offers no **Connect** or **View all**.
 
-The profile does not list Ari's chats or what Ari did in them. For that, use the **Chats** list and each chat's **Activity**; see [Chat controls and messages](/reference/chat). To connect a tool that is not one of the four, see [Give Ari access to another service with MCP or an API](/guides/give-ari-another-service).
+The profile does not list your finished chats. For those, use the **Chats** list; see [Chat controls and messages](/reference/chat). To connect a tool that is not one of the four, see [Give Ari access to another service with MCP or an API](/guides/give-ari-another-service).
 
 ## Account menu
 
@@ -358,7 +410,7 @@ Results are grouped, up to eight in each group. The group with the best match co
 | Group | What it finds |
 | --- | --- |
 | **Pages** | Pages by title, and from two characters also by the words in their text, including the text written in their Canvas blocks. A Page found by its text shows the passage. See [What search reads in a Canvas block](#what-search-reads-in-a-canvas-block). |
-| **Blocks** | Named tables, and titled charts and Canvas blocks |
+| **Blocks** | Named tables and titled Canvas blocks |
 | **Variables** | Variables that a table on one of your Pages shows |
 | **Dimensions** | Dimensions that a table on one of your Pages shows |
 | **Dimension items** | Items, such as a customer or a vendor, whose Dimension a table shows on its rows. Each shows its Dimension and, for an imported item, the saved query it came from, in the form **[Dimension] · from [saved query]**. A second line names the Page the result opens and, when the table has a name, the table. |
@@ -410,7 +462,7 @@ The bar above a Page, from left to right:
 
 | Control | What it does |
 | --- | --- |
-| Scenario picker and **/** | Shown when a chat is open, docked beside the Page or floating over it. Switches the Scenario of the Page on screen, and the sidebar's Scenario picker and Page list follow. With no chat open, the header shows no Scenario: pick the Scenario in the sidebar and then select the Page from its list. |
+| Scenario picker and **/** | Shown when a chat is open, docked beside the Page or floating over it. Switches the Scenario of the Page on screen, and the sidebar's Scenario picker and Page list follow. With no chat open, the header shows no Scenario: pick the Scenario in the sidebar, and the Page on screen switches to it. |
 | Page icon | Pick or change the Page's icon. |
 | Page name | Opens **Pages**, the list of Pages in this Scenario, with **New page** and a **Search pages** button that shows a **Find a page…** field. |
 | **Merge** | Shown when a chat is open beside a Page in a Scenario other than Main. See [Merge a Scenario into Main](/guides/merge-a-scenario). |
@@ -422,7 +474,7 @@ The bar above a Page, from left to right:
 | **New chat** | On a full-screen Page with no chat open. Opens a floating chat over the Page. |
 | **Collapse model pane** | When the Page is beside a chat. Folds the Page to a narrow rail; **Expand model pane** opens it again. |
 
-Below the header, a Page with a table, a chart, or a Canvas block with data has a row with the **Page date range**. Changing the date range sets it on every table, chart, and Canvas dataset on the Page, except a Canvas dataset that Ari pinned to fixed dates, which keeps its own; see [The Page's date range](/concepts/pages-and-blocks#the-pages-date-range). The Page's name is not shown as a heading above its blocks, and a Page with no block that follows the range, such as one with no dated block or whose only dated block is a Canvas block with every dataset pinned, has no row there, so its blocks start at the top. To rename a Page, use the Page list in the sidebar; see [Rename a Page](/guides/create-pages-and-blocks#rename-a-page).
+Below the header, a Page with a table or a Canvas block with data has a row with the **Page date range**. Changing the date range sets it on every table and Canvas dataset on the Page, except a Canvas dataset that Ari pinned to fixed dates, which keeps its own; see [The Page's date range](/concepts/pages-and-blocks#the-pages-date-range). The Page's name is not shown as a heading above its blocks, and a Page with no block that follows the range, such as one with no dated block or whose only dated block is a Canvas block with every dataset pinned, has no row there, so its blocks start at the top. To rename a Page, use the Page list in the sidebar; see [Rename a Page](/guides/create-pages-and-blocks#rename-a-page).
 
 ### A chat and a Page together
 
@@ -446,7 +498,7 @@ A Page is a document: Text blocks typed in place, with Table blocks and Canvas b
 | Block list | **Table block**, **Canvas block**, **Heading 1**, **Heading 2**, **Heading 3**, **Toggle Heading 1**, **Toggle Heading 2**, **Toggle Heading 3**, **Quote**, **Toggle List**, **Numbered List**, **Bullet List**, **Check List**, **Paragraph**, **Code Block**, **Divider**, and **Simple table**. Typing after the **/** narrows the list; **Enter** adds the highlighted block; **Esc** closes it. |
 | **Add block** (**+**) | At the left edge of the line you point at. Opens the block list on that line, or on a new line below it when the line has text. |
 | **Open block menu** | The six-dot grip beside **Add block**. Drag it to move the block. Click it for the block's menu: **Mention text in chat** (**Mention table in chat** on a simple table), **Mention in new chat**, **Duplicate block**, and **Delete block** for a Text block; the Table block and Canvas block menu for those blocks. Selected text has no chat action of its own; mention the Text block from this menu. |
-| **Copy link to block** | In the menu of a Table block, Canvas block, or chart block, under **Explain with Ari**. Copies the block's web address: its Page, in the Scenario on screen, with the block named at the end. A notice reads **Link copied**. If the browser refuses the copy, the notice reads **Couldn’t copy link**, with **Allow clipboard access in your browser, then try again.** Opened in a new browser tab, the address opens the Page in that Scenario and scrolls to the block. The link gives no access of its own: it opens for someone who is signed in and can already open the Page. A Text block's menu has no **Copy link to block**. |
+| **Copy link to block** | In the menu of a Table block or Canvas block, under **Explain with Ari**. Copies the block's web address: its Page, in the Scenario on screen, with the block named at the end. A notice reads **Link copied**. If the browser refuses the copy, the notice reads **Couldn’t copy link**, with **Allow clipboard access in your browser, then try again.** Opened in a new browser tab, the address opens the Page in that Scenario and scrolls to the block. The link gives no access of its own: it opens for someone who is signed in and can already open the Page. A Text block's menu has no **Copy link to block**. |
 | Formatting toolbar | Above selected text: **Text style** (**Heading 1**, **Heading 2**, **Heading 3**, **Normal**), **Bold**, **Italic**, **Underline**, **Strikethrough**, **Code**, **Link**, and **Bullet list**. On a simple table it adds **Merge cells**. It does not open for a selected Table block or Canvas block, and a click on a table cell keeps that cell's selection and formula bar. |
 | **Link** | Asks for a URL. An address that is not `http` or `https` is refused with **Enter a valid HTTP or HTTPS URL**. On linked text, removes the link. |
 | **@** | Opens **Mentions**: the Pages you can open, **Date** (**Type or choose an exact date**), and **Variable** (**Reference a model value at a specific segment**). |
@@ -457,14 +509,14 @@ Typing `#`, `##`, `###`, `-`, `1.`, `[]`, `>`, or `|` at the start of a line, th
 
 ### Cut, copy, and paste on a Page
 
-Text cuts, copies, and pastes as in any document. A Table block, Canvas block, or chart block on the Page follows these rules (**⌘** is **Ctrl** on Windows and Linux):
+Text cuts, copies, and pastes as in any document. A Table block or Canvas block on the Page follows these rules (**⌘** is **Ctrl** on Windows and Linux):
 
 | You do | What happens |
 | --- | --- |
 | Paste, copy, or cut inside a block, such as in a table's cells | The block handles it. A paste into a cell fills the cell and writes nothing into the Page's text. Copying cells copies the cells, even when the block is selected on the Page. |
 | Paste while a block is selected, as after a click on a table or after moving onto it with an arrow key | Nothing is pasted, and the block stays. A paste never replaces a block. |
 | Select a block, press **⌘ X**, click where it should go, and press **⌘ V** | The same block moves there with its settings, the same as dragging its handle, and the Page keeps saving. This works in the same tab and after a save and a reload. |
-| Select a block, press **⌘ C**, and paste it | An empty paragraph appears where the copy would go. Copying a Table block, Canvas block, or chart block is not supported, and the menu of these blocks has no **Duplicate block**; ask Ari to copy a table. A block pasted from another Page also arrives as an empty paragraph; use **Move to page** instead. |
+| Select a block, press **⌘ C**, and paste it | An empty paragraph appears where the copy would go. Copying a Table block or Canvas block is not supported, and the menu of these blocks has no **Duplicate block**; ask Ari to copy a table. A block pasted from another Page also arrives as an empty paragraph; use **Move to page** instead. |
 
 A block put on the clipboard with **⌘ C** or **⌘ X** carries no text, so pasting it into another app or into a table cell pastes nothing.
 
@@ -478,7 +530,7 @@ Saving is continuous and shows nothing while it works. A line above the document
 | **This Page changed elsewhere. Your unsaved changes are kept in this tab.** with **Download unsaved changes** and **Reload saved Page** | Someone else, Ari included, changed the Page's text or moved or deleted one of its blocks while this tab held a change of yours that was not saved yet. Your text stays in this tab until you reload. When the tab holds nothing unsaved, the Page takes the other person's change with no message, as when a teammate deletes a table. |
 | **Reload saved Page?** with **This discards your unsaved changes in this tab. Download them first if you want to keep a copy.** | The confirmation before a reload. **Download unsaved changes** saves your text as a file. |
 | **Couldn’t reload the Page** with **Your unsaved changes are still here.** | The reload failed. Nothing was lost. |
-| **This live block is unavailable here. Copies of live blocks are not supported yet. Check the original Page if the source is missing or its access has changed.** | Shown in the document in place of a Table block, Canvas block, or chart block that this Page no longer holds or that you cannot read. Reload the Page. |
+| **This live block is unavailable here. Copies of live blocks are not supported yet. Check the original Page if the source is missing or its access has changed.** | Shown in the document in place of a Table block or Canvas block that this Page no longer holds or that you cannot read. Reload the Page. |
 
 ## Download spreadsheet
 
@@ -914,16 +966,9 @@ A request outside these rules changes nothing. From another Scenario, Ari is tol
 
 ## Chart blocks
 
-New charts are Canvas blocks; the block list has no chart option. A chart block a Page already has can still be restyled:
+cfo.ai no longer has chart blocks. A chart is a Canvas block: ask Ari for the chart you want, and Ari builds it. The block list has no chart option, and you cannot add or restyle a chart block yourself.
 
-| Control | What it does |
-| --- | --- |
-| **Show chart setup** / **Hide chart setup** | At the left of the chart's header. Opens the chart's sidebar. |
-| Chart title | Type to rename the chart. |
-| **Compare** | In the chart's header. **None** or **Scenarios**, and whether colors follow the **Dimension item** or the **Scenario**. |
-| **Setup** tab | The chart type (**Line**, **Bar**, **Bar Stacked**, **Bar Stacked Normalized**, **Pie**, **Combo**, **Donut**, **Nightingale**, **Area**, **Area Stacked**, **Area Stacked Normalized**, **Waterfall**); **X-Axis** with the date grain, on every type except pie and donut; **Y-Axis** (or **Values** on a pie or donut chart) with each Variable's **Pick color**, **Segment by**, and **Remove**; a combo chart's line or bar choice per series; a waterfall's **Positive**, **Negative**, and **Total** colors. |
-| **Display** tab | Under **Title**, **Show title** and, while it is on, a box for the title text. Under **Legend**, **Show legend** and its **Position**: **Top**, **Bottom**, **Left**, or **Right**. Under **Axes**, **X axis**, **X title**, **Y axis**, **Grid lines**, and **Y title**, with a box for each axis title while it is on; **X title** shows only while **X axis** is on, and **Y title** only while **Y axis** is on. A pie, donut, or Nightingale chart has no **Axes** settings. A screen reader announces the switches by longer names: **Show chart title**, **Show legend**, **Show X axis**, **Show X axis title**, **Show Y axis**, **Show horizontal grid lines**, and **Show Y axis title**. |
-| **Open Chart Options** (**…**) | **Reset chart** |
+cfo.ai removed every chart block made in an earlier version, from every Scenario and Snapshot, so one no longer appears on a Page, in workspace search, or in an Excel export. A Page that held one shows nothing in its place and keeps any text that sat under the chart. To have that chart again, ask Ari to build it in a Canvas block; see [Change a chart or Canvas block](/guides/change-a-visual).
 
 ## When a new version of cfo.ai is available
 

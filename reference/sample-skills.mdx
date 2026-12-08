@@ -42,7 +42,7 @@ Build a saved page with native Income Statement, Cash Flow Statement, and Balanc
 
   ## Income Statement rows
 
-  Use verified organizational equivalents where necessary:
+  Use the workspace's verified equivalents where necessary:
 
   - Revenue
   - Cost of Revenue
@@ -313,19 +313,19 @@ Builds a Canvas block that walks from revenue to net income using your own incom
 **Description**
 
 ```text wrap
-Build a reusable interactive Canvas visual from the organization's existing income statement, with local preview controls that never write back to the model. Use for what-if profitability views, scenario walkthroughs of the income statement, or margin bridges.
+Build a reusable interactive Canvas visual from the workspace's existing income statement, with local preview controls that never write back to the model. Use for what-if profitability views, scenario walkthroughs of the income statement, or margin bridges.
 ```
 
 <Accordion title="Instructions">
   ```markdown expandable wrap
   # Interactive profitability bridge
 
-  Create or update a reusable interactive Canvas visual based on the organization's existing income statement. The visual must work across different organizations and must not assume specific line-item names such as Subscription Revenue, Total COGS, Gross Profit, EBIT, or Net Income.
+  Create or update a reusable interactive Canvas visual based on the workspace's existing income statement. The visual must work across different workspaces and must not assume specific line-item names such as Subscription Revenue, Total COGS, Gross Profit, EBIT, or Net Income.
 
   ## When the skill runs
 
   1. Inspect the current page, saved income statement tables, variables, formulas, dimensions, mappings, reporting grain, currency, and Last close.
-  2. Identify the organization's available equivalents for:
+  2. Identify the workspace's available equivalents for:
      - Revenue or total income
      - Direct costs or cost of sales
      - Gross profit or contribution profit
@@ -334,13 +334,13 @@ Build a reusable interactive Canvas visual from the organization's existing inco
      - Pretax profit
      - Tax expense
      - Net income or net profit
-  3. Prefer variables already used by the organization's saved income statement.
-  4. Preserve the organization's actual labels, formulas, accounting signs, currency, number formats, dimensions, and Actuals/Forecast logic.
+  3. Prefer variables already used by the workspace's saved income statement.
+  4. Preserve the workspace's actual labels, formulas, accounting signs, currency, number formats, dimensions, and Actuals/Forecast logic.
   5. If a stage is unavailable, omit it instead of inventing a value. Do not use generic tax rates, hardcoded currencies, or assumed financial categories.
 
   ## Canvas block
 
-  Create a saved Canvas block titled "Interactive Income Statement Funnel" or an equivalent organization-specific title.
+  Create a saved Canvas block titled "Interactive Income Statement Funnel" or an equivalent title that fits the workspace.
 
   The Canvas visual should:
 
@@ -353,14 +353,14 @@ Build a reusable interactive Canvas visual from the organization's existing inco
     - Operating profit
     - Pretax profit
     - Net income or net profit
-  - Display each stage's organization-specific label, value, percentage of the top-line measure, proportional bar, and change from baseline when a preview is active.
+  - Display each stage's own label, value, percentage of the top-line measure, proportional bar, and change from baseline when a preview is active.
   - Distinguish missing values from zero.
   - Display losses and negative values honestly.
   - Show a useful empty state when no supported periods or values are available.
 
   ## Preview controls
 
-  Add local, non-persisted preview controls only when the required model stages exist:
+  Add preview controls that never change the model, only when the required model stages exist:
 
   - Increase revenue or income
   - Reduce direct costs
@@ -370,7 +370,7 @@ Build a reusable interactive Canvas visual from the organization's existing inco
 
   - Start at zero.
   - Use bounded sliders with clear labels.
-  - Use the organization's terminology.
+  - Use the workspace's terminology.
   - Recalculate downstream supported stages using the same relationships as the income statement.
   - Preserve non-operating income and expense unless a specific control exists for them.
   - Preserve the selected period's tax treatment when tax is available.
@@ -382,7 +382,7 @@ Build a reusable interactive Canvas visual from the organization's existing inco
 
   ## Components and state
 
-  Use cfo.ai Canvas components and theme tokens. Use injected components such as Select, Slider, Button, Card, Text, NumberText, Delta, and appropriate chart or visualization components. Do not use hardcoded USD formatting, a 21% tax rate, FY2026, company-specific variable names, replacement color palettes, or native HTML controls where an injected component is available.
+  Use cfo.ai Canvas components and theme tokens. Use injected components such as Slider, Card, Text, NumberText, Delta, and appropriate chart or visualization components, and native HTML `<button>` and `<select>` elements for buttons and menus. Do not use hardcoded USD formatting, a 21% tax rate, FY2026, company-specific variable names, or replacement color palettes.
 
   Store only presentation state in Canvas state, such as the selected period and preview-control values. Keep actual model data read-only.
 

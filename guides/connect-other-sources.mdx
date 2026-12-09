@@ -1,7 +1,7 @@
 ---
 title: "Connect payroll, HR, CRM, payments, or a database"
 sidebarTitle: "Connect payroll, CRM, payments, or a database"
-description: "Connect Gusto, Rippling, or another payroll or HR system, HubSpot or Salesforce, Stripe, or a database so Ari plans from your records. What each one needs, how long the first sync takes, what reaches your Model, how to have Ari build a connection to a system with no integration, and what to do when you cannot connect."
+description: "Connect Gusto, Rippling, HiBob, or another payroll or HR system, HubSpot or Salesforce, Stripe, or a database so Ari plans from your records. What each one needs, how long the first sync takes, what reaches your Model, how to have Ari build a connection to a system with no integration, and what to do when you cannot connect."
 ---
 
 Connect your other business systems when your plan needs more than your books: payroll and HR for headcount and pay, a CRM for pipeline and bookings, a payments system for revenue detail, or a database for your own records. Each one syncs every night, and cfo.ai only reads from it. To connect QuickBooks, Xero, NetSuite, or Rillet, see [Connect your accounting system](/guides/connect-accounting).
@@ -16,7 +16,8 @@ You need:
 
 | Source | What you need |
 | --- | --- |
-| Gusto, Justworks, ADP Workforce Now, Paychex, Hibob, UKG, BambooHR, Deel, and the other HR and payroll systems that connect through Merge | Admin access to the company in the HR or payroll system |
+| HiBob | A Bob administrator who can install Marketplace apps. See [HiBob](/reference/integrations#hibob). |
+| Gusto, Justworks, ADP Workforce Now, Paychex, UKG, BambooHR, Deel, and the other HR and payroll systems that connect through Merge | Admin access to the company in the HR or payroll system |
 | Rippling | A Rippling API key. |
 | HubSpot, Salesforce | A HubSpot or Salesforce login, which you use in Fivetran's setup window |
 | Stripe (Direct) | A Stripe login that can install apps on the account |
@@ -56,7 +57,7 @@ The [integrations directory](/reference/integrations) lists every source and how
         On the **Integrations** tab, search by name, or filter by type, such as **HR & Payroll** or **CRM**. Select **Connect** on the card.
       </Step>
       <Step title="Sign in">
-        An HR or payroll system opens its own sign-in window: sign in and choose the company. If that window closes before you finish and the card reads **[Source] was not connected**, see [Setup not finished](/guides/fix-a-connection#setup-not-finished-finish-or-cancel-it). Rippling opens Fivetran's setup window, where you enter the Rippling API key. Stripe (Direct) opens Stripe, where you install cfo.ai's Stripe app with read-only access. Most other sources open Fivetran's setup window, where you sign in or enter the source's credentials.
+        An HR or payroll system opens a connection window that lists what cfo.ai can read. Select **Next**, then **Open window**. The system's sign-in page opens in a new window. Sign in with an admin account, the same way you usually sign in to that system, including single sign-on if your company uses it. Choose the company if asked, then approve the permissions cfo.ai requests. The window closes and you return to cfo.ai. If that window closes before you finish and the card reads **[Source] was not connected**, see [Setup not finished](/guides/fix-a-connection#setup-not-finished-finish-or-cancel-it). Rippling opens Fivetran's setup window, where you enter the Rippling API key. Stripe (Direct) opens Stripe, where you install cfo.ai's Stripe app with read-only access. Most other sources open Fivetran's setup window, where you sign in or enter the source's credentials.
       </Step>
       <Step title="Choose tables, if asked">
         Databases and most sources through Fivetran show a table picker. Every table starts selected; uncheck the ones you do not need, keep 100 or fewer, and select **Finish setup & sync [N] tables**. Pipedrive starts with seven recommended sales tables selected instead; see [Other CRMs](/reference/integrations#other-crms). See [Choose which tables a source syncs](/guides/choose-synced-tables).
@@ -73,6 +74,7 @@ The [integrations directory](/reference/integrations) lists every source and how
 | Source | Usual time |
 | --- | --- |
 | HR and payroll through Merge | Minutes, or hours when Merge is still building its first sync of your account. cfo.ai loads the employee roster only after Merge reports that sync finished, and the card says how long it has waited. The wait ends after 20 hours in which Merge reports no progress. |
+| HiBob | Minutes, or a few hours for a large company |
 | Rippling | Minutes |
 | HubSpot, Salesforce | Minutes to an hour |
 | Stripe (Direct) | A day or more for an account with a long history, because the first sync lists every object |

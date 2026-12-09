@@ -17,7 +17,7 @@ Settings holds the workspace's options and your own preferences. To open it, sel
 | **Billing** | Workspaces billed in the app | Plan, payment methods, billing recipient, billing history, and cancellation |
 | **Usage** | Workspaces billed in the app | AI usage, extra usage, spend limit, auto-reload, and integration slots |
 
-Administrators can open Settings, and only they see **Workspace**. A [viewer](/reference/glossary#viewer) cannot open Settings: a viewer's account menu has no **Settings**, so a viewer sees none of these sections and sets color mode from **Appearance** in the account menu. A workspace billed outside the app has no **Billing** or **Usage** section.
+Administrators can open Settings, and only they see **Workspace**. Someone who is not an administrator, such as a [viewer](/reference/glossary#viewer), a guest invited to one Page, or a reader who signed in to keep a shared Page, has no **Settings** item in the account menu and sets color mode from **Appearance** there. A workspace billed outside the app has no **Billing** or **Usage** section.
 
 ## General
 
@@ -135,26 +135,30 @@ Ari can build or change a theme of your own. Ari cannot set **Color mode**, choo
 
 ## Workspace
 
+<a id="invite-people"></a>
+
 ### Invite admin
 
-**Invite admin** adds a teammate to the workspace as an administrator. The section reads **Admins can see and edit all pages in the workspace, invite others, and manage billing and other settings.** See [Invite or remove teammates](/guides/invite-teammates).
+**Invite admin** adds a teammate to the workspace as an administrator, who can see and edit every Page, invite others, and manage billing and settings. See [Invite or remove teammates](/guides/invite-teammates).
 
 | Control | What it does |
 | --- | --- |
 | **Email address** | The address to invite. |
-| **Add admin** | Unavailable until an address is typed. Creates the invitation and emails it; the form then reads **Admin invitation created for** [address]**.** Adding an address that already has a pending invitation sends the email again. An address that already has access to this workspace's shared Pages through a share link, and so belongs to the workspace without the administrator role, is made an administrator at once, with no email, and the form reads [address] **is now an admin.** See [Keeping access to a shared Page](/concepts/sharing-and-access#keeping-access-to-a-shared-page). The same line appears for an address that is already an administrator, and nothing changes. |
+| **Add admin** | Unavailable until an address is typed. Creates the invitation and emails it; the form then reads **Admin invitation created for** [address]**.** Adding an address that already has a pending invitation sends the email again. An address that already has access to this workspace's shared Pages, such as a guest invited to one Page or someone who signed in to keep a Page shared by link, and so belongs to the workspace without the administrator role, is made an administrator at once, with no email, and the form reads [address] **is now an admin.** See [Keeping access to a shared Page](/concepts/sharing-and-access#keeping-access-to-a-shared-page). The same line appears for an address that is already an administrator, and nothing changes. | A viewer you add here is made an administrator the same way.
 
 | Message | Meaning |
 | --- | --- |
 | **Could not add admin. Please try again.** | The administrator invitation could not be created. |
 
-Every new invitation is for an administrator. What an administrator can do is in [Administrators](/concepts/sharing-and-access#administrators). cfo.ai has no editor role, no list of Pages that limits what a teammate can open, and no user groups.
+Every workspace invitation makes an administrator. See [Administrators](/concepts/sharing-and-access#administrators). You cannot invite someone to a workspace in a viewer role, and cfo.ai has no editor role, no list of Pages that limits what a teammate can open, and no user groups.
 
 What cfo.ai does not do here, and what to do instead:
 
-- You cannot invite a viewer, a teammate who reads the whole workspace and cannot edit Main. To let someone read without editing, share a link, or ask Ari to invite one person to view one Page; see [Sharing and access](/concepts/sharing-and-access).
+- You cannot invite a view-only user to the whole workspace from Settings or through Ari. For read-only access to specific Pages, ask Ari to invite one named person by email to view a Page, or create a share link; see [Invite one person by email to view a Page](/guides/share-a-page#invite-one-person-by-email-to-view-a-page) and [Share a Page outside your workspace](/guides/share-a-page).
 - A workspace that already has a viewer keeps them. A viewer reads every Page, table, and Scenario, including Pages made after they joined, and can download a Page as Excel. A viewer can create a Scenario, edit the Pages and tables in a Scenario they created, and chat with Ari, which works with the viewer's access. A viewer cannot edit Main, merge a Scenario, add or change a connection, invite people, or open Settings. To bring a viewer's Scenario into Main, an administrator merges it. To make a viewer an administrator, add their address under **Invite admin**. You cannot change an administrator into a viewer.
 - Settings does not list a guest you invited by email to view one Page, or that guest's pending invitation. Ask Ari to list everyone in the workspace, to cancel a guest's invitation, or to remove a guest; see [Invite one person by email to view a Page](/guides/share-a-page#invite-one-person-by-email-to-view-a-page).
+
+<a id="admins-and-viewers"></a>
 
 ### Admins
 
@@ -368,7 +372,7 @@ The color and item edits here are the same changes as the ones in a table's righ
 ## What Settings has no setting for
 
 - A fiscal year that starts in a month other than January. See [Fiscal years](/concepts/actuals-and-forecast#fiscal-years-quarters-and-years-follow-the-calendar).
-- A view-only role to invite a teammate to, an editor role, a list of Pages that limits what a teammate can open, or user groups. For read-only access, use a share link or an invitation to one Page; see [Sharing and access](/concepts/sharing-and-access).
+- A workspace viewer invitation, an editor role, a list of Pages that limits what a teammate can open, or user groups. Every workspace invitation makes an administrator. See [Invite admin](#invite-admin). For read-only access, ask Ari to invite one named person by email to view one Page, or send a share link for one or more Pages. See [Sharing and access](/concepts/sharing-and-access).
 - A list of past changes to who has access. Ask Ari; see [Access history](#access-history).
 - An API key or access token for cfo.ai. AI tools connect to the MCP server and sign in through the browser; see [Is there a cfo.ai API or API key?](/guides/connect-an-ai-client#is-there-a-cfoai-api-or-api-key)
 - Deleting a workspace or an account. See [Cancel your subscription or delete your data](/guides/cancel-or-delete).

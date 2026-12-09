@@ -302,35 +302,24 @@ Ari writes the saved query for a new HR or payroll connection's employee roster 
 
 ### HiBob
 
-HiBob, also called Bob, is listed in the app as **Hibob**. cfo.ai reads your Bob employee records to build headcount, payroll, and department budgets, and never changes anything in Bob.
-
 | Fact | Detail |
 | --- | --- |
-| How it connects | Select **Connect** on the **Hibob** card. A window lists what cfo.ai can read; select **Next**, then **Open window**, sign in to Bob, and approve cfo.ai's permissions. |
+| How it connects | Sign in to Bob and approve cfo.ai's read-only permissions in a window cfo.ai opens |
 | Standard or premium | Standard |
-| Permissions in Bob | Read-only: **View employee data**, **View sensitive employee data**, and **View company metadata**. cfo.ai uses sensitive employee data for pay. |
-| What syncs | The records in [Fields cfo.ai syncs from HiBob](#fields-cfoai-syncs-from-hibob). There is no table picker. |
-| Saved queries | Ari writes them after the first sync. They build the employee roster: each person's department, job, start and end dates, and pay. |
-| First sync | Minutes, or a few hours for a large company. cfo.ai loads the roster once Bob's first sync of your company finishes. See [First sync not ready](/reference/connection-statuses#first-sync-not-ready). |
-| Refresh | Every night, and when you select **Sync now** or ask Ari. See [Refresh data or change when it refreshes](/guides/refresh-data). |
-| Changes in Bob | New hires appear after the next sync with their start date. Changes to a department, title, or pay replace the old values. People who leave stay in the roster with their end date and employment status, so a plan stops counting them after the month they leave. |
-| You need first | A Bob administrator who can install Marketplace apps for your company |
+| What syncs | Employees, jobs and pay, groups, locations, and the company. See the fields below. |
+| Saved queries | Ari writes them after the first sync |
+| First sync | Minutes, or a few hours for a large company |
+| You need first | A Bob administrator who can install Marketplace apps |
 | Writes back | No |
-| Who can see the data | Everyone in the workspace. Every member is an administrator who can see every Page, including pay. See [Sharing and access](/concepts/sharing-and-access). |
-| Uninstall | Uninstall cfo.ai in Bob from **Marketplace**, then open **Hibob** in cfo.ai and select **Remove connection**. Data already in your Model stays and stops updating. |
-
-#### Fields cfo.ai syncs from HiBob
 
 | Record | Fields |
 | --- | --- |
-| Employees | Name, work email, job title, employment type, such as full-time or contractor, employment status, start date, end date, manager, and company |
-| Jobs and pay | Pay rate, pay period, pay frequency, pay currency, FLSA status, target annual bonus, and on-target commission, with the date each took effect |
-| Groups | Departments, teams, and other groups, with each group's parent and the people in it |
-| Locations | Each person's work location and home address |
-| Company | The company's legal and display names |
-| Payroll and benefits | Payroll runs, with each person's earnings, taxes, and deductions, and benefits, when your Bob account holds them |
+| Employees | Name, work email, job title, employment type and status, start and end dates, manager |
+| Jobs and pay | Pay rate, period, frequency, and currency, FLSA status, target bonus, and commission |
+| Groups | Departments, teams, and other groups, with their members |
+| Locations | Work location and home address |
 
-When Bob returns them, the employee records also hold personal email, mobile phone, date of birth, gender, ethnicity, marital status, and national ID number. cfo.ai's saved queries do not use these fields.
+When Bob returns them, cfo.ai also stores personal details such as date of birth and national ID number. Saved queries do not use them.
 
 ### Other HR and payroll systems
 

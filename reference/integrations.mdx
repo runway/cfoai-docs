@@ -22,7 +22,8 @@ These are the systems customers ask about most. Search the rest of this page, or
 | bill.com, Quicken, Puzzle, Tripletex | Not in the directory. See [If your system is not listed](#if-your-system-is-not-listed). |
 | Pennylane | Available as an [API for Ari](#apis), not as a synced integration |
 | Gusto, Justworks | Supported: [Gusto](#gusto), [Justworks](#justworks), standard |
-| ADP Workforce Now, Paychex, Hibob, UKG Pro, UKG Ready, BambooHR, Deel, Workday | Supported through Merge. See [Other HR and payroll systems](#other-hr-and-payroll-systems). Workday is premium. |
+| HiBob (Bob) | Supported: [HiBob](#hibob), standard |
+| ADP Workforce Now, Paychex, UKG Pro, UKG Ready, BambooHR, Deel, Workday | Supported through Merge. See [Other HR and payroll systems](#other-hr-and-payroll-systems). Workday is premium. |
 | Rippling | Supported: [Rippling](#rippling), standard. Also available as an MCP server and an API for Ari. |
 | HubSpot, Salesforce | Supported: [HubSpot](#hubspot), [Salesforce](#salesforce), standard |
 | Stripe | Supported: [Stripe (Direct)](#stripe-direct), standard. Also an MCP connector and an API for Ari. |
@@ -299,11 +300,43 @@ Ari writes the saved query for a new HR or payroll connection's employee roster 
 | You need first | A Rippling API key. If you cannot get one, upload an employee export as a CSV, or connect the Rippling MCP server for Ari. |
 | Writes back | No |
 
+### HiBob
+
+HiBob, also called Bob, is listed in the app as **Hibob**. cfo.ai reads your Bob employee records to build headcount, payroll, and department budgets, and never changes anything in Bob.
+
+| Fact | Detail |
+| --- | --- |
+| How it connects | Select **Connect** on the **Hibob** card. A window lists what cfo.ai can read; select **Next**, then **Open window**, sign in to Bob, and approve cfo.ai's permissions. You can also start from **Install** on cfo.ai's listing in Bob Marketplace, which opens cfo.ai to finish the same steps. |
+| Standard or premium | Standard |
+| Permissions in Bob | Read-only: **View employee data**, **View sensitive employee data**, and **View company metadata**. cfo.ai uses sensitive employee data for pay. |
+| What syncs | The records in [Fields cfo.ai syncs from HiBob](#fields-cfoai-syncs-from-hibob). There is no table picker. |
+| Saved queries | Ari writes them after the first sync. They build the employee roster: each person's department, job, start and end dates, and pay. |
+| First sync | Minutes, or a few hours for a large company. cfo.ai loads the roster once Bob's first sync of your company finishes. See [First sync not ready](/reference/connection-statuses#first-sync-not-ready). |
+| Refresh | Every night, and when you select **Sync now** or ask Ari. See [Refresh data or change when it refreshes](/guides/refresh-data). |
+| Changes in Bob | New hires appear after the next sync with their start date. Changes to a department, title, or pay replace the old values. People who leave stay in the roster with their end date and employment status, so a plan stops counting them after the month they leave. |
+| You need first | A Bob administrator who can install Marketplace apps for your company |
+| Writes back | No |
+| Who can see the data | Everyone in the workspace. Every member is an administrator who can see every Page, including pay. See [Sharing and access](/concepts/sharing-and-access). |
+| Uninstall | Uninstall cfo.ai in Bob from **Marketplace**, then open **Hibob** in cfo.ai and select **Remove connection**. Data already in your Model stays and stops updating. |
+
+#### Fields cfo.ai syncs from HiBob
+
+| Record | Fields |
+| --- | --- |
+| Employees | Name, work email, job title, employment type, such as full-time or contractor, employment status, start date, end date, manager, and company |
+| Jobs and pay | Pay rate, pay period, pay frequency, pay currency, FLSA status, target annual bonus, and on-target commission, with the date each took effect |
+| Groups | Departments, teams, and other groups, with each group's parent and the people in it |
+| Locations | Each person's work location and home address |
+| Company | The company's legal and display names |
+| Payroll and benefits | Payroll runs, with each person's earnings, taxes, and deductions, and benefits, when your Bob account holds them |
+
+When Bob returns them, the employee records also hold personal email, mobile phone, date of birth, gender, ethnicity, marital status, and national ID number. cfo.ai's saved queries do not use these fields.
+
 ### Other HR and payroll systems
 
 These systems connect the same way as Gusto, through Merge, and sync the same kinds of records. Sources marked "(premium)" are premium; the rest are standard. When Merge stops syncing the account behind one of these connections and asks for it to be linked again, the connection reads **Reconnect required** and the nightly refresh leaves it alone until you select **Reconnect**; see [Reconnect required](/reference/connection-statuses#cfoai-lost-access).
 
-ADP Workforce Now, Altera Payroll, BambooHR, Breathe, Charlie, ChartHop, ClayHR, Dayforce, Deel, Factorial, Freshteam, Google Workspace, Hibob, HR Cloud, HR Partner, Humaans, Insperity Premier, IntelliHR, JumpCloud, Kallidus, Keka, Lano, Lucca, Microsoft Entra ID, Namely, Nmbrs, Officient, Okta, OneLogin, PayCaptain, Paychex, Paycom, Paycor, Paylocity, PeopleHR, Personio, Proliant, Sage HR (premium), SAP SuccessFactors (premium), Sesame, Simployer, Square Payroll, TriNet, TriNet HR Platform, UKG Pro, UKG Pro Workforce Management, UKG Ready, Workday (premium), Zoho People
+ADP Workforce Now, Altera Payroll, BambooHR, Breathe, Charlie, ChartHop, ClayHR, Dayforce, Deel, Factorial, Freshteam, Google Workspace, HR Cloud, HR Partner, Humaans, Insperity Premier, IntelliHR, JumpCloud, Kallidus, Keka, Lano, Lucca, Microsoft Entra ID, Namely, Nmbrs, Officient, Okta, OneLogin, PayCaptain, Paychex, Paycom, Paycor, Paylocity, PeopleHR, Personio, Proliant, Sage HR (premium), SAP SuccessFactors (premium), Sesame, Simployer, Square Payroll, TriNet, TriNet HR Platform, UKG Pro, UKG Pro Workforce Management, UKG Ready, Workday (premium), Zoho People
 
 These HR, scheduling, and learning tools sync through Fivetran, with a table picker during setup:
 

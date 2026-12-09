@@ -16,7 +16,8 @@ You need:
 
 | Source | What you need |
 | --- | --- |
-| Gusto, Justworks, ADP Workforce Now, Paychex, Hibob, UKG, BambooHR, Deel, and the other HR and payroll systems that connect through Merge | Admin access to the company in the HR or payroll system |
+| HiBob | A Bob administrator who can install Marketplace apps. See [HiBob](/reference/integrations#hibob). |
+| Gusto, Justworks, ADP Workforce Now, Paychex, UKG, BambooHR, Deel, and the other HR and payroll systems that connect through Merge | Admin access to the company in the HR or payroll system |
 | Rippling | A Rippling API key. |
 | HubSpot, Salesforce | A HubSpot or Salesforce login, which you use in Fivetran's setup window |
 | Stripe (Direct) | A Stripe login that can install apps on the account |
@@ -73,6 +74,7 @@ The [integrations directory](/reference/integrations) lists every source and how
 | Source | Usual time |
 | --- | --- |
 | HR and payroll through Merge | Minutes, or hours when Merge is still building its first sync of your account. cfo.ai loads the employee roster only after Merge reports that sync finished, and the card says how long it has waited. The wait ends after 20 hours in which Merge reports no progress. |
+| HiBob | Minutes, or a few hours for a large company |
 | Rippling | Minutes |
 | HubSpot, Salesforce | Minutes to an hour |
 | Stripe (Direct) | A day or more for an account with a long history, because the first sync lists every object |

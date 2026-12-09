@@ -48,7 +48,7 @@ See [Ask Ari about a number](/guides/ask-about-a-number).
 | "Forecast monthly cash for the next 18 months and show when cash falls below six months of operating expenses." | A cash forecast with the month the threshold is crossed. |
 | "Add average contract value to the model." | A new Variable for average contract value, with its formula, that the rest of the Model can use. |
 | "Break revenue out by region." | A Dimension applied to Revenue, so it calculates for each region and adds up to the total. |
-| "Write a formula for [gross margin] and check it, but don't save it yet." | A check of the formula's syntax and references, with nothing saved and no values calculated. |
+| "Show me the formula you would use for [gross margin], and wait for my OK before saving." | The formula Ari proposes and the Variables it reads. Nothing is saved until you confirm. Ari cannot test a formula without saving it. |
 
 ## Test a decision
 
@@ -135,7 +135,7 @@ For ideas, select **Browse Canvas block library** in the message box. See [Build
 | "Change the title of this chart." | The title updated, with the data left alone. |
 | "Move the cash chart above the expense table." | The block moved on the Page. |
 | "I need the actual numbers behind this chart." | A Table block with the values in rows and columns. |
-| "Show this side by side for Main and the Downside Scenario." | A Table block with Scenario comparison columns. |
+| "Show this side by side for Main and the Downside Scenario." | The chart with a series for each Scenario. For the numbers and the difference between them, ask for a Table block with Scenario comparison columns. |
 
 See [Change a chart or Canvas block](/guides/change-a-visual).
 
@@ -160,6 +160,8 @@ See [Change a chart or Canvas block](/guides/change-a-visual).
 | Prompt | What you get |
 | --- | --- |
 | "Every Monday at 8am [your time zone], summarize last week's cash in and out and flag any unusual expense. Send it to my Slack direct messages." | A Trigger on that schedule that sends you the result. See [Schedule a report or a reminder with a Trigger](/guides/schedule-a-trigger). |
+| "Every Monday at 8am, post last week's cash summary in #finance." | A Trigger whose runs post in that Slack channel. Ari must already be in the channel. |
+| "Every Monday at 8:30am, send the hiring summary to lee@example.com in a Slack direct message." | A Trigger whose runs message that person in Slack. Give the email on their Slack profile. |
 | "On the 5th of every month, compare last month's Actuals with the Forecast and explain the three biggest differences." | A monthly Trigger with that review. |
 | "List my Triggers." | Your saved Triggers with their names and schedules. |
 | "Save this as our monthly close review." | A Skill with when it applies and the steps to follow, which Ari uses next time. See [Save a workflow as a Skill](/guides/save-a-skill). |

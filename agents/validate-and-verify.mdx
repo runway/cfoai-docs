@@ -9,7 +9,7 @@ Validation checks a formula's syntax and references before a write saves. Verifi
 
 ## Validate before you save
 
-Every `edit_table_blocks` write validates before it saves, and a write is atomic: the whole change saves, or none of it does. A refused write saves nothing and says which field caused the refusal. Validation errors block a write; formula warnings do not.
+Every `edit_table_blocks` write validates before it saves, and a write is atomic: the whole change saves, or none of it does. A refused write saves nothing and says which field caused the refusal. Validation errors block a write; formula warnings do not. When the calculation check refuses a formula or a condition, the reason starts with the part of the formula that failed, in backticks, followed by the check's sentence, such as `` `mod`: Unknown function ``. A reason about the whole formula quotes no part, and a warning quotes none.
 
 Validation checks:
 

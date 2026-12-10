@@ -100,6 +100,16 @@ Ari finds you in Slack by your cfo.ai email address. A Trigger messages you, its
 
 To get a file with the message, ask for it. Ari can post one file saved in a chat, such as a workbook it exported, a PDF, a picture it made, or a file you attached, before the text, in a direct message or in a channel post. To get one post instead of two, ask for a picture and a short heading as one message: the heading shows above the picture, and any detail goes in a thread under that one message. If the file cannot be sent, the text is not sent either, so ask Ari to send the text alone. [Ari in Slack](/reference/chat#ari-in-slack) has the image types that fit in one message and the rule.
 
+### Have Ari message or mention a teammate in Slack
+
+Ari can send a Slack direct message to someone else when you name them by the email on their Slack profile:
+
+> Send Priya the hiring summary in Slack. Her email is priya@acme.com.
+
+Ari finds the person in your connected Slack workspace, so they need no cfo.ai account. Your request is the approval: Ari sends without asking again, and the message holds what you can read. A Trigger can send its result to one teammate the same way; see [Choose where the result goes](/guides/schedule-a-trigger#choose-where-the-result-goes).
+
+To have Ari mention someone in a message or a channel post, ask for the mention and give the email on their Slack profile. Ari writes the address with an @ in front, such as `@priya@acme.com`, and Slack shows it as a mention of that person. An address Ari writes without the @ stays plain text. If Slack has no member with an email you gave, Ari sends nothing and tells you which email it could not find.
+
 ## Who can message Ari
 
 Anyone in your Slack workspace whose Slack profile email matches the email of an administrator of your cfo.ai workspace can message Ari, in a direct message or in a channel where Ari is turned on. Ari works as that person, with that person's access, so each person's direct messages, private memory, and permissions stay their own. In a channel, everyone shares one chat with Ari; see [Add Ari to a channel](#add-ari-to-a-channel).

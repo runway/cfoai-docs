@@ -8,7 +8,7 @@ Use this guide when a connection in the sidebar shows a red triangle, an orange 
 
 ## Find out what is wrong
 
-- Look at the mark at the end of the connection's row. A red triangle means you must act. A steady orange dot usually needs nothing from you: the sync resumes by itself, only cfo.ai can fix it, or someone else must act. Three cases do need you. A **Partly synced** connection whose source refused access to a table offers **Reconnect**; see [Partly synced](#partly-synced). A connected file that waits for your decision, either an answer to Ari's question or a request to import a changed file, also shows the orange dot; see [Waiting for your decision](#waiting-for-your-decision). A **Sync failed** that is still there after a few nights on a source that syncs through Fivetran usually needs **Retry**, because the nightly refresh stops retrying most failures; see [A sync failed: retry it](#a-sync-failed-retry-it). A gray dot means setup was not finished, someone stopped the latest sync, or the source was added but never connected. See [Sidebar marks](/reference/connection-statuses#sidebar-marks).
+- Look at the mark at the end of the connection's row. A red triangle means you must act. A steady orange dot usually needs nothing from you: the sync resumes by itself, only cfo.ai can fix it, or someone else must act. Three cases do need you. A **Partly synced** connection offers **Reconnect** when its source refused access to a table, or when every saved query reads a table the last sync could not refresh; see [Partly synced](#partly-synced). A connected file that waits for your decision, either an answer to Ari's question or a request to import a changed file, also shows the orange dot; see [Waiting for your decision](#waiting-for-your-decision). A **Sync failed** that is still there after a few nights on a source that syncs through Fivetran usually needs **Retry**, because the nightly refresh stops retrying most failures; see [A sync failed: retry it](#a-sync-failed-retry-it). A gray dot means setup was not finished, someone stopped the latest sync, or the source was added but never connected. See [Sidebar marks](/reference/connection-statuses#sidebar-marks).
 - Point at the connection's row in the sidebar to read its status and the line under it.
 - Select the row to open the connection's page, which shows every action it offers.
 - Ask Ari: "What's wrong with my Xero connection?" Ari reads the same status, including the provider's own report when it gave one.
@@ -42,7 +42,7 @@ The connection reads **cfo.ai lost access** with **Reconnect to start syncing ag
 
 For Xero, if the consent screen lists your organisation as already connected, disconnect cfo.ai's app under **Connected apps** in Xero, then try again. The card names the app as Xero lists it.
 
-Asking Ari to connect a source never reconnects an existing connection. Ask Ari to reconnect the connection by name, or use **Reconnect**. When you ask Ari, it leaves a **Connect integrations** card in the chat, and the connection manager stays closed. Select the card's **Connect integrations** button to start the sign-in for that connection. For a source that offers no **Reconnect**, such as a Google Sheet, the button opens the connection manager instead.
+Asking Ari to connect a source never reconnects an existing connection. Ask Ari to reconnect the connection by name, or use **Reconnect**. When you ask Ari, it leaves a **Connect integrations** card in the chat, and the connection manager stays closed. Select the card's **Connect integrations** button to start the sign-in for that connection. When you reconnect from that card, Ari is told in the same chat that the source reconnected, and the sync that follows reports there. A reconnect you start from the connection's own page reports to the chat the connection was first made in, when it was made in one. For a source that offers no **Reconnect**, such as a Google Sheet, the button opens the connection manager instead.
 
 ## Grant a source's new permissions on a connection that works
 
@@ -111,6 +111,7 @@ The connection reads **Partly synced** when the last sync finished without some 
 - If it says the source **refused this connection access** to a table, the account you signed in with cannot read that table. Select **Reconnect** and sign in with an account that can, and the next sync refreshes it. Everything else is already up to date.
 - If it says only that the last sync **couldn’t refresh** a table, and no **Reconnect** is offered, the source did not refuse the table. cfo.ai retries it on the next sync. You do not need to do anything.
 - If it names refused tables and then says the last sync **also couldn’t refresh** others, **Reconnect** repairs only the refused tables.
+- If it says your **queries aren’t up to date**, select **Reconnect** if the sign-in may have lost access. If the same table fails again after the next sync, ask Ari what the sync could not read. [Partly synced](/reference/connection-statuses#partly-synced) says when this line shows.
 
 [Connection statuses and actions](/reference/connection-statuses#partly-synced) lists each line.
 

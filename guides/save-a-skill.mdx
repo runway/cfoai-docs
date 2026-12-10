@@ -22,7 +22,7 @@ Save a Skill when you repeat the same process and want Ari to follow it the same
 
     For a correction you keep repeating on work that recurs, see [Teach a process instead of a fact](/guides/teach-ari#teach-a-process-instead-of-a-fact).
 
-    Ari picks a name and a description if you do not give them, and saves the Skill without a separate approval step. When the steps are built on this company's own accounts, systems, people, or figures, Ari limits the Skill to this workspace; otherwise the Skill applies in all your workspaces. To choose, say so: "Save that as a Skill for this workspace only." Ari confirms the name, when the Skill applies, and where; the Skill is listed in **Settings → Skills**. A new chat has the Skill at once, and a chat already open within a message or two.
+    Ari picks a name and a description if you do not give them, and saves the Skill without a separate approval step. The Skill applies in all your workspaces unless you ask for one. For steps built on this company's own accounts, systems, people, or figures, say so: "Save that as a Skill for this workspace only." Ari confirms the name, when the Skill applies, and where; the Skill is listed in **Settings → Skills**. A new chat has the Skill at once, and a chat already open within a message or two.
   </Tab>
   <Tab title="By hand">
     <Steps>
@@ -38,11 +38,11 @@ Save a Skill when you repeat the same process and want Ari to follow it the same
       <Step title="Describe when it applies">
         In **Description**, say when Ari should use the Skill, starting with "Use when", such as "Use when the user asks for a board or investor report."
       </Step>
-      <Step title="Write the instructions">
-        In **Instructions**, type or paste the full workflow in Markdown: the steps, the structure of the result, and your conventions. The editor takes no file uploads, so paste a file's contents, or attach the file in a chat with Ari instead.
-      </Step>
       <Step title="Choose where it applies">
         Under **Use in**, keep **All your workspaces**, or choose **Only in** this workspace for a procedure that fits only this company.
+      </Step>
+      <Step title="Write the instructions">
+        In **Instructions**, type or paste the full workflow in Markdown: the steps, the structure of the result, and your conventions. The editor takes no file uploads, so paste a file's contents, or attach the file in a chat with Ari instead.
       </Step>
       <Step title="Save">
         Select **Create skill**. The Skill appears under **Your skills**, and Ari uses it in your chats wherever it applies.
@@ -59,7 +59,7 @@ Ari reads every Skill's description on each request to decide which Skill applie
 
 ## Update or remove a Skill
 
-Ask Ari, for example "Update the board-report Skill to include a hiring section" or "Delete the weekly-cash-review Skill." Or open **Settings → Skills**, find the Skill with **Search skills**, and:
+Ask Ari, for example "Update the board-report Skill to include a hiring section", "Limit my board-report Skill to this workspace", or "Delete the weekly-cash-review Skill." Or open **Settings → Skills**, find the Skill with **Search skills**, and:
 
 - Select **Edit**, change the **Description**, the **Instructions**, or **Use in**, and select **Save**.
 - Select **Delete** and confirm. Ari stops using the Skill wherever it applied.
@@ -72,7 +72,7 @@ When a teammate needs to run the same procedure, ask Ari to share your Skill wit
 
 > Share my board-report Skill with Dana Lee.
 
-Each person you name gets their own copy, limited to this workspace, and their Settings row reads **Shared by [your name]**. The copy is theirs from then on: they can edit or delete it, and changes to yours do not reach it. A file saved with your Skill goes with the copy, so Ari can open that file for them when it runs the Skill; see [Files saved with a Skill](/concepts/automation#files-saved-with-a-skill). When they already have a Skill with that name, the copy takes the first free numbered name, and it counts toward their 100 Skills. Ari shares only with current members of this workspace, by their exact name or, when you can see member emails, by email; it refuses an ambiguous name, a pending invitation, or a guest, and then shares with nobody. There is no sharing control in Settings; ask Ari. A new chat of theirs has the copy at once, and a chat already open within a message or two.
+Each person you name gets their own copy, limited to this workspace, and their Settings row reads **Shared by [your name]**. The copy is theirs from then on: they can edit or delete it, and changes to yours do not reach it. A file saved with your Skill goes with the copy, so Ari can open that file for them when it runs the Skill; see [Files saved with a Skill](/concepts/automation#files-saved-with-a-skill). When they already have a Skill with that name, the copy takes the first free numbered name, and it counts toward their 100 Skills. Ari shares only with current members of this workspace, by their exact name or, when you can see member emails, by email; it refuses an ambiguous name, a pending invitation, a guest, or a person who already has 100 Skills, and then shares with nobody. There is no sharing control in Settings; ask Ari. A new chat of theirs has the copy at once, and a chat already open within a message or two.
 
 ## Make a Skill available to everyone in a workspace
 
@@ -97,7 +97,7 @@ For one procedure the whole team should follow, such as a close review every mem
   </Tab>
 </Tabs>
 
-What happens to your own copy depends on where it applied. A Skill limited to this workspace moves into **Workspace skills**. A Skill for all your workspaces stays yours everywhere, and in this workspace Ari keeps following your personal version while both have the same name; your row says so, and other members follow the workspace version. A workspace can hold 100 shared Skills, and a workspace Skill cannot take a built-in Skill's name. Every member's new chat has the Skill at once, and a chat already open within a message or two. See [Settings](/reference/settings#workspace-skills) for every label and message.
+What happens to your own copy depends on where it applied. A Skill limited to this workspace moves into **Workspace skills** and leaves your own list, and nothing turns a workspace Skill back into a personal one. A Skill for all your workspaces stays yours everywhere, and in this workspace Ari keeps following your personal version while both have the same name; your row says so, and other members follow the workspace version. A workspace can hold 100 shared Skills, and a workspace Skill cannot take a built-in Skill's name. Every member's new chat has the Skill at once, and a chat already open within a message or two. See [Settings](/reference/settings#workspace-skills) for every label and message.
 
 ## Share a fact with your team
 

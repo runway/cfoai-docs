@@ -22,7 +22,8 @@ These are the systems customers ask about most. Search the rest of this page, or
 | bill.com, Quicken, Puzzle, Tripletex | Not in the directory. See [If your system is not listed](#if-your-system-is-not-listed). |
 | Pennylane | Available as an [API for Ari](#apis), not as a synced integration |
 | Gusto, Justworks | Supported: [Gusto](#gusto), [Justworks](#justworks), standard |
-| ADP Workforce Now, Paychex, Hibob, UKG Pro, UKG Ready, BambooHR, Deel, Workday | Supported through Merge. See [Other HR and payroll systems](#other-hr-and-payroll-systems). Workday is premium. |
+| HiBob (Bob) | Supported: [HiBob](#hibob), standard |
+| ADP Workforce Now, Paychex, UKG Pro, UKG Ready, BambooHR, Deel, Workday | Supported through Merge. See [Other HR and payroll systems](#other-hr-and-payroll-systems). Workday is premium. |
 | Rippling | Supported: [Rippling](#rippling), standard. Also available as an MCP server and an API for Ari. |
 | HubSpot, Salesforce | Supported: [HubSpot](#hubspot), [Salesforce](#salesforce), standard |
 | Stripe | Supported: [Stripe (Direct)](#stripe-direct), standard. Also an MCP connector and an API for Ari. |
@@ -299,11 +300,30 @@ Ari writes the saved query for a new HR or payroll connection's employee roster 
 | You need first | A Rippling API key. If you cannot get one, upload an employee export as a CSV, or connect the Rippling MCP server for Ari. |
 | Writes back | No |
 
+### HiBob
+
+| Fact | Detail |
+| --- | --- |
+| How it connects | Sign in to Bob and approve cfo.ai's read-only permissions in a window cfo.ai opens |
+| Standard or premium | Standard |
+| What syncs | Employees, jobs and pay, groups, and locations. See the fields below. |
+| Saved queries | Ari writes them after the first sync |
+| First sync | Minutes, or a few hours for a large company |
+| You need first | A Bob administrator who can install Marketplace apps |
+| Writes back | No |
+
+| Record | Fields |
+| --- | --- |
+| Employees | Name, work email, job title, employment type and status, start and end dates, manager |
+| Jobs and pay | Pay rate, period, frequency, and currency, FLSA status, target bonus, and on-target commission |
+| Groups | Departments, teams, and other groups, with their members |
+| Locations | Work location and home address |
+
 ### Other HR and payroll systems
 
 These systems connect the same way as Gusto, through Merge, and sync the same kinds of records. Sources marked "(premium)" are premium; the rest are standard. When Merge stops syncing the account behind one of these connections and asks for it to be linked again, the connection reads **Reconnect required** and the nightly refresh leaves it alone until you select **Reconnect**; see [Reconnect required](/reference/connection-statuses#cfoai-lost-access).
 
-ADP Workforce Now, Altera Payroll, BambooHR, Breathe, Charlie, ChartHop, ClayHR, Dayforce, Deel, Factorial, Freshteam, Google Workspace, Hibob, HR Cloud, HR Partner, Humaans, Insperity Premier, IntelliHR, JumpCloud, Kallidus, Keka, Lano, Lucca, Microsoft Entra ID, Namely, Nmbrs, Officient, Okta, OneLogin, PayCaptain, Paychex, Paycom, Paycor, Paylocity, PeopleHR, Personio, Proliant, Sage HR (premium), SAP SuccessFactors (premium), Sesame, Simployer, Square Payroll, TriNet, TriNet HR Platform, UKG Pro, UKG Pro Workforce Management, UKG Ready, Workday (premium), Zoho People
+ADP Workforce Now, Altera Payroll, BambooHR, Breathe, Charlie, ChartHop, ClayHR, Dayforce, Deel, Factorial, Freshteam, Google Workspace, HR Cloud, HR Partner, Humaans, Insperity Premier, IntelliHR, JumpCloud, Kallidus, Keka, Lano, Lucca, Microsoft Entra ID, Namely, Nmbrs, Officient, Okta, OneLogin, PayCaptain, Paychex, Paycom, Paycor, Paylocity, PeopleHR, Personio, Proliant, Sage HR (premium), SAP SuccessFactors (premium), Sesame, Simployer, Square Payroll, TriNet, TriNet HR Platform, UKG Pro, UKG Pro Workforce Management, UKG Ready, Workday (premium), Zoho People
 
 These HR, scheduling, and learning tools sync through Fivetran, with a table picker during setup:
 

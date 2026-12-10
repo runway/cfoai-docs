@@ -8,7 +8,7 @@ Settings holds the workspace's options and your own preferences. To open it, sel
 | Section | Who sees it | What it holds |
 | --- | --- | --- |
 | **General** | Everyone who can open Settings | The workspace name and brand, date defaults and Last close, how every table shows negative numbers, and your appearance |
-| **Workspace** | Administrators | Inviting administrators, and listing and removing administrators and any viewers the workspace still has |
+| **Workspace** | Administrators | Inviting administrators, and listing and removing administrators and any Workspace members the workspace still has |
 | **Profile** | Everyone who can open Settings | Your name and sign-in email |
 | **Ari** | Everyone who can open Settings | Ari's thinking animation, sound, notifications, and Slack |
 | **Connections** | Everyone who can open Settings, once the workspace has started its trial or a plan | The cfo.ai MCP server address, and the MCP servers and APIs Ari can call |
@@ -17,7 +17,7 @@ Settings holds the workspace's options and your own preferences. To open it, sel
 | **Billing** | Workspaces billed in the app | Plan, payment methods, billing recipient, billing history, and cancellation |
 | **Usage** | Workspaces billed in the app | AI usage, extra usage, spend limit, auto-reload, and integration slots |
 
-Administrators can open Settings, and only they see **Workspace**. Someone who is not an administrator, such as a [viewer](/reference/glossary#viewer), a guest invited to one Page, or a reader who signed in to keep a shared Page, has no **Settings** item in the account menu and sets color mode from **Appearance** there. A workspace billed outside the app has no **Billing** or **Usage** section.
+Administrators can open Settings, and only they see **Workspace**. Someone who is not an administrator, such as a [Workspace member](/reference/glossary#workspace-member), a guest invited to one Page, or a reader who signed in to keep a shared Page, has no **Settings** item in the account menu and sets color mode from **Appearance** there. A workspace billed outside the app has no **Billing** or **Usage** section.
 
 ## General
 
@@ -144,18 +144,18 @@ Ari can build or change a theme of your own. Ari cannot set **Color mode**, choo
 | Control | What it does |
 | --- | --- |
 | **Email address** | The address to invite. |
-| **Add admin** | Unavailable until an address is typed. Creates the invitation and emails it; the form then reads **Admin invitation created for** [address]**.** Adding an address that already has a pending invitation sends the email again. An address that already has access to this workspace's shared Pages, such as a guest invited to one Page or someone who signed in to keep a Page shared by link, and so belongs to the workspace without the administrator role, is made an administrator at once, with no email, and the form reads [address] **is now an admin.** See [Keeping access to a shared Page](/concepts/sharing-and-access#keeping-access-to-a-shared-page). The same line appears for an address that is already an administrator, and nothing changes. | A viewer you add here is made an administrator the same way.
+| **Add admin** | Unavailable until an address is typed. Creates the invitation and emails it; the form then reads **Admin invitation created for** [address]**.** Adding an address that already has a pending invitation sends the email again. An address that already has access to this workspace's shared Pages, such as a guest invited to one Page or someone who signed in to keep a Page shared by link, and so belongs to the workspace without the administrator role, is made an administrator at once, with no email, and the form reads [address] **is now an admin.** See [Keeping access to a shared Page](/concepts/sharing-and-access#keeping-access-to-a-shared-page). The same line appears for an address that is already an administrator, and nothing changes. | A Workspace member you add here is made an administrator the same way.
 
 | Message | Meaning |
 | --- | --- |
 | **Could not add admin. Please try again.** | The administrator invitation could not be created. |
 
-Every workspace invitation makes an administrator. See [Administrators](/concepts/sharing-and-access#administrators). You cannot invite someone to a workspace in a viewer role, and cfo.ai has no editor role, no list of Pages that limits what a teammate can open, and no user groups.
+Every workspace invitation makes an administrator. See [Administrators](/concepts/sharing-and-access#administrators). You cannot invite someone to a workspace in a view-only role, and cfo.ai has no editor role, no list of Pages that limits what a teammate can open, and no user groups.
 
 What cfo.ai does not do here, and what to do instead:
 
 - You cannot invite a view-only user to the whole workspace from Settings or through Ari. For read-only access to specific Pages, ask Ari to invite one named person by email to view a Page, or create a share link; see [Invite one person by email to view a Page](/guides/share-a-page#invite-one-person-by-email-to-view-a-page) and [Share a Page outside your workspace](/guides/share-a-page).
-- A workspace that already has a viewer keeps them. A viewer reads every Page, table, and Scenario, including Pages made after they joined, and can download a Page as Excel. A viewer can create a Scenario, edit the Pages and tables in a Scenario they created, and chat with Ari, which works with the viewer's access. A viewer cannot edit Main, merge a Scenario, add or change a connection, invite people, or open Settings. To bring a viewer's Scenario into Main, an administrator merges it. To make a viewer an administrator, add their address under **Invite admin**. You cannot change an administrator into a viewer.
+- A workspace that already has a Workspace member keeps them. A Workspace member reads every Page, table, and Scenario, including Pages made after they joined, and can download a Page as Excel. A Workspace member can create a Scenario, edit the Pages and tables in a Scenario they created, and chat with Ari, which works with the Workspace member's access. A Workspace member cannot edit Main, merge a Scenario, add or change a connection, invite people, or open Settings. To bring a Workspace member's Scenario into Main, an administrator merges it. To make a Workspace member an administrator, add their address under **Invite admin**. You cannot change an administrator into a Workspace member.
 - Settings does not list a guest you invited by email to view one Page, or that guest's pending invitation. Ask Ari to list everyone in the workspace, to cancel a guest's invitation, or to remove a guest; see [Invite one person by email to view a Page](/guides/share-a-page#invite-one-person-by-email-to-view-a-page).
 
 <a id="admins-and-viewers"></a>
@@ -165,7 +165,8 @@ What cfo.ai does not do here, and what to do instead:
 | Control | What it does |
 | --- | --- |
 | **Ask Ari** | Closes Settings and starts a chat that asks Ari to list everyone in the workspace and every pending invitation. Ari changes nothing until you tell it what to change. |
-| A row | A person's name and email, marked **(you)** for you, with **Admin** for someone who joined and **Invited** for a pending invitation. In a workspace that already has a viewer or a pending viewer invitation, the section is headed **Admins and viewers**, and those rows read **Viewer** and **Invited as viewer**. |
+| A row | A person's name and email, marked **(you)** for you, with **Admin** for someone who joined and **Invited** for a pending invitation. In a workspace that already has a Workspace member or a pending Workspace member invitation, the section is headed **Admins and Workspace members**, and those rows read **Workspace member** and **Invited as Workspace member**. |
+| **Find a person or email** | A search field above the list. It appears when the list is too long for its box, and the list then scrolls inside the box. Type part of a name or an email address to narrow the list; a pending invitation matches by its email address. |
 | **Remove member** | On a row's menu for someone who joined. Opens **Remove member?**: **They will lose access to this workspace. Any pending invitations for this email will also be cancelled. Their other workspaces are unaffected.** Your own row has no menu. |
 | **Cancel invitation** | On a pending invitation's menu. Opens **Cancel invitation?**: **They will no longer be able to join through this invitation. If they have already joined, their membership stays unchanged.** |
 
@@ -173,6 +174,7 @@ What cfo.ai does not do here, and what to do instead:
 | --- | --- |
 | [email] **was removed from this workspace.** | The person was removed, and the list reloaded. |
 | [email] **invitation was cancelled.** | The invitation was cancelled, and the list reloaded. |
+| **No one matches “[what you typed]”.** | The search found no person and no pending invitation. |
 | **Couldn’t load the admins of this workspace. Please try again.** | The list could not load. |
 
 ### Access history
@@ -372,7 +374,7 @@ The color and item edits here are the same changes as the ones in a table's righ
 ## What Settings has no setting for
 
 - A fiscal year that starts in a month other than January. See [Fiscal years](/concepts/actuals-and-forecast#fiscal-years-quarters-and-years-follow-the-calendar).
-- A workspace viewer invitation, an editor role, a list of Pages that limits what a teammate can open, or user groups. Every workspace invitation makes an administrator. See [Invite admin](#invite-admin). For read-only access, ask Ari to invite one named person by email to view one Page, or send a share link for one or more Pages. See [Sharing and access](/concepts/sharing-and-access).
+- A view-only workspace invitation, an editor role, a list of Pages that limits what a teammate can open, or user groups. Every workspace invitation makes an administrator. See [Invite admin](#invite-admin). For read-only access, ask Ari to invite one named person by email to view one Page, or send a share link for one or more Pages. See [Sharing and access](/concepts/sharing-and-access).
 - A list of past changes to who has access. Ask Ari; see [Access history](#access-history).
 - An API key or access token for cfo.ai. AI tools connect to the MCP server and sign in through the browser; see [Is there a cfo.ai API or API key?](/guides/connect-an-ai-client#is-there-a-cfoai-api-or-api-key)
 - Deleting a workspace or an account. See [Cancel your subscription or delete your data](/guides/cancel-or-delete).

@@ -95,7 +95,7 @@ A `dimension` read of Date, and each Scenario in `inspect_scenarios`, returns th
 
 When the Scenario's `granularity` is week, quarter, half, or year, `update_calendar` accepts a `last_close` only on the last day of such a period. For Last close a week ends on Saturday, although a table's week columns run Monday to Sunday. A date inside a period is refused with `error.code` `blocked` and saves nothing. The message names the latest period end on or before the date: **Nothing was saved. At this scenario's quarter grain, `Last close` accepts only a quarter end date. 2026-10-31 falls inside a quarter. The latest quarter end on or before 2026-10-31 is 2026-09-30.** Any other grain accepts any date.
 
-Every Scenario has a Last close. A new workspace starts with it on the last day of the month before the workspace was created, so confirm that it is the user's real month-end before you build a result that depends on the range.
+A new workspace starts with Last close on the last day of the month before the workspace was created, so confirm that it is the user's real month-end before you build a result that depends on the range. If a read returns no Last close, explain the missing setting first.
 
 ### Keep the Model's time grain
 

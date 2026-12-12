@@ -129,20 +129,30 @@ for (const [question, page, ...evidence] of questions) {
     assert.ok(pages.includes(page), page + " is missing from navigation");
     const source = await readFile(page + ".mdx", "utf8");
     assert.doesNotMatch(source, /^searchable: false$/m);
-    const passages = source.split(/^#{2,} /m);
+    const content = preview
+      ? await fetchText(new URL("/" + page + ".md", preview))
+      : source;
+    const passages = content.split(/^#{2,} /m);
     const answers = (text) => evidence.every((pattern) => pattern.test(text));
     assert.ok(
       passages.some(answers),
       "Missing a self-contained answer in " + page,
     );
     if (!live) return;
-    const url = new URL("https://docs.cfo.ai/.well-known/search");
+    const url = new URL(
+      "/.well-known/search",
+      preview ?? "https://docs.cfo.ai",
+    );
     url.searchParams.set("q", question);
     const results = await fetchText(url);
     const hits = results.split(/^Source: /m).slice(1);
     assert.ok(hits.length, "Search returned no excerpts");
     const rank = hits.findIndex((hit) =>
-      answers(hit.replace(/^.*\nPath: .*\nScore: .*\n/, "")),
+      answers(
+        hit
+          .replace(/^.*\nPath: .*\nScore: .*\n/, "")
+          .replace(/\n## [^\n]+\n+$/, ""),
+      ),
     );
     assert.ok(
       rank >= 0,

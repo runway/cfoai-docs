@@ -225,7 +225,7 @@ Each connected service has a row with **Manage**, which opens its connection pag
 
 | Control | What it does |
 | --- | --- |
-| **Edit configuration** | Change the connection name, base URL or authentication. Leave the replacement key blank to keep the current key. Changing the address clears saved **Always allow** approvals for the old address. |
+| **Edit configuration** | For a provider sign-in, you can change only the name. For a key or token, you can also change the address or authentication. Changing the address clears saved **Always allow** approvals for the old address. See [Change an API address](/guides/give-ari-another-service#what-happens-to-approvals-when-i-change-an-api-address). |
 | Sign-in state, on an MCP server's row | **Sign-in saved**, **Sign-in saved · expiry unknown**, **Access expired · renewal on next use**, **Reconnect required**, **Sign-in incomplete**, or **Provider access not checked**. Each is defined in [Connection statuses](/reference/connected-services#statuses-for-mcp-servers-and-apis). |
 | **Reconnect** | On a server that reads **Reconnect required**. Opens the provider's sign-in again. The connection and its sync setups are kept; the new sign-in replaces the saved one only when it completes. Reconnecting runs no data sync. |
 | **Finish setup** | On a server whose sign-in never finished, for people who can add connections. Opens the server's details, where **Finish setup** starts a new sign-in and replaces the unfinished attempt; the details read **Starts a new sign-in, replacing any unfinished attempt for this server.** While the sign-in waits, the button shows a spinner and stays selectable; selecting it again starts the sign-in over. See [Connection statuses](/reference/connected-services#statuses-for-mcp-servers-and-apis). |
@@ -327,7 +327,7 @@ The section reads **Enable ready-made workflows for everyone in this workspace. 
 | **This is an earlier version. Return to the latest version before applying changes.** | You opened Settings while version history shows a past version. The page shows that version, and offers no edits. The **Scenario** picker is turned off and stays on the Scenario of the Page on your screen. |
 | **Could not rename**, **Could not change the color**, **Could not create item**, **Could not create item. Try again.** | The change failed. Try again. |
 
-The color and item edits here are the same changes as the ones in a table's right-click menu, so they need the same access, show the same notices, and can be undone the same way. **Rename** on the Dimension itself has no match there: a table's right-click menu renames a Dimension's items, not the Dimension. The notices for renaming and deleting items are listed in [Table block controls and messages](/reference/table-formulas#other-notices).
+The color and item edits here are the same changes as the ones in a table's right-click menu, so they need the same access, show the same notices, and can be undone the same way. **Rename** on the Dimension itself has no match there: a table's right-click menu renames a Dimension's items, not the Dimension. The notices for renaming and deleting items are listed in [Formula controls and unsaved changes](/reference/table-formulas#other-notices).
 
 ## Billing and Usage
 

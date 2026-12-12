@@ -5,7 +5,9 @@ description: "Find supported sources in MCP servers and APIs and check what each
 
 ## Connections for Ari
 
-MCP servers and APIs are tools Ari calls live when you ask a question, such as a bank balance in Mercury. Nothing from them is copied into your Model unless you ask Ari to save a sync setup, and they use no plan slot either way. The integrations above, by contrast, sync data into your Model once a day. Add an MCP server or API from the **MCP** and **API** tabs of the connection manager, or from **Settings → Connections**, where **Add connections** has an **MCP** tab and an **APIs** tab. Each card in those tabs names the service and says what it provides, with a **Connect** button; **Add manually** takes a server or API that is not listed, and **Add with Ari** opens a chat. Ari reads the same list, so you can ask it what it can connect and what each service returns. See [Give Ari access to another service](/guides/give-ari-another-service).
+Ari can call an MCP server or API live without using a plan slot. To refresh data on a schedule, [ask Ari to save a sync setup](/guides/give-ari-another-service#copy-a-services-data-into-your-model-every-night).
+
+You need permission to manage connections and a started trial or an eligible plan. Ask a workspace admin if you lack access. If **Connections** stays hidden after you start a trial, finish any guided setup step asking you to connect a source or add a payment card.
 
 ### MCP connectors
 
@@ -59,7 +61,7 @@ Each card says what Ari reads from the API, in the words below.
 
 ### Any other MCP server or API
 
-Use **Add with Ari** to have Ari research the provider and set it up in a chat, or **Add manually**. An MCP server can sign in with OAuth, a bearer token, or an API key header. Ari's chat setup signs an MCP server in the same three ways. An API needs an OpenAPI 3.0 or 3.1 specification and signs in with a bearer token, an API key header, Basic authentication, or no authentication. Basic authentication sends a username and a password, or an API key as the username with no password. cfo.ai stores the username encrypted with the password and does not show it again. A 3.0 specification that also lists webhooks is accepted, and the webhooks are left out, because the connection calls the API's endpoints and receives nothing from it. A specification that uses a field cfo.ai does not support is refused, and the refusal names the field, as in **unsupported_version_field: const**. Ari can also call a path the specification leaves out; see [Choose what Ari may do](/guides/give-ari-another-service#choose-what-ari-may-do). An MCP server whose provider accepts only OAuth apps registered with it in advance signs in with an app your workspace registered there: in **Add MCP server**, under **Advanced**, choose **OAuth** and check **Use my own OAuth client**, then enter the app's **Client ID** and **Client secret**. The app must allow cfo.ai's redirect URL, `https://app.cfo.ai/integrations/mcp/callback`, which the dialog shows. cfo.ai stores the client secret encrypted on the connection, never sends it to Ari, and uses the saved app again for **Reconnect** and **Finish setup**. Ari's connect card asks for the same two values when it finds that the provider takes only such apps. An API's key header cannot be named `Idempotency-Key`, because cfo.ai sets that header itself on writes to APIs that declare it. An API that takes its key in the address cannot be connected this way. For a system you sign in to on a web page with a username and password, or one that takes its key in the address, Ari can fetch its data with a saved script instead; see [A source with no integration](#a-source-with-no-integration).
+Use **Add with Ari** for guided help or **Add manually**. An API can use OpenAPI 3.0, OpenAPI 3.1 or Swagger 2.0. If only some operations import, check **Endpoints** for the ones you need. See [Connect a service](/guides/give-ari-another-service#connect-a-service) for sign-in choices and setup.
 
 ### A source with no integration
 
@@ -75,7 +77,7 @@ When no integration, MCP server, or API can bring a system's data in, Ari can bu
 | What lands | One data source for each table, replaced whole by every fetch |
 | Refresh | Once a day: when the nightly run starts at 02:00 UTC, or at the connection's own time of day. See [Refresh schedule](/reference/imported-data#refresh-schedule). |
 | Plan slot | None, for the connection or for its tables |
-| Where it is listed | With your APIs in **Settings → Connections**, and each table under **Connections** in the sidebar. [Connection statuses and actions](/reference/connected-services#statuses-of-a-source-ari-fetches) lists its statuses and messages. |
+| Where it is listed | With your APIs in **Settings → Connections**, and each table under **Connections** in the sidebar. [MCP and API connection statuses](/reference/connected-services#statuses-of-a-source-ari-fetches) lists its statuses and messages. |
 
 What a source connection does not do:
 

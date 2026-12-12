@@ -62,7 +62,7 @@ Each column a saved query returns becomes a Variable or a Dimension when it firs
 
 A name marks an identifier when its last word is "id", including a camel-case ending such as `dealId`, or when it ends in "account number" or "account code". `Customer ID`, `deal_id`, `P&L Account Number`, and `SalesDefaultAccountCode` load as Dimensions. `Amount Paid`, `Account Balance`, and `Number of Accounts` still add up.
 
-Later loads keep the role chosen at the first load. When a CSV column changes type, check [CSV files](#csv-files).
+Later loads keep the current column role. Ask Ari to change a column between a Variable and a Dimension in place. For CSV type changes, see [CSV files](#csv-files).
 
 ## Starting formulas
 
@@ -175,7 +175,7 @@ Ari adds a sheet's rows as its last change for that sheet. A sheet with rows in 
 
 ### When a workbook import stops
 
-Open the import chat. Answer any pending question before retrying. Check **Workbook tie-out** to see which totals already match.
+Check the connection status. If the import started in a chat, open it to answer any question. For a background import without a chat, follow the action on the connection. Check **Workbook tie-out** for completed work.
 
 ## Sync setups for MCP servers and APIs
 

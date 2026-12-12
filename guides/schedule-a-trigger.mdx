@@ -20,7 +20,7 @@ Use a Trigger when you want Ari to do a job without being asked, on a schedule o
 
     > On the last day of every month at 9am UK time, send me a cash summary.
 
-    A Trigger whose schedule is the last day of the month runs once a month, on that day, whatever the month's length. On the Triggers page its schedule reads **Last day of each month at [time]**; see [The cfo.ai interface](/reference/triggers#new-trigger-and-edit-trigger). If the schedule names several days instead, ask Ari to change it to the last day only.
+    A Trigger whose schedule is the last day of the month runs once a month, on that day, whatever the month's length. On the Triggers page its schedule reads **Last day of each month at [time]**; see [Trigger schedules and results](/reference/triggers#new-trigger-and-edit-trigger). If the schedule names several days instead, ask Ari to change it to the last day only.
 
     Ari asks about anything it is missing, saves the Trigger with the time zone you named (or yours when Ari knows it, and otherwise UTC), and tells you its name and schedule. A new Trigger is on, and it first runs at the next scheduled time. A one-time Trigger turns itself off once its run is queued; see [Change, pause, or delete a Trigger](#change-pause-or-delete-a-trigger). You can also set one up by messaging Ari in Slack; see [Talk to Ari from Slack](/guides/use-ari-in-slack).
   </Tab>
@@ -89,7 +89,7 @@ You see and manage only your own Triggers. Your teammates' Triggers do not appea
 
 ## Check whether a Trigger ran
 
-Open the account menu and choose **Manage triggers**. Each Trigger in the list shows what happened last, such as **Finished**, **Did not complete**, or **Skipped: Ari was still busy**. Select a Trigger to see **Next scheduled** and its **History**: every run, newest first, with its status. A run that did not do the whole task shows its own one-sentence reason. A run reads **Finished** when it did the whole task, **Delivered with gaps** when it delivered a result with a part missing, such as a source it could not read, and **Did not complete** when it could not do the task. Select a run to read its chat. For what each status means, see [The cfo.ai interface](/reference/triggers#triggers-page).
+Open the account menu and choose **Manage triggers**. Each Trigger in the list shows what happened last, such as **Finished**, **Did not complete**, or **Skipped: Ari was still busy**. Select a Trigger to see **Next scheduled** and its **History**: every run, newest first, with its status. A run that did not do the whole task shows its own one-sentence reason. A run reads **Finished** when it did the whole task, **Delivered with gaps** when it delivered a result with a part missing, such as a source it could not read, and **Did not complete** when it could not do the task. Select a run to read its chat. For what each status means, see [Trigger schedules and results](/reference/triggers#triggers-page).
 
 You can also ask Ari:
 
@@ -107,7 +107,7 @@ A run never waits for an answer. When it has a question, such as which bank acco
 
 When a run needs a choice only you can make, such as a change your instructions forbid or keep for you, or one that cannot be undone, cfo.ai sends you the decision once. It arrives as a Slack direct message, or as a message in your cfo.ai chat when Slack has no way to reach you. If neither can be delivered, for example because you have no chat in the workspace, the next run that needs the decision sends it. The message states the decision, then reads **Your schedule “[name]” waits on this.** with an **Answer in its chat** link. Select the link to open the chat of the run that asked, and write your decision there; Ari picks up from your reply.
 
-You are not asked again while later runs report the decision in the same words; a run that words it differently sends it again. While the Trigger waits, runs keep doing the rest of the job, and a run that reads **Delivered with gaps** or **Did not complete** in **History** starts its reason with **Waiting since [date] for this decision:**. The wording and the delivery rules are in [The cfo.ai interface](/reference/triggers#a-decision-a-trigger-waits-on); for why a run asks instead of acting, see [When a run fixes a problem or needs your decision](/concepts/automation#when-a-run-fixes-a-problem-or-needs-your-decision).
+You are not asked again while later runs report the decision in the same words; a run that words it differently sends it again. While the Trigger waits, runs keep doing the rest of the job, and a run that reads **Delivered with gaps** or **Did not complete** in **History** starts its reason with **Waiting since [date] for this decision:**. The wording and the delivery rules are in [Trigger schedules and results](/reference/triggers#a-decision-a-trigger-waits-on); for why a run asks instead of acting, see [When a run fixes a problem or needs your decision](/concepts/automation#when-a-run-fixes-a-problem-or-needs-your-decision).
 
 ## Undo a fix a run made
 

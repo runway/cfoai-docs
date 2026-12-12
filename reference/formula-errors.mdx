@@ -131,7 +131,7 @@ A warning means Ari saved the formula, but it may not do what the wording sugges
 | A row above does not read an override | A formula saved on one lower row is not read by a total above it that calculates from other rows. The warning names those totals. |
 | A latest-date filter sees only one month | A filter that picks the latest date with `max` over an imported column, inside a formula with months, sees only that month's rows, so it often matches nothing. Read the Variable that holds the column's latest value instead. |
 | The Scenario the write used | When the request named no Scenario, the receipt says which one Ari used: the one you were viewing. |
-| Moving Last close leaves a row without a formula | Check the months that changed sides. A row with only a Forecast formula may need an Actuals formula. |
+| Moving Last close leaves a row without a formula | Moving forward can expose missing Actuals formulas. Moving back can expose missing Forecast formulas. Check the affected cells in the new range. |
 | A typed value falls outside its formula range | Check that month again after changing Last close. |
 
 A receipt also states formulas the save wrote for you, such as the time rollup a new monthly row gets and the formulas that make a breakdown's rows above add up the rows beneath them. See [Totals, aggregation, and time rollups](/concepts/totals-and-rollups).
@@ -141,7 +141,7 @@ A receipt also states formulas the save wrote for you, such as the time rollup a
 When the table cannot load, check the notice above the grid.
 
 - If the service is busy or the connection dropped, choose **Retry** when available.
-- If a calculation keeps stopping, try a narrower date range or ask Ari which formula needs attention.
+- If the table keeps stopping, narrow the date range or [filter items](/reference/table-blocks#item-filter) to reduce the rows it needs. Ask Ari which breakdown makes the table large.
 - If the notice identifies a Model setup problem, correct it before retrying.
 
 One setup problem names an imported source that has no date column. The table cannot place the source's rows in periods. Tell Ari which column dates the rows, or add a date column at the source and sync again; see [Check what a connection brought in](/guides/check-imported-data).

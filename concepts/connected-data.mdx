@@ -74,7 +74,7 @@ For example, ask Ari to bring in the latest rent roll. Check the report date, bu
 
 Three consequences follow. cfo.ai does not open a browser, so a source that signs in only through a separate single sign-on provider or a browser check cannot be fetched this way. A source that texts or emails a code at sign-in makes the fetch wait for you to enter that code, unless the source offers an authenticator app and you saved its setup key. And public data needs no login at all: Ari can build one table from a few public APIs, which the script may only read.
 
-To set one up, see [Bring in data from a source that has no integration](/guides/connect-other-sources#bring-in-data-from-a-source-that-has-no-integration). Its facts and limits are in the [integrations directory](/reference/service-directory#a-source-with-no-integration), and its statuses in [Connection statuses and actions](/reference/connected-services#statuses-of-a-source-ari-fetches).
+To set one up, see [Bring in data from a source that has no integration](/guides/connect-other-sources#bring-in-data-from-a-source-that-has-no-integration). Its facts and limits are in the [integrations directory](/reference/service-directory#a-source-with-no-integration), and its statuses in [MCP and API connection statuses](/reference/connected-services#statuses-of-a-source-ari-fetches).
 
 ## Connected data is shared across Scenarios
 
@@ -84,7 +84,7 @@ Every ordinary Scenario reads Main's imported rows, so a sync updates Main and t
 
 If a sync fails, the numbers on a Page can still reflect the last successful sync. Check the connection before you use those numbers in a report. A successful sign-in alone does not tell you whether every table is current.
 
-If the source needs your permission, reconnect it. If Ari needs a decision, answer in the import chat. See [Fix a connection](/guides/fix-a-connection).
+If the source refuses permission, ask its administrator to grant the missing access there first, then reconnect. If cfo.ai lost access after a password change, reconnect directly. If Ari needs a decision, answer in the import chat. See [Fix a connection](/guides/fix-a-connection).
 
 ## Connection slots
 

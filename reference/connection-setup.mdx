@@ -5,6 +5,8 @@ description: "Check why a source is unavailable and finish a sign-in or file upl
 
 ## Directory cards
 
+You need permission to manage connections and a started trial or an eligible plan. Ask a workspace admin if you lack access. If **Connections** stays hidden after you start a trial, finish any guided setup step asking you to connect a source or add a payment card.
+
 The connection manager's **Integrations** tab shows one card per source.
 
 | Label | Meaning |
@@ -14,7 +16,7 @@ The connection manager's **Integrations** tab shows one card per source.
 | **Upload CSV**, **Add CSV** | Uploads CSV files as data sources. |
 | **Finish setup** | Continues a setup that was not finished. |
 | **Retry** | Repairs a connection whose setup failed. |
-| **Upgrade plan**, **Choose plan**, **Manage plan** | Your plan has no room for this connection. The button's tooltip says why. |
+| **Upgrade plan**, **Choose plan**, **Manage plan** | You may need to start a trial or plan, add space for the connection or review a scheduled plan change. Check the tooltip for the reason. |
 | **Premium** | A premium source your plan does not include. Its tooltip reads **This integration is only available for premium plan.** |
 | **Unavailable** | This source cannot be connected from here. The card belongs to a source you already have a connection of and that cfo.ai no longer offers for new connections. A line under the card's connection note says why; see [Why a card reads Unavailable](#why-a-card-reads-unavailable). |
 | **Temporarily unavailable** | cfo.ai has turned this source off for now. |
@@ -37,11 +39,13 @@ The recipient enters the key for the API named on the form. See [Send a link so 
 
 A link for an API key asks the recipient to enter the key on the connection page. Send it only to the person responsible for connecting the service.
 
-If sign-in was interrupted, return to **Settings → Connections** and select **Finish setup** when offered.
+- If you opened a link to enter an API key and setup stopped, ask the person who sent the link to check the connection. You can use a connect link without a cfo.ai account.
+- If you manage connections and see **Sign-in incomplete**, open **Settings → Connections** and choose **Finish setup** when offered.
+- If the source cannot list its tables, select **Try again**. If the source refuses access, check permissions in that system before reconnecting.
 
 ## Messages about uploaded files
 
-If the upload failed, correct the file and select **Update file**. For a spreadsheet waiting on your decision, open the original import chat and reply to Ari.
+For a failed upload, correct the file and select **Update file**. When a connected spreadsheet is waiting for a decision, the person who connected it must open the import chat and reply to Ari.
 
 ## Messages in a chat
 

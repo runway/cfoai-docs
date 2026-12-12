@@ -1,0 +1,74 @@
+---
+title: "HR and payroll"
+description: "Find supported sources in HR and payroll and check what each connection provides."
+---
+
+## HR and payroll
+
+Ari writes the saved query for a new HR or payroll connection's employee roster after the first sync. A connection made before late November 2026 keeps the query cfo.ai added to it then, **HRIS Employees**, and the rest of this paragraph describes that query. For an HR or payroll system that connects through Merge, such as Gusto or Justworks, **HRIS Employees** reads each person's pay from the employment records the system returns. Each pay field, such as **Pay Rate**, **Pay Period**, and **Pay Currency**, takes the most recent employment record that holds it, so a newer record with no pay does not blank the pay. An employment record dated on or after a person's termination date is ignored. A month that synced before cfo.ai saved employment records keeps the pay that sync saved. If you edited the **HRIS Employees** query, it keeps your SQL.
+
+### Gusto
+
+| Fact | Detail |
+| --- | --- |
+| How it connects | Sign in to Gusto in a window cfo.ai opens (through Merge) |
+| Standard or premium | Standard |
+| What syncs | Employees and their jobs and pay, groups such as departments and teams, payroll runs with each employee's gross and net pay, pay period, and check date, and benefits |
+| Saved queries | Ari writes them after the first sync. A connection made before late November 2026 keeps the one cfo.ai added then, **HRIS Employees**. |
+| First sync | cfo.ai waits for Merge's first sync of your account, which can take hours. See [First sync not ready](/reference/connection-statuses#first-sync-not-ready). |
+| You need first | Admin access to the company in Gusto |
+| Writes back | No |
+
+### Justworks
+
+| Fact | Detail |
+| --- | --- |
+| How it connects | Sign in to Justworks in a window cfo.ai opens (through Merge) |
+| Standard or premium | Standard |
+| What syncs | Employees and their jobs and pay, groups, payroll runs, and benefits, as your Justworks account provides them |
+| Saved queries | Ari writes them after the first sync. A connection made before late November 2026 keeps the one cfo.ai added then, **HRIS Employees**. |
+| First sync | cfo.ai waits for Merge's first sync of your account, which can take hours |
+| You need first | Admin access to the company in Justworks |
+| Writes back | No |
+
+### Rippling
+
+| Fact | Detail |
+| --- | --- |
+| How it connects | Fivetran setup window with a Rippling API key. |
+| Standard or premium | Standard |
+| What syncs | The seven tables the employee roster reads: workers, users, worker details, departments, teams, team membership, and work locations. There is no table picker. Ari can add other Rippling tables later. Ari cannot turn off any of these seven, and can turn one back on if it has stopped syncing. |
+| Saved queries | Ari writes them after the first sync. A connection made before late November 2026 keeps the one cfo.ai added then, **HRIS Employees**. |
+| You need first | A Rippling API key. If you cannot get one, upload an employee export as a CSV, or connect the Rippling MCP server for Ari. |
+| Writes back | No |
+
+### HiBob
+
+| Fact | Detail |
+| --- | --- |
+| How it connects | Sign in to Bob and approve cfo.ai's read-only permissions in a window cfo.ai opens |
+| Standard or premium | Standard |
+| What syncs | Employees, jobs and pay, groups, and locations. See the fields below. |
+| Saved queries | Ari writes them after the first sync |
+| First sync | Minutes, or a few hours for a large company |
+| You need first | A Bob administrator who can install Marketplace apps |
+| Writes back | No |
+
+| Record | Fields |
+| --- | --- |
+| Employees | Name, work email, job title, employment type and status, start and end dates, manager |
+| Jobs and pay | Pay rate, period, frequency, and currency, FLSA status, target bonus, and on-target commission |
+| Groups | Departments, teams, and other groups, with their members |
+| Locations | Work location and home address |
+
+### Other HR and payroll systems
+
+These systems connect the same way as Gusto, through Merge, and sync the same kinds of records. Sources marked "(premium)" are premium; the rest are standard. When Merge stops syncing the account behind one of these connections and asks for it to be linked again, the connection reads **Reconnect required** and the nightly refresh leaves it alone until you select **Reconnect**; see [Reconnect required](/reference/connection-statuses#cfoai-lost-access).
+
+ADP Workforce Now, Altera Payroll, BambooHR, Breathe, Charlie, ChartHop, ClayHR, Dayforce, Deel, Factorial, Freshteam, Google Workspace, HR Cloud, HR Partner, Humaans, Insperity Premier, IntelliHR, JumpCloud, Kallidus, Keka, Lano, Lucca, Microsoft Entra ID, Namely, Nmbrs, Officient, Okta, OneLogin, PayCaptain, Paychex, Paycom, Paycor, Paylocity, PeopleHR, Personio, Proliant, Sage HR (premium), SAP SuccessFactors (premium), Sesame, Simployer, Square Payroll, TriNet, TriNet HR Platform, UKG Pro, UKG Pro Workforce Management, UKG Ready, Workday (premium), Zoho People
+
+These HR, scheduling, and learning tools sync through Fivetran, with a table picker during setup:
+
+15Five, 360Learning, 7shifts, Absorb LMS, Canvas by Instructure, Care Quality Commission, Coassemble, Cornerstone, Culture Amp, D2L Brightspace, Deputy, Docebo, Employment Hero, Google Classroom, Jibble, KeyPay, Lattice, Lessonly, Oracle Fusion Cloud Applications - HCM (premium), Papershift, Persona, Playvox Workforce Management, Proofpoint Security Awareness, Ruddr, Sana, SCORM, Security Journey, SkillsTX, SmartHR, Thinkific, Tymeshift, Udemy Business, When I Work, Workleap Officevibe, WorkRamp
+
+See also [Integrations directory](/reference/integrations).

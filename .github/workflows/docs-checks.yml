@@ -18,6 +18,6 @@ jobs:
         with:
           node-version: "22"
       - name: Test documentation checks
-        run: node --test scripts/check-docs.test.mjs
+        run: node --test scripts/*.test.mjs
       - name: Validate documentation
         run: node scripts/check-docs.mjs

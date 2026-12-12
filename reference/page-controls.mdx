@@ -1,0 +1,141 @@
+---
+title: "Page controls and Canvas blocks"
+description: "Edit a Page, recover unsaved changes and use controls in a chart."
+---
+
+## Page header
+
+The bar above a Page, from left to right:
+
+| Control | What it does |
+| --- | --- |
+| Scenario picker and **/** | Shown when a chat is open, docked beside the Page or floating over it. Switches the Scenario of the Page on screen, and the sidebar's Scenario picker and Page list follow. With no chat open, the header shows no Scenario: pick the Scenario in the sidebar, and the Page on screen switches to it. |
+| Page icon | Pick or change the Page's icon. |
+| Page name | Opens **Pages**, the list of Pages in this Scenario, with **New page** and a **Search pages** button that shows a **Find a page…** field. |
+| **Merge** | Shown when a chat is open beside a Page in a Scenario other than Main. See [Merge a Scenario into Main](/guides/merge-a-scenario). |
+| **Building…** | Ari is building this Page. |
+| **Collapse all tables** / **Expand all tables** | Shown on a Page that has a table, to everyone who can open the Page. Collapses every table on the Page to its title bar. Once every table is collapsed, it reads **Expand all tables** and opens them all. The choice is kept in your browser and changes nothing for anyone else; see [Collapse a table to its title bar](/reference/table-blocks#collapse-a-table-to-its-title-bar). |
+| **Download spreadsheet** | The download icon. Shown only to someone who can read the Page but cannot share it, such as a named guest or a share-link reader. People who can share the Page export from **Share** instead. Opens **Download as Excel**, where you choose a format to export the Page's text, tables, and Canvas data, and where your **Recent exports** of the Page are listed. A Page reader who reads data only because the Page shows it, without independent access to all of its data, is offered one format, **Values only**. On a Page with no Table block and no Canvas block with data it only lists past exports. See [Download spreadsheet](/reference/excel-export#download-spreadsheet). |
+| **Share** | Opens the [Share panel](/reference/sharing#share-panel), which has a **Share** tab for the Page's links and an **Export** tab that exports the Page to Excel. Shown to people who can share the Page. A link icon on the button means people outside your workspace can open this Page, in the Scenario you are viewing, through a share link that is on. cfo.ai counts every such link: a link made from another Page that also opens this one, a link that lands in another Scenario and opens this Page in this one, and a link you cannot manage, which the panel does not list. A link that needs a password counts. The button shows no icon when cfo.ai cannot check. |
+| **Version history** | The clock icon. Opens the version history panel. See [Scenario and version history controls](/reference/scenarios-and-history). |
+| **New chat** | On a full-screen Page with no chat open. Opens a floating chat over the Page. |
+| **Collapse model pane** | When the Page is beside a chat. Folds the Page to a narrow rail; **Expand model pane** opens it again. |
+
+Below the header, a Page with a table or a Canvas block with data has a row with the **Page date range**. Changing the date range sets it on every table and Canvas dataset on the Page, except a Canvas dataset that Ari pinned to fixed dates, which keeps its own; see [The Page's date range](/concepts/pages-and-blocks#the-pages-date-range). The Page's name is not shown as a heading above its blocks, and a Page with no block that follows the range, such as one with no dated block or whose only dated block is a Canvas block with every dataset pinned, has no row there, so its blocks start at the top. To rename a Page, use the Page list in the sidebar; see [Rename a Page](/guides/create-pages-and-blocks#rename-a-page).
+
+### A chat and a Page together
+
+| Control | What it does |
+| --- | --- |
+| **Expand model pane** / **Collapse model pane** | In a chat, shows or folds the Page beside the conversation. |
+| **Show page navigation** / **Hide page navigation** | In a chat, shows or hides a list of Pages beside the Page. |
+| **Create page** | In the model pane of a chat when the workspace has no Pages (**No pages yet**) or the chat has opened none (**No pages open in this chat**). Creates a Page with an empty Table block and opens it. |
+| **Collapse chat pane** | On a chat docked beside a Page. Floats the chat over the full-screen Page. |
+| **Expand chat** | On a floating chat. Docks it beside the Page. |
+| **Minimize chat** | On a floating chat you have sent a message in. Shrinks the chat to a button at the bottom right that shows the chat's name (**Show chat**). Select the button to bring the chat back. The chat stays minimized while you open other Pages. |
+| **Close chat** | On a floating chat and on a docked chat, once you have sent a message. Takes the chat off the screen and leaves the Page. Ari keeps working, and the chat stays in the **Chats** list; select it there to open it again. On a floating chat with nothing sent yet, **Close chat** discards the chat. |
+
+## Writing on a Page
+
+A Page is a document: Text blocks typed in place, with Table blocks and Canvas blocks between them. These controls appear only for people who can edit the Page, in a desktop browser.
+
+| Control | What it does |
+| --- | --- |
+| **Type / for blocks** | The placeholder on an empty line. Typing **/** opens the block list. |
+| Block list | **Table block**, **Canvas block**, **Heading 1**, **Heading 2**, **Heading 3**, **Toggle Heading 1**, **Toggle Heading 2**, **Toggle Heading 3**, **Quote**, **Toggle List**, **Numbered List**, **Bullet List**, **Check List**, **Paragraph**, **Code Block**, **Divider**, and **Simple table**. Typing after the **/** narrows the list; **Enter** adds the highlighted block; **Esc** closes it. |
+| **Add block** (**+**) | At the left edge of the line you point at. Opens the block list on that line, or on a new line below it when the line has text. |
+| **Open block menu** | The six-dot grip beside **Add block**. Drag it to move the block. Click it for the block's menu: **Mention text in chat** (**Mention table in chat** on a simple table), **Mention in new chat**, **Duplicate block**, and **Delete block** for a Text block; the Table block and Canvas block menu for those blocks. Selected text has no chat action of its own; mention the Text block from this menu. |
+| **Copy link to block** | In the menu of a Table block or Canvas block, under **Explain with Ari**. Copies the block's web address: its Page, in the Scenario on screen, with the block named at the end. A notice reads **Link copied**. If the browser refuses the copy, the notice reads **Couldn’t copy link**, with **Allow clipboard access in your browser, then try again.** Opened in a new browser tab, the address opens the Page in that Scenario and scrolls to the block. The link gives no access of its own: it opens for someone who is signed in and can already open the Page. A Text block's menu has no **Copy link to block**. |
+| Formatting toolbar | Above selected text: **Text style** (**Heading 1**, **Heading 2**, **Heading 3**, **Normal**), **Bold**, **Italic**, **Underline**, **Strikethrough**, **Code**, **Link**, and **Bullet list**. On a simple table it adds **Merge cells**. It does not open for a selected Table block or Canvas block, and a click on a table cell keeps that cell's selection and formula bar. |
+| **Link** | Asks for a URL. An address that is not `http` or `https` is refused with **Enter a valid HTTP or HTTPS URL**. On linked text, removes the link. |
+| **@** | Opens **Mentions**: the Pages you can open, **Date** (**Type or choose an exact date**), and **Variable** (**Reference a model value at a specific segment**). |
+| **:** | Opens the emoji list. |
+| Simple table handles | **Add row above**, **Add row below**, **Add column left**, **Add column right**, and the **Add row** and **Add column** buttons at the table's edges. |
+
+Typing `#`, `##`, `###`, `-`, `1.`, `[]`, `>`, or `|` at the start of a line, then a space, makes a heading, bullet, numbered item, check item, toggle, or quote. **Tab** and **Shift Tab** nest and unnest a list item. For the steps, see [Write and format text on a Page](/guides/create-pages-and-blocks#write-and-format-text-on-a-page).
+
+### Cut, copy, and paste on a Page
+
+Text cuts, copies, and pastes as in any document. A Table block or Canvas block on the Page follows these rules (**⌘** is **Ctrl** on Windows and Linux):
+
+| You do | What happens |
+| --- | --- |
+| Paste, copy, or cut inside a block, such as in a table's cells | The block handles it. A paste into a cell fills the cell and writes nothing into the Page's text. Copying cells copies the cells, even when the block is selected on the Page. |
+| Paste while a block is selected, as after a click on a table or after moving onto it with an arrow key | Nothing is pasted, and the block stays. A paste never replaces a block. |
+| Select a block, press **⌘ X**, click where it should go, and press **⌘ V** | The same block moves there with its settings, the same as dragging its handle, and the Page keeps saving. This works in the same tab and after a save and a reload. |
+| Select a block, press **⌘ C**, and paste it | An empty paragraph appears where the copy would go. Copying a Table block or Canvas block is not supported, and the menu of these blocks has no **Duplicate block**; ask Ari to copy a table. A block pasted from another Page also arrives as an empty paragraph; use **Move to page** instead. |
+
+A block put on the clipboard with **⌘ C** or **⌘ X** carries no text, so pasting it into another app or into a table cell pastes nothing.
+
+### Page editor messages
+
+Saving is continuous and shows nothing while it works. A line above the document appears only when a save fails.
+
+| Message | Meaning |
+| --- | --- |
+| **Couldn’t save your changes. Keep this tab open and try again.** with **Retry save**, **Download unsaved changes**, and **Reload saved Page** | The save failed. **Retry save** sends it again. |
+| **This Page changed elsewhere. Your unsaved changes are kept in this tab.** with **Download unsaved changes** and **Reload saved Page** | Someone else, Ari included, changed the Page's text or moved or deleted one of its blocks while this tab held a change of yours that was not saved yet. Your text stays in this tab until you reload. When the tab holds nothing unsaved, the Page takes the other person's change with no message, as when a teammate deletes a table. |
+| **Reload saved Page?** with **This discards your unsaved changes in this tab. Download them first if you want to keep a copy.** | The confirmation before a reload. **Download unsaved changes** saves your text as a file. |
+| **Couldn’t reload the Page** with **Your unsaved changes are still here.** | The reload failed. Nothing was lost. |
+| **This live block is unavailable here. Copies of live blocks are not supported yet. Check the original Page if the source is missing or its access has changed.** | Shown in the document in place of a Table block or Canvas block that this Page no longer holds or that you cannot read. Reload the Page. |
+
+## Canvas blocks
+
+### Canvas block controls
+
+The controls sit inside the block's upper-right corner, over its content, and stay hidden until you point at the block or move keyboard focus into it; on a touch screen, a tap on the block shows them and a tap outside hides them. While hidden, they let clicks through to the block.
+
+| Control | What it does |
+| --- | --- |
+| **Add** | At the block's top corner, for people who can edit the Page. Opens the Canvas block library to pick components and examples for Ari to add. |
+| **Select element** | At the block's top corner. Click one part of the block to add it to the chat as a reference. |
+| **Mention in chat** | At the block's top corner. Adds the block to the chat's message box. |
+| **Inspect data** | At the block's top corner, on a block that reads Model data, for workspace admins only; its tooltip reads **Inspect the data behind this Canvas block**. Opens the **Canvas data** dialog, which shows each data view the block reads as its own read-only table. A table's header offers **Add to page**, which puts a copy of that table on the Page just before the Canvas block and then reads **Added to page**. The copy is an ordinary Table block, so you can edit it as you would any table; cells a connected system fills stay read-only there too. **Add to page** needs edit access to the Page and is unavailable in a historical view, for a view that reads another Scenario, and while the Page is refreshing. The dialog stays open while the Page refreshes, including after **Add to page**. |
+| **Browse library** and **Mention block in chat** | On a blank block, under **Build something custom** and **Chat with Ari to generate custom visuals and interactive tools**. |
+
+A blank block on a deleted Page that you open from version history reads **This Canvas block was empty when the page was deleted.**, and a blank block you cannot edit reads **This Canvas block is empty.**
+
+A button inside a Canvas block can open another Page or block, put a message for Ari in the message box for you to review and send, start a new chat that sends its message at once, such as a request to start a Guide, or download a file saved in one of your own chats, such as a PDF Ari made. While the download is prepared, the Page reads **Preparing download…**; when the file is gone, its chat was deleted, or it belongs to someone else's chat, it reads **This file is unavailable or you do not have access to it.** A download starts no chat with Ari. A button that hands work to Ari shows a trailing arrow. No button changes the Model.
+
+A button that hands work to Ari works for a workspace member who can start chats and edit the Scenario, on the current version of the Model; for a share-link reader, or while viewing a past version, it starts nothing. When you select such a button, a notice reads **Ari is starting** with the button's label, and an **Activity** panel opens under the block with one row for the request: the label, then **Starting action…** and Ari's latest step while it works. The block's corner reads **Working** meanwhile, and **Task needs review**, **Task failed**, **Task stopped**, or, until you open the panel, **Done** when the work ends; selecting the corner label opens or closes the panel, and the panel's **Close activity** button hides it. A row ends **Finished** when the run's chat recorded a saved change, even when Ari kept working after the save, **Needs review** when it saved nothing, **Failed**, or **Stopped**. When a Canvas loads, each older **Needs review** row is checked once against its whole chat: the row reads **Checking saved result…** meanwhile, and a row whose chat did save a change becomes **Finished** and shows as unread once. Point at a running row for **Stop**; a finished row offers **Dismiss**, and a stopped one **Resume** as well. Selecting a row that has a chat opens it (**Open in chat**). A panel with nothing to show reads **No activity yet.**
+
+Selecting the same button with the same request while Ari is still working on it starts no second run, whoever selects it and in whatever tab: the notice reads **Already in progress**, and the one row stays. A different request starts its own run. Reloading the Page in the same browser keeps the panel and its progress.
+
+For a reader who opens the Page through a share link, a control's choice lives in their browser only. It stays through the refreshes a Model change causes and through another person's edits to the Page's text, and ends when the reader reloads, switches Scenario, or opens another block; the block then shows the choice its editor saved. While cfo.ai is still checking who may edit the block, a control change is ignored rather than shown.
+
+A Canvas block can open your browser's own dialogs: a print button prints that block alone, and a block can ask you to confirm a step or type a short answer. These dialogs come from the block, not from cfo.ai. A Canvas block can show a picture saved inside the block, such as a logo or photo Ari embeds; it cannot load an image from a website or from a file on your computer. A chart whose axis limit was fixed in the block widens that axis when the live data outgrows it, rounding outward to the axis step, so a value is not cut off; the block itself is not rewritten.
+
+### Text you can edit in a Canvas block
+
+Ari can mark a heading or a short passage in a Canvas block on a Page as editable, so you can reword it yourself without a chat. Text that Ari did not mark, and every other part of the block, changes only through Ari. Canvas blocks in saved emails and forms have no editable text.
+
+| Fact | Detail |
+| --- | --- |
+| Who can edit it | Someone who can edit both the block and its Page, on the current version of a Scenario. Everyone else, and anyone viewing a past version, sees plain text. |
+| How to spot it | Pointing at the text shows a light highlight. On a touch screen, the text has a dotted underline. |
+| Edit and save | Click or tap the text and type. **Enter**, or a click outside the text, saves. **Escape** puts the saved text back. Text you did not change, or text you emptied, saves nothing and keeps the saved wording. |
+| What a save changes | Only that text, for everyone who opens the Page, as one change that **Undo** reverses. Ari reads the new wording the next time it works on the block. |
+| What the text holds | A line of plain text. Ask Ari to change text calculated from the Model. |
+| **Saved meanwhile: “[text]”. Enter saves yours; Escape keeps this one.** | Someone else, or Ari, saved other wording while you typed. Your words stay in the editor until you choose. |
+
+A save that is refused keeps your words in the editor and shows one of these notices:
+
+| Notice | Meaning |
+| --- | --- |
+| **This text changed while you were editing it, so your edit wasn't saved.** | Someone else, or Ari, changed the text first. |
+| **This text can no longer be edited here, so your edit wasn't saved.** | The block no longer marks this text as editable. |
+| **This wording can't be saved in a Canvas block, because the block's code checks read part of it as code. Try other wording.** | The new wording fails the checks every Canvas block save runs. |
+| **This text can't be saved:** followed by the reason | The text cannot be stored as written, such as one that holds a tab. |
+| **You can't edit this Canvas block, so your edit wasn't saved.** | You no longer have edit access to the block or its Page. |
+| **This Canvas block isn't on the page anymore, so your edit wasn't saved.** | The block was deleted while you typed. |
+| **Your edit wasn't saved. Try again.** | The save failed for another reason, such as a lost connection. |
+
+To make a text editable, ask Ari; see [Change a chart or Canvas block](/guides/change-a-visual#reword-text-in-a-canvas-block-yourself).
+
+## Chart blocks
+
+cfo.ai no longer has chart blocks. A chart is a Canvas block: ask Ari for the chart you want, and Ari builds it. The block list has no chart option, and you cannot add or restyle a chart block yourself.
+
+cfo.ai removed every chart block made in an earlier version, from every Scenario and Snapshot, so one no longer appears on a Page, in workspace search, or in an Excel export. A Page that held one shows nothing in its place and keeps any text that sat under the chart. To have that chart again, ask Ari to build it in a Canvas block; see [Change a chart or Canvas block](/guides/change-a-visual).
+
+See also [The cfo.ai interface](/reference/interface).

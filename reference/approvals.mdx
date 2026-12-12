@@ -1,0 +1,132 @@
+---
+title: "Chat cards and approvals"
+description: "Decide what to approve before Ari sends a message, changes access or uses a connected service."
+---
+
+## Cards in the chat
+
+### Question form
+
+Ari asks for details it needs as a short form in the chat.
+
+| Control | What it does |
+| --- | --- |
+| An option | Chooses that answer. Each option shows a letter; press the letter to choose it. A question that takes one answer moves on to the next question. |
+| **Other…** | Type your own answer. An **Other…** you choose and leave empty adds nothing: options you checked beside it are still your answer, and with none the question counts as skipped. |
+| **Attach files to your answer** | Choose an answer or **Other…** and attach the requested file before sending. |
+
+### Plan card
+
+Ari shows a plan and waits for your approval when you ask to review its plan first, and before a high-risk decision that may not be reversible. It starts other work, including a large build, without waiting, because a Model change can be undone. Under **Included in this plan**, the card lists what the plan covers, such as Pages and tables, whether Ari will create them or change ones you have. Under **Assumptions**, it lists each assumption Ari intends to use, with suggested choices.
+
+| Control | What it does |
+| --- | --- |
+| **Other** | On an assumption. Type your own value (**Write your own answer**). |
+| **Make changes** | Fills the message box with **Please revise the plan with these changes and show me the updated plan:** and a bullet for you to complete, so you can describe changes the choices cannot express. Until you write a change after that line, **Send** stays dimmed and its tooltip reads **No plan changes written yet.** |
+| **Build it** | Approves the plan. Your message reads **Build it — with these selected assumptions:** followed by any assumptions you changed. |
+
+While Ari works through a job with several steps, approved first or not, a plan card lists its steps with a count such as **2/5**. An **Assumptions** group under the steps names the decisions the plan rests on.
+
+### Tool-call approval card
+
+When Ari wants to call a service you connected under **Settings → Connections**, such as an MCP server or an API, it pauses and shows **Ari is asking to run "[tool]" on [service].** For an API, the card names the endpoint by its method and path, such as `POST /invoices`, in place of the tool, and the connection by its name; "the same tool" below then means the same endpoint on the same connection.
+
+| Control | What it does |
+| --- | --- |
+| **Allow** | Runs this one call. Anyone in the chat can choose it, except for a call that another person asked for in a Slack channel's chat. Only that person can allow or decline it. |
+| **Always allow** | Runs the call and lets Ari use this tool on this service without asking again, for the whole workspace. Only people who can manage workspace settings see it. Other cards waiting for the same tool then read **Always allowed**, and Ari's next call to the tool, even later in the same reply, runs without asking. For an API, it applies only while the connection keeps the address the card showed: if the address changed after the card appeared, **Always allow** grants nothing and a notice titled **Could not approve API call** appears. The notice does not name the reason; ask Ari to make the call again, which opens a new card. An API's card offers **Always allow** only for some calls; see the table below. |
+| **Decline** | Skips the call. Ari continues without it. |
+
+For an API, a line under the buttons says what **Always allow** covers, why Ari suggests asking each time when cfo.ai's own check of the endpoint found a risk, or why the card does not offer it, before anyone chooses. Only people who can manage workspace settings see the line, and it goes away once the card is answered. A card for an MCP server's tool has no such line.
+
+### Permission change card
+
+When you ask Ari to give itself more room with a connected MCP server or API, Ari cannot save the change itself. It posts a card with one sentence and one button, and nothing changes until a person presses the button. Ari saves a stricter change at once, with no card: **Allow** to **Ask first**, or anything to **Block**. For the steps, see [Choose what Ari may do](/guides/give-ari-another-service#choose-what-ari-may-do).
+
+| What you asked Ari for | Sentence on the card | Button | After you press it |
+| --- | --- | --- | --- |
+| Set a tool or endpoint to **Allow** | **Ari is asking to always allow "[tool]" on [connection].** | **Always allow** | **Always allowed** |
+| Take one off **Block** | **Ari is asking to unblock "[tool]" on [connection], so each call asks first.** | **Unblock** | **Unblocked** |
+| Return one to its default | **Ari is asking to return "[tool]" on [connection] to the default permission.** | **Apply** | **Applied** |
+| Set a permission for a whole group of an MCP server's tools | **Ari is asking to set “[View information or Change or delete]” to [Allow, Ask first, or the default permission] on [connection]. This applies to all current and future actions in the group and replaces individual choices.** | **Always allow**, **Unblock**, or **Apply** | **Always allowed**, **Unblocked**, or **Applied** |
+| Reset an MCP server's permissions | **Ari is asking to reset [connection] permissions: AI classifies each action again, allowing viewing information and asking before changes.** | **Reset permissions** | **Permissions reset** |
+| Reset an API's permissions | **Ari is asking to classify every [connection] endpoint again with AI: reads Allow, writes Ask first, deletes Block. This replaces earlier choices.** | **Reset permissions** | **Permissions reset** |
+
+### Page invitation card
+
+When you ask Ari to invite a person by email to view one Page, Ari cannot send the invitation itself. It posts a card, and nothing is saved or sent until a person presses its button. For the steps, see [Invite one person by email to view a Page](/guides/share-a-page#invite-one-person-by-email-to-view-a-page).
+
+| Part | What it shows |
+| --- | --- |
+| Recipients | Check each address and the Page before you send the invitation. |
+| **Invite** | Saves the invitations and emails each person. |
+| Note | **People who are not admins can view only this page, after signing in with that email. Nothing is saved or sent until you press Invite.** |
+
+### View from an MCP server
+
+Some MCP servers bring their own form, such as an issue form. It appears under **View from [server]: [tool]**, filled with what Ari proposed, and you finish it there. The note under it reads **Runs in a sandbox. Calls it makes use your [server] connection and its approvals.**
+
+- A call the view makes that needs approval shows its own card, **The [server] view is asking to run "[tool]" on [server].**, with the call's arguments under **Action details**, **Allow**, and **Decline**. A view's call never offers **Always allow**.
+- A link the view wants to open asks first with **The [server] view is asking to open a page on [site].**, the full address, **Open link**, and **Cancel**.
+- A view from an earlier turn, or after a reload, starts closed with **Open view**. Opening it shows the original call again.
+- Views appear only in chats in the cfo.ai web app, not in Slack or in scheduled work.
+
+### Email preview card
+
+Ari emails you at your sign-in address as soon as you ask. A Page, table, or chart that Ari links in an email or a Slack message arrives as a cfo.ai link that opens the Page, in its Scenario, for a reader who can already see it in this workspace; the link grants no access. An email to anyone else waits for you: Ari shows a card headed **Preview** with the recipients (**To**), **Subject**, the message, and a **Replies** row reading **Go to you ([your address])**, because the email goes out from Ari's address and replies come to you. The message shows as formatted text, as it reads in the email: headings, bold text, lists, links, and tables appear as formatting, not as typed symbols. With two or more recipients, the **To** row ends **Each person gets their own email.**, because each address gets a separate email with only its own address in To; a form card reads **Each address gets a separate email with the form’s link.** instead. An email with Cc is one shared email and shows a **Cc** row in place of that line; see [Copy people on an email (Cc)](#copy-people-on-an-email-cc). The footer reads **Nothing leaves until you press Send.** and stays in view at the bottom of the chat while the card is on screen, so a long email does not hide **Send**.
+
+| Control | What it does |
+| --- | --- |
+| **Edit** | Opens the draft. Addresses you type become removable chips when you press **Enter** or type a comma. |
+| **Message**, in the open draft | Holds the message as formatted text, and you edit it that way. Typing `- ` or `1. ` at the start of a line starts a list, and **⌘ B** and **⌘ I** make text bold and italic. The message can hold headings, bold, italic, strikethrough, links, lists, quotes, dividers, tables, and code. It takes no underline and no images. A table cell holds one line, so **Enter** does nothing inside a table. An empty message reads **Write your message**. |
+
+### Copy people on an email (Cc)
+
+To copy people on an email, ask Ari, such as "email the CFO and CC the controller". Ari prepares one shared email, and the [Email preview card](#email-preview-card) shows a **Cc** row under **To** that ends **Everyone gets the same email, sees each other’s address, and can reply to all.** When you press **Send**, one email goes out with every To and Cc address on it. Replies come to you, so a reply to all reaches you and everyone on the email. Without Cc, each address in **To** gets its own email, as before.
+
+- An email with Cc always waits on its card, even when you are the only person in **To**.
+- **Edit** changes the subject and the message only. The addresses stay as Ari set them, and the open draft reads **Everyone gets the same email, sees each other’s address, and can reply to all. Ask Ari to change who is on it.** To add or remove someone, ask Ari for a new card.
+
+- After **Send**, the **To** row and the **Cc** row each list their addresses with a status. The email goes to every address or to none: when it is not sent, **Send** tries the whole email again, and once it is sent, nothing is sent a second time.
+- An email that sends a form's link takes no Cc. Each person gets a separate email.
+- **This email has Cc and goes out as one shared email, which this page is too old to send. Reload the page, then press Send. Nothing was sent.** shows when the page was loaded before cfo.ai could send shared emails. Reload the page, then press **Send**.
+
+### Email and Slack messages to you
+
+When Ari emails you or messages you on Slack, the step in its activity group has one of these titles.
+
+| Message | Meaning |
+| --- | --- |
+| **Notification request accepted** | The email service or Slack took the message. It does not confirm that the message reached your inbox. |
+| **Notification accepted on some channels** | One channel took the message, and another refused it or did not answer. |
+| **Notification partly sent** | A Slack send's file posted, and the text that follows it did not. |
+| **Notification outcome unconfirmed** | The provider did not answer, or Slack took only the first part of a message that was posted as several messages. |
+| **Couldn’t send the notification** | No channel took the message. |
+| **Prepared an email preview and reported another channel** | An email waits in a preview card for you to send, and the step also reports how another channel did. |
+
+### Scenario confirmation card
+
+When you ask Ari to merge, delete, or revert a Scenario and to let you confirm first, Ari posts a card instead of acting. You press its one button yourself.
+
+| Card | Button | What the button does |
+| --- | --- | --- |
+| **Merge [Scenario]** | **Merge** | Opens the [merge dialog](/reference/scenarios-and-history#merge-dialog), where you review the changes and confirm. Nothing merges until you confirm there. The dialog names the Scenario as it is called now, even when it was renamed after Ari posted the card. After the merge, you move to the Scenario it merged into only when you were viewing the merged Scenario; otherwise you stay where you are. |
+| **Delete [Scenario]** | **Delete** | Deletes the Scenario at once, with no further question. |
+| **Revert [Scenario]**, or **Revert [Scenario] and its branches** when its child Scenarios go back too | **Revert** | Reverts the Scenario at once, with no further question. |
+
+### Connect Slack card
+
+When you ask Ari to connect Slack, Ari posts a card titled **Connect Slack**. Its **Connect** button runs the same Slack sign-in as **Add to Slack** in [Settings](/reference/settings#slack): you approve the app in Slack's own window, and Ari never sees the sign-in. To connect Slack step by step, see [Talk to Ari from Slack](/guides/use-ari-in-slack#connect-slack-to-your-workspace).
+
+### Other cards
+
+| Card | What it shows |
+| --- | --- |
+| Page card | A Page Ari created or changed, with a button to open it. The button opens the Page in the Scenario Ari edited, even when you have since moved to another Scenario; when Ari's step recorded no Scenario, the Page opens in the Scenario you are viewing. Shown when the edit animation is off. |
+| **Formulas** | Every formula Ari wrote in the turn, closed by default; open it to read each formula. Shown when the edit animation is off. |
+| Connection card | Choose **Connect** to sign in with the provider. |
+| **Workspace connections** | Above the first message, while a connection is syncing: a count such as **2/3 connected**, and **Manage**, which opens the connection manager. In the chat that sets up your workspace, the card is titled **Connect integrations**, counts the sources that setup asked for, and reads **Ready** once they are connected. While a sign-in is open, the status reads **Connection flow open**. |
+| **Start walkthrough** / **Start tour** | Starts a Guide Ari built or presented. See [Walk someone through a Page with a Guide](/guides/create-a-guide). |
+| Workspace card | A workspace Ari created because you asked for a separate one. It shows the workspace's name and **Empty workspace with you as admin. Open it to finish setup and continue your task.** Select the card to open the workspace. See [A workspace Ari creates](/reference/background-work#a-workspace-ari-creates). |
+
+See also [Chat controls and messages](/reference/chat).

@@ -1,0 +1,35 @@
+---
+title: "Excel workbooks"
+description: "Check which inputs, formulas and data a Page export includes and why a file can go out of date."
+---
+
+## Download spreadsheet
+
+[Export a Page to Excel](/guides/download-a-spreadsheet) from the Page header or ask Ari to combine Pages. In **Recent exports**, choose **Download** to save a ready file. A Page needs a table or Canvas data to start a new export.
+
+## What's in the workbook
+
+| Sheet | What to check |
+| --- | --- |
+| Cover | The Page name, Scenario and text when the Page has text. |
+| Table | One sheet for each table. A table set to a fixed Scenario keeps that Scenario's numbers. Look below the title for the Scenario name. |
+| Model inputs | Values from outside the Page that Excel formulas need. A values-only workbook leaves this out. |
+| Canvas data | Data the Canvas block reads, including rows a chart may leave out. Check these sheets before forwarding the file. The drawing stays in cfo.ai. |
+| Export notes | Check for omitted Pages or fixed values before changing assumptions. |
+
+## Why a formula came through as a value
+
+A formula Excel cannot represent or an input the workbook cannot include can leave a fixed value in a formula workbook. Check **Export notes** and compare the cell with the original Page. A values-only workbook keeps Model values fixed by design. Subtotals and comparisons can still use Excel formulas.
+
+## A Page reader's file
+
+A reader whose access depends on the Page can download values while they still have access to the data in the file. **Out of date** means they need a new export. If access ended, ask the person who shared the Page for access.
+
+## Export status
+
+- **Waiting for edits to save** means the download will include the pending edit once it saves.
+- **Spreadsheet queued** means the export is waiting to start. You can keep working.
+- **Preparing spreadsheet** means the export is under way.
+- **Could not download spreadsheet** gives a reason. If offered, **Download values only** starts a new export without Model formulas.
+
+See also [The cfo.ai interface](/reference/interface).

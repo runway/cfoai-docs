@@ -1,0 +1,52 @@
+---
+title: "Background work and interrupted replies"
+description: "Find finished files, check an interrupted request and resume work in another chat."
+---
+
+## Reports of finished background work
+
+Check the chat where you started the work. If you continued the import in a different chat, check there too. Ask Ari which checks passed and which parts still need your input.
+
+> Did every total in the latest workbook import match the original? Show any differences.
+
+### Download a file Ari made
+
+A file Ari makes for you, such as a workbook, an image, or a document, appears as a card with its name and size directly under the answer that ends the turn. PNG, JPEG, GIF, and WebP images show a preview. When the answer names the file by its exact file name, with the same letter case and extension and outside a code block, that name is a link to the same download. When two files have the same name, the name links to the one delivered last.
+
+A file that background work delivers shows the same card in the chat the work reports to, under Ari's reply to the report that the work ended. A file the work only read does not show, and neither do the data files Ari saves while it fetches a [source with no integration](/concepts/connected-data#a-source-with-no-integration).
+
+Anyone with a working download link can open the file. If the link expires, return to the original chat and select the file again.
+
+## When a reply stops early or shows an error
+
+If a reply stops, check what Ari already saved before asking it to resume. If a message never reached Ari, reconnect and send it again. For an outside action such as sending a message, confirm the outcome in the other app before repeating it.
+
+### Billing stops: out of AI usage or over a limit
+
+Check [AI usage](/guides/manage-ai-usage) or ask a workspace admin to review billing.
+
+### A message that never reached Ari
+
+A message that could not be delivered shows **Not sent.** under it, with the reason. **Send again** sends the same text as a new message, and the delete button removes it.
+
+| Message | Meaning |
+| --- | --- |
+| **It waited more than a day without reaching Ari.** | It was queued for over a day. |
+| **Ari could not start a reply, so this message never reached Ari.** | cfo.ai's attempts to start the reply failed. |
+| **This message never reached Ari.** | The reason was not recorded. |
+
+## Ari and your other workspaces
+
+A chat with Ari works in the workspace it is in. Ari can create a separate workspace for you, and it can start a task in another workspace you belong to. For the steps, see [Create a second workspace or switch workspaces](/guides/manage-workspaces).
+
+### A workspace Ari creates
+
+When you ask Ari for a separate workspace, such as one for a client, Ari creates it and shows a workspace card. The card shows the workspace's name and **Empty workspace with you as admin. Open it to finish setup and continue your task.** Selecting the card opens the workspace. cfo.ai also gives Ari a link for its reply, which reads **Open** followed by the workspace's name.
+
+### A task Ari starts in another workspace
+
+When you ask Ari to do something in another workspace you belong to, Ari starts a new chat in that workspace with your task. The chat is yours, it is in that workspace's chat list, and its name comes from the task. Ari's first message in it reads **This is [workspace name]. I'm picking up the task you asked me to start here.** cfo.ai gives Ari a link to the chat for its reply in the chat you asked in, which reads **Open the task in** followed by the workspace's name. This action shows no card.
+
+The chat you asked in does not read or change the other workspace, and the answer is not copied back to it. Asking twice starts two chats. Ari can list your other workspaces by name, with your role in each. For how this works, see [What Ari can see](/concepts/working-with-ari#what-ari-can-see).
+
+See also [Chat controls and messages](/reference/chat).

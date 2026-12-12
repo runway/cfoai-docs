@@ -1,0 +1,84 @@
+---
+title: "Forms and responses"
+description: "Check answers, manage form links and see what a respondent can change."
+---
+
+## Input forms
+
+A form collects answers in a table on the same Page. See [Collect numbers and answers with a form](/guides/collect-answers-with-a-form).
+
+### The form frame
+
+People who can edit the Page see the frame in place of the form. People who can only view the Page see the form itself, headed **You can answer this form here.**, or, when they cannot answer, **A form [sender] sends. You can look through the questions here.**
+
+| Control | What it does |
+| --- | --- |
+| Form name | The name in the frame's header; a form made from the library is **Untitled form** until someone names it. Select the name, type a new one, and press **Enter** or click anywhere else to save it. An empty name is not saved, and the header goes back to the saved name. The form's heading shows the saved name on the Page, in **Preview**, and on the form link's page; a form still named **Untitled form** keeps the heading Ari wrote. The name can be changed only in the form's own Scenario and in a desktop browser. Renaming a form Ari has written adds one entry to version history, **Renamed [old name] to [new name]**. |
+| **Form**, **Responses**, **Links** tabs | **Form** shows the form at a **Desktop** or **Phone** width, under the switch **Preview width**. **Responses** lists the answers, with their count in its label and a dot when some are held. **Links** holds the form link and the people it was sent to. A form Ari has not written yet shows only the **Form** tab, which reads **What should this form ask?** and **Anyone with the link can answer, without a cfo.ai account. Their answers fill a table you can use in your model.**, with **Build with Ari**; readers see **Nothing in this form yet** and **Someone who can edit this page can ask Ari to write it.** |
+| **Ask Ari to change it** (**Ask Ari** when narrow) | Opens the chat with the form's chip, for a change to its questions. |
+| **Preview** | Opens the form full size, headed **Preview · nothing is sent**, or **Preview of [Scenario]’s draft · nothing is sent** for a draft in another Scenario. **Close preview** returns to the Page. Answers in a preview are not saved, and a preview checks none of them: **Next**, **Review**, and **Submit** move on from every screen with nothing filled in, **About you** included, and an answer the form itself would refuse is accepted. A follow-up question shows while the question it depends on is blank; once that question has an answer, the form's own rule decides. The review screen reads **This is a preview. Nothing is sent.**, and **Submit** opens the closing screen, which lists each blank answer as **No answer**. The **Form** tab's preview moves on the same way; its review screen reads **Preview. Answers aren't sent.**, and its **Submit** does nothing. |
+| **Send** | Opens the chat with **Send [form] to**, for Ari to post the sending card described under [Emails and the sending card](#emails-and-the-sending-card). Outside the form's home Scenario, its tooltip reads **This form lives in [Scenario]. Switch to [Scenario] to change it.** |
+| Status line | **Open** or **Closed**; **Due [date]** or **Closed [date]**; **Adds to [table] in [Scenario]**, with the table's chip. |
+| **This form adds to [Scenario]. Switch to [Scenario] to add answers.**, with **Switch to [Scenario]** | Shown when the Page is open in another Scenario than the form's. Sending, closing, reopening, replacing the link, and adding or discarding answers work only in the form's own Scenario. |
+| **More actions** (**…**) | **Allow more than one response per person**, with **Each response adds its own rows.**; **Close form** or **Reopen form**; **Replace link**, with **This address stops working. A new link replaces it.**; and **Delete form**, for people who may delete the block. These appear only in the form's own Scenario and in a desktop browser. |
+
+Turning **Allow more than one response per person** on takes effect at once. Every other item confirms first:
+
+| Dialog | What it says | Buttons |
+| --- | --- | --- |
+| **Close [form]?** | **People can’t send or change answers after this.** and **Closing changes nothing in [table].** | **Close form**, shown as **Closing…** while it runs; **Cancel** |
+| **Reopen [form]?** | **People can send and change answers again until you close it.**, or **People can send and change answers again until [date].**, or **Its due date, [date], has passed, so it stays open until you close it. Ask Ari to set a new due date.**, then **Reopening changes nothing in [table].** | **Reopen form** / **Reopening…**; **Cancel** |
+| **Allow only one response per person?** | **Each person’s latest answer counts. If it’s held for review, the one before it counts until someone adds it. Their earlier answers stay on the Responses tab as replaced.** and **The next add takes the rows of those earlier answers off [table].** The dialog's wording aside, the **Responses** tab does not list an answer that a later one replaced; see the **Responses** row below. | **Allow only one** / **Saving…**; **Cancel** |
+| **Delete [form]?** | **The form goes from its page, and its form link stops taking answers.** and **[Table] keeps every row, and the answers people sent are kept.** | **Delete form** / **Deleting…**; **Cancel** |
+| **Replace this link?** | **This address stops working. A new link replaces it.** | **Replace link** / **Replacing…**; **Cancel** |
+| **Discard [name]’s response?** | **It won’t be added to the table again.**, with **Its rows stay in the table.** when its rows cannot be removed here. When they can, the checkbox **Also remove its [N] rows from [table]** is ticked, and a note says how many rows someone changed stay: **Remove it in the table if you want it gone.** | **Discard response** / **Discarding…**; **Cancel** |
+| **Discard [N] responses?** | **They aren’t in the table, so nothing there changes. They won’t be added later.**, or **They won’t be added to the table again.**, with **Their rows stay in the table.** or the ticked checkbox **Also remove their rows from [table]** and **Rows someone changed stay.** | **Discard [N] responses** / **Discarding…**; **Cancel** |
+| **Add [name]’s answer to [table]?** or **Add [N] answers to [table]?** | One or more of: **[name] already answered. Make sure this newer answer is really from them: the earlier one counts until you add this one.**; **[name]’s answer was flagged: [checks].** with the flagged text; **This replaces [N] values someone typed in the table.** Shown only when one of these applies; otherwise the add runs at once. | **Add to table** or **Add [N] answers** / **Adding…**; **Cancel** |
+
+Notices after these actions: **Closed [form]** or **[form] was already closed**; **Reopened [form]** or **[form] was already open**; **Deleted [form]** with **[table] keeps its rows.**; **Link replaced**; **Discarded [N] responses** or **Discarded [name]’s response**; **Removed [N] rows from [table]. [N] rows someone changed stay.**; **Added [N] answers · [N] rows** (or **· [N] values**); **Nothing changed in the table**; **The new answer goes in once its checks pass**. A notice for an add or a removal offers **Undo**; **That wasn’t undone. Try again in a moment.** means the undo failed. A failed action reads **That didn’t work** with **Try again in a moment.**, and **The form link wasn’t copied. Try again.** means the copy failed. A rename that does not save reads **Couldn’t rename the form** with the reason or **Try again in a moment.**
+
+### Responses tab
+
+| Control or message | Meaning |
+| --- | --- |
+| **Held for review ([N])** and **Completed ([N])** | The two groups. A held answer is not in the table. |
+| **No answers yet**, with **Send it, or copy the link to share it.** (or only one of the two) and **Responses show here once people send them.**, with **Send** and **Copy link** | Nothing has been sent in. |
+| **Closed with no answers**, with **No one sent an answer before the form closed.** and, when you may reopen it, **Reopen it to take answers again.** with **Reopen form** | The form closed before anyone answered. |
+
+### Links tab
+
+| Control or message | Meaning |
+| --- | --- |
+| **Form link**, with **Anyone with this link can answer.** or **This link shows that the form is closed.**, and **Copy link** / **Copied** | The form's one address. **Replace link** in the **More actions** menu changes it. |
+| **Sent to**, with **All**, **Answered**, and **Not yet**, each with a count, and **Find a person** | The people the form was emailed to, with **Name**, **Email**, **Sent**, and **Status** (**Answered** or **Not yet**). A narrow block drops **Email**. |
+| **Remind [N]** | Opens the chat with a reminder for the people who have not answered; Ari posts a card for you to send. |
+| **No one yet. People you send the form to show here, with whether they’ve answered.** | No one has been emailed. |
+| **No one matches “[text]”.**, **No one has answered yet.**, **Everyone has answered.** | Nothing to list under the filter. |
+| **The links can’t be shown right now.**, with **Try again** | The list could not be read. |
+
+### What the person answering sees
+
+The form link opens a page of its own, outside the app, titled **[form] · cfo.ai**, with **Powered by cfo.ai** at the foot. On the Page, members and guests who can view it answer in the block itself.
+
+| Screen or message | Meaning |
+| --- | --- |
+| **Opening the form…** | Loading. |
+| Opening screen | Check the due date and how to change an answer before you start. |
+| **About you**, with **Your answers go in under your name and email.**, **Your name**, **Your email**, and **We send your receipt here.** | The first step. On the Page both fields are filled from the account and read **You're answering as your account.**; a person changing earlier answers reads **You're changing the answers sent from this email.** |
+| **Question [n] of [N]**, with **Next**, **Back**, **Review**, and **Press Enter ↵** | One question at a time. A choice reads **Choose**, **Choose up to [n]**, or **Choose any**; a list of items offers **Add a [item]** and **Removed [item].** with **Undo**; an amount for each month offers **Total, spread evenly**, **Same each month**, and **Month by month**. |
+| Monthly amounts | Enter the amount for each period in the grid. |
+| **A pasted row has [N] amounts. [M] periods are left from this cell. Nothing changed.** | A pasted row is wider than the months from that cell to the last one. Paste into an earlier month, or copy fewer columns. With one month left the message reads **1 period is left**. |
+
+### Emails and the sending card
+
+| Email or card | What it says |
+| --- | --- |
+| Sending card | Check the recipients before sending a form or reminder. |
+
+### What Ari can do with a form
+
+Ari writes a form and changes its questions, name, due date, and settings when you ask. It can reopen a closed form, and it prepares the sending and reminder cards. Ari also reads a form's answers for someone who can edit the form's Page: who answered and how, whether each answer is in the table, the totals of the numbers, and who was emailed. Ari does not get the text of a held answer, and in a run nobody started from a chat, such as a Trigger's scheduled run, it gets no typed text at all.
+
+See [Collect answers with a form](/guides/collect-answers-with-a-form) to send a form and review responses.
+
+See also [The cfo.ai interface](/reference/interface).

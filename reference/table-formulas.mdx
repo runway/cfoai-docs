@@ -1,0 +1,103 @@
+---
+title: "Formula controls and unsaved changes"
+description: "Find the formula bar and All formulas, edit a calculation or recover an unsaved change."
+---
+
+## Where to open the formula editor
+
+| Where | The formula covers |
+| --- | --- |
+| Double-click a cell, or select it and press **Enter** | That cell |
+| Right-click a cell → **Edit formula** | That cell |
+| A date or item cell → **Edit formula** | That cell |
+| **Edit variable formula** (the *f* button) on a row name or column header | The whole row or column |
+| Right-click a row name → **Edit formula** | The whole row |
+| Right-click a row with a breakdown → **Edit formula for [Dimension]** or **Edit child formula** | The items one level down |
+| A Dimension's label row → **Edit formula for [Dimension]**, or right-click → **Default for every [Dimension]** | Every item at that level |
+| Right-click a Dimension's label row → **Edit dimension formula** | The formula that defines the Dimension's items |
+| The formula bar | The selected cell |
+| **All formulas** in the formula bar → **Edit** | That formula, wherever it applies, including a formula with **No date** |
+
+In the formula editor, a reference to a Variable shown on another table carries an arrow that opens that table, and a reference to a Dimension a table maps carries **Go to its mapping in this table**, **Go to its mapping on this page**, or **Go to its mapping**, which opens the mapping table in the Dimension's column on the source item's row. A reference to an imported Variable on no table opens **About this variable’s source**, with **Open connection**.
+
+For writing and saving formulas, see [Write a formula](/guides/write-a-formula).
+
+## All formulas in the formula bar
+
+With one or more cells of one Variable selected, the formula bar shows **All formulas** at the right end of its row. Selecting it opens a list, under the bar, of every formula that Variable holds in the Scenario the table shows. The button is absent when the selection mixes Variables or includes a compared Scenario's cell, and the list stays open while you move among that Variable's cells.
+
+| In the list | Meaning |
+| --- | --- |
+| `=` and a formula | One formula the Variable holds. |
+| Pills after the formula | The Dimensions and items the formula applies to. |
+| **Actuals** or **Forecast** | The formula's range, when it has one. |
+| **No date** | The formula names no date, so it applies to every period. A monthly table's cells do not open this formula; this list does. |
+| **Source default** | The Variable reads a connected source at this place, and nobody has saved a formula over it. |
+| **Applies here** | The formula the selected cell uses. It follows your selection. |
+| **Edit** | Opens **Edit formula · [Variable]**, with **Applies to** (and **Add dimension…**), **Formula**, **Formula range** (**All periods** and each range; a formula saved with a range offers no **All periods**), **Cancel**, and **Save formula**. **Save formula** replaces that formula wherever it applies; it does not give the selected cell its own formula. A formula with a mistake still saves. A refused save keeps the dialog open with the reason. |
+| **Override** | On a **Source default**. Opens **Add formula · [Variable]**, and **Save formula** saves a new formula at the same place. |
+| **Show more formulas ([N] remaining)** | The list shows 50 formulas at a time. The formula marked **Applies here** is always listed. |
+
+**Edit** and **Override** appear only where the table takes edits. A table you cannot edit, a phone or tablet, and an earlier version opened from version history show the list without them. While it loads, the list reads **Loading formulas…**. When it cannot load, it reads **Couldn’t load the formulas for [Variable].** with **Try again**. A Variable with none reads **[Variable] has no saved formulas.** The list cannot delete a formula, and it adds one only through **Override** on a **Source default**. It is not available while the formula bar is hidden.
+
+When the formula bar cannot read the selected cell's formula, it reads **Couldn’t load** in place of the formula, and selecting the bar does not open the formula editor. That does not mean the cell has no formula: cfo.ai reads it again once on its own, and you can select another cell and come back to try again. **No formula for this cell.** means cfo.ai checked and the cell has none.
+
+For a Variable you can see only because a Page shared with you shows it, the formula bar reads **You don't have access to this formula.** It shows no formula and does not open the formula editor. **All formulas** can still show beside it; opened for such a Variable, its list reads **You don't have access to this variable's formulas.**, and the button goes away once you close the list. A guest invited to view one Page and a person who signed in to keep a shared Page see this, whether or not the Variable has a formula.
+
+## When a change is not saved
+
+A change saves in the background. When cfo.ai refuses it, the cells go back to what they showed and a notice appears. Its title names what you did, and its text says why. When a save cannot be confirmed, the change stays on screen with a notice that offers **Retry**.
+
+| Message | Meaning |
+| --- | --- |
+| **Could not save the formula** | A value or formula you typed into a cell or a formula editor was not saved. The formula editor stays open, or reopens, with your entry and the reason under it. Press **Enter** to save the same entry again. |
+| **Could not save "[value]"** | An item or a date you picked from a cell's list was not saved. |
+| **Could not paste** | A paste was not saved. |
+| **[N] pasted rows didn't fit**, or **1 pasted row didn't fit** | A paste held rows it could not place. The rows that fit are saved, and the rest are not written. The notice goes on with the reason. **The selection ran out of rows.**: you pasted into rows you selected, and the paste held more. **The table ran out of rows, and it cannot add rows here.**: you pasted from one cell, and the table cannot add rows under its last row, as with rows of Variables or a breakdown whose **+** button is unavailable. **That line has no name or value for a new row.**, or **Those lines have no name or value for a new row.**: the table can add rows, but a pasted line holds nothing a new row would take. **Rows added here would be headings, which hold no values.**: a row added at the end of this table would be a group heading, the row that names a group above its items, so a pasted line with values gets no row there. |
+| **[N] cut rows didn't fit**, or **1 cut row didn't fit** | A cut held rows it could not place. Nothing is written and the cells stay cut, so you can paste again in a larger place. The notice goes on **Nothing moved.** and the reason a paste gives, such as **Nothing moved. The selection ran out of rows.** or **Nothing moved. The table ran out of rows, and it cannot add rows here.** |
+| **Nothing was pasted**, with **The Add row holds no values.** | You pasted while **Add row** at the bottom of the table was selected. Select a cell in a row of values, then paste. |
+| **[N] pasted rows weren't saved**, or **1 pasted row wasn't saved**, with **Nothing was saved for [names].** | A paste added rows under a breakdown's last item, and some pasted lines got no values: the item could not be created, the table already has an item with that name, or the table could not show the new row. The other rows are saved. The notice names up to three rows; past three, it names two and counts the rest, as in **North, South, and 3 more**. It adds **The table changed while the paste added its rows.** when the table's Scenario, the workspace, or your right to edit changed during the paste. |
+| **No pasted values were saved**, with **The scenario or workspace changed before the value save. Any rows already added remain in the original table.** | You moved to another Scenario or workspace while a paste was adding rows. The rows it had added stay where they were added, and no pasted value was written. |
+| **Could not fill the cells** | Dragging the fill handle did not save. |
+| **The cells could not be cleared** | Pressing **Delete** or **Backspace**, or pasting a cut, which clears its source, did not save. |
+| **Could not update the parent rows** | Choosing **Yes** at **Propagate?** did not save. The text can read **The formula was saved, but not to the parent rows.** |
+| **Couldn't apply that change** | A change to the table's rows or columns was refused. The table goes back to its earlier layout. See [Why a layout change was undone](#why-a-layout-change-was-undone). |
+| **Couldn't confirm the table changes were saved**, with **Your changes are still shown.** and **Retry** | One of these changes was sent but not confirmed saved, such as after a lost connection: the table's name, whether you typed it or cfo.ai suggested it; a **Format and display** choice; **Display as**; **Color by sign** for the whole table; a Scenario comparison's **Variance formula**; **Hide totals** or **Show totals**; **Subtotals below details**; **Total columns after details**; **Wrap column headings**; **Rows open to**; **Columns open to**; a row's name from **Rename on this table**; a **Sort** choice on a Dimension or on Date; or a column sort. The table keeps showing your change. The notice stays until you select **Retry**, which sends the pending changes again, or until you leave the table. When cfo.ai refuses the change outright instead, the table returns to its last saved state with **Couldn't apply that change**. |
+| **Your table changes aren't saved yet**, with **The table changed elsewhere. Your changes are still shown.** and **Retry** | One of the changes in the row above could not be saved because a newer version of the table was saved elsewhere, by a teammate or by Ari, each of the three times cfo.ai tried to save yours. The table shows the newest saved version with your change on top. Select **Retry** to save your change on top of that version. Any other unsaved layout change gives way to the newest saved version with no notice. |
+
+### Why a change was not saved
+
+The text under the notice titles names the reason.
+
+| Message | Meaning |
+| --- | --- |
+| **These cells come from an integration. Change the value in the source system.** | The cells read data imported from a connection, such as a pay rate from your payroll system. Only the source can change them. |
+| **These cells don't all take the same formula. Edit one cell at a time.** | The selection spans cells with different formulas, such as Actuals read from an integration and Forecast from a formula. |
+| **Each of these cells holds one item. Pick one from the list.** | The column shows a Dimension's items, and the value is not one of them. |
+| **The table changed while you were editing. Check the cells, then try again.** | A row or column you edited moved or disappeared while you worked. |
+| **You can't edit this table. Ask a page owner for edit access.** | You can read the Page but not edit it. |
+
+### Why a layout change was undone
+
+The text of **Couldn't apply that change**:
+
+| Message | Meaning |
+| --- | --- |
+| **"[A]" and "[B]" are both variables, and a table can only have variables in rows or in columns — not both. We restored your previous table.** | Variables went on both axes, including a Variable chosen under **Segment by** for one item while the other axis holds a Variable. The breakdown is not saved. |
+| **"[A]" and "[B]" are both variables, and a row or column can only include one variable. We restored your previous table.** | One row or column path held two Variables. |
+| **"[Dimension]" is segmenting both rows and columns, and a dimension can only segment one of them. We restored your previous table.** | A Dimension broke down both axes. |
+| **This change isn't a valid table setup, so we restored your previous table.** | Any other layout cfo.ai cannot calculate. |
+
+## Other notices
+
+| Message | Meaning |
+| --- | --- |
+| **A dimension can only segment rows or columns, not both** | You chose a Dimension that already breaks down the other axis. |
+| **Date can only be added as segmentation** | You tried to add Date as a mapping. |
+| **Only dimensions can be added as segmentation** | You tried to break a row down by a Variable. |
+| **Variable or dimension is no longer available** | The search result was deleted while the search was open. |
+| **Could not create variable** / **Could not create dimension**, with **Try again or contact support if the issue persists.** | Creating from **Add row** or **Add column** failed. |
+| **Failed to create variable** / **Failed to create dimension**, with the same text | Creating from another search, such as **Segment by**, failed. |
+| **Something went wrong when trying to create new row** | Inserting a row failed. |
+
+See also [Table block controls and messages](/reference/table-blocks).

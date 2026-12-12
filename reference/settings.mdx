@@ -46,50 +46,13 @@ A brand gives the workspace a name, logo, colors, heading typeface or font, side
 | --- | --- |
 | **Website address** and **Build from a website** | Shown with no brand. The box reads `yourfirm.com`, and the button is unavailable until you type an address. Opens a chat in which Ari builds a brand from the website you typed. |
 | **Set up by hand** | Shown with no brand. Opens the brand form. |
-| Brand form | **Name** (up to 40 characters); **Logo for light surfaces** and **Logo for dark surfaces**, each with **Upload** (**Replace** once set) and the note **PNG, JPEG, or WebP. Up to 1 MB and 2,000 pixels on each side. The sidebar shows the logo for its own color, in either mode. The logo for dark surfaces is optional.** (see [Brand your workspace](/guides/brand-your-workspace#what-a-brand-contains)); **Logo size in the sidebar**; **Light mode colors** and **Dark mode colors**, each with **Page surface**, **Panel surface**, **Text**, **Accent**, **Sidebar**, and **Sidebar text**; **Heading typeface** (**cfo.ai default**, **Source Serif**, **Newsreader**, **Fraunces**, **Zilla Slab**, or **DM Sans**), hidden while a **Brand font** is set; **Brand font**; **Corner shape** (**Square**, **Soft**, or **Round**); **Show the brand on link previews**; and **Save** and **Cancel** (**Done** when nothing changed). A preview beside the form shows the name with **Powered by cfo.ai**. |
-| **Logo size in the sidebar** | Shown under the logo fields once the saved brand has a logo. **Compact** or **Large**; every brand starts at **Compact**. The note reads **Large shows a logo that is not wide at up to twice the height.** **Compact** shows the logo 24 pixels tall in the open sidebar. **Large** shows it up to 48 pixels tall and never wider than 144 pixels, so a logo six or more times as wide as it is tall looks the same at either size. The collapsed sidebar shows the same small square at either size. Applies at once, without **Save**. |
+| Brand form | Set the name, light and dark logos, colors and font for the workspace. |
+| **Logo size in the sidebar** | Choose how large the saved logo appears. |
 | **Light mode colors** | The note reads **Enter each color as hex or OKLCH. Colors are saved as entered, written in OKLCH. The sidebar colors are optional.** **Sidebar** and **Sidebar text** are filled in together or left empty together. |
 | **Brand font** | Shown with controls only after the brand is saved; before that the row reads **Save the brand to use any Google font, or your own font file.** With no font, the note reads **Any typeface for headings, in place of the typeface above.**, with a **Google Fonts family** box (**Google Fonts family, such as Playfair Display**) and **Import**, which accepts only a family with Latin letters, a checkbox **Our licence lets cfo.ai host this font and show it to everyone who opens our pages, including people who follow a share link.**, and **Upload a WOFF2 file**, which is unavailable until the checkbox is ticked. With a font, the note reads **Headings use this font.**, and the row shows the font's name, **From Google Fonts** or **Uploaded**, and **Remove**. Each change applies at once, without **Save**. |
 | **Show the brand on link previews** | Shown after the brand is saved. Off unless turned on. **Anyone who sees a link to this workspace’s pages sees the brand, even before opening it: on chat and social cards, on the link’s own page, and on its password prompt.** Applies at once, without **Save**. |
-| **Edit** | Shown with a brand. Opens the brand form. |
-| **Copy to other workspaces** | Shown with a brand. Copies it to workspaces you choose. |
-| **Remove brand** | Shown with a brand. After you confirm, everyone sees their own theme again. |
 
-Someone who cannot change the brand sees **This workspace uses the** [name] **brand. Workspace admins set the brand.**
-
-| Message | Meaning |
-| --- | --- |
-| **In** [light or dark] **mode,** [pair] **reaches** [ratio]**:1 contrast and needs** [ratio]**:1.** | **Save** was refused because two colors are hard to read together; nothing was saved. One line names each pair that falls short, such as **In light mode, the accent on the page color reaches 1.47:1 contrast and needs 3:1.** Text needs 4.5:1 on the page and panel colors, the accent and each chart color need 3:1 on them, and sidebar text needs 4.5:1 on the sidebar color. |
-| **Buttons keep your text color: neither your text color nor your panel color reads on your accent at 4.5:1.** | Under the colors. The brand is saved, and primary buttons do not take the accent. |
-| **Links in Ari’s messages stay blue: your accent does not read as text on your page and panel colors at 4.5:1.** | Under the colors. The brand is saved, and links in Ari's messages do not take the accent. |
-| **The font file is larger than 2 MB.** / **The font must be a WOFF2 file.** | The font upload was refused. |
-| **The font name must be 1 to 64 letters, digits, spaces, hyphens, or underscores.** | The font's name, taken from the file's name, breaks the naming rule. |
-| **Confirm that your licence lets cfo.ai host this font and show it to everyone who opens your pages.** | The upload was sent without the license checkbox ticked. |
-| **Google Fonts has no family named "**[name]**". Type the name as fonts.google.com shows it.** | **Import** found no family with that name. |
-| **That family has no Latin letters, so it can't set headings here.** | The family exists but has no Latin file to import. |
-| **Couldn't reach Google Fonts. Try again.** | The import failed to reach Google Fonts. |
-| **Couldn’t change link previews** | The switch did not save; the reason follows. |
-| **Couldn’t change the logo size** | The **Logo size in the sidebar** choice did not save; the reason follows, or **Couldn’t change the logo size. Try again.** |
-| **The logo must be a PNG, JPEG, or WebP image.** / **The logo file is larger than 1 MB.** / **The logo is wider or taller than 2,000 pixels.** | Under a logo field. The logo was refused. |
-| **The brand saved, but this logo did not.** | Under a logo field after **Save**, followed by the reason. The rest of the brand is saved. |
-| **Brand saved** / **Brand removed** | The save or the removal went through. |
-| **Couldn’t remove brand** / **Couldn’t upload logo** / **Couldn’t remove logo** | The change did not save; the reason follows, or a line such as **Couldn’t save the brand. Try again.** |
-| **This workspace has no brand. Save a brand first.** | A logo or font was sent before the brand was saved. |
-
-A logo field shows **Remove** once a logo is set. After the brand is saved, **Upload**, **Replace**, and **Remove** on a logo apply at once, without **Save**.
-
-**Remove brand** opens **Remove brand?**, which reads **Everyone in this workspace sees their own theme again. Shared pages lose the** [name] **name and logo. Other workspaces keep their copies.**, with **Cancel** and **Remove brand**. Removing a brand also deletes its logos and brand font, sets **Logo size in the sidebar** back to **Compact**, and turns **Show the brand on link previews** off.
-
-**Copy to other workspaces** opens a dialog that reads **Each workspace you select gets the** [name] **brand. A later change here does not change the copies.** It lists your other workspaces where you are an administrator, except a workspace cfo.ai has deactivated, each marked **No brand** or **Has the** [name] **brand**. When a selected workspace has a brand, the dialog warns **Copying replaces this brand:** [brand] **in** [workspace]**.** The button reads **Copy to 1 workspace** or **Copy to** [N] **workspaces**. With no workspace to copy to, the dialog reads **You are not an admin of another workspace where brands are available.**
-
-| Copy result | Meaning |
-| --- | --- |
-| **Copied** | The workspace now has the brand, with its logos, logo size, brand font, and link-preview choice. |
-| **Not copied. You are not an admin of this workspace.** | Your role there changed. |
-| **Not copied. Brands are not available in this workspace.** | cfo.ai has deactivated the workspace. The dialog does not list a deactivated workspace, so this shows only when the workspace was deactivated after the dialog opened. |
-| **Not copied. This workspace was not found.** | The workspace no longer exists. |
-| **Not copied. The brand could not be saved here. Try again.** | The save failed in that workspace. |
-| **Some workspaces may have changed. Reload the page to see the brand each one has.** | The request failed part way; the reason comes first. |
+Use the [workspace brand guide](/guides/brand-your-workspace) for logos, colors and fonts. If a font fails, check its format and confirm you can share it with readers. If the logo fails after a save, check which changes took effect before uploading it again.
 
 ### Date and time
 
@@ -117,7 +80,7 @@ The **Numbers** section sets how every table in the workspace shows a number bel
 
 | Control | What it does |
 | --- | --- |
-| **Negative numbers** | **-1,250** (a minus sign) or **(1,250)** (parentheses). The note reads **Every table shows negatives this way unless it sets its own.** The choice applies to every table, the formula bar's value preview, copied values, and Excel downloads, wherever the table, row, column, or cell has not chosen its own **Negatives** display; see [Table block controls](/reference/table-blocks#format-and-display-options). It is one choice for the whole workspace, the same in every Scenario, and it never changes a saved value. Ari can set it too. |
+| **Negative numbers** | **-1,250** (a minus sign) or **(1,250)** (parentheses). The note reads **Every table shows negatives this way unless it sets its own.** The choice applies to every table, the formula bar's value preview, copied values, and Excel downloads, wherever the table, row, column, or cell has not chosen its own **Negatives** display; see [Table block controls](/reference/table-formatting#format-and-display-options). It is one choice for the whole workspace, the same in every Scenario, and it never changes a saved value. Ari can set it too. |
 
 Someone without permission to change workspace settings sees the control disabled, and the note adds **Only admins can change it.** A change that cannot be saved shows **Couldn’t save how negative numbers show**.
 
@@ -126,7 +89,7 @@ Someone without permission to change workspace settings sees the control disable
 | Control | What it does |
 | --- | --- |
 | **Color mode** | Light or dark mode: **Auto**, **Light**, or **Dark**. **Auto** follows your device's setting. A browser that has not chosen starts in **Light**. Saved in this browser. The account menu's **Appearance** item sets the same thing. |
-| **Theme** | **Warm paper**, cfo.ai's own theme, **Prism**, **Pid Girl**, **Hot Dog Stand**, **50s CFO**, **Columnar Pad**, **Spreadsheet**, or **Custom**. Once you have a theme of your own, the list shows it under its own name in place of **Custom**, and the closed control still reads **Custom** while it is selected. You have one theme of your own, with a name of up to 40 characters; a new one replaces it. Saved to your account and seen only by you. |
+| **Theme** | Choose a built-in theme or **Custom** for your own colors. |
 | **Create a custom theme** box and **Personalize** | Shown when **Theme** is **Custom**. **Personalize** opens a chat where Ari builds a theme from what you typed. See [Change your theme, sounds, and notifications](/guides/personalize-cfoai). |
 
 In a workspace with a brand, **Theme** is replaced by **This workspace uses the** [name] **brand. Your own theme applies in workspaces without a brand.** If a theme change cannot be saved, a notice reads **Failed to save theme**.
@@ -206,6 +169,8 @@ Settings shows who has access now, not how access changed. An administrator can 
 
 ## Ari
 
+If you see **Follow Ari by default**, turn it off to keep your view in place when Ari works on a Page. You can still choose **Follow Ari’s work** in chat.
+
 The sections appear in this order.
 
 ### Thinking animation
@@ -240,10 +205,10 @@ When the browser blocks notifications, the switch is unavailable and reads **Not
 | --- | --- |
 | Not connected | **Add Ari to Slack** with **Add to Slack** and **Enable messages to and from Ari in DMs and channels.** While Slack's sign-in window is open, the button reads **Cancel**. |
 | Connected | **Connected to** [Slack workspace] and **Ari can now DM you in this Slack workspace. A cfo.ai admin turns Ari on in a channel by inviting it or mentioning it where it is already a member.**, with **Reconnect** and **Disconnect**. **Reconnect** runs Slack's sign-in again for the same Slack workspace, such as to grant a permission cfo.ai did not ask for when you connected. Ari keeps working on the current connection while you wait for Slack's approval. While Slack's sign-in window is open, the button reads **Cancel**. A notice reads **Slack connected** when a first connection finishes, and **Slack reconnected** after a reconnect. The administrator who turns Ari on in a channel must have the same email in Slack as in cfo.ai; see [Add Ari to a channel](/guides/use-ari-in-slack#add-ari-to-a-channel). |
-| A sign-in that fails | A notice reads **Slack connection failed**, with the reason. When you approve a different Slack workspace during a reconnect, cfo.ai keeps the current connection, and the reason reads **You approved a different Slack workspace. The current Slack connection is still active. You can use Reconnect and approve the Slack workspace shown in Settings → Ari → Slack. To connect a different Slack workspace, disconnect Slack first.** The other reasons are the ones the [Connect Slack card](/reference/chat#connect-slack-card) shows. |
+| A sign-in that fails | A notice reads **Slack connection failed**, with the reason. When you approve a different Slack workspace during a reconnect, cfo.ai keeps the current connection, and the reason reads **You approved a different Slack workspace. The current Slack connection is still active. You can use Reconnect and approve the Slack workspace shown in Settings → Ari → Slack. To connect a different Slack workspace, disconnect Slack first.** The other reasons are the ones the [Connect Slack card](/reference/approvals#connect-slack-card) shows. |
 | Disconnecting | **Disconnect "[Slack workspace]"?** with **cfo.ai Agent will no longer be able to post to this workspace until you reconnect.** |
 
-Someone who may add connections can also connect or reconnect Slack from a chat in the cfo.ai web app: ask Ari to connect or reconnect Slack, and it posts a card that runs the same sign-in. See [Connect Slack card](/reference/chat#connect-slack-card). **Connect** beside **Slack** in [Ari's profile](/reference/interface#aris-profile) runs the same sign-in too. Someone who may add connections can also ask Ari to disconnect Slack; Ari disconnects it without the **Disconnect "[Slack workspace]"?** confirmation this section shows. See [Disconnect Slack](/guides/use-ari-in-slack#disconnect-slack).
+Someone who may add connections can also connect or reconnect Slack from a chat in the cfo.ai web app: ask Ari to connect or reconnect Slack, and it posts a card that runs the same sign-in. See [Connect Slack card](/reference/approvals#connect-slack-card). **Connect** beside **Slack** in [Ari's profile](/reference/interface#aris-profile) runs the same sign-in too. Someone who may add connections can also ask Ari to disconnect Slack; Ari disconnects it without the **Disconnect "[Slack workspace]"?** confirmation this section shows. See [Disconnect Slack](/guides/use-ari-in-slack#disconnect-slack).
 
 Slack's approval screen lists what the cfo.ai app may do. cfo.ai asks to read and send direct messages, read and post in the channels Ari is added to, private or public, upload the files and images its Slack messages carry, see when it is @mentioned, list channels, add emoji reactions, show that it is typing, look up members' names and email addresses so it can match a Slack account to a cfo.ai account, and leave a channel it may not stay in. A Slack workspace connected before a permission was added keeps its earlier grant until an administrator selects **Reconnect**.
 
@@ -260,11 +225,11 @@ Each connected service has a row with **Manage**, which opens its connection pag
 
 | Control | What it does |
 | --- | --- |
-| **Edit configuration** | Opens **Edit [name]**. You can change the **Display name**, an API's **Provider name**, the **Base URL** of an API or the **MCP URL** of a server, and the **Authentication**: **Bearer token**, **API key header** with its **Header name**, **Basic authentication**, or **No authentication**. A **Replacement API key** field, labeled **Replacement header value** on a connection that uses **API key header**, reads **Leave blank to keep the saved credential.** With **Basic authentication**, the form adds a **Username** field, and the key field reads **Replacement password or API key**. Leave **Username** blank when the API key is the username. A saved username is never shown: on a connection already on Basic authentication the field starts empty and reads **A saved username is not shown. Enter it again with a new password, or leave it blank when the API key is the username.** A username typed with no password is refused with **Enter the password with the username.** A new password typed without the username, on a connection saved with one, is refused with **This connection has a saved username; a new password is saved together with that username.** [Messages about MCP servers and APIs](/reference/connection-statuses#messages-about-mcp-servers-and-apis) lists the messages for a username that cannot be sent. An API connection saved with more secrets than its key also lists a **Replacement [header name]** field for each, under **Re-enter each additional credential for the new server or authentication. These values are never sent to Ari.** They must be filled in when the **Base URL** or **Authentication** changes, and a blank one is refused with **Enter a replacement value for [name].** A connection that signs in through the provider shows **Provider sign-in** and takes a new name only. A name longer than 160 characters is refused with **Use a name of at most 160 characters.** The connection keeps its ID, its saved API specification, its discovered tools, and its tool permissions. When an API's address changes, every endpoint permission that came from **Always allow** on an approval card returns to its default, and a notice titled **The address changed** names each of those endpoints, such as **"Always allow" no longer applies to POST /pay, GET /accounts.** Permissions set on the connection page stay. The notice does not list a call that was waiting for approval when the address changed; [Tool-call approval card](/reference/chat#tool-call-approval-card) says when such a call still runs. |
-| Sign-in state, on an MCP server's row | **Sign-in saved**, **Sign-in saved · expiry unknown**, **Access expired · renewal on next use**, **Reconnect required**, **Sign-in incomplete**, or **Provider access not checked**. Each is defined in [Connection statuses](/reference/connection-statuses#statuses-for-mcp-servers-and-apis). |
+| **Edit configuration** | Change the connection name, base URL or authentication. Leave the replacement key blank to keep the current key. Changing the address clears saved **Always allow** approvals for the old address. |
+| Sign-in state, on an MCP server's row | **Sign-in saved**, **Sign-in saved · expiry unknown**, **Access expired · renewal on next use**, **Reconnect required**, **Sign-in incomplete**, or **Provider access not checked**. Each is defined in [Connection statuses](/reference/connected-services#statuses-for-mcp-servers-and-apis). |
 | **Reconnect** | On a server that reads **Reconnect required**. Opens the provider's sign-in again. The connection and its sync setups are kept; the new sign-in replaces the saved one only when it completes. Reconnecting runs no data sync. |
-| **Finish setup** | On a server whose sign-in never finished, for people who can add connections. Opens the server's details, where **Finish setup** starts a new sign-in and replaces the unfinished attempt; the details read **Starts a new sign-in, replacing any unfinished attempt for this server.** While the sign-in waits, the button shows a spinner and stays selectable; selecting it again starts the sign-in over. See [Connection statuses](/reference/connection-statuses#statuses-for-mcp-servers-and-apis). |
-| **Data freshness**, in a connection's details | Each of its sync setups with its **Schedule**, **Last synced**, and, when the row has one, **Next run**, as [Sync setup rows](/reference/connection-statuses#sync-setup-rows) describes, or **Sync history is unavailable for this workspace.** |
+| **Finish setup** | On a server whose sign-in never finished, for people who can add connections. Opens the server's details, where **Finish setup** starts a new sign-in and replaces the unfinished attempt; the details read **Starts a new sign-in, replacing any unfinished attempt for this server.** While the sign-in waits, the button shows a spinner and stays selectable; selecting it again starts the sign-in over. See [Connection statuses](/reference/connected-services#statuses-for-mcp-servers-and-apis). |
+| **Data freshness**, in a connection's details | Each of its sync setups with its **Schedule**, **Last synced**, and, when the row has one, **Next run**, as [Sync setup rows](/reference/connected-services#sync-setup-rows) describes, or **Sync history is unavailable for this workspace.** |
 
 While Ari cannot be used, for example when the workspace is out of AI usage, **Add with Ari** is unavailable, and a line reads **Add with Ari is unavailable.** followed by the reason. Data sources such as QuickBooks are connected from **Connections** in the sidebar; see [Connect QuickBooks, Xero, NetSuite, or Rillet](/guides/connect-accounting).
 
@@ -306,14 +271,11 @@ The heading shows once the workspace has a Skill that everyone in it shares. Eac
 
 | Message | Meaning |
 | --- | --- |
-| **Name must be 1-64 lowercase letters or digits, with single hyphens between them (e.g. "board-report").** | The name breaks the naming rule. |
+| Invalid Skill name | Use lowercase letters or digits with single hyphens between words, such as `board-report`. |
 | **Description is required.** / **Instructions are required.** | A field is empty. |
-| **Description must be at most 1024 characters.** / **Instructions must be at most 49,152 characters.** | A field is too long. |
 | **A skill with this name already exists** | One of your Skills that applies here uses the name, or it is a built-in Skill's name. |
 | **You have another skill with this name in another workspace. Choose another name, or keep this one in one workspace.** | A Skill for all your workspaces cannot share a name with one of your Skills limited to a workspace. |
-| **You can have at most 100 personal skills. Deleting a personal skill frees a slot.** | You have 100 Skills of your own across all your workspaces. |
-| **This workspace already has 100 workspace skills. Deleting a workspace skill frees a slot.** | The workspace has 100 shared Skills, so none can be made available until one is deleted. |
-| **only workspace admins can promote, edit, or delete workspace skills** | You are not a member of this workspace, so you cannot change its shared Skills. |
+| **only workspace admins can promote, edit, or delete workspace skills** | Ask a workspace admin to make this change. |
 | **Only members of a workspace can save skills there** | The Skill is limited to a workspace you are not a member of. |
 | **Failed to load skills** / **Failed to delete skill** | The list or a deletion failed. Try again. |
 
@@ -351,7 +313,7 @@ The section reads **Enable ready-made workflows for everyone in this workspace. 
 | **Tables** | Each table that shows or filters the Dimension, with the Page it is on, such as **Revenue plan** on **Forecast**. Select one to close Settings and open it. It opens in the Scenario of the Page you were on, even after you pick another Scenario here. Only tables you can open are listed. |
 | **Variables** | The Variables whose formulas name the Dimension, or that use it as the date their numbers are reported on. |
 | **No table or variable you can open uses it.** | Shown in place of **Tables** and **Variables**. |
-| **Items** | The Dimension's items, loaded 200 at a time as you scroll. An item saved only under an item of another Dimension shows **Under [Dimension]: [item]**. An item with no value reads **None**. |
+| **Items** | The Dimension's items, loaded as you scroll. An item saved only under an item of another Dimension shows **Under [Dimension]: [item]**. An item with no value reads **None**. |
 | **New item** and **Add item** | Adds an item to a Dimension of text items. Offered when a table you can edit shows the Dimension and offers **Create [Dimension] item**; otherwise the section reads **Add items from a table you can edit that shows [Dimension].** |
 | **Rename item** | The pencil on an item added by hand. Renames the item everywhere, with **Save** and **Cancel**. |
 | **Delete item** | The trash can on an item added by hand and saved on its own, not under another Dimension's item, and on an imported item that someone also added by hand. Offered when you can edit the table the Dimension was created on, for an imported Dimension too. It asks **Delete item?** first when something still uses an item added by hand, and the **Deleted “[item]”** notice offers **Undo**. On an imported item, it removes only the copy added by hand, the imported item stays, and the notice reads **Removed the hand-made copy of “[item]”. The imported item remains.** with **Undo**. |
@@ -365,7 +327,7 @@ The section reads **Enable ready-made workflows for everyone in this workspace. 
 | **This is an earlier version. Return to the latest version before applying changes.** | You opened Settings while version history shows a past version. The page shows that version, and offers no edits. The **Scenario** picker is turned off and stays on the Scenario of the Page on your screen. |
 | **Could not rename**, **Could not change the color**, **Could not create item**, **Could not create item. Try again.** | The change failed. Try again. |
 
-The color and item edits here are the same changes as the ones in a table's right-click menu, so they need the same access, show the same notices, and can be undone the same way. **Rename** on the Dimension itself has no match there: a table's right-click menu renames a Dimension's items, not the Dimension. The notices for renaming and deleting items are listed in [Table block controls and messages](/reference/table-blocks#other-notices).
+The color and item edits here are the same changes as the ones in a table's right-click menu, so they need the same access, show the same notices, and can be undone the same way. **Rename** on the Dimension itself has no match there: a table's right-click menu renames a Dimension's items, not the Dimension. The notices for renaming and deleting items are listed in [Table block controls and messages](/reference/table-formulas#other-notices).
 
 ## Billing and Usage
 
@@ -386,4 +348,3 @@ The color and item edits here are the same changes as the ones in a table's righ
 
 - [Plans and billing](/reference/plans-and-billing)
 - [The cfo.ai interface](/reference/interface)
-- [Limits and file types](/reference/limits)

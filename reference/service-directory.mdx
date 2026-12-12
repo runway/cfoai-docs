@@ -1,0 +1,89 @@
+---
+title: "MCP servers and APIs"
+description: "Find supported sources in MCP servers and APIs and check what each connection provides."
+---
+
+## Connections for Ari
+
+MCP servers and APIs are tools Ari calls live when you ask a question, such as a bank balance in Mercury. Nothing from them is copied into your Model unless you ask Ari to save a sync setup, and they use no plan slot either way. The integrations above, by contrast, sync data into your Model once a day. Add an MCP server or API from the **MCP** and **API** tabs of the connection manager, or from **Settings → Connections**, where **Add connections** has an **MCP** tab and an **APIs** tab. Each card in those tabs names the service and says what it provides, with a **Connect** button; **Add manually** takes a server or API that is not listed, and **Add with Ari** opens a chat. Ari reads the same list, so you can ask it what it can connect and what each service returns. See [Give Ari access to another service](/guides/give-ari-another-service).
+
+### MCP connectors
+
+Each connector signs in with OAuth, except Brex, which takes a bearer token.
+
+| Category | Connectors |
+| --- | --- |
+| Payments | Stripe, PayPal, Square, Mercado Pago |
+| Banking & Spend | Mercury (accounts, balances, transactions, cards, statements, and invoices), Ramp (card transactions, reimbursements, bills, spend limits, and Treasury balances), Brex, Expensify, Plaid (Plaid dashboard diagnostics, not bank data) |
+| Accounting | Xero (invoices, contacts, bank transactions, and financial reports) |
+| Accounting & Tax | Avalara AvaTax, Avalara Returns, Numeric |
+| HR & Payroll | Gusto, Deel |
+| Equity & Compliance | Carta, Vanta |
+| Market Data | Alpha Vantage, Morningstar |
+| CRM & Sales | Intercom, Close, Attio |
+| Productivity & Docs | Notion, Linear, Atlassian (Jira & Confluence), Airtable, monday.com |
+| Data & Analytics | Supabase, ThoughtSpot, and a read-only connector for a model in the older app at v2.cfo.ai, listed under that app's name; see [Move pages and reports from the older app](/guides/move-from-v2) |
+
+cfo.ai does not check a tool's answer against the output format, the output schema, that its MCP server declares for the tool. This holds for a listed connector and for a server you add yourself. Ari receives the answer's text and data as the server sent them, with the connection's credentials removed, so a tool still answers when its server's declared format is out of date. cfo.ai also does not check what Ari sends against the input format the server declares: the server checks it, and when the server refuses a request, Ari receives the server's own explanation.
+
+For aged receivables and payables, check the reports available through your [Xero integration](/reference/accounting#xero).
+
+### Rippling MCP server
+
+Rippling's remote MCP server is not in the catalog; add it with **Add manually**. When the **MCP URL**'s host is `mcpgateway.rippling.com`, the **Add MCP server** dialog shows a **Rippling setup** note. The same note appears beside the server's tool-loading error and on Ari's connect card:
+
+- Copy your Remote MCP server URL from **IT → My IT → MCP connectors → Rippling MCP**.
+- Ask a Rippling admin to assign you access in **IT → MCP Gateway → Rippling MCP → Access assignments**.
+- Your company needs an active Rippling AI trial or subscription for tools to return data.
+
+### APIs
+
+Each card says what Ari reads from the API, in the words below.
+
+| API | Sign-in | What Ari reads |
+| --- | --- | --- |
+| Stripe | API key (bearer) | Charges, invoices, subscriptions, customers, balance, and payouts |
+| Adyen Transfers, Adyen Management, Adyen Balance Platform | API key in the `X-API-Key` header | Transfers between balance accounts and the resulting transactions; company and merchant accounts, stores, and payout settings; embedded-finance account holders, balance accounts, payment instruments, and card issuing |
+| Increase | API key (bearer) | Accounts, ACH and wire transfers, cards, and the ledger of transactions |
+| Synctera | API key (bearer) | Accounts, persons and businesses, cards, posted and pending transactions, ACH and wire transfers, and statements |
+| Mercury | API key (bearer) | Business bank accounts with current and available balances, transactions, monthly statements, treasury and credit accounts, expense categories, and invoices |
+| Brex Transactions, Brex Expenses, Brex Budgets, Brex Payments | API key (bearer) | Card and cash accounts with balances, settled transactions, and statements; card expenses with merchant, category, budget, receipts, and approval status; budgets, budget programs, and spend limits; outgoing and incoming transfers, vendors, and linked bank accounts |
+| Pleo | API key and secret (basic authentication) | The chart of accounts and bookkeeping categories expenses are coded to, with each account's name, code, and tax code |
+| Pennylane | API key (bearer) | Journals and ledger accounts from the general ledger |
+| TaxJar | API key (bearer) | Tax rates, order and refund transactions, nexus regions, and categories |
+| Rippling | API key (bearer) | Employees with title, department, manager, and start and end dates, plus departments, teams, levels, work locations, and leave balances |
+| CoinAPI | API key in the `X-CoinAPI-Key` header | Crypto exchange rates, quotes, trades, order books, and price history |
+| Tradier | API key (bearer) | US equity and options quotes, option chains, price history, and brokerage account balances, positions, orders, and gains and losses |
+| Frankfurter | None | Foreign-exchange rates from the European Central Bank: latest, historical, and time series |
+| U.S. Treasury Fiscal Data | None | Federal debt to the penny, Treasury exchange rates, average interest rates, interest expense, daily Treasury cash balances and flows, monthly receipts and outlays, securities outstanding, and gift contributions |
+
+### Any other MCP server or API
+
+Use **Add with Ari** to have Ari research the provider and set it up in a chat, or **Add manually**. An MCP server can sign in with OAuth, a bearer token, or an API key header. Ari's chat setup signs an MCP server in the same three ways. An API needs an OpenAPI 3.0 or 3.1 specification and signs in with a bearer token, an API key header, Basic authentication, or no authentication. Basic authentication sends a username and a password, or an API key as the username with no password. cfo.ai stores the username encrypted with the password and does not show it again. A 3.0 specification that also lists webhooks is accepted, and the webhooks are left out, because the connection calls the API's endpoints and receives nothing from it. A specification that uses a field cfo.ai does not support is refused, and the refusal names the field, as in **unsupported_version_field: const**. Ari can also call a path the specification leaves out; see [Choose what Ari may do](/guides/give-ari-another-service#choose-what-ari-may-do). An MCP server whose provider accepts only OAuth apps registered with it in advance signs in with an app your workspace registered there: in **Add MCP server**, under **Advanced**, choose **OAuth** and check **Use my own OAuth client**, then enter the app's **Client ID** and **Client secret**. The app must allow cfo.ai's redirect URL, `https://app.cfo.ai/integrations/mcp/callback`, which the dialog shows. cfo.ai stores the client secret encrypted on the connection, never sends it to Ari, and uses the saved app again for **Reconnect** and **Finish setup**. Ari's connect card asks for the same two values when it finds that the provider takes only such apps. An API's key header cannot be named `Idempotency-Key`, because cfo.ai sets that header itself on writes to APIs that declare it. An API that takes its key in the address cannot be connected this way. For a system you sign in to on a web page with a username and password, or one that takes its key in the address, Ari can fetch its data with a saved script instead; see [A source with no integration](#a-source-with-no-integration).
+
+### A source with no integration
+
+When no integration, MCP server, or API can bring a system's data in, Ari can build a source connection: a script Ari writes to fetch the records you name, with a saved login or key when the system needs one. Public data needs no login or key. cfo.ai runs the script again once a day and loads each table it delivers as a data source. To set one up, follow [Bring in data from a source that has no integration](/guides/connect-other-sources#bring-in-data-from-a-source-that-has-no-integration).
+
+| Fact | Value |
+| --- | --- |
+| How to start | Ask Ari in a chat, or search the directory and select **Ask Ari to connect [your search]** |
+| Who can set one up | A workspace admin. Anyone else sees **A workspace admin must connect this service.** on Ari's card. |
+| Sign-in | A username and password, with an authenticator setup key when the source asks for codes from an authenticator app; or one API key or token; or the values the source needs, such as an API key and an account ID, each in its own field; or none, for public APIs. Ari can also build the script on an MCP server you already connected, when every tool the script calls is set to **Allow**. |
+| Address | A public `https://` address with a host name: the site of the sign-in page for a portal, or the base address for an API |
+| What the script can reach | The source's own domain and its subdomains, over `https`. For public data, up to eight public API addresses, read without a login, key, or cookie. |
+| What lands | One data source for each table, replaced whole by every fetch |
+| Refresh | Once a day: when the nightly run starts at 02:00 UTC, or at the connection's own time of day. See [Refresh schedule](/reference/imported-data#refresh-schedule). |
+| Plan slot | None, for the connection or for its tables |
+| Where it is listed | With your APIs in **Settings → Connections**, and each table under **Connections** in the sidebar. [Connection statuses and actions](/reference/connected-services#statuses-of-a-source-ari-fetches) lists its statuses and messages. |
+
+What a source connection does not do:
+
+- cfo.ai does not open a browser to sign in to the source. The script signs in with web requests to the source's own domain, so a source that signs in only through a separate single sign-on provider or a browser check cannot be fetched. Use an API key if the source offers one, or export the data and [upload it as a CSV](/guides/upload-a-csv).
+- cfo.ai does not fetch a source more often than once a day on its own. Ask Ari to fetch from the source again when you need newer data.
+- Ari does not call a source connection live to look something up, and a source connection has no endpoint list and no sync setups. Its data comes only from a fetch.
+- A source connection's saved login or key cannot be changed. When the password or key changes, ask Ari to connect the source again, then remove the old connection.
+
+cfo.ai's own MCP server, which lets an outside AI client use cfo.ai, is a different thing; see [Use cfo.ai from Claude Code, Codex, or another AI client](/guides/connect-an-ai-client).
+
+See also [Integrations directory](/reference/integrations).

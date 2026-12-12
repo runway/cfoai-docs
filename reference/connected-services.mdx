@@ -1,0 +1,55 @@
+---
+title: "MCP and API connection statuses"
+description: "Check a service sign-in separately from its saved syncs and fix a failed request."
+---
+
+## Statuses for MCP servers and APIs
+
+In **Settings → Connections** and on the **MCP** and **API** tabs, a server or API reads one of these, followed by its next step when it has one.
+
+| Status | Meaning |
+| --- | --- |
+| **Ready for Ari** | Ari can call its tools or endpoints. |
+| **Synced** | A sync setup Ari saved has brought its data in. |
+| **No queries yet** | A sync setup brought its data in, and no saved query reads it yet. On the connection's page, the line reads **Data synced. No queries saved yet.** with **Set up queries with Ari** for people who can edit the connection, or **Data synced. Someone with access can set up queries with Ari.** The page reads the status again each time it opens and when Ari saves a query. |
+| **Connecting** | Setup is still in progress. |
+| **Waiting for you** | Someone must finish setup, such as signing in. An MCP server in this state offers **Finish setup**; see [Sign-in incomplete](#statuses-for-mcp-servers-and-apis). |
+| **Needs attention** | Something broke; the next step says what to do. |
+| **Unavailable** | The status could not be read. |
+
+### Statuses of a source Ari fetches
+
+A source connection is for a system that has no integration: Ari fetches its data with a saved script, using a saved login or key when the system needs one; see [Bring in data from a source that has no integration](/guides/connect-other-sources#bring-in-data-from-a-source-that-has-no-integration). It is listed with your APIs and its **Type** reads **API**, but it is an exception to the two statuses other APIs show: its status follows its latest fetch, as this table lists.
+
+| In **Settings → Connections** | On the connection's page | Meaning |
+| --- | --- | --- |
+| **Ready for Ari. Import data to continue.** | **Connected**, with **Ari can call this API directly.** | The connection is saved, and no fetch is running or has failed. The line is the one every API's page shows; Ari does not call a source connection live, and only fetches from it on its schedule or when you ask. It reads this before the first fetch and keeps reading it after a fetch that loaded its data. Once your data is in, **Import data to continue.** is only the line's wording: no import is pending, and it asks nothing of you. |
+| **Connecting. No action is needed while setup finishes.** | **Setup not finished**, with **No action is needed while setup finishes.** | A fetch is running, or a table it delivered is still loading. |
+| **Finish setup to continue** | **Setup not finished**, with **Finish setup to continue** | The fetch stopped for something only a person can give. When the source sent you a sign-in code, a field labeled **Code [source] sent you** appears under the line; see below. With no field, a fetch you asked for stopped with a question, such as a login the source rejected, and the question is in the chat that asked. A scheduled fetch stops only for a sign-in code; otherwise it ends, and Ari tells the person who made the connection what is missing. |
+| **Needs attention. Import data to continue.** | **Needs attention**, with **Import data to continue.** | The latest fetch ended without data: it failed, it finished without loading a table, or nobody entered the code in time. Ask Ari to fetch from the source again. A source with a saved script is also fetched again on its next scheduled day. |
+
+When the source sends you a code, enter it on the connection page. If the code expires, request a fresh one.
+
+A source connection has no **Edit configuration**, so its saved login or key cannot be changed. When the password or key changes, ask Ari to connect the source again and remove the old connection. Removing a source connection keeps the tables it loaded, and they stop updating.
+
+## Data sync
+
+A working connection can still have a paused sync. Check **Syncs** on the service's page. See [how to connect a service](/guides/give-ari-another-service).
+
+### Sync setup rows
+
+Each sync setup of an MCP server or API has a row in the **Syncs** section. The row shows the setup's name, what it copies, how it keeps records, such as **Replace · Keeps the latest result**, and **Enabled** or **Paused**. **Details** opens the saved call. Under them the row lists three facts. Times are in your browser's time zone.
+
+| Fact | What it reads |
+| --- | --- |
+| **Schedule** | **Daily at [time]**, such as **Daily at 2:00 AM**: the connection's own refresh time when it has one, and otherwise the time the workspace's connections start in the shared nightly run. **Not scheduled** when the nightly refresh does not cover the connection, such as one that needs a new sign-in. Every enabled setup of a connection runs in the same sync, so they share one schedule. |
+| **Last synced** | The date and time of the setup's last successful sync, to the second, such as **Oct 23, 2026, 6:02:14 PM PDT**, or **Not yet**. |
+| **Next run** | The date and time of the next scheduled start. A paused setup reads **Paused**. When the connection's latest sync failed in a way the nightly refresh does not try again, it reads **Stopped until the connection's failed sync is fixed**. When the setup's most recent run failed, the fact opens with **Last run failed [date and time].** An enabled setup with a next start then reads **Runs again [date and time]**; a paused one reads **Paused**, and keeps the failure until it runs again. The fact is left out when the connection is not scheduled and the setup is enabled with no failed run. |
+
+**Next run** shows the scheduled start, and a sync can start later or be skipped. The nightly refresh skips a workspace with no active plan and a source cfo.ai has turned off, and it starts no second sync while one is running. A refresh time set or cleared since the last nightly run first applies at the next one, so until then the sync can start up to a day later than shown. To change the time, see [Change when a connection refreshes](/guides/refresh-data#change-when-a-connection-refreshes).
+
+## Messages about MCP servers and APIs
+
+If the service rejects a sign-in, reconnect with the account that can read the requested data. If a tool changed, review the saved sync with Ari before resuming it. When an update to another service has an uncertain result, check that service before repeating the request.
+
+See also [Connection statuses and actions](/reference/connection-statuses).

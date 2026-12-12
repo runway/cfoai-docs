@@ -54,7 +54,7 @@ For example, Payroll has a default formula, a formula for every department, and 
 
 Each row and cell takes the most specific formula that covers it, so a row often has a different formula from the row above it. That is usually by design. Three reasons are common:
 
-- The parent is a breakdown total. When a table breaks a number down, the parent row adds up the rows beneath it, while the bottom rows use the Variable's own formula. A percentage is not added up above its breakdown, unless it is imported, and text and dates get no total; see [Percentages and ratios are not added up](/concepts/totals-and-rollups#percentages-and-ratios-are-not-added-up).
+- The parent is a breakdown total. When a table breaks a number down, the parent row adds up the rows beneath it, while the bottom rows use the Variable's own formula. A percentage is not added up above its breakdown, unless it is imported, and text and dates get no total; see [How percentage totals work](/concepts/totals-and-rollups#how-percentage-totals-work).
 - Someone gave the row or cell its own formula, such as a different price for one product, or typed a value into it. That is an override.
 - The cells fall in different formula ranges. A closed month uses the Actuals formula, and a later month uses the Forecast formula.
 
@@ -64,7 +64,7 @@ To see which formula a cell uses and where that formula is saved, open the cell'
 
 When you or Ari type a number into a cell, cfo.ai saves it as that cell's own formula. The number is the expression. The scope is the cell's full address: its Variable, its items, and its period. A typed value is a formula that happens to be constant, so cfo.ai ranks it like every other formula. Nothing is more specific than one cell, so the typed value wins in that cell and nowhere else. This is an **override**: it overrides the formula the cell would otherwise take from its row.
 
-A typed number, percent, or text shows in blue, whether someone typed it into one cell or once for a whole row; [What colors and marks mean](/reference/table-blocks#what-colors-and-marks-mean) lists the values that are never blue. A dashed underline marks a cell whose formula is saved for that cell alone, such as a typed number. A cell that follows its row's formula has no underline, and neither does a cell where someone picked an item or a date from a list.
+A typed number, percent, or text shows in blue, whether someone typed it into one cell or once for a whole row; [What colors and marks mean](/reference/table-formatting#what-colors-and-marks-mean) lists the values that are never blue. A dashed underline marks a cell whose formula is saved for that cell alone, such as a typed number. A cell that follows its row's formula has no underline, and neither does a cell where someone picked an item or a date from a list.
 
 An override appears when someone types or pastes into a cell, or when Ari sets a value for one period, such as an opening cash balance. To remove one, clear the cell's own value; the cell then follows its row's formula again. See [Enter, paste, and clear values](/guides/enter-values). If you are not sure which cells hold their own values, ask Ari to list the overrides on a Variable.
 

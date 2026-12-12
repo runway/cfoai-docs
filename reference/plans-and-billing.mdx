@@ -248,7 +248,7 @@ Shown while you have a plan that is not already ending. It reads **Your plan sta
 
 | Control | What it does |
 | --- | --- |
-| **Monthly spend limit** | The most extra usage may cost per billing cycle, or **No limit**, with the amount spent this cycle. A new workspace starts with a limit; [Limits](/reference/limits#workspace-account-and-sign-in) gives the amount. **Adjust limit** opens a box: type an amount and select **Save** (**Takes effect immediately.**), or select **Remove limit**. |
+| **Monthly spend limit** | The most extra usage may cost per billing cycle, or **No limit**, with the amount spent this cycle. **Adjust limit** opens a box: type an amount and select **Save** (**Takes effect immediately.**), or select **Remove limit**. |
 | **Purchased usage balance** | [amount] **available**, with **Auto-reload on**, **off**, or **paused**. When paused: **A payment failed. Update the payment method or buy credits to resume automatic reloads.** |
 | **Buy credits** | Opens the purchase page, below. |
 | **Auto-reload** | A switch. When on: **When the balance falls below** [amount] **, add** [amount], and **Save**. Needs a default card in **Settings → Billing**. |
@@ -258,7 +258,7 @@ Shown while you have a plan that is not already ending. It reads **Your plan sta
 | **Spend limit updated** / **Spend limit removed** | Saved. |
 | **Auto-reload updated** / **Auto-reload turned off** | Saved. |
 | **Each reload adds this amount to your balance.** | The reload amount is fine. |
-| **The minimum reload amount is \$5.** / **The maximum reload amount is \$10,000.** / **The reload amount must be greater than \$0.** | The reload amount is out of range. |
+| Auto-reload amount rejected | Check the amount in **Usage** before saving. |
 | **Add a payment method in Billing before turning this on.** | No default card. |
 | **Charges use** [card]**.** | The card auto-reload charges. |
 | **Only workspace admins can manage usage.** | You cannot change usage settings. |
@@ -276,7 +276,7 @@ The page reads **Choose an amount. Credits never expire.**
 
 | Message | Meaning |
 | --- | --- |
-| **The minimum top-up is \$5.** / **The maximum top-up is \$10,000.** | The amount is out of range. |
+| Top-up amount rejected | Enter an amount accepted by the purchase form. |
 | **That’s more than your remaining monthly limit of** [amount]**.** | The purchase would pass your spend limit. The link opens the limit. |
 | **Add a payment method to buy credits.** | No card is saved. |
 | **Added** [amount] **of usage** | Bought. With **(clamped by your spend limit)**, less than you asked for was bought, to stay within the limit. |
@@ -317,7 +317,7 @@ Each screen offers **Log out** and the help@cfo.ai address. When the workspace h
 
 ## Notices in the chat
 
-When billing stops Ari, its reply ends with a message that starts **I had to stop here**; every one is listed in [Chat controls and messages](/reference/chat#billing-stops-out-of-ai-usage-or-over-a-limit). The **AI usage recovery** panel above the message box then names the problem and offers a fix:
+When billing stops Ari, its reply ends with a message that starts **I had to stop here**; every one is listed in [Chat controls and messages](/reference/background-work#billing-stops-out-of-ai-usage-or-over-a-limit). The **AI usage recovery** panel above the message box then names the problem and offers a fix:
 
 | Panel message | Button |
 | --- | --- |
@@ -348,7 +348,9 @@ Dismissing a notice hides it until the next threshold or the next billing cycle.
 
 Once the included usage is used up and the workspace is spending usage it bought, a small **Using usage credits** link shows above the message box. It opens **Settings → Usage**, and it cannot be dismissed.
 
-## Rules and limits
+<a id="rules-and-limits"></a>
+
+## Billing rules
 
 - Every administrator can change the plan, buy usage, and change the spend limit and auto-reload. People without administrator access cannot see or change billing. Adding people does not change the price.
 - Canceling keeps the plan until the end of the term you paid for, and a trial until its end date. Under the Standard Terms and Conditions, fees already paid are not refunded. The one exception is **Cancel subscription** on a locked workspace's **We couldn’t charge your card** page, which ends the subscription at once.
@@ -357,7 +359,6 @@ Once the included usage is used up and the workspace is spending usage it bought
 - While a renewal payment is failing, the workspace gets no new included usage, and auto-reload buys none. Ari stops when the usage left runs out, with **The workspace's subscription payment is failing.** in [Notices in the chat](#notices-in-the-chat).
 - A workspace cannot be deleted from Settings. See [Cancel your subscription or delete your data](/guides/cancel-or-delete).
 - Adding an integration needs a started trial or an active plan with a free slot. For the messages, see [Connection statuses and actions](/reference/connection-statuses).
-- For the trial length and purchase limits with every other limit, see [Limits and file types](/reference/limits).
 
 ## Related
 

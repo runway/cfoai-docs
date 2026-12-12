@@ -1,0 +1,52 @@
+---
+title: "Trigger schedules and results"
+description: "Check the outcome of a scheduled run and see why a Trigger paused."
+---
+
+## Triggers page
+
+**Manage triggers** in the account menu opens **Triggers**. It lists only your own Triggers. To set one up, see [Schedule a report or a reminder with a Trigger](/guides/schedule-a-trigger).
+
+| Control | What it does |
+| --- | --- |
+| **Write manually** | Opens **New trigger**. |
+| **Build with Ari** | Opens a chat that starts with **Help me create a trigger for recurring work. Ask what I want Ari to do and when it should run, then set it up.** |
+| A row in **Your triggers** | The Trigger's name, its schedule, and what happened last. A Trigger that runs once shows **Once on [date and time]**. A paused Trigger reads **Paused**, with **Paused with an error** as what happened last when cfo.ai paused it after repeated failed runs, or **Paused by billing** when billing stopped its newest run. It reads **Schedule finished** when it is a one-time Trigger whose run was queued. |
+| **Run now** | Starts one run right away, even when the Trigger is paused. The schedule does not change. |
+| **Edit trigger** (pencil) | Opens **Edit trigger**. |
+| **Delete trigger** (trash can) | Opens **Delete [name]?**: **This trigger will stop running on its schedule. Runs already started will continue.** |
+| **Agent** | Who runs the Trigger: **Ari**, or the agent chosen for it. See [Agents](/reference/chat#agents). |
+| **Schedule** / **Time zone** / **Next scheduled** | The schedule, the time zone it runs in, and the next run, or **Nothing upcoming** for a paused Trigger and for a finished one-time Trigger. A Trigger that billing paused still shows its next scheduled time, because it turns back on by itself. A one-time Trigger shows no **Time zone** row; its date and time are written in your time zone. A schedule with its own time zone is described on that clock, such as **Daily at 2:15 PM**, with the note **Runs on [time zone] time. Next scheduled and history are shown in your timezone.** A schedule that runs in UTC is described in your time zone, with **Schedule and history are shown in your timezone.** |
+| **Instructions** | The saved instructions, with **Show full instructions** and **Show less**. |
+| **History** | **Open a run to see its conversation.** Every run, newest first, with its start time, its status, and, for a run that did not complete, its reason. **Show earlier** loads older runs. With none: **No history yet. Trigger runs will appear here.** |
+
+With no Triggers, the page reads **Put work on a schedule** and **Build a trigger with Ari or write the instructions and schedule manually.**
+
+### Run statuses
+
+| Status | Meaning |
+| --- | --- |
+| **Pending** | Queued and waiting to start. |
+| **Running** | Ari is working on it. |
+| **Finished** | The run reported the saved task done. |
+
+If billing paused the Trigger, check [AI usage](/guides/manage-ai-usage). If a run needs a decision, open its chat. For a run that failed, read the last result and fix the cause before resuming.
+
+### A decision a Trigger waits on
+
+When a run reports a choice only you can make, cfo.ai sends it to you once and the Trigger waits on it. To answer one, see [Schedule a Trigger](/guides/schedule-a-trigger#answer-a-decision-a-trigger-waits-on).
+
+### New trigger and Edit trigger
+
+The form has **Name** (placeholder **Weekday cash brief**), **Agent**, **Instructions**, and **Schedule**. **Agent** chooses who runs the Trigger: **Ari**, which a new Trigger starts with, or one of the workspace's agents that is not archived. **Repeat** offers:
+
+- **Once**: **On date** and **At time**, for a Trigger that runs one time. The line under the schedule reads **Once on [date and time]**.
+- **Every few minutes**: 1, 2, 3, 5, 10, 15, 20, or 30.
+- **Hourly**: every 1, 2, 3, 4, 6, 8, or 12 hours, **At minute**.
+- **Daily**, **Weekdays**, or **Weekly** (**On these days**).
+- **Monthly**: **Day of month**, including **Last day**, which runs once a month on the month's last day, whatever its length. The line under the schedule, and the Trigger's row and details, then read **Last day of each month at [time]**.
+- **Advanced schedule**: **Edit advanced rule**, **Schedule expression ([time zone])**, a five-field cron expression read on that clock.
+
+The note under the schedule reads **Times in [time zone].**: your browser's time zone for a new Trigger or one that runs in UTC, and the Trigger's own time zone otherwise. Saving the schedule saves it with that time zone. A monthly day after the 28th adds **Months without this day are skipped. Choose Last day to run every month.** **Edit trigger** also has an **Enable trigger** switch (**Enabled** or **Disabled**). For a Trigger that billing paused, the switch reads **Enabled**; saving with it on keeps the automatic restart, and turning it off and saving keeps the Trigger paused. Turning a paused recurring Trigger back on starts no run for the times it missed; **Next scheduled** then shows its next scheduled time. Changing a finished one-time Trigger's date or time turns it back on. The buttons are **Create trigger** or **Save changes**, and **Cancel**.
+
+See also [The cfo.ai interface](/reference/interface).

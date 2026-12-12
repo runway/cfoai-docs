@@ -1,0 +1,19 @@
+name: Published help search
+
+on:
+  schedule:
+    - cron: "27 16 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: CHECK_LIVE_SEARCH=1 node --test scripts/help.test.mjs

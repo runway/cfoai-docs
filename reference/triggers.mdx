@@ -36,13 +36,13 @@ With no Triggers, the page reads **Put work on a schedule** and **Build a trigge
 | **Interrupted** | The run stopped and is no longer working. |
 | **Needs response** | Answer the question or review the card in the run chat. |
 
-**Skipped: Ari was still busy** on the Trigger means the previous run was still working or waiting at the scheduled time. No new run started.
+**Skipped: Ari was still busy** means an earlier run was still in progress at the scheduled time. A pending decision by itself does not prevent later runs from doing the rest of the work.
 
 If billing paused the Trigger, check [AI usage](/guides/manage-ai-usage). If a run needs a decision, open its chat. For a run that failed, read the last result and fix the cause before resuming.
 
 ### A decision a Trigger waits on
 
-When cfo.ai delivers a decision request to Slack or a cfo.ai chat, the Trigger waits for your reply. Follow the link in that message to [answer in the run chat](/guides/schedule-a-trigger#answer-a-decision-a-trigger-waits-on). If delivery fails, the next run tries again.
+When cfo.ai delivers a decision request to Slack or a cfo.ai chat, follow its link to [answer in the run chat](/guides/schedule-a-trigger#answer-a-decision-a-trigger-waits-on). The decision stays open while later runs continue other work. If delivery fails, the next run tries again.
 
 ### New trigger and Edit trigger
 

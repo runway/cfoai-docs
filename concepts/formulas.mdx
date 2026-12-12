@@ -9,13 +9,13 @@ A formula tells cfo.ai how to calculate a Variable. It works like a spreadsheet 
 Revenue - `Cost of Goods Sold`
 ```
 
-That one formula calculates Gross Profit in every month and for every department, so there is nothing to copy across a row. Names that contain spaces are wrapped in backticks. For the full syntax and every function, see [Formula syntax and operators](/reference/formula-syntax) and [Formula functions](/reference/functions).
+That one formula calculates Gross Profit in every month and for every department, so there is nothing to copy across a row. Names that contain spaces are wrapped in backticks. For the full syntax and every function, see [Formula syntax](/reference/formula-syntax) and [Formula functions](/reference/functions).
 
 ## A formula has an expression and a place where it applies
 
 Every formula has two parts. The **expression** says what to calculate, such as `Revenue - Expenses`. The formula's **scope** says which of the Variable's cells it calculates: every cell, one department, every department when the Variable is broken down by Department, only the Forecast months, or a single cell.
 
-Where you write a formula decides its scope. A formula on a Variable's row applies to the whole row. A formula on one item's row, such as Sales, applies to that item. A formula typed into one cell applies to that cell alone. See [Write a formula](/guides/write-a-formula).
+Where you write a formula decides its scope. A formula on a Variable's row applies to the whole row; on a table that shows periods, you write it for one formula range, Actuals or Forecast. A formula on one item's row, such as Sales, applies to that item. A formula typed into one cell applies to that cell alone. See [Write a formula](/guides/write-a-formula).
 
 ## Names in a formula follow the cell being calculated
 
@@ -23,7 +23,7 @@ A plain name in a formula reads the other Variable at the same address as the ce
 
 Brackets change part of that address and keep the rest. `Revenue[Department = "Sales"]` reads Sales whatever row the formula runs on, and `Revenue[-1]` reads the previous period.
 
-A plain name can only find a value that exists at that address. A value typed into a cell exists only at that cell's address. If Price was typed in month by month with no department, there is no Sales price, and `Price` in a Sales cell reads 0. A formula on Price's row covers every department, so it does not leave that gap. An **absolute reference**, written with `$` after the name, does not adjust to the cell being calculated and keeps only the parts of the address you name. For example, `` `Reported June MRR`$ `` reads the same value in every row and every period.
+A plain name can only find a value that exists at that address. A value typed into a cell exists only at that cell's address. The exception is a cell with no item and no period, such as a single Tax Rate on a table with no months: its typed value is saved as the Variable's default, so every cell of the Variable reads it. If Price was typed in month by month with no department, there is no Sales price, and `Price` in a Sales cell reads 0. A formula on Price's row covers every department, so it does not leave that gap. An **absolute reference**, written with `$` after the name, does not adjust to the cell being calculated and keeps only the parts of the address you name. For example, `` `Reported June MRR`$ `` reads the same value in every row and every period.
 
 ## A Variable can have several formulas
 
@@ -54,7 +54,7 @@ For example, Payroll has a default formula, a formula for every department, and 
 
 Each row and cell takes the most specific formula that covers it, so a row often has a different formula from the row above it. That is usually by design. Three reasons are common:
 
-- The parent is a breakdown total. When a table breaks a number down, the parent row adds up the rows beneath it, while the bottom rows use the Variable's own formula. A percentage is never added up, and text and dates get no total; see [Percentages and ratios are not added up](/concepts/totals-and-rollups#percentages-and-ratios-are-not-added-up).
+- The parent is a breakdown total. When a table breaks a number down, the parent row adds up the rows beneath it, while the bottom rows use the Variable's own formula. A percentage is not added up above its breakdown, unless it is imported, and text and dates get no total; see [Percentages and ratios are not added up](/concepts/totals-and-rollups#percentages-and-ratios-are-not-added-up).
 - Someone gave the row or cell its own formula, such as a different price for one product, or typed a value into it. That is an override.
 - The cells fall in different formula ranges. A closed month uses the Actuals formula, and a later month uses the Forecast formula.
 
@@ -70,19 +70,19 @@ An override appears when someone types or pastes into a cell, or when Ari sets a
 
 ## Breakdown totals and summary columns calculate differently
 
-A breakdown total, the parent row above a breakdown such as Revenue above its products, is a formula that cfo.ai saves with the table. You can replace it with your own, such as a ratio. A summary column, the first or last column in a group of columns, headed **SUM** or **LAST**, for example, saves no formula and summarizes only the cells shown on that table. For how each kind of total calculates, and why a percentage is never added up, see [Totals, aggregation, and time rollups](/concepts/totals-and-rollups).
+A breakdown total, the parent row above a breakdown such as Revenue above its products, is a formula that cfo.ai saves on the Variable when a table shows the breakdown, so every table that shows that level reads it. You can replace it with your own, such as a ratio. A summary column, the first or last column in a group of columns, headed **SUM** or **LAST**, for example, saves no formula and summarizes only the cells shown on that table. For how each kind of total calculates, and why a percentage's parent row is not a sum, see [Totals, aggregation, and time rollups](/concepts/totals-and-rollups).
 
 ## A cell that no formula covers
 
 A cell that no formula covers and that holds no value reads a default that depends on the Variable's type: 0 for a number, and an empty value for text or a date. So a Salary nobody entered adds 0 to a total, and an End Date entered only for people who left is empty for everyone still employed.
 
-An imported Variable reads its connected column instead, but only through Last close; in later months it reads the same default. See [How imported data loads](/reference/imported-data). A quarter or year cell of a monthly Variable that has no time rollup also reads 0; see [Why a quarterly view shows zeros](/concepts/totals-and-rollups#why-a-quarterly-view-shows-zeros).
+An imported Variable reads its connected column instead, but only through Last close; in later months it reads the same default. See [How imported data loads](/reference/imported-data). A quarter or year cell of a monthly Variable that has no time rollup also reads that default, 0 for a number; see [Why a quarterly view shows zeros](/concepts/totals-and-rollups#why-a-quarterly-view-shows-zeros).
 
 ## A formula belongs to its Variable, so changing it changes every table
 
 A formula is saved on the Variable, not on the table where you wrote it. Every table, chart, and Page that shows the Variable reads the same formulas, so changing a formula from one table changes the number everywhere in the same Scenario. That is how one fix reaches every report. A change in Main also reaches the Scenarios that read that formula from Main; see [Scenarios, Snapshots, and version history](/concepts/scenarios#a-scenario-holds-only-what-is-different).
 
-When one report needs a different calculation, use a different Variable, or a formula for a narrower part of the Model. Placing an existing Variable on another table leaves its formulas alone. After Ari changes a Variable that other tables show, ask Ari what its change replaced.
+When one report needs a different calculation, use a different Variable, or a formula for a narrower part of the Model. Placing an existing Variable on another table leaves the formulas you wrote alone; a breakdown the table adds brings its own breakdown totals. After Ari changes a Variable that other tables show, ask Ari what its change replaced.
 
 ## Why a formula shows a circular reference
 
@@ -101,4 +101,4 @@ Every cell in the loop shows `#CIRC!`; [Formula errors and warnings](/reference/
 - [Totals, aggregation, and time rollups](/concepts/totals-and-rollups)
 - [Write a formula](/guides/write-a-formula)
 - [Have Ari write, change, or explain formulas](/guides/change-formulas-with-ari)
-- [Formula syntax and operators](/reference/formula-syntax)
+- [Formula syntax](/reference/formula-syntax)

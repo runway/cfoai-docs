@@ -11,10 +11,10 @@ Use this guide when you connect a database or an app through Fivetran, which can
 | Source | Table choice |
 | --- | --- |
 | Databases and data warehouses, and most apps through Fivetran, such as Shopify or Sage Intacct | A table picker at setup. Every table starts selected. |
-| Pipedrive | A table picker at setup. Seven recommended sales tables start selected instead of every table; see [Other CRMs](/reference/integrations#other-crms). |
-| NetSuite SuiteAnalytics | A table picker at setup. The 23 tables that financial statements are built from are locked; tables for NetSuite features you do not use start unchecked. A new connection starts with only those 23 tables. Ask Ari to add other tables later, which then sync too, or to remove one that no saved query reads. Ari cannot turn off one of the 23, and can turn one back on if it has stopped syncing. See [NetSuite SuiteAnalytics](/reference/integrations#netsuite-suiteanalytics). |
+| Pipedrive | A table picker at setup. Seven recommended sales tables start selected instead of every table; see [Other CRMs](/reference/crm#other-crms). |
+| NetSuite SuiteAnalytics | A table picker at setup. The 23 tables that financial statements are built from are locked; tables for NetSuite features you do not use start unchecked. A new connection starts with only those 23 tables. Ask Ari to add other tables later, which then sync too, or to remove one that no saved query reads. Ari cannot turn off one of the 23, and can turn one back on if it has stopped syncing. See [NetSuite SuiteAnalytics](/reference/accounting#netsuite-suiteanalytics). |
 | HubSpot, Salesforce, Rippling | No picker. cfo.ai selects a fixed set of tables for each source. Ask Ari to add other tables later. Ari cannot turn off a table in that set, and can turn one back on if it has stopped syncing. |
-| Rillet | No picker. The statement tables always sync. Journal lines are the one optional table and start turned off; ask Ari to turn them on or off. See [Rillet](/reference/integrations#rillet). |
+| Rillet | No picker. The statement tables always sync. Journal lines are the one optional table and start turned off; ask Ari to turn them on or off. See [Rillet](/reference/accounting#rillet). |
 | QuickBooks Online, Xero, Stripe (Direct), HR and payroll systems through Merge, Google Sheets, Google Drive, CSV uploads | No table choice |
 
 The [integrations directory](/reference/integrations) lists what each source syncs.
@@ -23,10 +23,10 @@ The [integrations directory](/reference/integrations) lists what each source syn
 
 <Steps>
   <Step title="Review the list">
-    After you sign in, the table picker lists every table the source offers, grouped by schema. For a new connection, the page can first read **Finding [source]'s tables** for a few minutes while Fivetran searches the source; the picker appears on its own when the list is ready. If the search fails, select **Try again**; see [Messages while connecting](/reference/connection-statuses#messages-while-connecting). Search with **Search tables**. The count reads, for example, **84 of 312 tables selected (max 100)**.
+    If your source has no picker, skip this section. If the list fails to load, select **Try again**. Use **Search tables** to find the names you need.
   </Step>
   <Step title="Uncheck what you do not need">
-    Keep the tables that hold the records your plan reads, such as transactions and their lines, invoices and payments, customers and subscriptions, orders and products, and employees and pay. Also keep the lookup tables they refer to, such as accounts or departments. Leave out logs, audit trails, sessions, webhooks, staging tables, and personal data you have no use for. A connection syncs at most 100 tables, so a source that offers more makes you uncheck some before you can finish.
+    Keep the records and related lookup tables your report uses. For example, select invoices, invoice lines and accounts. Leave out unrelated tables and personal data.
   </Step>
   <Step title="Finish setup">
     Select **Finish setup & sync [N] tables**. The button names how many tables it will sync, and a larger selection makes the first sync longer.
@@ -56,10 +56,10 @@ If you ask Ari about data the connection does not sync, such as usage records in
 
 ## What Ari refuses, and why
 
-- Removing a table a saved query reads. The query would keep showing the rows that last landed while the source moves on. Ask Ari to delete the query first. The check covers every saved query in the workspace, because a query saved on another connection can read this connection's tables. It uses the tables Snowflake's plan names for each query. When the plan for a query names no table, Ari cannot tell what that query reads: the table stops syncing, and Ari is told which queries were not checked, so you can ask it what each one reads.
+- A table used by a saved query. Check which reports depend on it, then ask Ari to change or delete the query before turning off the table.
 - Removing the last selected table. To stop syncing a source, remove the connection instead.
 - Changing a connection whose setup is not finished. Finish setup in the picker first.
-- Adding a table past the 100-table limit.
+
 - Removing a table in the fixed set that cfo.ai keeps syncing for HubSpot, Salesforce, Rippling, NetSuite, or Rillet. For HubSpot, Salesforce, Rippling, and NetSuite, only turning one off is refused: Ari can turn one back on.
 - Adding or removing a table that Fivetran itself has locked. Ari tells you the reason Fivetran gives, when it gives one.
 

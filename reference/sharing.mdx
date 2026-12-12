@@ -1,0 +1,107 @@
+---
+title: "Page sharing controls"
+description: "Choose who can open a link, check its preview or turn off access."
+---
+
+Before sharing a chart, [check what data the reader gets](/guides/share-a-page#can-readers-see-data-behind-a-chart).
+
+## Share panel
+
+**Share** in the Page header opens the panel, titled **Share [Page]**, with **Close**. Under the title are two tabs. **Share** is selected each time the panel opens. **Export** holds **Download as Excel**, which exports the Page to Excel; see [Download spreadsheet](/reference/excel-export#download-spreadsheet). A change you have not saved on the **Share** tab, such as a password you typed, is kept while you look at **Export**.
+
+The **Share** tab lists the links to the Page that you can manage: the links you made, and the links whose every Page you have full access to. You choose a link's Pages and Scenarios in [New link](#new-link). From top to bottom:
+
+| Part | What it does |
+| --- | --- |
+| **External access** | Create a link or manage links that already exist. |
+| **Find a link** | Search existing links by name. |
+| A link | Its name with its address under it, or its address alone when it has no name; **Anyone with this link can view. Shared by [name], created [time]**, or **Anyone with this link can view. Created [time]** for a link whose creator is not recorded, and on a link that requires a password the line starts **Anyone with this link and its password can view.** instead; what it opens, as **[n] pages in [Scenario]** or **[n] pages across [n] scenarios**, with **Details**, which opens [Link details](#link-details); **Copy external link**; **Name this link** (the pencil icon), which reads **Rename link** on a link that has a name; and **Turn off external link** (the trash icon). |
+| **Edit share preview** | On a link without a password. Opens the [Share preview](#share-preview) dialog. |
+| **Link settings** | Opens under a new link. **Shared scenario** picks the Scenario of a link whose Pages are all in one Scenario; a link that opens Pages in several Scenarios does not show it. **Require password** turns the password on; turning it on fills in a generated password. The password field has **Show password** (**Hide password**) and **Generate password**. **Save changes** appears after a change; saving replaces the link with a new address, and the old address stops working. A link across several Scenarios keeps each Page in its own Scenario when it is replaced. |
+| Footer | **Model data on this page may also be used on other pages.** |
+
+A link name helps your teammates recognize the link. Readers cannot see this name.
+
+To add or remove a link's Pages or Scenarios, use **Edit pages** in [Link details](#link-details); the link keeps its address and password. You cannot change the Page a link opens first.
+
+Turning a link off opens **Turn off this external link?**, or **Turn off “[name]”?** for a link that has a name, which says **Anyone who has the link will no longer be able to open it.** The checkbox **Also remove access already granted by this link** is checked, with **Recommended for financial information. Direct invitations stay unchanged.** Select **Cancel** or **Turn off link**. A link that is off cannot be turned back on.
+
+Ari can turn a link off, change its Pages, move it to another Scenario, and set its memorable address. Ari cannot rename a link, set its password, or edit its preview. See [Ask Ari to change a link or turn it off](/guides/share-a-page#ask-ari-to-change-a-link-or-turn-it-off).
+
+The **Share** panel does not show how often a link was opened, or by whom. Ask Ari; see [See how often a link was opened](/guides/share-a-page#see-how-often-a-link-was-opened).
+
+The **Share** panel has no field for inviting a person by email, and it does not list a guest you invited to view the Page. Ask Ari in a chat in cfo.ai to invite one person to view a Page, to cancel a guest's invitation, or to remove a guest; see [Invite one person by email to view a Page](/guides/share-a-page#invite-one-person-by-email-to-view-a-page). A guest's invitation is not a share link: it does not put the link icon on **Share**, and it does not change the line under **External access**.
+
+### New link
+
+**Create link** in the Share panel changes the panel to **New link**, where you choose the Pages the link opens in each Scenario. The view starts in the Scenario the Page is open in. Nothing is saved until you select **Create link** here. The back arrow (**Back to sharing**) and **Cancel** return to the panel without a link.
+
+| Part | What it does |
+| --- | --- |
+| **Name** | Optional label, such as Board reports. |
+| **Pages** | The Pages in the Scenario that you can share, each with a checkbox. The Page you started from comes first, ticked and marked **Opens here**: readers land on it, and you cannot untick it. Once the link has several Scenarios, the heading reads **Pages in [Scenario]**. |
+| **Find a page** | Narrows the list to the Pages whose names match. With several Scenarios it reads **Find a page in [Scenario]**. |
+| **Select all** | Ticks every Page listed, or unticks them when all are ticked. It reads **Select all shown** while a search narrows the list. |
+| **In [Scenario].** with **Add scenario** | Shown below the Pages while the link has one Scenario. **Add scenario** opens **Add scenarios**, which says **You choose each scenario's pages next.** and lists the workspace's other Scenarios and Snapshots under **Scenarios** and **Snapshots**, with **Find a scenario** and **Select all**. Tick the ones to add and select **Add 1 scenario** or **Add [n] scenarios**. An added Scenario starts with the Pages ticked in the first Scenario, where those Pages exist in it. |
+| **Scenarios** | A list at the left once the link has two or more Scenarios. Each Scenario shows how many of its Pages are ticked, such as **3 pages**, or **None picked**. A Scenario with no Page ticked is left out of the link. Select a Scenario to see and change its Pages. **Remove [Scenario]** (the × beside it) takes the Scenario and its ticks out of the link; the Scenario the link opens in has no ×. **Add scenario** is at the foot of the list. In a narrow window the list and a Scenario's Pages take turns, and **Scenarios** above the Pages goes back to the list. |
+| **All scenarios** | The first row of the **Scenarios** list. It shows every Page of the link's Scenarios once: **Tick a page here to share it in every scenario where it exists.** A Page ticked in only some of its Scenarios shows **In [Scenarios]**, and a Page that exists in only one shows **Only in [Scenario]**. |
+| Summary | At the foot: what the link will open, as **[n] pages in [Scenario]** or **[n] pages across [n] scenarios**, above **Opens [Page] in [Scenario]**. The summary counts a Page once, however many Scenarios open it. |
+| **Create link** | Creates the link and returns to the Share panel, where the new link shows with its **Link settings** open. |
+
+### Link details
+
+**Details** on a link opens **Link details**, a list of what the link opens. The view is titled with the link's name, or **Link details** for a link without one, and **Name this link** or **Rename link** beside the title renames it as in the Share panel. Its back arrow and **Done** return to the Share panel.
+
+| Part | What it does |
+| --- | --- |
+| Address | The link's address with **Copy link**, which reads **Link copied** after a copy. Below it: **Anyone with this link can view. Opens [Page] in [Scenario].**, or **Anyone with this link and its password can view. Opens [Page] in [Scenario].** for a link that requires a password. |
+| **What this link opens** | The same summary as the link's row, **Find a page in this link**, and one heading for each Scenario with its count, such as **2 pages**. Select a heading to fold or unfold its Pages. The Page readers land on is marked **Opens here**. A link that opens more than 12 Pages, counting a Page once for each Scenario, starts with only its first Scenario unfolded. |
+| **Turn off link** | Opens **Turn off this external link?**, or **Turn off “[name]”?**, as the trash icon does. |
+| **Edit pages** | Opens **Edit pages**: the [New link](#new-link) view with the link's Pages ticked. The Page the link opens first cannot be unticked. **Save** stays off until the ticked Pages differ from the Pages the link opens. A Page on the link that was deleted, or that you can no longer share, is not listed; **Save** is then on from the start, and saving takes that Page off the link. No line says what saving adds or removes. Saving keeps the link's address and password. A removed Page stops opening at once for everyone who opened the link; an added Page opens the next time a reader opens the link's address. Not shown when the Scenario of the link's first Page was deleted. |
+
+A Scenario that was deleted shows as **Deleted scenario**, and its Pages, like any Page that was deleted, show as **Unavailable page**.
+
+### Share preview
+
+**Edit share preview** opens **Share preview**: **This is how your page appears when someone shares the link.**
+
+| Part | What it does |
+| --- | --- |
+| **Preview** | Shows the card's picture, **Built from the content on this page.**, with **Live**, **Ready to publish**, or **Creating artwork…**. **This page changed after the preview was made. Create new artwork to bring it up to date.** appears when the Page changed. **Social apps may take a while to refresh a preview they have already seen.** |
+| **Social copy** | **Written from the shared page. Edit it before publishing if you like.** with **Headline** and **Description** |
+| **Publish changes** | Saves the card. Confirms with **Preview published.** |
+| **Create new artwork** | Makes three new pictures (**Creating three new options from this page.**). They appear under **New artwork**: **Choose an option, then publish it with your social copy.** Selecting one says **Option selected. Publish when it looks right.** If some fail: **Some covers could not be generated. You can use a ready option or generate new ones.** |
+| **Public link** | **Anyone with this link can view the page. We do not list it publicly.** with the address and **Copy link** (**Link copied.**) |
+| **Memorable address** | A readable address, such as `revenue-plan`, with **Update** (**Public address updated.**). **Optional. Memorable addresses can be guessed. Changing one retires the old address.** |
+
+A memorable address has 3 to 64 lowercase letters, digits, or single hyphens between them; capital letters are made lowercase. Some words, such as `admin`, `docs`, `help`, `login`, `settings`, `share`, and `support`, are reserved.
+
+| Message | Meaning |
+| --- | --- |
+| Invalid address | Use letters, numbers and single hyphens between words. |
+| **this address is reserved** | The address is a reserved word. |
+| **this address is already reserved** | Another link uses the address, or used it before it was retired. |
+
+### What a link's reader sees
+
+| Screen | What it shows |
+| --- | --- |
+| Opening | **Opening shared link…**, then **Taking you in…** |
+| Password | **Enter the link password**, with **Ask the person who shared this page for its password.**, a **Password** field, and **Open shared page**. A wrong password shows **That password does not match** and **Check the password you were given and try again.** When the workspace's **Show the brand on link previews** setting is on, the brand strip shows above the prompt. |
+| Link turned off, wrong, or to Pages that were all deleted | **Link not found**, with **This share link may have been revoked or never existed.** A link that opens several Pages keeps opening while one of them exists. |
+| Link expired | **Link expired**, with **Ask the sharer for a fresh link.** |
+| The reader loses access while the Page is open | **You no longer have access to this page. Ask the person who shared it for access.** If the reader can open other Pages, they can choose another one from the sidebar. |
+| A link that grants no access, such as a link to a Page or block that Ari posts in Slack or in an email, opened by someone signed in who cannot read what it names | **You don’t have access yet**, with **Ask the person who shared this link to give you access, then open it again.** The reader sees the same screen after the Page or block is deleted. A reader who is not signed in is sent to sign in first. The link's preview card shows neither the Page's name nor your brand. |
+| A memorable address that cannot load | **This shared page is temporarily unavailable. Please try again.** |
+| Workspace locked for billing | **This workspace is unavailable**, with **A workspace admin needs to update billing before anyone can get back in.** The reader sees no plan, price, or usage, and no billing banner. See [When the workspace locks](/reference/plans-and-billing#when-the-workspace-locks). |
+| Other failure | **Something went wrong**, with **Please try again in a moment.** |
+| Strip above the Page | For a reader who is not signed in: your brand's logo and name with **Powered by cfo.ai**, or, without a brand, **Like what you see? Build a model like this for your own business.** with **Start your free trial now**, which the reader can dismiss. In a desktop browser, a brand with a logo shows no strip, because the sidebar already shows the logo and **Powered by cfo.ai**. A phone or tablet browser shows the strip, and so does a brand without a logo. |
+| **Keep your access** | A card for a reader who is not signed in: **Sign in to hold on to the pages shared with you.**, with an email field |
+| Sidebar | The **Model** section lists the Pages the reader's links share. For a reader, the section has no height limit and no edge to drag, so a long list scrolls with the rest of the sidebar, down to the last shared Page. A reader sees no **Connections** section, in a desktop browser or in the drawer on a phone or tablet. |
+| Scenario picker | In the sidebar's **Model** section, lists the Scenarios the reader's links share. Picking a Scenario that does not share the Page on screen opens the first Page that Scenario shares, in sidebar order. |
+| Strip after a Scenario change | **[Page] isn’t shared in [Scenario]**, with **Back to [Scenario]**, over the Page that opened. [Page] is the Page the reader had open. **Back to [Scenario]** returns to it, in the Scenario the reader came from. The strip goes away when the reader opens another Page or Scenario. |
+| **In other shared scenarios** | Below the sidebar's list of Pages: the Pages the reader can open only in other Scenarios. Each shows its Scenario's name, or **[n] scenarios** when several share it. Selecting one opens it in the first of those Scenarios, Main first. |
+
+A link's preview card in chat and social apps, and the browser title of the link's own page, name cfo.ai. When the workspace's **Show the brand on link previews** setting is on, they name the brand instead, and the card's picture shows the brand's dark-mode logo, or its name when it has no dark-mode logo, with **Powered by cfo.ai**; see [Settings](/reference/settings#brand). The card shows **Shared page unavailable** and **This link has expired or is no longer available.** once the link is off.
+
+See also [The cfo.ai interface](/reference/interface).

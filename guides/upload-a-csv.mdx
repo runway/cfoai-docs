@@ -8,11 +8,11 @@ Upload a CSV when the numbers you need are not in a system cfo.ai connects to, s
 
 ## Prepare the file
 
-- Save it as a `.csv` file of up to 500 MB. One row can hold up to 16 MiB; a quote that opens a field and never closes makes its row run to the end of the file, and the load fails.
+- Save the file as CSV. Check that each quoted field has a closing quote.
 - Give every record the same number of fields as the line of column names. A quoted field may hold line breaks.
 - Separate fields with commas, semicolons, or tabs; cfo.ai reads which separator the file uses.
 - Report title lines above the table are skipped, because cfo.ai reads the file to find where its table starts and ends. A line that totals a list of records, such as the **Grand Total** under a payroll or invoice report, is skipped too, while the total row of an account schedule or a financial statement loads as one of its rows. If a file still does not load, delete those lines, or attach the file to a chat instead; Ari cleans up a copy and loads that. A file can also load with fewer rows than it holds when the table cfo.ai located ends early; Ari's load note counts the records loaded against the records in the file.
-- Leave codes as they are. On its first load, a column of account numbers, card suffixes, or IDs with a leading zero, such as `00123`, or with more than 15 digits loads as text, so no zero or digit is lost. A later upload keeps each column's stored type or widens it, never narrows it: a number column that receives words or codes becomes text and keeps every value, a whole-number column can take decimals, and a column that became text stays text even when the next file holds only numbers; see [CSV files](/reference/imported-data#csv-files).
+- Check identifiers such as `00123` after import to make sure the leading zeros are intact.
 - Name a date column with the word "date", such as `Posting Date` or `invoice_date`, when the file writes dates as eight digits like `20260105` and every value that is not empty is a real calendar date. cfo.ai then loads the column as dates instead of numbers on its first load; a later upload keeps a column that first loaded as numbers. See [Dates in CSV files](/reference/imported-data#dates-in-csv-files).
 
 An upload uses no plan slot. [How imported data loads](/reference/imported-data#csv-files) lists how cfo.ai reads names, numbers, and dates.
@@ -33,7 +33,7 @@ An upload uses no plan slot. [How imported data loads](/reference/imported-data#
         In the sidebar, point at **Connections** and select **+** (**Add integration**). On the **Integrations** tab, select **Upload**.
       </Step>
       <Step title="Choose the files">
-        **Import CSV files** opens: **Each file creates a separate data source in cfo.ai.** Drop one or more files, or select **Click to upload or drag and drop**; the hint reads **CSV up to 500 MB each**.
+        Drop your files into **Import CSV files**. Each file creates a separate data source.
       </Step>
       <Step title="Import">
         Select **Import [N] files**, which reads **Import 1 file** for one file. cfo.ai uploads the files one after another. Each file appears under **Connections**, named after the file.
@@ -53,7 +53,7 @@ To clear a data source whose export has become empty, upload the file with its l
 
 You can also attach the newer file to a chat and ask Ari to replace the data source's file with it. Ari replaces the file without asking you to confirm, and it can put the earlier file back when you ask, because the replaced file stays stored. A file whose name matches one data source replaces that data source's file. When several data sources share the name, Ari replaces nothing until you say which one you mean.
 
-To add rows to a data source, ask Ari to add them. Ari is instructed to merge the new rows with the data source's current file and replace the file with the result. The replacement is refused if someone put a newer file in place meanwhile.
+To append rows, ask Ari to combine the new rows with the existing file. Check the row count and a total after the update.
 
 ## Use a CSV from another chat
 
@@ -74,7 +74,7 @@ Point at the file's row in the sidebar and select the trash button, **Remove fil
 
 ## If the file does not load
 
-The file's page reads **The file couldn’t load**, followed by what was wrong, such as **the header row has 5 columns and row 12 has 6**. Fix the file, open its page from the sidebar, and select **Update file**. To see what went wrong, ask Ari; it can copy the file you uploaded into the chat and read it. [Connection statuses and actions](/reference/connection-statuses#messages-about-uploaded-files) lists every message.
+The file's page reads **The file couldn’t load**, followed by what was wrong, such as **the header row has 5 columns and row 12 has 6**. Fix the file, open its page from the sidebar, and select **Update file**. To see what went wrong, ask Ari; it can copy the file you uploaded into the chat and read it. [Connection setup and file errors](/reference/connection-setup#messages-about-uploaded-files) explains how to recover.
 
 If your Model shows fewer rows than the file, the saved query may filter them on purpose. See [Check that your numbers match your books](/guides/check-imported-data).
 

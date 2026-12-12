@@ -8,6 +8,16 @@ These docs have three kinds of readers:
 
 Write every page so that one of these readers, arriving from search, can use it without reading anything else first.
 
+## Decide what belongs in public help
+
+Start with the reader's question. Change a page when the reader can do something new, the current answer is wrong, a step or remedy changed, or someone could make a different decision about access, data, billing or sharing. A product release can require no edits.
+
+- Read the entire page. Replace outdated advice, remove repetition and check related pages for conflicts.
+- Keep technical limits internal across all sections. Omit quotas, size ceilings, timer values, capacity tables, retry schedules, worker behavior and model instructions. When a file fails, explain how to retry or split it. Keep supported file types, plan terms and controls the customer sets, such as a spend limit.
+- Put consequences before the action. A reader sharing a chart needs to know what data leaves the workspace before creating a link.
+- Describe what people can check and how to recover. Keep internal evidence, rollout details and product defects in the team's review notes.
+- For each edit, record the question, evidence and net word change in the review. Explain growth. Run the search and reading checks in the README.
+
 ## Page types
 
 The docs follow [Diátaxis](https://diataxis.fr). The navigation sections are anchors at the top of the sidebar, so readers see all five on every page. Every page is exactly one of the types below, and its folder and navigation section say which. Decide the type before you write. When a sentence would serve a different type, put it on a page of that type and link to it.
@@ -40,7 +50,7 @@ A how-to guide helps a reader who already knows the basics complete one real tas
 - Open with one sentence that says what the guide helps you do and when you would use it.
 - List what you need first, when anything is needed.
 - Give steps in `<Steps>`. Use "If ..., do ..." for branches. When a task can be done by asking Ari or by hand, show both in `<Tabs>` with the Ari tab first.
-- End when the task is done. Add a short "If something goes wrong" section only for failures readers actually hit, and link to the reference page that lists every message.
+- End when the task is done. Add a short "If something goes wrong" section only for failures readers actually hit, and link to the reference page that explains the remedy.
 - Leave out background (link the concept page) and complete lists of options (link the reference page).
 
 ### Concepts
@@ -54,12 +64,12 @@ A concept page explains how part of cfo.ai works and why, so readers can reason 
 
 ### Reference
 
-A reference page describes. Readers consult it to look something up, so it must be complete, accurate, and laid out the same way every time.
+A reference page answers related lookup questions about one task or part of the product. Give each question a short, self-contained answer.
 
 - Mirror the product's own structure: one section per menu, setting, screen, function, or integration, in the order the product shows them.
-- Prefer tables and short definitions. Quote labels and messages exactly, in bold.
-- State facts and limits. Do not teach and do not persuade; link to the how-to guide for the task and the concept page for the reason.
-- Every exact UI message, status, limit, and error lives on a reference page. Other pages link to it instead of repeating it.
+- Prefer tables and short definitions. Quote a label or message exactly when it helps someone recognize a control or choose a remedy. Use lists for long explanations. Wide tables add padding when Ari reads them.
+- State facts the reader can use. Do not teach and do not persuade; link to the how-to guide for the task and the concept page for the reason.
+- Group messages that have the same remedy. Leave transient details out.
 
 ### Agent docs
 
@@ -67,13 +77,13 @@ Agent docs serve an AI agent connected through the MCP server, and the developer
 
 ## One home for each fact
 
-Every fact lives on exactly one page, the page whose type fits it. Other pages link to that home instead of restating it. This keeps the docs from contradicting themselves when the product changes, and it gives Ari one passage to find.
+Give each explanation one home. Link to it from related pages. Repeat a brief warning or an essential step where a person needs it. This keeps the docs from contradicting themselves when the product changes, and it gives Ari one passage to find.
 
 When a product change adds or changes a fact, put it where it belongs:
 
 | The change adds or changes | Edit |
 | --- | --- |
-| A label, menu item, setting, status, message, limit, or shortcut | The reference page for that part of the product |
+| A control, setting, shortcut or message a reader needs to act on | The reference page for that part of the product |
 | A new task a customer can do, or new steps for an existing task | The how-to guide for that task, or a new guide in the group it fits |
 | How something works, or why it behaves the way it does | The concept page for that subject |
 | The first-run experience, onboarding, or a step a tutorial uses | The tutorial; then follow the tutorial end to end |
@@ -88,7 +98,7 @@ Ari and the site search return short excerpts cut at headings, not whole pages, 
 - Title a page and its headings with the job in the customer's words, and keep the product term beside it: "Export a Page to Excel", with **Share** and its **Export** tab in the first sentence. Customers say "assumptions" (Variables), "breakdowns" or "categories" (Dimensions), "sheets" or "tabs" (Pages), "add a user" (invite an administrator), "month-end" (Last close), "multi-entity" (several companies), "versions of the plan" (Scenarios), and "export" (download).
 - Put the answer in the first sentence under the heading. Put background after it.
 - Say plainly what cfo.ai does not do, with the workaround, on the reference page for that part of the product: "You cannot add a chart block from the block menu. Ask Ari for a chart." When the docs are silent, Ari tends to guess, and has told customers a feature does not exist when the docs only left it out.
-- Give each integration, setting, function, and message its own heading or table row, so one excerpt answers one question.
+- Give each integration, setting, function, and recovery action its own heading or table row, so one excerpt answers one question.
 - Landing pages and agent docs set `searchable: false` in their frontmatter. They stay in the navigation but do not take result slots from the pages that answer customers' questions.
 
 ## Page structure
@@ -160,5 +170,5 @@ When the docs and product disagree, verify the customer-facing behavior in `runw
 - Formula writing and saved-table behavior: `agent_docs/interfaces/formulas.md` and the "Cells, rules, and ranges" and "Rule reach and precedence" sections of `agent-runtime/src/skills/ari/builtin/build-model/SKILL.md`.
 - Ari's available product tools: `agent-runtime/src/tools/ari-tool-catalog.json`, registered in `go/apisvc/agents/ari/agent.go`.
 - Which features customers have: LaunchDarkly production. A feature is shipped when its flag is on for the fallthrough with no rules and no targets, or has no flag. A shipped feature whose code moves to another flag is shipped only while the new flag is on for the fallthrough with no rules and no targets. Frontend flags are listed with their `LD key:` comments in `cfoapp/src/config/launchDarklyFlags.ts`; read state with `ldcli flags get --project default --flag <key> --output json`.
-- File types, size limits, and attachment count: `cfoapp/src/features/AriChat/AriInput/attachments.ts`.
+- Supported attachments: `cfoapp/src/features/AriChat/AriInput/attachments.ts`.
 - In-app customer help: `cfoapp/src/features/GuideEngine/articles/`.

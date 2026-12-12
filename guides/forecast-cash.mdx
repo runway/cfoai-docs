@@ -27,12 +27,12 @@ Before you start, connect your accounting system so the forecast starts from the
 
     > Compare forecast collections and customer and supplier payment days with the last three months of actuals. Tell me where each one steps up or down, in which months, and why.
 
-    Ari is instructed to make this comparison before it reports a forecast, including for assumptions you chose, and to say whether each change comes from your instruction, a recorded change, or no source it could find. Ask for it when a reply leaves it out.
+    For each change, ask Ari to show what came from your instructions, what came from the books and what it estimated.
   </Step>
   <Step title="Add a 13-week view, if you need one">
     > Build a 13-week cash forecast by week, starting next week.
 
-    Ari builds a weekly table and writes formulas for weeks, because formulas written for months do not fill week columns. Your synced balance sheet holds one cash balance for each month, so weekly actuals need a source with a date on every transaction. A Xero connection syncs its journals with their dates, a QuickBooks Online connection syncs its dated bank postings, and with any accounting system you can also connect a US bank, which syncs its posted transactions with their dates. Ask Ari for a saved query of the dated transactions, or, for Xero, of the dated cash movements, because a journal also holds lines that move no cash. On a new Xero connection, a saved query that runs before the whole history has loaded holds only the months loaded so far, and the sync runs it again when the history finishes. A connection made before late November 2026 may already have one: **Xero Cash Flow**, **QuickBooks Bank Movements**, or **Plaid Transactions** for a bank. See [QuickBooks Online](/reference/integrations#quickbooks-online), [Xero](/reference/integrations#xero), and the **Other banks** row in [Check whether your system is supported](/reference/integrations#check-whether-your-system-is-supported). Or upload a bank export; see [Upload a CSV as a data source](/guides/upload-a-csv).
+    Ari builds a weekly table and writes formulas for weeks, because formulas written for months do not fill week columns. Your synced balance sheet holds one cash balance for each month, so weekly actuals need a source with a date on every transaction. A Xero connection syncs its journals with their dates, a QuickBooks Online connection syncs its dated bank postings, and with any accounting system you can also connect a US bank, which syncs its posted transactions with their dates. Ask Ari for a saved query of the dated transactions, or, for Xero, of the dated cash movements, because a journal also holds lines that move no cash. On a new Xero connection, a saved query that runs before the whole history has loaded holds only the months loaded so far, and the sync runs it again when the history finishes. A connection made before late November 2026 may already have one: **Xero Cash Flow**, **QuickBooks Bank Movements**, or **Plaid Transactions** for a bank. See [QuickBooks Online](/reference/accounting#quickbooks-online), [Xero](/reference/accounting#xero), and the **Other banks** row in [Check whether your system is supported](/reference/integrations#check-whether-your-system-is-supported). Or upload a bank export; see [Upload a CSV as a data source](/guides/upload-a-csv).
   </Step>
   <Step title="Test a raise or a cut in a Scenario">
     Try each decision in its own Scenario, so Main stays as it is:
@@ -41,7 +41,7 @@ Before you start, connect your accounting system so the forecast starts from the
 
     > Create a Scenario where we cut marketing spend by 30% starting next month, and show the month cash runs out.
 
-    Say "create a Scenario" when you want to keep the result. When you only ask a what-if question, such as "what if we raise \$2 million in March?", Ari is instructed to answer it without changing your saved plans and without leaving a Scenario behind.
+    To keep a what-if analysis, ask Ari to create a Scenario. If you only want an estimate, ask for the answer in chat without changing the Model.
 
     See [Test a decision in a Scenario](/guides/test-a-decision-in-a-scenario) and [Compare Scenarios side by side](/guides/compare-scenarios).
   </Step>

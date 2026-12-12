@@ -19,7 +19,7 @@ Where you open the editor decides which cells the formula fills. Start with a fo
 - For each item under a breakdown, such as each department under Revenue: right-click the Revenue row and choose **Edit formula for Department**. When there is more than one level below, choose **Edit child formula** and pick the level.
 - For one cell only: double-click the cell, or select it and press **Enter**.
 
-The editor's title names the Variable and where the formula applies, such as **All Months**, one item such as **Sales**, or **Any Segment** for every item. Every other place that opens the editor, such as the formula bar or a Dimension's label row, is listed in [Where to open the formula editor](/reference/table-blocks#where-to-open-the-formula-editor).
+The editor's title names the Variable and where the formula applies, such as **All Months**, one item such as **Sales**, or **Any Segment** for every item. Every other place that opens the editor, such as the formula bar or a Dimension's label row, is listed in [Where to open the formula editor](/reference/table-formulas#where-to-open-the-formula-editor).
 
 ## Write the formula
 
@@ -41,7 +41,7 @@ The editor's title names the Variable and where the formula applies, such as **A
   </Step>
 </Steps>
 
-A leading `=` is optional, and cfo.ai removes it when it saves: `=Revenue * 1.1` saves as `Revenue * 1.1`. In a text, date, or item cell, start a formula with `=`; without it, cfo.ai saves what you type as text, a date, or an item. A function call, such as `if(Level = "L5", "Senior", "Junior")`, is the exception: it saves as a formula with or without the `=`. See [What you can type into a cell](/reference/table-blocks#what-you-can-type-into-a-cell).
+A leading `=` is optional, and cfo.ai removes it when it saves: `=Revenue * 1.1` saves as `Revenue * 1.1`. In a text, date, or item cell, start a formula with `=`; without it, cfo.ai saves what you type as text, a date, or an item. A function call, such as `if(Level = "L5", "Senior", "Junior")`, is the exception: it saves as a formula with or without the `=`. See [What you can type into a cell](/reference/table-editing#what-you-can-type-into-a-cell).
 
 For every operator and lookup, see [Formula syntax](/reference/formula-syntax). For every function, see [Formula functions](/reference/functions).
 
@@ -91,7 +91,7 @@ Point at a Variable's reference and select the arrow at its end to go to that Va
 
 For an imported Variable that is on no table, the arrow opens **About this variable’s source**, with **Open connection**.
 
-A Dimension's reference gets the same arrow when a table shows the Dimension as a mapping column. The arrow opens the mapping table in the Dimension's column and selects the row of the source item the edited cell names; when no row matches, it selects the whole column. Its labels are listed in [Where to open the formula editor](/reference/table-blocks#where-to-open-the-formula-editor). A Dimension with no table mapping shows no arrow.
+A Dimension's reference gets the same arrow when a table shows the Dimension as a mapping column. The arrow opens the mapping table in the Dimension's column and selects the row of the source item the edited cell names; when no row matches, it selects the whole column. Its labels are listed in [Where to open the formula editor](/reference/table-formulas#where-to-open-the-formula-editor). A Dimension with no table mapping shows no arrow.
 
 ## Save, cancel, or open the larger editor
 
@@ -99,7 +99,7 @@ A Dimension's reference gets the same arrow when a table shows the Dimension as 
 - **Esc** closes the editor without saving. In the larger editor, the close button also discards your changes.
 - To get more room, select the expand button (**Open full editor**) in the editor that opens on a cell.
 
-The formula saves in the Scenario the Page is open in. The sidebar's Scenario picker shows that Scenario until you pick another one there; with no chat open, the pick switches the Page on screen to that Scenario. A formula with a mistake still saves. A red line under the editor describes the problem as you type, and the cells show an error code such as `#NAME?` until you fix it. See [Fix a formula that shows an error or a wrong number](/guides/fix-formula-errors). When the server refuses a save, the editor reopens with your draft and a notice says why; see [When a change is not saved](/reference/table-blocks#when-a-change-is-not-saved).
+The formula saves in the Scenario the Page is open in. The sidebar's Scenario picker shows that Scenario until you pick another one there; with no chat open, the pick switches the Page on screen to that Scenario. A formula with a mistake still saves. A red line under the editor describes the problem as you type, and the cells show an error code such as `#NAME?` until you fix it. See [Fix a formula that shows an error or a wrong number](/guides/fix-formula-errors). When the server refuses a save, the editor reopens with your draft and a notice says why; see [When a change is not saved](/reference/table-formulas#when-a-change-is-not-saved).
 
 ## Override one cell
 
@@ -113,7 +113,7 @@ Saving gives the cell its own formula, called an override. The cell keeps it whe
 
 ## See every formula a Variable has, and change any of them
 
-Select a cell, then select **All formulas** at the right end of the formula bar. The list shows each formula the Variable has and where it applies. **Applies here** marks the formula your cell uses, and **No date** marks a formula that applies to every period. Choose **Edit** beside a formula, or **Override** beside one marked **Source default**, change it, and select **Save formula**. This changes that formula everywhere it applies; it does not give the selected cell its own formula. If the formula bar is hidden, open the table's **…** menu and choose **Show formula bar**. Every part of the list is described in [All formulas in the formula bar](/reference/table-blocks#all-formulas-in-the-formula-bar).
+Select a cell, then select **All formulas** at the right end of the formula bar. The list shows each formula the Variable has and where it applies. **Applies here** marks the formula your cell uses, and **No date** marks a formula that applies to every period. Choose **Edit** beside a formula, or **Override** beside one marked **Source default**, change it, and select **Save formula**. This changes that formula everywhere it applies; it does not give the selected cell its own formula. If the formula bar is hidden, open the table's **…** menu and choose **Show formula bar**. Every part of the list is described in [All formulas in the formula bar](/reference/table-formulas#all-formulas-in-the-formula-bar).
 
 ## Remove an override or a row's formula
 

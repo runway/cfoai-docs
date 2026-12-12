@@ -1,0 +1,69 @@
+---
+title: "Payments and commerce"
+description: "Find supported sources in Payments and commerce and check what each connection provides."
+---
+
+## Payment sources
+
+### Stripe (Direct)
+
+| Fact | Detail |
+| --- | --- |
+| How it connects | Sign in to Stripe and install cfo.ai's Stripe app, which asks for read-only access |
+| Standard or premium | Standard |
+| What syncs | Customers, subscriptions and their items and schedules, invoices with their lines and payments, charges, refunds, disputes, payment intents, balance transactions, payouts, products, plans, prices, coupons, discounts, credit notes, payment methods, and setup intents. An object Stripe deleted stays as a row marked deleted, so an invoice's customer is still there to look up. |
+| History | The first sync lists every object in the account. Later syncs apply Stripe's changes since the last one. |
+| First sync | Can take a day or more for an account with a long history. Stripe lists payment methods one customer at a time, so for an account with many customers that table fills over several syncs. Until it has filled, the connection reads [**Still loading**](/reference/connection-statuses#still-loading) with the number of customers read so far, and nothing needs fixing. |
+| Permissions | A table that needs a permission your installed version of cfo.ai's Stripe app does not have still syncs what other objects carry, and the sync completes. The table fills in full after an owner of the Stripe account approves an app version that includes the permission. Signing in again does not change the app's permissions. |
+| You need first | A Stripe login that can install apps on the account |
+| Writes back | No |
+
+### Sage Intacct
+
+| Fact | Detail |
+| --- | --- |
+| How it connects | Fivetran setup window |
+| Standard or premium | Premium |
+| What syncs | The tables you select during setup. |
+| Saved queries | Ari writes them after the first sync |
+| You need first | Sage Intacct credentials, which you enter in Fivetran's setup window |
+| Writes back | No |
+
+### Shopify
+
+| Fact | Detail |
+| --- | --- |
+| How it connects | Fivetran setup window for your store |
+| Standard or premium | Standard |
+| What syncs | The tables you choose in the table picker. Ari recommends orders and their lines, refunds, adjustments, discounts, shipping, taxes, tags, fulfillments, customers, products, gift cards, and the shop. Payment transactions are left out of that recommendation because they slow the first sync the most. |
+| Saved queries | Ari writes them after the first sync |
+| Writes back | No |
+
+### Brex
+
+| Fact | Detail |
+| --- | --- |
+| How it connects | Through Fivetran's setup window; enter the credentials Brex asks for there. |
+| Standard or premium | Standard |
+| Saved queries | Ari writes them after the first sync, from the tables that synced, so their names and columns can differ between workspaces. A connection made before late November 2026 keeps the saved queries cfo.ai added to it then, one for each table that had synced: **Brex Cash Transactions**, **Brex Card Transactions**, **Brex Expenses**, **Brex Cash Statements**, and **Brex Card Statements**. |
+| Amounts | In the saved queries of an older connection, in currency units, such as dollars for USD. Brex stores every amount in the currency's smallest unit, such as cents, and those queries divide by that unit, so a ¥1,500 expense loads as 1,500. An amount in a currency whose precision cfo.ai does not know loads empty rather than as cents. Merchant category codes load as four-digit text, such as `0742`, not as numbers. |
+| Writes back | No |
+
+### Ramp
+
+| Fact | Detail |
+| --- | --- |
+| How it connects | Through Fivetran's setup window; enter the credentials Ramp asks for there. |
+| Standard or premium | Standard |
+| Saved queries | Ari writes them after the first sync, from the tables that synced, so their names and columns can differ between workspaces. A connection made before late November 2026 keeps the saved queries cfo.ai added to it then, one for each table that had synced: **Ramp Bills and Payments**, **Ramp Card Spend**, **Ramp Reimbursement Spend**, **Ramp Vendor Spend Totals**, **Ramp Cards**, **Ramp Spend Limits**, and **Ramp Card Balances**. |
+| What each query of an older connection keeps | **Ramp Bills and Payments** dates each bill by **Issue Date**, with **Due Date** and **Payment Date** beside it; a bill paid by card can also appear in card spend. **Ramp Card Spend** leaves out declined and errored transactions and keeps pending ones. **Ramp Reimbursement Spend** leaves out rejected, canceled, and failed reimbursements and keeps **Payment Direction**. **Ramp Vendor Spend Totals**, **Ramp Cards**, and **Ramp Spend Limits** are the current values at each sync, dated **Observed At**; they are not spend transactions. **Ramp Card Balances** keeps only the most recently synced balance. |
+| Amounts | In currency units, such as dollars for USD. Ramp stores bill, payment, reimbursement, vendor, and spend-limit amounts in the currency's smallest unit, such as cents, and the queries divide by the factor Ramp gives for that amount, or by the currency's standard precision; an amount with no usable factor loads empty. **Card Amount**, **Reimbursement Amount**, card limits, and card balances are already in currency units and load as Ramp reports them. |
+| Writes back | No |
+
+### Other accounting, billing, and commerce systems
+
+These sources sync through Fivetran. Each one shows a table picker during setup, where you choose tables, and Ari writes the saved queries that bring the data into your Model after the first sync. None of them writes back. Sources marked "(premium)" are premium; the rest are standard.
+
+Acumatica (premium), Adyen, Afterpay, Anaplan (premium), Anvyl, Aumni, AWS Cost and Usage Reports (premium), BigCommerce, BillingPlatform, Braintree, Braintree Sandbox, Brex, Brightpearl, Chargebee Product Catalog 1.0, Chargebee Product Catalog 2.0, Checkout.com, Cin7 Core, Clubspeed, Column, Coupa, Donus, e-conomic, EasyPost, eBay, Exact Online (premium), ExpenseIn, Expensify, EZOfficeInventory, Flexport, FourKites, FreshBooks, GoCardless, Invoiced, Klarna, Lightspeed Retail, Mambu, Maxio Chargify, Maxio SaaSOptics, Microsoft Dynamics 365 Business Central (premium), Microsoft Dynamics 365 Finance and Operations (premium), Navan, Open Exchange Rates, Oracle Fusion Cloud Applications - FSCM(ERP & SCM) (premium), Ordway, PayPal, PayPal Sandbox, Pigment (premium), Pipe17, Planful, Ramp, ReBound Returns, Recharge, Recurly, Revel Systems, RevenueCat, Rithum, Salesforce Commerce Cloud (premium), SAP Business ByDesign (premium), SAP Concur (premium), Sharetribe, ShipHero, Shopware, Splash, Square, Squarespace, Statistics Netherlands CBS, sticky.io, Subscript, Tremendous, Unicommerce, Visma (premium), Walmart Marketplace, Workday Financial Management (premium), Workday Strategic Sourcing (premium), Xactly, Xsolla, Younium, Zip, Zoho Books, Zoho Inventory, Zuora, Zuora Sandbox
+
+See also [Integrations directory](/reference/integrations).

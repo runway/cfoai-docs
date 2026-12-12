@@ -17,7 +17,7 @@ Ari keeps working on cfo.ai's servers until it finishes, even if you close the t
 
 ## Ari seems stuck
 
-1. Read the status line. A line that ends **Retrying now…** means Ari is retrying on its own. **I'm still working on your request…** means Ari is still getting ready to ask the AI model, such as condensing a long chat's history; that can take up to ten minutes before the turn ends with an error, so wait. See [Chat controls and messages](/reference/chat#while-ari-works).
+1. Check the status line. If it ends in **Retrying now…**, let Ari try again. Open **Activity** to check what has finished.
 2. If nothing changes for a long time, type "What are you working on right now?" and press **Enter**. Ari answers at its next step.
 3. If you still get no answer, press **Esc** in the message box, or select **Stop**. Then ask for a smaller piece of the work, such as one Page or one quarter.
 
@@ -25,19 +25,19 @@ Stopping keeps what Ari already saved. To check what it finished, ask "What did 
 
 When a line above the message box reads **Adding AI usage to your workspace — Ari will continue in a moment.**, the workspace ran out of AI usage and auto-reload is buying more. Ari waits for the purchase and continues on its own when the usage arrives. If the wait does not end, select **Stop**, then check your payment method in **Settings → Billing**. See [Notices in the chat](/reference/plans-and-billing#notices-in-the-chat).
 
-You do not need to stop Ari when it is slow to write one action, such as a very large Canvas block. cfo.ai cancels an action that takes too long to write, and Ari continues the reply. If a reply ends with an error this way, ask for a smaller change, such as one block at a time. For the time limit and what each chat shows, see [When Ari takes too long to write one action](/reference/chat#when-ari-takes-too-long-to-write-one-action).
+If an action stalls, check what was saved before asking Ari to continue.
 
 ## Ari stopped or showed an error
 
-- If the chat says **Ari stopped before finishing.**, select **Retry**. When Ari had received your last message, **Retry** sends it again as a new message, so Ari can pick the work back up. When Ari could not start on it, **Retry** starts Ari on it without sending it a second time; see [When a reply stops early or shows an error](/reference/chat#when-a-reply-stops-early-or-shows-an-error).
+- If the chat says **Ari stopped before finishing.**, select **Retry**. When Ari had received your last message, **Retry** sends it again as a new message, so Ari can pick the work back up. When Ari could not start on it, **Retry** starts Ari on it without sending it a second time; see [When a reply stops early or shows an error](/reference/background-work#when-a-reply-stops-early-or-shows-an-error).
 - If your message shows **Not sent.**, select **Send again** to send the same text as a new message.
-- If the chat says **Ari's turn ended: it waited [time] for [n] actions to finish**, select **Retry**, or ask for a smaller piece first. [Chat controls and messages](/reference/chat#when-a-reply-stops-early-or-shows-an-error) explains the message.
+- If the chat says **Ari's turn ended: it waited [time] for [n] actions to finish**, select **Retry**, or ask for a smaller piece first. [Background work and interrupted replies](/reference/background-work#when-a-reply-stops-early-or-shows-an-error) explains the message.
 - If the chat says **This message is too large for Ari to read.**, the message you sent is too large by itself, and cfo.ai could not make it fit by saving its text as a file for Ari to read. Send a shorter message, or fewer or smaller files, in the same chat. A long chat does not cause this: Ari summarizes a long chat's earlier messages and keeps going. A chat saved earlier can show **This request is too large for Ari to continue.** for the same stop; do the same there.
 - If the chat says **Ari's reply stopped: the model provider's content filter withheld it.**, start a new chat and ask again. The same chat would be stopped again, so no **Retry** is offered. Changes Ari saved before the stop stay.
 - If the chat says **No internet connection** or **Connection lost**, reconnect, then select **Retry** if it is offered. Ari keeps working on the server meanwhile.
-- If a reply starts **I had to stop here**, billing stopped the turn. The message names the cause and where to fix it. See [Billing stops](/reference/chat#billing-stops-out-of-ai-usage-or-over-a-limit).
+- If a reply starts **I had to stop here**, billing stopped the turn. The message names the cause and where to fix it. See [Billing stops](/reference/background-work#billing-stops-out-of-ai-usage-or-over-a-limit).
 
-For every message a reply can end with, and what to do about each, see [Chat controls and messages](/reference/chat#when-a-reply-stops-early-or-shows-an-error).
+See [Interrupted replies](/reference/background-work#when-a-reply-stops-early-or-shows-an-error) for recovery steps.
 
 ## Ari says web search is unavailable
 
@@ -45,7 +45,7 @@ When web search fails because of a problem on cfo.ai's side, Ari tells you so. N
 
 ## Ari says the memory service is unavailable
 
-Ari's saved memory lives in an outside service. When that service cannot answer, Ari's memory search or save says so in one sentence that names the cause: a timeout, a rate limit, a server error, or a billing limit on cfo.ai's side. Nothing in your request or your workspace caused it. The first three clear on their own, so ask again in a moment; the billing limit does not, and when the service returns is not known. Ari keeps working without its saved facts meanwhile, so restate a convention it should follow. [Chat controls and messages](/reference/chat#memory-service-messages) lists each sentence. See also [Ari's memory and chat history](/concepts/ari-memory).
+If a memory update fails, give Ari the context again in this chat. Check later that the fact was saved.
 
 ## Ari's answer or number looks wrong
 
@@ -67,7 +67,7 @@ A table that cannot calculate shows a notice instead of values, usually with **R
 
 ## Ask a person
 
-If none of this helps, open the Help center from the account menu, or press **⌘ ?** (**Ctrl ?** on Windows and Linux) with the sidebar open, choose **Ask a human** under **Getting started**, and describe what happened. You can attach up to 3 screenshots. You can also ask Ari in a chat to send your request to the cfo.ai team: Ari offers to send it in your words and sends it once you agree, without screenshots. Or email [success@cfo.ai](mailto:success@cfo.ai). See [Contact support](/reference/interface#contact-support) for every way to reach a person.
+If none of this helps, open the Help center from the account menu, or press **⌘ ?** (**Ctrl ?** on Windows and Linux) with the sidebar open, choose **Ask a human** under **Getting started**, and describe what happened. You can attach screenshots. You can also ask Ari in a chat to send your request to the cfo.ai team: Ari offers to send it in your words and sends it once you agree, without screenshots. Or email [success@cfo.ai](mailto:success@cfo.ai). See [Contact support](/reference/interface#contact-support) for every way to reach a person.
 
 ## Related
 

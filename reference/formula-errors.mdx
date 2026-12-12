@@ -131,29 +131,18 @@ A warning means Ari saved the formula, but it may not do what the wording sugges
 | A row above does not read an override | A formula saved on one lower row is not read by a total above it that calculates from other rows. The warning names those totals. |
 | A latest-date filter sees only one month | A filter that picks the latest date with `max` over an imported column, inside a formula with months, sees only that month's rows, so it often matches nothing. Read the Variable that holds the column's latest value instead. |
 | The Scenario the write used | When the request named no Scenario, the receipt says which one Ari used: the one you were viewing. |
-| A Last close move leaves Variables with no formula | When Ari moves Last close, forward or back, the receipt counts the Variables whose Actuals or Forecast formulas no longer cover a month the move put on the other side of Last close. A Variable whose only formula is its starting `sum` or `last` over a source column is counted when the move takes months out of Actuals, because that formula reads the source only through Last close. No formula, value, or source covers those cells, so a number there reads 0 and a date or text value reads empty. The warning names up to 10 of them, starting with those a formula reads at an earlier month, such as a running balance, because its later months calculate from those cells. It names only Variables you can read and gives the number of the others. A Last close change made by hand gives no warning. |
-| A Last close move takes a one-month value out of its range | A number or formula typed into one month's cell takes the range of the formula the cell was following, Actuals or Forecast, and applies only while that range holds the month. When Ari moves Last close past such a month, forward or back, the receipt counts the Variables with these one-month formulas, names up to 10 that you can read, with up to 10 months each, and says how many you cannot read. The cell now shows what the other range gives it, such as the Actuals formula in place of a number typed into the Forecast, or 0 with nothing else. A listed month does not prove that a value changed, because another formula may already have replaced the typed one. A value saved with no range still applies and is not listed. A Last close change made by hand gives no warning. |
+| Moving Last close leaves a row without a formula | Moving forward can expose missing Actuals formulas. Moving back can expose missing Forecast formulas. Check the affected cells in the new range. |
+| A typed value falls outside its formula range | Check that month again after changing Last close. |
 
 A receipt also states formulas the save wrote for you, such as the time rollup a new monthly row gets and the formulas that make a breakdown's rows above add up the rows beneath them. See [Totals, aggregation, and time rollups](/concepts/totals-and-rollups).
 
 ## Table calculation notices
 
-When a table cannot calculate, it shows a notice over or above the grid instead of values. Nothing is wrong with your formulas unless the notice says so.
+When the table cannot load, check the notice above the grid.
 
-| Notice | Meaning | Action |
-| --- | --- | --- |
-| **Calculation capacity was full when this calculation ran. We're looking into it — try again in a moment.** | The shared calculation capacity was used up | **Retry**, or wait |
-| **Calculation results are temporarily busy; this failure is transient. We're looking into it — try again in a moment.** | The results store was busy for a moment | **Retry** |
-| **Calculations are temporarily unavailable. We're looking into it — try again in a moment.** | No calculation service answered | **Retry**, or wait |
-| **This calculation reached its 180-second time limit and was stopped before it finished.** | The calculation is too large for the 180 seconds one table calculation may take. Retrying runs into the same limit. | Narrow the table, for example by filtering the items it shows, or ask Ari why the table is large |
-| **This calculation needed more memory than one calculation worker has. The worker memory limit is [n] MiB, and the worker held [m] MiB when this calculation started.** | The calculation is too large for one calculation worker's memory. Retrying runs into the same limit. | Narrow the table, or ask Ari why the table is large |
-| **The calculation worker was already using at least half its memory when this calculation started. The worker memory limit is [n] MiB, and the worker held [m] MiB when this calculation started. We're looking into it — try again in a moment.** | The worker was holding memory from earlier work, so a lighter worker can fit the calculation | **Retry** |
-| **This calculation stopped before it finished because the worker running it ended. The calculation service ends a worker whose calculation runs past its time or memory limit.** | The calculation is too large, and the worker could not stop in time to name the limit. Retrying runs into the same limit. | Narrow the table, for example by filtering the items it shows, or ask Ari why the table is large |
-| **The target table revision is not ready for calculation yet. We're looking into it — try again in a moment.** | A cell you edited waited about two to three minutes for an earlier change in the workspace, such as one Ari was saving, to finish, and it still had not. The table kept its numbers while it waited. | **Retry**, or wait and edit again |
-| **This table didn't load because the connection to cfo.ai failed.** | Your network dropped or no answer arrived. The table and formulas are fine. | **Retry**. The table also reloads when your connection returns. |
-| **We couldn't calculate this table because of a model misconfiguration.** | Something in the Model's setup stops the calculation | **Fix** starts a chat with Ari about the table |
-| **We couldn't calculate this table.** | The calculation failed for another reason | **Retry**, or ask Ari |
-| **We couldn't load this table**, with a sentence that names the problem and **If you recently added an item in the sidebar, try removing it.** | The table's setup cannot be calculated as it is | Remove the item you last added to the table's setup, then select **Retry** |
+- If the service is busy or the connection dropped, choose **Retry** when available.
+- If the table keeps stopping, narrow the date range or [filter items](/reference/table-blocks#item-filter) to reduce the rows it needs. Ask Ari which breakdown makes the table large.
+- If the notice identifies a Model setup problem, correct it before retrying.
 
 One setup problem names an imported source that has no date column. The table cannot place the source's rows in periods. Tell Ari which column dates the rows, or add a date column at the source and sync again; see [Check what a connection brought in](/guides/check-imported-data).
 

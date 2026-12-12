@@ -32,7 +32,7 @@ A `variable` or `dimension` block without `target` lists every Variable or Dimen
 
 - Each entry holds `variable` or `dimension` with `display_name`, `ref`, and `location`: one table that shows the object, with its Page, or `Model` or `Source` when no table you can read shows it. A `variable` entry also states the Variable's own saved `format`, such as `CURRENCY` or `PERCENTAGE`, and its saved `currency` code, such as `EUR`; each is absent when the Variable saves none. An entry carries no formulas, dependents, or source. Pass its `ref` as `target` to read the object in full.
 - Add `currency` to a `variable` listing to keep only the currency-format Variables shown in one currency: `{ "scenario": "Main", "variable": { "currency": "EUR" } }`. It takes a three-letter ISO code in any letter case. A Variable matches when its own format is `CURRENCY` and its code is the one asked for. A currency Variable that saves no code shows USD, so `"currency": "USD"` lists it, with `format: "CURRENCY"` and no `currency` in its entry. A code no Variable shows returns an empty `entries` list. `currency` and `contains` may be sent together, and a Variable must pass both. The `dimension` block does not take `currency`. The filter reads the Variable's own format: a table that formats a row as currency does not make its Variable match.
-- A page holds up to 500 entries, or as many as `limit` asks for. A `limit` above 500 is read as 500. A page that stops early carries `truncation`, with `by` reading `count_limit` or `response_budget`, `shown`, and `total`, the count of every match, and `next`. Pass `next` back unchanged as the next call's input.
+- When the read returns a continuation, follow it with the same selection before reporting totals.
 - Text that no name holds returns an empty `entries` list.
 - `contains` and `currency` belong to a listing and `conditions` to a read with `target`. `contains` beside `target` is refused with **contains narrows the listing that a read without target returns; this read names target**, `currency` beside `target` with **currency narrows the listing that a read without target returns; this read names target**, and `conditions` without `target` with **conditions selects the saved formula definitions that a read with target returns; a listing returns no definitions**.
 - A cursor belongs to its listing. Sent back with a different `contains`, `currency`, or snapshot, it is refused with **after names no variable of this listing at the selected snapshot and filters; a listing's after is its next.after**.
@@ -53,8 +53,8 @@ Each entry of a `variable` or `dimension` read that names `target` carries `depe
 | `total` | Every dependent |
 | `formulas`, `blocks`, `settings`, `manual_items` | Counts by kind |
 | `inaccessible` | Dependents this user cannot read |
-| `items` | Descriptions of up to 20 dependents |
-| `formula_rules` | Up to 20 of the formulas that read the object, each with whether it can run and what a delete of the object does to it |
+| `items` | Descriptions of dependents. Check the counts before assuming this list is complete. |
+| `formula_rules` | Examples of formulas that read the object, each with whether it can run and what a delete of the object does to it |
 
 An `items` line for a formula states the Variable or Dimension that holds the formula by reference, with one table that shows it and that table's Page: `formula on variable Revenue#a3f, which is shown on table Plan inputs#7fd on page Forecast#69c (in expression)`. A holder that no table you can read shows reads `which has no readable table location`, and a location in another Scenario ends with that Scenario's reference, as `in scenario Plan B#85c`. A formula's condition is quoted in the line, and it names only the Variables and Dimensions you can read; one you cannot read appears as the reference the formula stores, an internal ID in angle brackets, in place of its name.
 
@@ -72,7 +72,7 @@ Each `formula_rules` entry describes one formula that reads the object. `formula
 | `reason` | For a dormant formula: `outside_range` (the date it is pinned to is outside its range), `outranked` (a newer formula at the same scope wins), or `mixed_dormancy` (the reason differs across the affected Scenarios) |
 | `force_effect` | What a delete of the object does to the formula. `removes_rule` deletes the unused formula. `clears_expression` keeps its range and empties its expression, so the cell reads blank if its month enters the range later. `keeps_reference` leaves the saved reference, which then breaks, including when the user cannot edit the Variable that holds the formula. |
 
-A completed `edit_table_blocks` `delete` of listed Variables or Dimensions carries the same entries under `formula_rules`, for the formulas it left reading a deleted object; see [Delete a Variable or Dimension](/agents/write-formulas#delete-a-variable-or-dimension).
+A completed `edit_table_blocks` `delete` of listed Variables or Dimensions carries entries of the same shape under `formula_rules`, one for every formula it left reading a deleted object; see [Delete a Variable or Dimension](/agents/write-formulas#delete-a-variable-or-dimension).
 
 ### How each definition's scope is described
 
@@ -176,7 +176,7 @@ A `read` lists each cell error code, such as `#DIV/0!` or `#NUM!`, once under `i
 - The split is whole or absent. When it does not fit beside the rows, `selected.truncation` takes its place, with `by: "response_budget"`, `shown: 0`, and `total`, the number of Variables the split lists. On a result of more than one row, `selected.next` is `{"limit": 1}`: the same read with one row leaves the split the most room, and can still leave it out.
 - A code found only in rows outside the result is listed too, with `count: 0`, its `selected` counts, and no `message`.
 - A code whose cells the returned rows all hold carries no `selected`, and neither does a read that returns every selected row.
-- The page's rows are chosen first, as for a read with no error cells. To make room for `selected`, the page then gives up trailing rows one at a time, up to 32, and then tries one row, so reading a whole table can take one more call; `next.after` still continues from the last row returned. A page with no room for `selected` beside one row returns without it.
+- Follow `next.after` to continue a partial read. Keep the same filters when paging.
 - A `#VALUE!` issue states a name problem in `message`, in place of the calculation service's **Syntax errors:** text, when its formula was saved as typed because a name in it did not resolve: `` "Total Direct OpEx" matches 2 variables or dimensions (`Total Direct OpEx`#b, `Total Direct OpEx`#f) `` for a name several Variables or Dimensions share, or `no variable or dimension in this model is named "X"` for a name nothing has. Each candidate is a reference a formula accepts, and only candidates you can read are listed. A formula with a real syntax mistake, and a syntax error in a compared Scenario, keep the calculation service's message. When the saved formulas cannot be loaded, the read adds the note **Some saved-formula explanations could not be loaded. Error cells without one keep the calculation engine's message.**
 
 ### Totals whose finer periods are partly empty
@@ -187,7 +187,7 @@ A row's `empty_periods` marks a total that includes periods with no value. It ma
 - A total whose periods are all empty carries no mark, and neither does a table that shows only months or only quarters. A mark says that periods inside the total have no value; it does not say that the total is wrong.
 - The total is judged on the whole calculated table, so a read that returns the Q1 column without its months still marks it.
 - Comparison rows and columns, and a read with `grain`, carry no marks. A cell that totals periods along both its row and its column is not judged.
-- The marks are added last and never take a row's place. When they do not fit beside the returned rows, one `empty_periods_left_out` issue replaces them, with `count`, `truncation` (`by: "response_budget"`, `shown: 0`, and `total`, the number of marks left out), and, when a smaller page has room for the rows and their marks together, `next.limit`, the row count to send with the same read. When the issue itself does not fit, the page gives up trailing rows for it, up to 32, and a page with no room even then carries neither.
+- If the response gives a new `next.limit`, use it with the same selection to retrieve marks.
 
 ### Facts the read computed
 
@@ -253,27 +253,27 @@ When the calculation service cannot compute a table, `read` still returns the sa
 
 - Each axis entry is marked `axis: true` and carries its Dimension, grain, and writability, such as `{"ref": "Date#10b", "axis": true, "dimension": "Date", "grain": "MONTH", "writable": true}`, so an empty `columns` list never stands in for a Date axis that exists.
 - The result carries a `calculation_unavailable` issue. When the calculation service explained the failure, the message includes `The calculation service reported <code>: <message>`, such as `table_config/external_column_not_mapped: external column Class L1 is not mapped in table …`, so you can name the cause instead of guessing.
-- The issue also carries `category` (`capacity`, `model`, `request`, `dependency`, or `internal`), a `transient` flag, and a sentence stating what the category means. Retry only a transient failure: a calculation that did not finish within its time limit is `capacity` and not transient, while a service that did not answer is `dependency` and transient. A calculation the service had to stop for crossing its memory or time limit answers `capacity/calculation_memory_limit` or `capacity/calculation_time_limit` after one attempt, with the limit it crossed in `details`; the memory failure is transient only when memory left from earlier calculations filled at least half the limit, so a fresh worker could fit the same request.
-- A failure the calculation service did not classify carries the error as raised, clipped to 500 characters, with no `category` or `transient` flag, so assume nothing about a retry.
+- Check `category` and `transient` when present. Retry only a transient failure.
+- For an unclassified failure, inspect the returned error before deciding whether to retry.
 - When the read chose its own comparison, the message says which one the failed calculation used: `The failed calculation used this read's own comparison: scenarios "Main (Evidence)", "Plan+", measures VALUE.`, or `The failed calculation used this read's comparison none, with no compared scenario.` When the table saves a comparison, it adds `The comparison field lists the table's saved comparison.`, because the answer's `comparison` field shows the saved one, not the one requested.
 
 A table whose saved comparison names a Scenario that no longer exists still reads. The comparison columns are dropped for the calculation only, and a `table_problem` issue names the former Scenario. An `edit_scenarios` `delete` lists the readable tables that compared against the deleted Scenario as `tables_comparing_against_it`.
 
-A `read` can also carry a `mapping_warning` or `mapping_note` issue, the same ones a table write's receipt reports. [Read the receipt](/agents/validate-and-verify#read-the-receipt) states when each appears and quotes its sentences. On a read, a `mapping_warning` that lists groups takes at most a tenth of the result's allowance, shared among such issues; when it leaves groups out, it carries `truncation` (`shown` and `total`) and `next.after`, which returns the same rows with the remaining groups when passed back as `after`.
+A read can also report `mapping_warning` or `mapping_note`. Check for omitted groups and see [Read the receipt](/agents/validate-and-verify#read-the-receipt).
 
 ## Explain one cell's inputs
 
 `include_inputs: true` adds `inputs` to a returned row. It lists the references in the formula that computes one of the row's cells, with the value each reference read there when the read can establish it. The read adds no input rows.
 
 - A read whose `rows` and `columns` select exactly one cell explains that cell.
-- A broader read explains one cell in each of the first 12 returned rows whose cells belong to a Variable. The cell is in the first selected column where the row is not empty, or in the first selected column when the whole row is empty. To trace one period, name the row in `rows` and the period in `columns`.
+- A broader read can explain a sample of cells. Select a specific cell to check it directly.
 - `inputs.column` names the explained column, and `inputs.status` is `available` or `unavailable`.
-- `reads` lists up to 24 references, the expression's first and then the condition's, in the order the formula writes them. `omitted_reads` counts the rest.
+- `reads` lists references, the expression's first and then the condition's, in the order the formula writes them. `omitted_reads` counts the rest.
 - Each read carries `text`, the reference as the formula writes it; `field`, `expression` or `condition`; `variable`, the reference of what it reads; `unit`, `one_modeled_cell` or `modeled_cells`; and `target`, such as `[{"kind": "offset", "amount": -1}]` for `[-1]`.
 - `activity: "active"` means the reference was read at this cell: `value` holds what it returned, and `cells` is 1.
 - `activity: "unknown"` means the read cannot say whether the reference ran. Every reference in the second or a later argument of `if`, `ifs`, `iferror`, `switch`, or `coalesce`, and every reference inside a `where` filter, reads `unknown`, with the `value` its cell holds when the read found one. The result does not say which branch ran.
 - `value_status: "not_retained"` means the read has no value for the reference. That is so for a reference that reads several cells, as inside `sum`, for one with a filter or a computed key, and for one whose cell the read did not find. `value_status: "error"` means the cell holds an error, and `value` is `null`.
-- A reference to a cell that this read did not calculate is looked up in at most 4 further calculations for each read, for at most 16 cells, and only when it names no more than one Dimension item. A reference past those limits reads `not_retained`.
+- If the explanation omits an input, read that cell directly before relying on it.
 - `aggregates` lists each aggregate function the formula calls, with its `reduction`, such as `sum`, and `activity: "unknown"`.
 - `sources` is empty, and `sources_status` is `not_retained`: this explanation does not name the imported tables behind a cell.
 - An `available` explanation with no `reads` means that no saved formula computes the cell, or that its formula names nothing.

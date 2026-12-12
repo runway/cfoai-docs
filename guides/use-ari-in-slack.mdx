@@ -36,7 +36,7 @@ Connect Slack from a chat with Ari, in **Settings**, or from Ari's profile. All 
       </Step>
     </Steps>
 
-    Ari posts the card only in a chat in the cfo.ai web app. When Slack is already connected, the card offers **Reconnect**; see [Reconnect Slack](#reconnect-slack). In a Slack or iMessage conversation, or in a Trigger's run, Ari tells you why it cannot. Every message on the card is in [Chat controls and messages](/reference/chat#connect-slack-card).
+    Ari posts the card only in a chat in the cfo.ai web app. When Slack is already connected, the card offers **Reconnect**; see [Reconnect Slack](#reconnect-slack). In a Slack or iMessage conversation, or in a Trigger's run, Ari tells you why it cannot. See [Chat cards and approvals](/reference/approvals#connect-slack-card) for help.
   </Tab>
   <Tab title="By hand">
     <Steps>
@@ -65,30 +65,15 @@ In Slack, open a direct message with the cfo.ai app and write to Ari as you woul
 
 > How much cash did we burn last month, and how many months of cash runway do we have?
 
-While Ari works, Slack shows that it **is typing…**. Its reply posts in the same thread when the turn ends. Your direct message with Ari is one chat: a reply in that thread and a new message outside it both continue it, so Ari keeps what you asked before. For a separate conversation, start a chat in cfo.ai.
-
-When Ari needs an answer from you before it can go on, its questions post in the same thread as a message of their own, under its reply when it wrote one, each with its choices. Reply in the thread to answer. [Ari in Slack](/reference/chat#ari-in-slack) has the details.
-
-When Ari has to stop before it can answer, for example because the workspace has no active plan or your message is too large for it to read, the message that says why posts in the thread in place of a reply. [Ari in Slack](/reference/chat#ari-in-slack) lists these messages, and the same message is in the conversation in cfo.ai.
+Ari replies in the thread. Reply there to answer questions. Direct messages to Ari continue the same conversation, even if you start another thread.
 
 ## What you can do in Slack
 
-You can ask Ari anything you can ask in cfo.ai: explain a number, build or change the Model, or schedule a Trigger. In Slack, Ari works in Main unless you name another Scenario.
-
-Some things show only in cfo.ai, not in Slack:
-
-- Plan cards, download cards, and most approval cards. When Ari needs an approval in a direct message, open the conversation in cfo.ai. In a channel, a call to a connected MCP server's tool that needs approval posts in the thread with **Approve** and **Decline**, and only the person who asked can choose; see [Approve a tool call in a Slack channel](/reference/chat#approve-a-tool-call-in-a-slack-channel). Ari's questions do post in Slack, where a reply in the thread answers them; see [Message Ari in Slack](#message-ari-in-slack).
-- Files. Ari cannot read a file or image sent in Slack. Paste the text into your message, or attach the file in a chat in cfo.ai. Ari can post a file: ask for one in a thread or a direct message, such as a picture of a chart or the Excel workbook it exported, and Ari posts the file in that conversation, then its reply. Ari can also send a file with a message; see [Have Ari message you in Slack](#have-ari-message-you-in-slack).
-- Formatting. Slack shows the text, bold, and links of Ari's replies, and prints headings as plain characters. The first table in a reply or a Trigger's message posts as a Slack table with wrapped cells when it fits the size in [Limits](/reference/limits#chat-with-ari); a later table in the same message, a larger one, and a table inside a code block post as text. If Slack refuses the table, the whole message posts as text, so nothing is lost.
-- Moving your view. From Slack, you cannot switch the Scenario you are viewing or mention a cell or table in chat. Ari describes the result or sends a link instead.
-
-A link in Ari's reply to a Page or a table opens it in your browser, under your own access.
-
-An @mention of Ari written inside a Slack canvas does nothing: Slack sends Ari none of the canvas text, and Ari cannot open a canvas, so no conversation starts and no reply posts. A mention in a message, or in a comment on a canvas, works as usual. To ask Ari about something in a canvas, paste the text into a message.
+Ask about your numbers, request changes or schedule reports. To send a file to Ari, attach it in the web app. See [Slack replies and approvals](/reference/slack).
 
 ## Continue a Slack conversation in cfo.ai
 
-Your direct message with Ari is also a chat of yours in cfo.ai. A channel's conversation with Ari is one chat, which belongs in cfo.ai to the administrator who turned Ari on in that channel. Only that administrator can open it in cfo.ai; everyone else follows it in Slack. Your chat list leaves these chats out, except the one you have open, until you open the list's filter and turn on **Slack, iMessage and MCP chats**; workspace search (**⌘ K**, or **Ctrl K** on Windows and Linux) finds them either way. Open one to see the cards Slack cannot show and answer Ari's questions. The chat has no message box in cfo.ai: a note reads **This chat continues in Slack. Ask Ari there, or start a new chat here.**, so to keep working on a larger screen, start a new chat in cfo.ai. See [Chats that live somewhere else](/reference/chat#chats-that-live-somewhere-else).
+In the chat list filter, turn on **Slack, iMessage and MCP chats** to find your direct message with Ari. Follow a channel conversation in Slack. Only the administrator who activated Ari in that channel can open its chat in cfo.ai.
 
 ## Have Ari message you in Slack
 
@@ -98,7 +83,7 @@ Ari can send you a direct message in Slack, for example the result of a schedule
 
 Ari finds you in Slack by your cfo.ai email address. A Trigger messages you, its owner. Your Trigger can instead post its result in a channel Ari is in, where everyone who can read the channel reads it. You can also ask Ari in a chat to post something in such a channel, such as "Post the hiring plan summary in #finance". Your request is the approval, so Ari posts without asking again. See [Choose where the result goes](/guides/schedule-a-trigger#choose-where-the-result-goes).
 
-To get a file with the message, ask for it. Ari can post one file saved in a chat, such as a workbook it exported, a PDF, a picture it made, or a file you attached, before the text, in a direct message or in a channel post. To get one post instead of two, ask for a picture and a short heading as one message: the heading shows above the picture, and any detail goes in a thread under that one message. If the file cannot be sent, the text is not sent either, so ask Ari to send the text alone. [Ari in Slack](/reference/chat#ari-in-slack) has the image types that fit in one message and the rule.
+To get a file with the message, ask for it. Ari can post one file saved in a chat, such as a workbook it exported, a PDF, a picture it made, or a file you attached, before the text, in a direct message or in a channel post. To get one post instead of two, ask for a picture and a short heading as one message: the heading shows above the picture, and any detail goes in a thread under that one message. If the file cannot be sent, the text is not sent either, so ask Ari to send the text alone. [Ari in Slack](/reference/slack#ari-in-slack) has the image types that fit in one message and the rule.
 
 ### Have Ari message or mention a teammate in Slack
 
@@ -112,45 +97,22 @@ To have Ari mention someone in a message or a channel post, ask for the mention 
 
 ## Who can message Ari
 
-Anyone in your Slack workspace whose Slack profile email matches the email of an administrator of your cfo.ai workspace can message Ari, in a direct message or in a channel where Ari is turned on. Ari works as that person, with that person's access, so each person's direct messages, private memory, and permissions stay their own. In a channel, everyone shares one chat with Ari; see [Add Ari to a channel](#add-ari-to-a-channel).
-
-Someone without a matching cfo.ai account gets a reply that Ari answers with each person's own cfo.ai access and that no cfo.ai account matches the email on their Slack profile. In a channel, Ari posts that reply in the message's thread only when the person @mentions Ari. When the person selects one of Ari's buttons, only they see the reply. Ari does not reply or react to their other messages. [Chat controls and messages](/reference/chat#ari-in-slack) lists each reply. To let them use Ari, invite the email address on their Slack profile to your workspace. Once they accept, they can message Ari. See [Invite or remove teammates](/guides/invite-teammates).
-
-Someone whose cfo.ai account is not an administrator, such as a guest invited to one Page or someone whose account only keeps Pages shared with a link, cannot chat with Ari. Ari replies that their access does not include chatting with Ari, and starts no chat. To let them use Ari, add their address as an administrator in Settings or through Ari. They become one at once.
+Use the same email address for Slack and cfo.ai. You need access to Ari in the connected workspace. Ari works with the permissions of the person writing the message.
 
 ## Add Ari to a channel
 
-A workspace administrator can add Ari to a Slack channel, private or public, so a finance team can ask Ari in the channel where it already discusses the numbers, and everyone in the channel reads the answer. In a public channel, anyone in your Slack workspace can read Ari's answers.
+Everyone in the channel can read replies and the conversation is shared across threads. Use a direct message for confidential work. Check the channel membership before asking for financial information.
 
 <Steps>
   <Step title="Invite Ari to the channel">
     In Slack, open the channel and add the cfo.ai app to it, the way you add a person. You must be an administrator of the cfo.ai workspace, and the email on your Slack profile must match your cfo.ai email.
   </Step>
   <Step title="Read Ari's hello">
-    Ari posts a hello that names you as the person who added it. The hello says that members of your cfo.ai workspace who can chat with Ari can ask it, that each answer uses the cfo.ai access of the person who asked, and who can read the answers. In a public channel, it says that anyone in the Slack workspace can read them. The exact message is in [Ari in Slack](/reference/chat#ari-in-slack). The channel is ready.
+    Ari posts a hello that names you as the person who added it. The hello says that members of your cfo.ai workspace who can chat with Ari can ask it, that each answer uses the cfo.ai access of the person who asked, and who can read the answers. In a public channel, it says that anyone in the Slack workspace can read them. The exact message is in [Ari in Slack](/reference/slack#ari-in-slack). The channel is ready.
   </Step>
 </Steps>
 
-If Ari leaves right away with a one-sentence reason, see [If Ari leaves a channel](#if-ari-leaves-a-channel).
-
-If Ari is already in the channel, and a mention gets the reply that it works in direct messages and in channels where a cfo.ai admin has set it up, @mention it yourself as a cfo.ai administrator whose Slack email matches your cfo.ai email. Ari turns itself on in the channel, posts its hello naming you, and answers that mention. From then on Ari answers each person in the channel with that person's own access.
-
-A mention from someone who is not a cfo.ai administrator, or in a channel Ari is not a member of, gets the same reply as before, and nothing changes.
-
-If your Slack workspace was connected before cfo.ai supported that kind of channel, private or public, Ari instead stays in the channel and posts that the Slack connection lacks permission to read the channel's history. [Reconnect Slack](#reconnect-slack), then @mention Ari in the channel to turn it on. Direct messages, and channels of a kind the connection already covers, keep working without a reconnect.
-
-In a channel, Ari works like this:
-
-- Ari answers every message that @mentions it, with a reply or an emoji reaction. For other messages, Ari reads the conversation and decides whether to reply, to react with an emoji, or to stay quiet. It speaks up only when it can clearly help: it replies to a question or request about the company's numbers, Model, plans, or connected data that it can answer or carry out, and to a follow-up to its own last answer. It reacts when an acknowledgment is the whole answer, such as thanks for its last answer. It leaves people who are talking to each other alone. What your workspace asked Ari to remember about taking part in Slack counts in this decision; see [Tell Ari when to reply in a channel](#tell-ari-when-to-reply-in-a-channel).
-- Ari adds 👀 to a message while it works on it, and Slack shows in the message's thread that Ari is working. The 👀 comes off when Ari's answer posts. On a message that did not @mention it, Ari can decide after it starts that no reply is needed. It then removes the 👀 and the working status and posts nothing.
-- Ari answers in a thread: a top-level message gets a reply in a thread under it, and a message in a thread gets a reply in that thread. Reply in the thread to follow up. The channel has one chat with Ari, and everyone in the channel shares it. Every message anyone sends Ari there, at the top level or in any thread, continues that chat, so Ari keeps what was asked and answered earlier in the channel, whoever asked. Each message still runs with the access of the person who wrote it. Ari takes messages one turn at a time: a message from another person, or in another thread, waits for its own turn. With each message, Ari also reads the Slack messages posted in the same place, the thread or the channel's top level, since the last one it took up there. The first time Ari takes up a message in a place, it reads the recent messages there, its own earlier replies among them. A thread where people asked Ari before the channel had one chat held a separate conversation for each person. For a top-level message with such a thread under it, Ari reads its own most recent replies there as Slack shows them, without the work behind them. When Slack cannot give that thread's full history, Ari is told that its latest reply there is unknown. How many messages Ari reads is in [Limits](/reference/limits#chat-with-ari).
-- Each answer in the channel uses the access of the person who asked, not the access of the administrator who added Ari. Ari answers only people whose Slack profile email belongs to a member of your cfo.ai workspace who can chat with Ari. Anyone else who @mentions Ari, such as a guest from another company in a channel shared through Slack Connect, gets a reply in the thread that says why Ari cannot answer and what a cfo.ai admin can do; see [Who can message Ari](#who-can-message-ari). Everyone in the channel can read Ari's answers, including people who cannot read the same numbers in cfo.ai, so ask in a channel only what the whole channel may read. The channel's one chat also keeps what Ari read and worked out for each person, so a later answer to someone else in the channel can draw on it. In a public channel, anyone in your Slack workspace can read Ari's answers too, and can join the channel. A private channel that is later made public keeps Ari on. If your Slack workspace was connected before cfo.ai supported public channels, Ari answers there again after you [reconnect Slack](#reconnect-slack).
-- A link Ari posts to a Page or block opens only for someone who can already read it in cfo.ai. A channel member outside your cfo.ai workspace can read Ari's answer but cannot open the link. To give them the Page, [share it with a link](/guides/share-a-page).
-- Ari reads the words of channel messages, not their files, as in direct messages. An earlier message that only shares a file reaches Ari as a note that a file was shared.
-- Anyone in the channel who can chat with Ari can answer one of Ari's questions with its buttons. The turn that follows uses the access of the person who selected the button. A question Ari asked in a thread before the channel had one chat takes its buttons only from the person Ari asked.
-- When a call to a connected MCP server's tool needs approval, Ari posts the request in the thread with **Approve** and **Decline**. Only the person who asked can choose. See [Approve a tool call in a Slack channel](/reference/chat#approve-a-tool-call-in-a-slack-channel).
-
-To stop Ari in a channel, remove the cfo.ai app from the channel. What happens to the channel's chat is in [Ari in Slack](/reference/chat#ari-in-slack). A Trigger can post its result in a channel Ari is in, and Ari can post there when you ask in a chat; see [Choose where the result goes](/guides/schedule-a-trigger#choose-where-the-result-goes).
+@mention Ari to get its attention. It can also join a conversation on its own. If Slack reports missing permissions, [reconnect Slack](#reconnect-slack), then mention Ari again.
 
 ## Tell Ari when to reply in a channel
 
@@ -160,33 +122,15 @@ Ask in the channel with an @mention, or in any chat with Ari:
 
 > For the whole workspace, remember: in #finance-leads, reply only when someone @mentions you.
 
-Name the channel, or say "in every channel". Then ask Ari to confirm that it saved the request as a workspace memory, not a private one.
-
-For each channel message, Ari reads the workspace memories closest to how it takes part in Slack, along with the channel's name and the recent messages, before it decides whether to reply, react, or stay quiet. Three things follow:
-
-- A message that @mentions Ari still gets a reply or an emoji reaction, whatever the memory says.
-- Ari weighs the request together with the conversation, so each decision is a judgment.
-- The decision reads workspace memories only, never anyone's private memories, because everyone in the channel sees the result. A request saved as a private memory does not keep Ari from starting on a message. If it is a private memory of the person who wrote the message, Ari can read it once it has started and may then end without a reply: the 👀 shows while Ari works and then comes off.
-
-To let Ari join in again, ask it to forget the request; see [Change or remove a fact](/guides/teach-ari#change-or-remove-a-fact). How many memories the decision reads is in [Limits](/reference/limits#chat-with-ari), and the two kinds of memory are explained in [What Ari remembers](/concepts/ari-memory#two-kinds-of-memory-yours-and-the-workspaces).
+To change this later, ask Ari to [forget the preference](/guides/teach-ari).
 
 ## If Ari leaves a channel
 
-Ari joins a channel only when the person who adds it, or turns it on by @mentioning it, is an administrator of the connected cfo.ai workspace whose Slack email matches their cfo.ai email. When that person is not, Ari posts one sentence that says why, and leaves: ask a cfo.ai admin to invite it. Ari stays in the channel when the administrator who added it later loses admin access or leaves the workspace. [Chat controls and messages](/reference/chat#ari-in-slack) lists each sentence.
-
-Ari does not leave when the Slack app lacks the permission that kind of channel, private or public, needs. It stays and posts that the Slack connection lacks permission to read the channel's history. This happens when your Slack workspace was connected before cfo.ai supported that kind of channel, including a private channel that is made public when the connection is older than public channel support. [Reconnect Slack](#reconnect-slack), then @mention Ari in the channel.
+Ask a workspace admin whose email matches in both apps to invite Ari.
 
 ## If your Slack email differs from your cfo.ai email
 
-Ari matches you by the email address on your Slack profile. When it differs from your cfo.ai sign-in email, Ari cannot match you to your account, and it cannot send you Slack messages. The reply to your messages depends on that address:
-
-- If no cfo.ai account uses it, Ari replies that no cfo.ai account matches the email on your Slack profile.
-- If it belongs to a cfo.ai account outside this workspace, Ari replies that your cfo.ai account is not a member of this cfo.ai workspace.
-
-Either way, do one of these:
-
-- Change the email on your Slack profile to your cfo.ai sign-in email.
-- Invite your Slack email address to the cfo.ai workspace, then accept the invitation from that address. That address is a separate cfo.ai account, with its own chats and memory. See [Invite or remove teammates](/guides/invite-teammates).
+Match your Slack profile email to your cfo.ai sign-in. Alternatively, a workspace admin can invite your Slack address. Accept using that address. This creates a separate cfo.ai account with its own chats and memory.
 
 ## Reconnect Slack
 
@@ -205,7 +149,7 @@ Reconnect Slack when Ari says the Slack connection lacks a permission, such as r
   </Tab>
 </Tabs>
 
-Approve the same Slack workspace that is connected. If you approve a different one, cfo.ai keeps the current connection and tells you so. If your Slack workspace requires an admin's approval for apps, select **Reconnect** again after a Slack workspace admin approves the request. Every message is in [Chat controls and messages](/reference/chat#connect-slack-card).
+Approve the same Slack workspace that is connected. If you approve a different one, cfo.ai keeps the current connection and tells you so. If your Slack workspace requires an admin's approval for apps, select **Reconnect** again after a Slack workspace admin approves the request. See [Chat cards and approvals](/reference/approvals#connect-slack-card) for help.
 
 ## Disconnect Slack
 
@@ -226,9 +170,9 @@ Either way, Ari can no longer send Slack direct messages or post in channels in 
 
 ## If something goes wrong
 
-For every message Ari can send you in Slack, and what each one means, see [Chat controls and messages](/reference/chat#ari-in-slack).
+Check [Slack replies and approvals](/reference/slack) before repeating a request.
 
-If Ari's reply did not appear in Slack, open the chat in cfo.ai: the full reply is there, with a message under it that says why it did not reach Slack, such as a disconnected Slack connection or a channel Ari was removed from. For a reply in a channel, only the administrator who turned Ari on in that channel can open the chat. If that is not you, ask them for the reply, or ask Ari again in Slack. [When a reply does not reach Slack](/reference/chat#when-a-reply-does-not-reach-slack) lists each message.
+If a reply did not reach Slack, check the chat in cfo.ai. For a channel, ask the administrator who activated Ari to check it. If Slack is disconnected, [reconnect it](#reconnect-slack). If Ari was removed, [invite it again](#add-ari-to-a-channel).
 
 If Ari says the Slack connection lacks file upload permission, your Slack workspace was connected before cfo.ai asked for that permission. An administrator [reconnects Slack](#reconnect-slack). Until then, ask Ari to send the text without the file.
 

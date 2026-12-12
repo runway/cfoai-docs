@@ -6,7 +6,7 @@ description: "Ask the person who holds a system's login, such as a founder or a 
 
 Send a connect link when the login a source needs belongs to someone outside your workspace, such as a founder whose QuickBooks you are setting up as their fractional CFO, or a controller who holds the Ramp sign-in. Whoever opens the link signs in to that source on a page that shows only that connection, and the connection lands in your workspace. A link you make in cfo.ai, or ask Ari for, is one anyone can open: no cfo.ai account is needed, and the opener sees none of your Pages, Model, or other connections. Ari can instead make a link that only a signed-in member of your workspace can open, when you ask for one.
 
-A link works for 7 days, until someone finishes it, or until you turn it off. It can carry up to 10 sources, one card each, and the person can connect them in any order. A link that asks for an API key carries that one API and nothing else; see [Send a link so someone else can enter an API key](#send-a-link-so-someone-else-can-enter-an-api-key). Each source starts importing as soon as it is connected, and the source's row in your sidebar updates when they finish.
+Send the link only to the person who should connect the source. It stops working after setup, when you turn it off or when it expires.
 
 <Tabs>
   <Tab title="Ask Ari">
@@ -28,7 +28,7 @@ A link works for 7 days, until someone finishes it, or until you turn it off. It
         Select each source, such as **QuickBooks Online**. The bar at the bottom counts them, **1 selected**, and offers **Cancel** and **Send link**. Select **Send link**.
       </Step>
       <Step title="Make the link">
-        The dialog is headed **Send a link to connect [source]**, or **Send a link to connect N sources**, with the field **The link is made when you copy it** and the note **Anyone with the link can open it, no cfo.ai account needed. They can’t see your pages, models, or other connections. Works for 7 days. Each source starts importing as soon as it’s connected.** Select **Copy link**.
+        Check the sources and the link audience. Anyone who has an open link can connect these sources without signing in to cfo.ai. They cannot use it to open your Pages.
       </Step>
       <Step title="Send it">
         The field shows the link, the button reads **Copy**, and the note reads **Anyone with the link, no sign-in needed · Expires [date].** Paste the link into an email or a message to the person who holds the logins, then select **Done**.
@@ -56,7 +56,7 @@ Ari posts the same card as for any connect link. Whoever opens the link sees a p
 - The API must be one of the listed APIs on the **API** tab that takes a key. An API you added with your own specification, and an API that needs no key, cannot go in a link.
 - One link carries one API and no other source, and it saves one connection. After that, the link is used.
 
-[The page a link for an API key opens](/reference/connection-statuses#the-page-a-link-for-an-api-key-opens) lists the page's labels and every message it can show.
+[The page a link for an API key opens](/reference/connection-setup#the-page-a-link-for-an-api-key-opens) lists the page's labels and every message it can show.
 
 ## What the person sees
 
@@ -64,9 +64,9 @@ A link for one new source is headed **Connect [source]**, such as **Connect Quic
 
 ## See the links you sent, and turn one off
 
-Point at **Connections** in the sidebar, open its **…** menu, and choose **Links sent**. The dialog opens on the links that still work, made by anyone in the workspace, newest first under **Today**, **Yesterday**, or **Earlier this week**. Each row names the link's sources and says who made it (**You**, a teammate's name, **Ari**, or **[name] via Ari**), when it was sent, **Opened** once someone has opened it, and when it expires, such as **You · Sent Nov 3 · Expires Nov 10**. Its state reads **Waiting**, or **1 of 3 connected** on a link for several sources. To also list links whose every source connected in the last 7 days, set **Show** to **All**; they read **Connected** or **All connected**. A link that expired or was turned off leaves this list. **Sent by** (**Anyone** or **Me**), **Show** (**Still waiting** or **All**), and the search field narrow the list, and **Done** closes it. With nothing waiting, the dialog reads **No links are waiting. A link you or Ari send shows here until it’s finished, expires, or is turned off.**
+Point at **Connections** in the sidebar, open its **…** menu and choose **Links sent**. Search by source or sender. Choose **All** to include recent completed connections.
 
-A connection's own page also lists the links that name it under **Links sent**, with **A link works until it expires, someone finishes it, or you turn it off.** This list keeps links that ended, which read **Expired [date]** or **Turned off [date]**.
+On a connection page, open **Links sent** to check which links expired or were turned off.
 
 To stop a link, ask Ari or turn it off in **Links sent**. Only someone who may change the workspace's connections can make or turn off a link.
 
@@ -74,7 +74,7 @@ To stop a link, ask Ari or turn it off in **Links sent**. Only someone who may c
   <Tab title="Ask Ari">
     > Turn off the QuickBooks connect link you made.
 
-    Ari needs the link itself. It can turn off a link it made earlier in the same chat, or one whose address you paste into the chat, up to 50 links in one request. Ari tells you whether it turned each link off or the link had already ended. It also tells you which links it could not find and which you may not turn off, and when a request names only such links, Ari turns nothing off. Ari can turn off only a link that you could turn off in **Links sent**. Sources the link already connected stay connected. Ari cannot list the links your workspace sent; open **Links sent** for that.
+    Give Ari the link you want to turn off. Check the source names before confirming.
   </Tab>
   <Tab title="By hand">
     In **Links sent**, select **Turn off** on the link's row and confirm **Turn off this link? Whoever has it can’t use it anymore.** with **Turn off link**. When part of the link was already used, the question adds which sources stay connected. The row then reads **Turned off just now**, and a sign-in under way on that link stops too. If you can no longer change a connection the link names, the row reads **You can no longer change what this link connects.** and the link stays on.
@@ -87,7 +87,7 @@ To stop a link, ask Ari or turn it off in **Links sent**. Only someone who may c
 - The dialog says the link would go over your plan's connection limit. Leave a source out of the link, or move to a plan with more slots; see [Plans, AI usage, and connection slots](/concepts/plans-and-usage#connection-slots-limit-what-you-can-sync).
 - The dialog says a source is left out of the link. Someone connected or removed the source while the dialog was open, so the link covers only what is left.
 
-Every message the dialog can show is in [Messages when you make a connect link](/reference/connection-statuses#messages-when-you-make-a-connect-link).
+See [Messages when you make a connect link](/reference/connection-setup#messages-when-you-make-a-connect-link) for help.
 - **Couldn’t turn off the link. Try again.** The request did not reach cfo.ai. **This link no longer exists.** means it was already removed.
 - The person says the link no longer works. Their page reads **Link expired**, **Link turned off**, or **Already connected**. Make a new link; a link cannot be turned back on.
 
@@ -96,4 +96,3 @@ Every message the dialog can show is in [Messages when you make a connect link](
 - [Connect QuickBooks, Xero, NetSuite, or Rillet](/guides/connect-accounting)
 - [Fix a connection that needs attention](/guides/fix-a-connection)
 - [Connection statuses and actions](/reference/connection-statuses)
-- [Limits](/reference/limits#connections-syncs-and-uploads)

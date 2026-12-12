@@ -16,7 +16,7 @@ You need:
 
 | Source | What you need |
 | --- | --- |
-| HiBob | A Bob administrator who can install Marketplace apps. See [HiBob](/reference/integrations#hibob). |
+| HiBob | A Bob administrator who can install Marketplace apps. See [HiBob](/reference/payroll#hibob). |
 | Gusto, Justworks, ADP Workforce Now, Paychex, UKG, BambooHR, Deel, and the other HR and payroll systems that connect through Merge | Admin access to the company in the HR or payroll system |
 | Rippling | A Rippling API key. |
 | HubSpot, Salesforce | A HubSpot or Salesforce login, which you use in Fivetran's setup window |
@@ -60,7 +60,7 @@ The [integrations directory](/reference/integrations) lists every source and how
         An HR or payroll system opens a connection window that lists what cfo.ai can read. Select **Next**, then **Open window**. The system's sign-in page opens in a new window. Sign in with an admin account, the same way you usually sign in to that system, including single sign-on if your company uses it. Choose the company if asked, then approve the permissions cfo.ai requests. The window closes and you return to cfo.ai. If that window closes before you finish and the card reads **[Source] was not connected**, see [Setup not finished](/guides/fix-a-connection#setup-not-finished-finish-or-cancel-it). Rippling opens Fivetran's setup window, where you enter the Rippling API key. Stripe (Direct) opens Stripe, where you install cfo.ai's Stripe app with read-only access. Most other sources open Fivetran's setup window, where you sign in or enter the source's credentials.
       </Step>
       <Step title="Choose tables, if asked">
-        Databases and most sources through Fivetran show a table picker. Every table starts selected; uncheck the ones you do not need, keep 100 or fewer, and select **Finish setup & sync [N] tables**. Pipedrive starts with seven recommended sales tables selected instead; see [Other CRMs](/reference/integrations#other-crms). See [Choose which tables a source syncs](/guides/choose-synced-tables).
+        If the source offers a table picker, review the selection, then select **Finish setup & sync [N] tables**. See [Choose which tables a source syncs](/guides/choose-synced-tables).
       </Step>
       <Step title="Check the sidebar">
         The connection appears under **Connections** with a blinking orange dot while it syncs.
@@ -73,7 +73,7 @@ The [integrations directory](/reference/integrations) lists every source and how
 
 | Source | Usual time |
 | --- | --- |
-| HR and payroll through Merge | Minutes, or hours when Merge is still building its first sync of your account. cfo.ai loads the employee roster only after Merge reports that sync finished, and the card says how long it has waited. The wait ends after 20 hours in which Merge reports no progress. |
+| HR and payroll through Merge | Allow time for the provider to prepare its first report. |
 | HiBob | Minutes, or a few hours for a large company |
 | Rippling | Minutes |
 | HubSpot, Salesforce | Minutes to an hour |
@@ -134,7 +134,7 @@ You need to be a workspace admin, and you need a login or key for the source. Wh
         Ari starts the fetch as background work, and you can keep working. It signs in to the source, fetches the records you named, checks them, and loads each table as a data source. The chat gets Ari's report when the fetch finishes or stops.
       </Step>
       <Step title="Enter a code, if the source sends you one">
-        If the source texts or emails you a sign-in code, the card shows a field labeled **Code [source] sent you**. Type the code and select **Continue fetch** within 15 minutes. The same field is on the connection's row in **Settings → Connections**, and cfo.ai emails you a link to it.
+        If the source sends a sign-in code, enter it on the connection page. Request a fresh code if it expires.
       </Step>
       <Step title="Check what came in">
         Each table the fetch loaded appears under **Connections** in the sidebar, and the source is listed with your APIs in **Settings → Connections**. Ask Ari to build from the data, or to change what the fetch brings in.
@@ -170,7 +170,7 @@ If a fetch stops:
 - cfo.ai has no form for changing a source connection's saved login or key. When the password or key changes, ask Ari to connect the source again, then remove the old connection in **Settings → Connections**.
 - cfo.ai does not open a browser to sign in for you. Ari's script signs in with web requests to the source's own domain, so a source that signs in only through a separate single sign-on provider or a browser check cannot be fetched this way. Use an API key if the source offers one, or export the data and [upload it as a CSV](/guides/upload-a-csv).
 
-[Connection statuses and actions](/reference/connection-statuses#statuses-of-a-source-ari-fetches) lists each status and message, and [How connected data reaches your Model](/concepts/connected-data#a-source-with-no-integration) explains what Ari can and cannot see.
+[MCP and API connection statuses](/reference/connected-services#statuses-of-a-source-ari-fetches) lists each status and message, and [How connected data reaches your Model](/concepts/connected-data#a-source-with-no-integration) explains what Ari can and cannot see.
 
 ## If you cannot connect
 
@@ -179,7 +179,7 @@ If a fetch stops:
 - If you cannot get a Rippling API key, upload an employee export as a CSV. To let Ari look up people in Rippling without syncing, connect Rippling's MCP server, which needs a Rippling AI trial or subscription. See [Give Ari access to another service](/guides/give-ari-another-service).
 - If your data is in a database cfo.ai does not list, copy it into a PostgreSQL-compatible database if you can, and connect that database.
 - If you only need a live lookup, such as today's balance or an open invoice, connect the service's MCP server or API instead. See [How connected data reaches your Model](/concepts/connected-data#integrations-and-mcp-servers-do-different-jobs).
-- If the card shows **Upgrade plan** or **Choose plan**, or the setup says **start the free trial to add integrations**, your workspace needs a trial or a plan with room first. If the card shows a **Premium** badge, the source needs the Enterprise plan; a trial does not unlock it. [Connection statuses and actions](/reference/connection-statuses#messages-when-a-new-connection-is-refused) lists each message.
+- If the card asks you to choose or change a plan, check its tooltip. See [Directory cards](/reference/connection-setup#directory-cards) for what the plan and **Premium** labels mean.
 
 An upload does not refresh, so upload a new export when the numbers change.
 

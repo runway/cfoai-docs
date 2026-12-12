@@ -12,8 +12,8 @@ If the service has no MCP server and no API definition, Ari can fetch its data o
 
 ## Before you start
 
-- You need permission to manage connections. Someone without it sees **A workspace admin must connect this service.**
-- The workspace must have started its free trial or a plan. Before that, **Settings** has no **Connections** tab.
+- You need permission to manage connections and a started trial or an eligible plan. Ask a workspace admin if you lack access. If **Connections** stays hidden after you start a trial, finish any guided setup step asking you to connect a source or add a payment card.
+
 - For an MCP server: the service's MCP address, and a sign-in to the service, a token, or an API key. Many common servers are in the catalog with their address filled in.
 - For an API: an API key, or a username and password for an API that signs in with Basic authentication, unless the API needs none, and an OpenAPI 3 or Swagger 2.0 definition for an API that is not in the catalog: JSON or YAML at an address, or JSON when you paste it. When someone else holds the key to a listed API, ask Ari for a link they can enter it on; see [Send a link so someone else can enter an API key](/guides/send-a-connect-link#send-a-link-so-someone-else-can-enter-an-api-key).
 - MCP servers and APIs use no plan slot, with or without a sync setup.
@@ -30,7 +30,7 @@ If the service has no MCP server and no API definition, Ari can fetch its data o
 
     Before Ari offers a Connect card for a server that signs in with OAuth, it checks whether the provider accepts cfo.ai as an app. When the provider accepts only apps registered with it in advance, the card adds two fields, **Client ID** and **Client secret**, for an OAuth app your workspace registered with the provider, and names the redirect URL that app must allow; see [Sign in with your own OAuth app](#sign-in-with-your-own-oauth-app). A check that cannot finish within ten seconds offers the usual card.
 
-    The card reads **Connecting…**, then **Checking connection…**, then **Connected** for an MCP server or **Connection added** for an API. Ari then checks that the tools or endpoints answer before it relies on them. **Connection added** means the specification loaded, not that the API answers, so Ari checks access with a read before relying on it, and for an API that takes a key that read also shows whether the key works; the card says **Ari will check access before using this connection.** If an MCP server's sign-in fails or you cancel it, Ari learns what went wrong in the same chat and can suggest what to try next. When an API's definition has parts cfo.ai cannot use but at least one usable operation, the connection imports the usable operations, and Ari's result lists the skipped ones with their reasons; a definition with no usable operation is refused instead, with the message listed in [Connection statuses and actions](/reference/connection-statuses#messages-about-mcp-servers-and-apis).
+    The card reads **Connecting…**, then **Checking connection…**, then **Connected** for an MCP server or **Connection added** for an API. Ari then checks that the tools or endpoints answer before it relies on them. **Connection added** means the specification loaded, not that the API answers, so Ari checks access with a read before relying on it, and for an API that takes a key that read also shows whether the key works; the card says **Ari will check access before using this connection.** If an MCP server's sign-in fails or you cancel it, Ari learns what went wrong in the same chat and can suggest what to try next. When an API's definition has parts cfo.ai cannot use but at least one usable operation, the connection imports the usable operations, and Ari's result lists the skipped ones with their reasons; a definition with no usable operation is refused instead, with the message listed in [MCP and API connection statuses](/reference/connected-services#messages-about-mcp-servers-and-apis).
   </Tab>
   <Tab title="By hand">
     <Steps>
@@ -45,10 +45,12 @@ If the service has no MCP server and no API definition, Ari can fetch its data o
 
         For an API, **Add API** asks for a **Display name**, the **Authentication** (**Bearer token**, **API key header**, **Basic authentication**, or **No authentication**), the **API key**, and the **OpenAPI specification**, as a **Specification URL** or with **Paste JSON**. With **Basic authentication**, the form adds a **Username** field and the key field reads **Password or API key**; leave **Username** blank when the API key is the username. The address may start with `http://`: cfo.ai fetches the definition at its `https://` address and never over plain HTTP. A specification that declares several servers also needs the **Base URL** under **Advanced**.
 
-        When every operation in the definition loads, the dialog closes and a notice reads **API connected**. When cfo.ai could not import some operations, or kept some without a response schema, the dialog stays open: its title changes to **API connected**, it counts the operations it imported, and it lists the others, each with its reason. [Connection statuses and actions](/reference/connection-statuses#messages-about-mcp-servers-and-apis) lists those labels and the dialog's buttons.
+        When every operation in the definition loads, the dialog closes and a notice reads **API connected**. When cfo.ai could not import some operations, or kept some without a response schema, the dialog stays open: its title changes to **API connected**, it counts the operations it imported, and it lists the others, each with its reason. [MCP and API connection statuses](/reference/connected-services#messages-about-mcp-servers-and-apis) lists those labels and the dialog's buttons.
       </Step>
       <Step title="Check that it connected">
         The service appears in the list with its status, such as **Ready for Ari**. Ask Ari a question that needs it.
+
+        When Ari opened the connection manager from a chat, a sign-in you start on its **MCP** tab reports to that chat how it ended, so Ari checks the connection and carries on with your request. When a new MCP server connects there, a notice reads **MCP server connected** and the connection manager closes over the chat; see [Messages about MCP servers and APIs](/reference/connected-services#messages-about-mcp-servers-and-apis).
       </Step>
     </Steps>
   </Tab>
@@ -100,20 +102,11 @@ Each tool of an MCP server, and each endpoint of an API, has a permission:
 | **Ask first** | Asks you to approve each call. See [Answer Ari's questions and approve its actions](/guides/approve-ari-actions). In a Trigger run, scheduled or started with **Run now**, nobody can approve, so a tool or endpoint on **Ask first** does not run; see [What a run cannot do on its own](/concepts/automation#what-a-run-cannot-do-on-its-own). |
 | **Block** | Never uses it |
 
-cfo.ai sorts a new MCP server's tools the first time Ari uses the server, or the first time the **Available actions** section of its connection page opens, whichever comes first. Tools that only view information start on **Allow**, and tools that change or delete something start on **Ask first**, unless you set a permission for the group; a tool the server adds later then starts on its group's permission. A tool the server itself labels as read-only, and does not also label as able to delete or overwrite data, counts as one that only views information; [The connection's page](/reference/connection-statuses#the-connections-page) says how cfo.ai uses that label. A tool cfo.ai could not sort starts on **Ask first**. Sorting never changes a permission you set on a single tool. A new API starts by method: reads (`GET` and `HEAD`) on **Allow**, deletes on **Block**, and every other call on **Ask first**. When Ari asks and you choose **Always allow**, that tool stays on **Allow** for the whole workspace. For an API, that lasts until the connection's address changes. An API's card does not offer **Always allow** for every call; [Tool-call approval card](/reference/chat#tool-call-approval-card) says when it does.
+Open **Settings → Connections** and select **Manage** for the service. For an MCP server, review **Available actions**. For an API, open **Endpoints**. A group permission can cover tools added later. Review [connection permissions](/reference/settings#connections) before changing a whole group.
 
-Ari can also call a path the API's specification leaves out. A read (`GET` or `HEAD`) of such a path runs without asking, unless you have set one of the API's listed reads to **Ask first** or **Block**, in which case Ari asks first. A delete of such a path never runs, and any other call to one asks you first; in a Trigger run, nobody can approve, so it does not run. A call that waited for your approval is listed on the connection page's **Endpoints** afterward, where you can set its permission. Its card offers **Allow** and **Decline** only, with no **Always allow**. Updating the specification keeps those added paths and their permissions.
+> Ask me before you create an issue in Linear.
 
-To change them, open the service's connection page: select its row in the sidebar, or select **Manage** on the service in **Settings → Connections** or on the **MCP** or **API** tab. The page's **Available actions** section groups an MCP server's tools as **View information** and **Change or delete**, and its **Endpoints** section groups an API's endpoints as **Read endpoints** and **Write/delete endpoints**. To set a whole group of an MCP server's tools, open the menu on the group's heading and choose **Allow**, **Ask first**, or **Block**. The choice covers every tool in the group, replaces permissions set on single tools, and applies to tools the server adds later; you can still give one tool a different permission afterward. One button sets them for you:
-
-- For an MCP server, **Reset permissions**: **View information** tools to **Allow**, and **Change or delete** tools to **Ask first**. It also clears a permission you set for a group.
-- For an API, **Auto-classify**: reads to **Allow**, writes to **Ask first**, and deletes to **Block**. It replaces every permission you set by hand on that API.
-
-You can also ask Ari to change a permission, for example "Ask me before you create an issue in Linear" or "Stop asking before you read our Mercury balances." A change that makes Ari stricter saves at once: **Allow** to **Ask first**, or anything to **Block**. A change that gives Ari more room saves nothing until a person presses the button on the card Ari posts, such as **Always allow**. That covers setting a tool, an endpoint, or a group to **Allow**, taking one off **Block**, returning one to its default, and resetting the whole connection. Ask for a group when you want the permission to cover tools an MCP server adds later, such as "Always allow changes in Linear, including tools it adds later." The card appears only in a chat in the cfo.ai web app. [Permission change card](/reference/chat#permission-change-card) lists each card and who can press it.
-
-When Ari calls a write tool and the answer is lost on the way back, it does not repeat the call on its own. Check the other service before you ask Ari to try again.
-
-cfo.ai keeps a record of each change Ari tries to make in a connected MCP server or API: what Ari sent, who it acted for, and whether the service reported success, reported a failure, or gave no answer. When Ari had read the item before it changed it, the record can also hold what Ari read. To see the record, ask Ari, for example "What did you change in Linear this week?" Ari lists an API's changes only for a person with full access to the workspace, and an MCP server's only for a person with full access to that connection. The record has no screen of its own and cannot undo a change. It begins when cfo.ai started keeping it, so earlier changes are not listed, and calls that only read are not recorded.
+If the service did not confirm a change, check it there before asking Ari to try again. The change may have gone through even if the reply did not.
 
 ## Copy a service's data into your Model every night
 
@@ -121,15 +114,13 @@ To keep a service's data in your Model, rather than look it up live, ask Ari for
 
 > Save a daily sync of our Mercury account balances into the Model.
 
-Ari picks one tool or endpoint, saves a call to it that only retrieves records, and runs it. Each night the sync copies the results into your data, and a saved query brings them into your Model as Variables and Dimensions, like an integration. The tool or endpoint must be set to **Allow**. You can give it its own daily time, as with any connection; see [Refresh data](/guides/refresh-data#change-when-a-connection-refreshes).
+Check **Syncs** on the connection page for the schedule and latest result. If a setup pauses, open its status to see whether you need to sign in again. See [Sync setup rows](/reference/connected-services#sync-setup-rows).
 
-For people who can manage workspace settings, the service's page lists its setups under **Syncs**, each **Enabled** or **Paused**, with its **Schedule** and when it **Last synced**. A row can also show **Next run**, with the next scheduled start and, after a failed run, when that run failed; [Sync setup rows](/reference/connection-statuses#sync-setup-rows) lists what each can read. When a sync brought data in and no saved query reads it yet, the page reads **No queries yet** and offers **Set up queries with Ari** to people who can edit the connection; others see **Data synced. Someone with access can set up queries with Ari.** To stop one, ask Ari to remove it; the data it already copied stays. A service with a sync setup still uses no plan slot. [How imported data loads](/reference/imported-data#sync-setups-for-mcp-servers-and-apis) lists the sync types and limits.
+<a id="change-a-connections-name-address-or-authentication"></a>
 
-When a server limits the rate of requests it accepts (HTTP 429), the sync waits and asks for the same page again on its own. When a page of an MCP sync fails for good, Ari's report in the chat names the connection, the page that stopped, and what stopped it. When the server changes a tool a setup uses, the setup stays **Enabled** when its saved request still fits the new definition, and otherwise reads **Paused** while Ari repairs it in the background; [How imported data loads](/reference/imported-data#sync-setups-for-mcp-servers-and-apis) has the rule. [Connection statuses and actions](/reference/connection-statuses#messages-about-mcp-servers-and-apis) lists each cause, the wait rules, and its next step.
+## What happens to approvals when I change an API address?
 
-## Change a connection's name, address, or authentication
-
-When a service changes its address, or you set up its authentication the wrong way, change the saved connection instead of disconnecting and adding it again. The connection keeps its ID, its tools, its tool permissions, and its sync setups. One exception: when you change an API's address, each **Always allow** chosen on an approval card for that API ends, and Ari asks again the next time it calls that endpoint. Permissions you set on the connection page stay. This applies to a connection you added with a key or token. A connection that signs in through the provider takes a new name only; when its sign-in breaks, use [Reconnect an MCP server](#reconnect-an-mcp-server) instead.
+Changing an API base URL clears saved **Always allow** approvals for the old address. Review each new request before approving it. Leave **Replacement API key** blank to keep the current key. If you change the address of an API with additional secrets, enter those secrets again.
 
 <Tabs>
   <Tab title="Ask Ari">
@@ -140,7 +131,7 @@ When a service changes its address, or you set up its authentication the wrong w
     Ari changes the name, provider name, address, and authentication type of a connection you added with a key or token, and only the name of one that signs in through the provider. A new key or token goes through the secure form Ari hands you, never through the chat: a card headed **Edit** followed by the connection's name, whose **Review changes** button opens the form, and nothing is saved until you submit it.
   </Tab>
   <Tab title="By hand">
-    In **Settings → Connections**, open the service's **…** menu and select **Edit configuration**. Change the fields you need and save. To replace a key, type it in **Replacement API key**, or in **Replacement header value** for a connection on **API key header**; leave that field blank to keep the saved one. An API on **Basic authentication** has a **Username** field and a **Replacement password or API key** field. cfo.ai does not show a saved username, so to change the password of a connection saved with a username, type the username again with the new password. An API connection with more secrets than its key asks for each of them again when you change the **Base URL** or the **Authentication**; renaming the connection, or replacing only its key, keeps them as they are. A connection that signs in through the provider takes a new name only. Every field and its messages are listed in [Settings](/reference/settings#connections).
+    In **Settings → Connections**, open the service menu and select **Edit configuration**. If you change the authentication method, check which credentials the form requests. For a provider sign-in, you can only change the name.
   </Tab>
 </Tabs>
 
@@ -150,11 +141,11 @@ When a server's row in **Settings → Connections** reads **Reconnect required**
 
 You can also ask Ari, for example "Reconnect the Linear MCP server." For a server that signs in through the provider, Ari posts a card in the chat whose button reads **Reconnect**, or **Finish setup** for a server whose first sign-in never completed. The button starts the same sign-in as **Reconnect** in **Settings → Connections**, for the same people: those who can manage connections.
 
-To have a teammate sign the server in, ask Ari for a link you can forward. Ari posts a card with the link, **Copy link**, **Workspace members only**, and a **Reconnect** button that opens the server's page for you. The link opens the server's page in cfo.ai, where your teammate selects **Reconnect** or **Finish setup**. It works only for a signed-in member of the workspace who can manage connections. A member who cannot manage connections sees **You can’t open this connection.**, and someone who is not a member of the workspace cannot open the page at all. The link holds no sign-in and does not expire. A link to a server whose first sign-in never completed stops working once someone tries **Finish setup**, because each try replaces the unfinished connection; the page then reads **This connection is no longer available.** In a chat outside cfo.ai, such as Slack, Ari answers with the link, because the card works only in cfo.ai.
+To have a teammate sign in, ask Ari for a reconnect link. The recipient must sign in to this workspace and have permission to manage connections. The link contains no credentials.
 
 ## Finish a sign-in that did not complete
 
-When a server reads **Waiting for you**, or its sign-in state reads **Sign-in incomplete**, select **Finish setup** on its row in **Settings → Connections**, in its details, or on its card in the sidebar. It starts a new sign-in and replaces the unfinished attempt, and the sign-in finishes even if the cfo.ai tab that started it reloads before the provider sends you back. The sign-in has no time limit. If its window never comes back, select **Finish setup** again to start over. [Connection statuses and actions](/reference/connection-statuses#statuses-for-mcp-servers-and-apis) lists the statuses, what the page the provider returns you to says, and what to do when the browser blocks the provider's window.
+For **Waiting for you** or **Sign-in incomplete**, choose **Finish setup** in **Settings → Connections**. Complete the new sign-in window.
 
 ## Disconnect a service
 
@@ -167,10 +158,10 @@ In **Settings → Connections**, open the service's **…** menu and select **Di
 - If a sign-in window never comes back, select **Reconnect** or **Finish setup** again. The button stays selectable while a sign-in waits, and a new click starts the sign-in over in a new window.
 - **Reconnect this source to continue.** The saved sign-in no longer works. Sign in to the server again.
 
-[Connection statuses and actions](/reference/connection-statuses#messages-about-mcp-servers-and-apis) lists every message.
+[MCP and API connection statuses](/reference/connected-services#messages-about-mcp-servers-and-apis) explains common messages.
 
 ## Related
 
-- [Integrations directory: Connections for Ari](/reference/integrations#connections-for-ari)
+- [Integrations directory: Connections for Ari](/reference/service-directory#connections-for-ari)
 - [How connected data reaches your Model](/concepts/connected-data)
 - [Connect Claude, ChatGPT, Codex, or another AI tool to cfo.ai](/guides/connect-an-ai-client), for the other direction: an outside AI tool working in cfo.ai

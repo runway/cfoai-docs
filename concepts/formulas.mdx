@@ -15,7 +15,7 @@ That one formula calculates Gross Profit in every month and for every department
 
 Every formula has two parts. The **expression** says what to calculate, such as `Revenue - Expenses`. The formula's **scope** says which of the Variable's cells it calculates: every cell, one department, every department when the Variable is broken down by Department, only the Forecast months, or a single cell.
 
-Where you write a formula decides its scope. A formula on a Variable's row applies to the whole row; on a table that shows periods, you write it for one formula range, Actuals or Forecast. A formula on one item's row, such as Sales, applies to that item. A formula typed into one cell applies to that cell alone. See [Write a formula](/guides/write-a-formula).
+Where you write a formula decides its scope. A formula on a Variable's row applies to the whole row; for a Variable that changes over time, on a table that shows periods, you write it for one formula range, Actuals or Forecast. A formula on one item's row, such as Sales, applies to that item. A formula typed into one cell applies to that cell alone. See [Write a formula](/guides/write-a-formula).
 
 ## Names in a formula follow the cell being calculated
 
@@ -70,7 +70,7 @@ An override appears when someone types or pastes into a cell, or when Ari sets a
 
 ## Breakdown totals and summary columns calculate differently
 
-A breakdown total, the parent row above a breakdown such as Revenue above its products, is a formula that cfo.ai saves on the Variable when a table shows the breakdown, so every table that shows that level reads it. You can replace it with your own, such as a ratio. A summary column, the first or last column in a group of columns, headed **SUM** or **LAST**, for example, saves no formula and summarizes only the cells shown on that table. For how each kind of total calculates, and why a percentage's parent row is not a sum, see [Totals, aggregation, and time rollups](/concepts/totals-and-rollups).
+A breakdown total, the parent row above a breakdown such as Revenue above its products, is a formula that cfo.ai saves on the Variable when a table shows the breakdown, so every table that shows that level reads it. You can replace it with your own, such as a ratio. A summary column, the first or last column in a group of columns, headed **SUM** or **LAST**, for example, saves no formula and summarizes only the cells shown on that table. For how each kind of total calculates, and why a percentage's parent row is not a sum unless the percentage is imported, see [Totals, aggregation, and time rollups](/concepts/totals-and-rollups).
 
 ## A cell that no formula covers
 

@@ -10,7 +10,7 @@ A cfo.ai formula calculates a Variable's values from Variables, numbers, and fun
 | You write | It means |
 | --- | --- |
 | `Revenue` | The Variable or Dimension named Revenue, read for the cell being calculated |
-| `` `Cost of Goods Sold` `` | A name in backticks. Use backticks when a name has spaces, punctuation, or a word the formula language uses, such as `and` |
+| `` `Cost of Goods Sold` `` | A name in backticks. Use backticks when a name has spaces, punctuation, or a word the formula language uses: `and`, `or`, `not`, `in`, `this`, `any`, `where`, or `null`, in any capitalization. Also use them when a name starts with a digit or has a letter outside A to Z, such as `` `2026 Plan` `` or `` `Año` `` |
 | `Revenue#a3f` | One of two Variables that share a name. Use the shortest code after `#` that the editor or Ari offers |
 | `this.Revenue` or `Revenue[]` | The same as `Revenue` |
 
@@ -80,7 +80,7 @@ A lookup in brackets after a name changes which items the reference reads. Every
 
 When a lookup reads several items, wrap it in a function that says how to combine them, such as `sum`, `average`, or `count`: `average(Revenue[Department in any])`. See [Aggregation functions](/reference/functions#aggregation-functions).
 
-A lookup key matches items by the same `=` rule as the rest of the formula, whatever kind the item is. The number key in `Amount[Entity = 3019681]` reads a text item named `3019681`, a text key such as `"1"` reads the number item 1, and an aggregation over a lookup, such as `sum(Amount[Entity = 1])`, adds every item the key equals this way. A key that is empty reads the item with no value, the row a table shows as **None**: on the None row of a table by Title, `sum(Pay$[Title = this.Title])` adds the pay of the people who have no title. A formula's condition, which says where the formula applies, matches only items of the key's own kind; see [Ari's save warnings](/reference/formula-errors#aris-save-warnings).
+A lookup key matches items by the same `=` rule as the rest of the formula, whatever kind the item is. The number key in `Amount[Entity = 3019681]` reads a text item named `3019681`, a text key such as `"1"` reads the number item 1, and an aggregation over a lookup, such as `sum(Amount[Entity = 1])`, adds every item the key equals this way. A key that is empty reads the item with no value, the row a table shows as **None**: on the None row of a table by Title, `sum(Pay$[Title = this.Title])` adds the pay of the people who have no title. A formula's condition, which says where the formula applies, matches a number or a calculated value only against items of its own kind, so the condition `[Entity = 3019681]` does not reach a text item named `3019681`. Quoted text is read as each item's kind in a condition too, so `[Entity = "3019681"]` reaches the number item 3019681; see [Ari's save warnings](/reference/formula-errors#aris-save-warnings).
 
 Inside `where`, a plain name refers to the item being tested, and `this.` to the cell being calculated: `sum(Revenue[Department in any] where Revenue > this.Revenue)` adds the departments with more revenue than this one. `where` can also sit inside the brackets, after the Dimension it filters: `` Headcount[Employee where Department[Employee = Employee] = this.Department] `` keeps the employees whose department is this cell's. Within that `where`, the Dimension's own name, as in `Employee = Employee`, is the item being tested.
 
@@ -162,7 +162,7 @@ A range includes both ends. A range written from the later date to the earlier o
 
 ### Last close in a formula
 
-`` `Last close` `` in a formula is the Scenario's Last close date, your month-end. It is a built-in name, available in every Scenario beside the [names of your Variables and Dimensions](#names-of-variables-and-dimensions), and it holds the date set as that Scenario's Last close. A Scenario with no Last close set has no date for it to hold, so set Last close before you rely on the formula. Write it in backticks, because the name has a space. Use it when a formula should read your latest closed month: the formula follows Last close when it moves, and no month is typed into it.
+`` `Last close` `` in a formula is the Scenario's Last close date, your month-end. It is a built-in name, available in every Scenario beside the [names of your Variables and Dimensions](#names-of-variables-and-dimensions), and it holds the date set as that Scenario's Last close. A new workspace starts with Last close on the last day of the month before the workspace was created, and Last close cannot be removed, so move it to your own month-end before you rely on the formula. Write it in backticks, because the name has a space. Use it when a formula should read your latest closed month: the formula follows Last close when it moves, and no month is typed into it.
 
 | You write | It reads |
 | --- | --- |

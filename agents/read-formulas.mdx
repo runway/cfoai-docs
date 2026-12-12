@@ -72,7 +72,7 @@ Each `formula_rules` entry describes one formula that reads the object. `formula
 | `reason` | For a dormant formula: `outside_range` (the date it is pinned to is outside its range), `outranked` (a newer formula at the same scope wins), or `mixed_dormancy` (the reason differs across the affected Scenarios) |
 | `force_effect` | What a delete of the object does to the formula. `removes_rule` deletes the unused formula. `clears_expression` keeps its range and empties its expression, so the cell reads blank if its month enters the range later. `keeps_reference` leaves the saved reference, which then breaks, including when the user cannot edit the Variable that holds the formula. |
 
-A completed `edit_table_blocks` `delete` of listed Variables or Dimensions carries the same entries under `formula_rules`, for the formulas it left reading a deleted object; see [Delete a Variable or Dimension](/agents/write-formulas#delete-a-variable-or-dimension).
+A completed `edit_table_blocks` `delete` of listed Variables or Dimensions carries entries of the same shape under `formula_rules`, one for every formula it left reading a deleted object, with no limit of 20; see [Delete a Variable or Dimension](/agents/write-formulas#delete-a-variable-or-dimension).
 
 ### How each definition's scope is described
 

@@ -8,7 +8,7 @@ Every number in your Model answers two questions: what is being measured, and fo
 
 ## A Variable is a line of your Model, such as Revenue or an assumption
 
-A Variable is a named set of values, with one value for each period and each part of the business it is broken down by. Revenue is one Variable, even though its value for the West in March differs from its value for the East in April.
+A Variable is a named set of values, with one value for each period and each part of the business it is broken down by. Revenue is one Variable, even though its value for the West in March differs from its value for the East in April. A Variable does not have to change over time: a price for each plan, or an employee's start date, is one value with no period.
 
 A Variable's values can come from three places:
 
@@ -26,13 +26,13 @@ A Variable is shared. The same Revenue Variable can appear on a P&L, a chart, an
 
 ## Where to find every Variable
 
-There is no screen that lists every Variable in your Model. Workspace search (**⌘ K**) finds a Variable or Dimension by name and opens a table that shows it. It leaves out a Variable or Dimension that no table shows. Ari can list every Variable and Dimension in your Model, including those, find one by part of its name, and tell you where each one is used.
+There is no screen that lists every Variable in your Model. Workspace search (**⌘ K**, or **Ctrl K** on Windows and Linux) finds a Variable or Dimension by name and opens a table that shows it. It leaves out a Variable or Dimension that no table shows. Ari can list every Variable and Dimension in your Model, including those, find one by part of its name, and tell you where each one is used.
 
 You create a Variable when you add a row with a new name to a table, when Ari builds part of your Model, or when a connection brings in a column. See [Build a Table block by hand](/guides/build-a-table) and [Find a Page, number, or file](/guides/find-things).
 
 ## A Dimension is a breakdown, such as Department or Region
 
-A Dimension is a list of categories that breaks Variables down. Each entry in the list is a **Dimension item**, or item for short: Sales is an item of Department, and West is an item of Region. Common Dimensions are Department, Region, Product, Customer, Vendor, Account, Entity, and Date.
+A Dimension is a list of categories that breaks Variables down. Each entry in the list is a **Dimension item**, or item for short: Sales is an item of Department, and West is an item of Region. Common Dimensions are Department, Region, Product, Customer, Vendor, Account, Entity, and Date. A Dimension's items are added by hand or by Ari, imported from connected or uploaded data, or filled in by a formula from other Dimensions; Settings says which for each Dimension.
 
 One Dimension serves every Variable that uses it. Department splits Payroll, Headcount, and Expenses the same way, so when you add a new department, every Variable broken down by Department has a place for it. Because a Dimension belongs to the Model and not to one table, Settings lists the Dimensions you can read in one place, one Scenario at a time, each with its items and the tables and Variables that use it. The list leaves out the Dimensions cfo.ai generates, such as Date; see [See and change every Dimension in one place](/guides/break-down-a-number#see-and-change-every-dimension-in-one-place).
 
@@ -77,7 +77,7 @@ These are instructions Ari follows, not a check cfo.ai runs on your Model. A Mod
 
 A **segment** is a slice of a Variable named by one or more items: Revenue for Sales, or Revenue for Sales in the West. On a table, **Segment by** shows a Variable's segments as rows or columns. Moving a Dimension between rows and columns changes the layout, not the numbers.
 
-An **address** names one value completely: the Variable, an item from each of its Dimensions, and a period. "Revenue for Sales in the West in March 2026" is one address. In a spreadsheet you would point at a cell such as B7; in cfo.ai you name what the number means, which is why a formula can work in every month and every department at once. See [How formulas work](/concepts/formulas).
+An **address** names one value completely: the Variable, an item from each of its Dimensions, and a period when the Variable changes over time. "Revenue for Sales in the West in March 2026" is one address. In a spreadsheet you would point at a cell such as B7; in cfo.ai you name what the number means, which is why a formula can work in every month and every department at once. See [How formulas work](/concepts/formulas).
 
 ## Worked example: revenue by department
 

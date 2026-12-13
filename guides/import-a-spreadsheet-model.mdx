@@ -1,10 +1,10 @@
 ---
 title: "Import an existing spreadsheet model"
 sidebarTitle: "Import a spreadsheet model"
-description: "Move your financial model from Excel, Google Sheets, or another planning tool into cfo.ai. Give Ari the workbook, review its plan, check that the rebuilt Model ties to your spreadsheet, and keep it in sync."
+description: "Rebuild a planning workbook as editable Pages, check the totals and investigate differences before using the new Model."
 ---
 
-If your financial model lives in a spreadsheet, Ari can rebuild it as a cfo.ai Model with its tabs, assumptions, formulas, and cases, then check each section against your workbook. Use this when you are moving off a spreadsheet, or off another planning tool that exports to Excel or Google Sheets. Ari rebuilds the logic in cfo.ai's structure, so the layout will not match your spreadsheet cell for cell. You do not have to ask for the import: when you attach a workbook whose formulas compute a forecast, budget, or plan in a chat, Ari starts it on its own after answering what you asked about the file, and says so in its reply. The steps below still apply: Ari tells you what it found and shows its plan before building. A workbook of recorded values, such as a statement whose only formulas are subtotals, is read as data instead.
+Ask Ari to rebuild a workbook when you want to change assumptions and recalculate a forecast in cfo.ai. For a list of transactions, [import the data](/guides/upload-a-csv) instead.
 
 ## Before you start
 
@@ -27,13 +27,13 @@ If your financial model lives in a spreadsheet, Ari can rebuild it as a cfo.ai M
     > Use our connected QuickBooks data for actuals instead of rebuilding the actuals tabs.
   </Step>
   <Step title="Review Ari's plan">
-    Ari reads the workbook first and tells you what it found. It rebuilds the sheets that are visible in the workbook, and the hidden cells those sheets read. Any other hidden sheet is left out, and Ari's plan marks it as hidden. To bring a hidden sheet in, name it in your request. It names the tabs that hold inputs, data, calculations, and reports, the repeated sections that are really one list, the cases that become Scenarios, and anything it cannot carry over. Ari saves this plan on the import summary Page, a Page in Main that holds the import's plan and record, and shows it in the chat before it builds. Ari then builds without waiting for an approval; write in the chat to correct anything that is wrong. To approve the plan before Ari builds, ask for that in your request. Ari then shows a plan card and waits: correct anything that is wrong, then select **Build it**.
+    Review the tabs, assumptions and links Ari found. Name any hidden sheets you want to include. If Ari shows a plan, correct it before choosing **Build it**.
   </Step>
   <Step title="Let Ari build">
-    Ari builds one sheet at a time, each sheet after the sheets it reads. Each tab you are importing that holds assumptions, calculations, or a report becomes a Page with the same name. Each labeled section on it becomes a table, so you can compare them side by side. A tab that holds only records, such as an export from your accounting system, becomes no Page: Ari loads it as a data source, or, when a connection in cfo.ai already supplies those records, reads them from that connection and rebuilds the tabs that use them over it. Pages appear in the sidebar as Ari finishes them.
+    Look for new Pages in the sidebar. A sheet of records can become a data source. Sheets with assumptions, calculations or a report become editable tables.
   </Step>
   <Step title="Check that it ties">
-    As Ari finishes each sheet, it adds that sheet's checks to a table named **Workbook tie-out** on the import summary Page: for each rebuilt table's total or last row, the workbook's value, the value cfo.ai calculates, and the difference. When the import ends, Ari's reply lists each sheet with the cells it checked and each difference. [Workbook imports](/reference/imported-data#workbook-imports) describes the table.
+    Open **Workbook tie-out** on the import summary Page. For each **Workbook cell**, compare **Workbook value** with **cfo.ai value**. A **Tie-out difference** of zero means they match.
 
     For a bridge that groups the differences and lets you decide each one, turn on the optional **Model migration tie-out** Skill; see [Turn on a built-in Skill](/guides/turn-on-built-in-skills). Then ask, with the workbook attached:
 
@@ -65,7 +65,7 @@ If your financial model lives in a spreadsheet, Ari can rebuild it as a cfo.ai M
 | A history sheet, a roster, a transaction list, or another large set of fixed values | A data source that the Model reads the way it reads an uploaded CSV, instead of values typed into cells. When the sheet is an export of a system already connected in cfo.ai, that connection supplies the rows and no second copy is loaded. |
 | Statement and dashboard tabs | Pages with Table blocks, rebuilt to read from the Model |
 
-A large set of fixed values loads as a data source because each value typed into a cell is saved as its own formula, and thousands of them make a Model slow to calculate; a small set of assumptions you tune stays as typed inputs you can edit. Values that came from macros or from links to other workbooks arrive as values; Ari says which ones it could not rebuild as formulas. Ari keeps the source's forecasting method. If it thinks another method fits better, it proposes the change instead of making it silently.
+Check any large table of fixed inputs. If Ari imported it as data and you need to edit those values in the Model, tell Ari which ones should be editable.
 
 ## Update the Model after the spreadsheet changes
 

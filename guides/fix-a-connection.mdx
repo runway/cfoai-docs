@@ -1,7 +1,7 @@
 ---
 title: "Fix a connection that needs attention"
 sidebarTitle: "Fix a connection"
-description: "What to do when a connection failed, is stuck syncing, or shows a red triangle or an orange dot in the sidebar. Finish setup, reconnect after cfo.ai lost access, retry a failed sync, grant missing access, wait out a slow first sync, and handle partial or empty syncs."
+description: "Find out whether to retry a sync, restore permission, answer an import question or wait."
 ---
 
 When data stops updating, point at the connection in the sidebar. Open its row to see the status and available actions.
@@ -11,17 +11,16 @@ When data stops updating, point at the connection in the sidebar. Open its row t
 - **Reconnect** means the source needs you to sign in or grant access again.
 - **Retry** starts another attempt with the existing sign-in.
 - **Waiting for your decision** means you need to answer Ari in the import chat.
-- Point at the connection's row in the sidebar to read its status and the line under it.
-- Select the row to open the connection's page, which shows every action it offers.
-- Ask Ari: "What's wrong with my Xero connection?" Ari reads the same status, including the provider's own report when it gave one.
 
 ## Setup not finished: finish or cancel it
 
-The connection reads **Setup not finished** when someone started connecting and did not finish, for example because the sign-in window was closed. Select **Finish setup** to continue the same connection, or **Cancel setup** to remove it. Canceling asks nothing, because the connection holds no data, and it frees the plan slot the connection was holding. When a QuickBooks Online, Xero, or HR and payroll sign-in window closes early, the chat card reads **[Source] was not connected**. When the card has a line about third-party cookies and the sign-in window asked you to enable them, allow them in your browser's settings, or open cfo.ai in a regular Chrome window. When the card reads **[Source] refused the authorization.**, the provider turned the sign-in down, and cookies are not the cause. Either way, select **Try again** on that card to continue the same connection. Both cards are described in [Messages while connecting](/reference/connection-setup#messages-while-connecting).
+Choose **Finish setup** to continue or **Cancel setup** to abandon the unfinished connection. If a QuickBooks Online or Xero window closes with a third-party cookie warning, open cfo.ai in a regular Chrome window and select **Try again**.
 
 Connecting the same source again, from its card, from a link, or by asking Ari, also continues the unfinished connection instead of adding a second one.
 
 Stripe (Direct) cannot resume a setup. Its card reads **Setup wasn’t finished. Cancel it and connect Stripe (Direct) again.** Select **Cancel setup**, then connect again.
+
+<a id="cfoai-lost-access-reconnect"></a>
 
 ## cfo.ai lost access: reconnect
 
@@ -38,7 +37,7 @@ The connection reads **cfo.ai lost access** with **Reconnect to start syncing ag
     If the provider's screen says you are already connected and offers **Finish**, choose **Relink integration** instead. **Finish** keeps the old authorization, and the card then reads **[Source] was not reconnected**. Select **Try again**.
   </Step>
   <Step title="Finish Fivetran's setup, if it asks">
-    For a source that syncs through Fivetran, cfo.ai asks Fivetran to test the new sign-in before it counts the connection as reconnected. If the page that brings you back says Fivetran still needs something, such as access to the tables it reads, fix that at the source if you can, then select **Finish setup** to open Fivetran's Connect Card again. The connection keeps its status until the tests pass; [cfo.ai lost access](/reference/connection-statuses#cfoai-lost-access) lists what the page says.
+    Complete any tests requested in the setup window. Return to the connection and check that a new sync starts.
   </Step>
 </Steps>
 
@@ -50,7 +49,7 @@ Ask Ari to reconnect the existing source by name. Asking for a new connection st
 
 A source sometimes adds data that needs a permission you did not grant when you connected, and the provider grants it only through a new sign-in. You do not need to remove the connection. Open the connection's page and select **Reconnect** at the bottom, beside **Remove connection**, then sign in to the same company. The connection keeps its saved queries and sync setup, and the next sync uses the new sign-in.
 
-The button shows on a connection that works and on one whose last sync failed or finished without some tables. It is hidden while a sync is running, when the **Status** section already offers **Reconnect**, when the connection reads **cfo.ai is fixing this**, and when cfo.ai has turned the source off. [The connection's page](/reference/connection-statuses#the-connections-page) lists which sources offer it.
+If the connection is already syncing, let it finish. Look for **Reconnect** under **Status** before starting another sign-in.
 
 ## A sync failed: retry it
 
@@ -89,7 +88,7 @@ Some tables may still contain older numbers. If the source refused access and yo
 
 ## Paused until next sync
 
-A connection reads **Paused until next sync** when the source's daily request limit ran out. Progress is saved, and the next scheduled sync picks it up. You do not need to do anything; signing in again would not change the limit.
+The source has paused requests. Let the next sync run, then check **Last synced** before using the numbers.
 
 ## cfo.ai is fixing this
 
@@ -104,11 +103,10 @@ Check **Connection** and **Data sync** separately. A working sign-in can still h
 A source with no integration, which Ari fetches with a saved script, is listed with your APIs in **Settings → Connections**.
 
 - If the source sends a code, enter it in the field on its connection page.
-- If it reads **Needs attention**, the latest fetch ended without data. Ask Ari to fetch from the source again; Ari reports what the source answered.
+- For **Needs attention**, ask Ari to fetch the source again and explain what needs your attention.
 - If the source's password or key changed, ask Ari to connect the source again, then remove the old connection. A source connection's saved login cannot be edited.
-- To go back to an earlier version of the script, open the connection's page and select **Restore** beside a revision under **Fetch script**. Or ask Ari, for example "List the fetch script's earlier versions for the vendor portal and restore the one from last week." Ari restores a revision only for someone who can restore it in Settings.
 
-[Statuses of a source Ari fetches](/reference/connected-services#statuses-of-a-source-ari-fetches) lists each status and message.
+See [Sources Ari fetches](/reference/connected-services#statuses-of-a-source-ari-fetches).
 
 ## No queries yet
 
@@ -122,7 +120,7 @@ For QuickBooks Online, a company with no posted transactions since January 1 of 
 
 ## Waiting for your decision
 
-A Google Sheets or Google Drive connection reads **Waiting for your decision**, with a steady orange dot, when its last sync finished and Ari's import of the file waits for you. Nothing failed. Open the chat about the import: either a question is waiting there, or the chat says the file changed and nothing was imported, and you can ask Ari to import it. **Investigate with Ari** on the connection asks Ari what the import waits on and what each choice would do. Only the person who connected the file can record the decision. See [Waiting for your decision](/reference/connection-statuses#waiting-for-your-decision).
+The person who connected the spreadsheet should open the import chat and answer Ari. If you need help finding the question, select **Investigate with Ari**.
 
 ## An uploaded file did not load
 
@@ -134,7 +132,7 @@ Ari may repair a saved query after a failed refresh. Ask which tables changed an
 
 ## If no action appears
 
-No action appears while a sync is running, when the connection reads [**cfo.ai is fixing this**](#cfoai-is-fixing-this), when cfo.ai has turned the source off, or when you cannot manage connections. A broken connection keeps its plan slot until you remove it. To start over, open the connection's page and select **Remove connection**; the data it already loaded stays in your Model. If you then sign in to the same company again, as with QuickBooks Online or Xero, and you are allowed to change the removed connection, cfo.ai restores it with its saved queries instead of adding an empty one; see [Signing in to a removed connection's company again](/reference/connection-statuses#signing-in-to-a-removed-connections-company-again).
+If a sync is still running, wait. Otherwise ask the person who manages the connection to open **Status** and check what action is available.
 
 ## Related
 

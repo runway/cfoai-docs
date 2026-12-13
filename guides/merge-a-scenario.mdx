@@ -1,10 +1,10 @@
 ---
 title: "Merge a Scenario into Main"
 sidebarTitle: "Merge a Scenario"
-description: "Adopt a Scenario as your plan: review what it would change, merge it into Main, and undo a merge if you need to."
+description: "Check the impact on Main before merging a Scenario and learn how to undo the merge."
 ---
 
-Merge a Scenario when you decide to adopt it as your plan. Merging applies every change the Scenario holds to Main, the Scenario that holds your current plan, and then deletes the merged Scenario.
+A merge applies changes from the entire Scenario to Main and removes that Scenario from the picker. Review every affected Page before you approve it.
 
 <Tabs>
   <Tab title="Ask Ari">
@@ -38,16 +38,13 @@ Merge a Scenario when you decide to adopt it as your plan. Merging applies every
 
 ## Undo a merge
 
-A merge shows in the version history of the Scenario it merged into, usually Main, as **Merged [Scenario] into [target]**. To take it back, point at that entry, select its **…** button, and choose **Undo this change**. Undoing a merge takes its changes back out of the target and brings the merged Scenario back. A saved Guide that opened in the merged Scenario opens in Main after the merge and returns to the Scenario when you undo it, unless Ari updated the Guide in between. See [Undo a change or restore an earlier version](/guides/undo-changes).
+Open **Version history** in the destination Scenario. Find **Merged [Scenario] into [target]**, select **…**, then **Undo this change**. This removes the merged changes from the destination and brings back the Scenario.
 
 ## If the merge is not available
 
-- **Merge** is dimmed with **No changes to merge** when the Scenario holds no changes.
-- A Snapshot taken from the Scenario does not block the merge. A Scenario from an older workspace that still has an editable child Scenario cannot be merged; the refusal names the child, such as **scenario cannot be merged while it has 1 child scenario**, and you merge or delete the child first.
-- Main and Snapshots cannot be merged, so **Merge** is not shown for them.
-- **Merge** is not shown when your access does not let you merge the Scenario, as for a person who holds the Workspace member role. Ask an administrator to merge it.
-- **Merge** is not shown on a phone or tablet, or while you are viewing an earlier version from version history. On a phone or tablet, ask Ari to merge, or ask your browser for its desktop site. In an earlier version, select **Back to latest** first.
-- If a notice says the Scenario was not merged because another change was saving into it, nothing changed. Wait for Ari or your teammate to finish, then merge again. The notice is listed with the other [merge dialog](/reference/scenarios-and-history#merge-dialog) messages.
+- **No changes to merge** means the Scenario has no edits of its own.
+- If **Merge** is missing, check that you opened a current, editable Scenario on desktop. You can't merge Main or a Snapshot. If you lack permission, ask a workspace admin.
+- If someone else is saving a change, wait for it to finish, then review the merge again. See [Merge dialog](/reference/scenarios-and-history#merge-dialog).
 
 ## Related
 

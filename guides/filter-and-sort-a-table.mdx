@@ -1,7 +1,7 @@
 ---
 title: "Filter and sort a table"
 sidebarTitle: "Filter and sort"
-description: "Show only some of a Dimension's items on a Table block, hide one item, find and clear a filter (unfilter a row or column), filter a list by a column's value, change a filter Ari wrote as a formula, sort items A to Z, Z to A, or in your own order, sort rows by a column's values, such as largest Revenue first, and show the newest month first."
+description: "Show a subset of your data, sort customers by revenue or put the latest period first. Clear the filter to restore hidden items."
 ---
 
 Use a filter to show only some of a Dimension's items on a table, such as two departments out of ten, and a sort to put the items in order. Filters and sorts change only this table, and everyone who opens it sees the same view. They never change a number in your Model.
@@ -69,7 +69,7 @@ The table header then names the filter, such as **Country: US · Product: Widget
 
 ## Clear a filter so every item shows again
 
-A filter on a Dimension's items leaves no mark on the table itself. An item filter set with **Filter items…** in the table's **…** menu is different: the table header names it. To check whether a Dimension is filtered, open **Show table setup**: a funnel with a number beside a Dimension shows how many items the filter keeps. In the right-click menu, **Filter items** shows the same number. A funnel with no number means a condition filters the Dimension; see [A filter Ari wrote as a formula](#a-filter-ari-wrote-as-a-formula).
+To clear a Dimension's list, follow the steps below. For a filter named in the table header, open it, remove the Dimension and choose **Save filter**.
 
 To clear the filter:
 
@@ -89,15 +89,11 @@ To clear the filter:
 
 ## A filter Ari wrote as a formula
 
-Ari can filter an axis by a condition instead of a list of items, such as the employees whose Status is Active. The condition compares Dimension values: it can read the axis's own Dimension, a Dimension mapped from it, and another Dimension loaded from the same source table, such as an employee's Department. A condition cannot read a Variable, so rows are not chosen by their numbers this way. Two things come close. To hide rows with nothing in them, ask Ari to hide the rows whose values are all zero or empty across the table's date range. A row with a negative or small value still shows, and so do some zero rows, such as an item you added by hand; [Why a table looks empty](/reference/table-blocks#why-a-table-looks-empty) lists them. To choose rows by a number, ask Ari to add a Dimension column whose formula reads the Variable. That gives each row one value, and a condition on the axis can compare it.
+A formula filter updates as values change. For example, a list of active employees changes when you update an employee's status.
 
-When you open **Filter items** or the funnel on such an axis, the list opens with a **Filter formula** section at the top that shows the condition, read-only, above the item checkboxes. To change or remove it, select **Edit with Ari**: a request with the table and the axis attached lands in the message box for you to finish and send. The list has no field to edit the condition and no button to remove it. The checkboxes below are a separate filter, and the table shows the items that pass both. **Edit with Ari** closes the list without saving the checkboxes, so select **Save** first when you also changed a checkbox.
+Open **Filter items** and look for **Filter formula**. The table shows only items that pass both the formula and the checked list. Choose **Edit with Ari** to change or remove the formula.
 
-Ari saves one or the other on an axis. When Ari saves a condition, the checked list on that axis is cleared, and when Ari saves a list of items, the condition is removed. If you need both, check the items again by hand after Ari changes the condition.
-
-A filter you set from a column header, described in [Filter a list by a column's value](#filter-a-list-by-a-columns-value), is saved as a condition too, so it also shows, read-only, under **Filter formula**. To change or clear that one, select the funnel in the column header and save a new choice there.
-
-> Remove the formula filter on the Employee axis of the Headcount table and show every employee.
+<a id="filter-a-list-by-a-columns-value"></a>
 
 ## Filter a list by a column's value
 
@@ -148,13 +144,11 @@ A sort applies to the whole level, so every group on the table that shows that D
   </Tab>
 </Tabs>
 
-The Dimension's items reorder by their values in that column, and they keep that order as values change and new items arrive. This works on a column that shows values: a Variable such as Revenue, a field such as Start date, one month of a table segmented by Date, or a comparison column such as a Scenario's **Variance**. A header that groups other columns, a total column, and a formula column do not offer it, and the table needs a Dimension in its rows. One column orders the table at a time, so sorting by another column replaces the first.
+Use a value column such as Revenue, a field such as Start date, a month or a comparison column. The table needs a Dimension in its rows. Group headers, totals and formula columns don't support sorting.
 
-Each level sorts inside its parent. On a table that lists Regions with Customers under each, sorting by Revenue orders the Regions by their totals and the Customers within each Region by their own values. A row that has no value or shows an error goes last either way. Choose **Clear column sort** on the same header to return to the standard order, A to Z. A column sort replaces a **Descending** or **Manual** order you set before, and clearing it does not bring that order back. You can also pick **None**, **Ascending**, **Descending**, or **Manual** under a Dimension's **Sort** to replace the column sort with an item order for that Dimension.
+The sort updates as values change. Customers under each region sort within that region. Sorting by another column replaces the first sort.
 
-The sort stays saved with the table when you add a comparison, a spacer, or another level of rows. If the sort column leaves the table, or you nest it under another column level, the rows show their item order and the Dimension's **Sort** reads **Column sort inactive** until the column comes back. The full rules are in [Column sort](/reference/table-formatting#column-sort).
-
-Variable rows have no sort; drag them into the order you want.
+If **Column sort inactive** appears, [check the saved column](/reference/table-formatting#column-sort). For rows of Variables, drag them into order.
 
 ## Show the newest period first
 
@@ -173,39 +167,10 @@ Date has no **Manual** order. To show fewer periods, change the table's date ran
 
 ## If Filter items or Sort is missing
 
-The menu leaves out actions that cannot apply. Check which case you are in:
-
-<Accordion title="The table is read-only for you">
-  Ask a page owner for edit access.
-</Accordion>
-
-<Accordion title="The Dimension is Date">
-  The Date axis cannot be filtered. Change the date range instead; see [Build a Table block by hand](/guides/build-a-table#set-the-dates-and-the-time-grain). Its **Sort** offers **None**, **Ascending**, and **Descending**, with no **Manual**; see [Show the newest period first](#show-the-newest-period-first). A column that holds dates, such as First ARR Month, can still order the rows; see [Sort rows by a column's values](#sort-rows-by-a-columns-values).
-</Accordion>
-
-<Accordion title="The Dimension's items are dates">
-  A Dimension of dates other than Date, such as Start month, has **Sort** but no **Filter items**, and its items have no **Filter out this item**.
-</Accordion>
-
-<Accordion title="The Dimension is in the columns">
-  The right-click menu of a column Dimension has **Sort** but not **Filter items**. Use the funnel in the table setup panel; see [Filter a table to show only some items](#filter-a-table-to-show-only-some-items).
-</Accordion>
-
-<Accordion title="The row is a Variable">
-  Variables cannot be filtered or sorted. Hide or drag them instead; see [Format and arrange a table](/guides/format-a-table).
-</Accordion>
-
-<Accordion title="The Dimension is a column that shows each row's item">
-  That is a mapping. Use **Filter** on its column header, as described above, or change it with **Use as**.
-</Accordion>
-
-<Accordion title="The breakdown belongs to one item only">
-  A breakdown added with **Segment by** on a single item is not a level of the whole table, so it has no **Filter items** and no **Sort**. Its items still offer **Filter out this item**.
-</Accordion>
-
-<Accordion title="There is no label row to right-click">
-  The table hides its label rows. Right-click an item and use **[Department] dimension settings**, or turn on **Show dimension headers** in the table's **…** menu, **Table block settings**.
-</Accordion>
+- For dates, use **Date dimension settings** to sort and the date range to hide periods.
+- For a column that assigns each row to an item, use [Filter](/guides/filter-and-sort-a-table#filter-a-list-by-a-columns-value).
+- If the Dimension label is hidden, open **Show table setup** or right-click one of its items.
+- Check that you can edit the table in a desktop browser.
 
 ## Related
 

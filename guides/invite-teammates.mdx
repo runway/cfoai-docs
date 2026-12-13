@@ -1,12 +1,12 @@
 ---
 title: "Invite or remove teammates"
 sidebarTitle: "Invite or remove teammates"
-description: "Add a user to your cfo.ai workspace as an administrator from Settings or by asking Ari. Resend, cancel, or fix an invitation that did not arrive, or remove a teammate. Give someone read-only access to one Page with an email invitation, or to one or more Pages with a share link."
+description: "Invite an admin, remove a teammate or give someone read-only access to one Page."
 ---
 
-To add a user to your cfo.ai workspace, invite them by email, from Settings or by asking Ari.
+Invite a teammate to the workspace only if they should have full access.
 
-Every workspace invitation makes an administrator, who can see and edit every Page, invite others, and manage billing and settings. You cannot invite a view-only member to the whole workspace from Settings or through Ari. See [Administrators](/concepts/sharing-and-access#administrators). For read-only access, ask Ari to invite one named person by email to view one Page, or send a share link that opens one or more Pages. See [Give someone outside the workspace read-only access](#give-someone-outside-the-workspace-read-only-access).
+Every workspace invitation makes an [administrator](/concepts/sharing-and-access#administrators). For read-only access, [share a Page](#give-someone-outside-the-workspace-read-only-access).
 
 <Tabs>
   <Tab title="Ask Ari">
@@ -14,13 +14,13 @@ Every workspace invitation makes an administrator, who can see and edit every Pa
 
     > Invite dana@example.com and lee@example.com to the workspace.
 
-    You can also select **Ask Ari** beside **Admins** in **Settings → Workspace**; see [Admins](/reference/settings#admins) for what that chat starts with.
+    You can also start from **Ask Ari** beside [Admins](/reference/settings#admins) in **Settings → Workspace**.
 
     Ari shows exactly who it will invite and waits for you to confirm. You can add a welcome for the people you invite, with any of these:
 
     - A short note.
     - A Page to open first.
-    - Up to three questions they can send to Ari with one click.
+    - Questions they can send to Ari with one click.
     - A saved Guide, offered as a tour.
 
     For example:
@@ -38,17 +38,15 @@ Every workspace invitation makes an administrator, who can see and edit every Pa
         Under **Invite admin**, type the person's **Email address**.
       </Step>
       <Step title="Send the invitation">
-        Select **Add admin**. The form reads **Admin invitation created for** the address, and the person appears in the **Admins** list marked **Invited**. If the address already belongs to the workspace without the administrator role, the person becomes an administrator at once, no email is sent, and the form reads that the address **is now an admin.**
+        Select **Add admin**. A pending invitation appears under **Admins** with the label **Invited**.
       </Step>
     </Steps>
   </Tab>
 </Tabs>
 
-Adding people does not change your price: a plan is priced for the workspace, not per person. See [Plans, AI usage, and connection slots](/concepts/plans-and-usage).
-
 ## What the invited person sees
 
-The person gets an email invitation to the workspace. From a workspace with a brand, the email comes from your brand's name **via cfo.ai**, shows the brand, and ends with **Powered by cfo.ai**; see [Brand your workspace](/guides/brand-your-workspace). When they sign in with the invited address, the workspace is in their account. If you added a welcome, the email carries your note when you wrote one, and its link opens the Page you chose when you chose one. The whole welcome shows in Ari's empty chat when they first open the workspace. It is labeled **Note from** your name, with **Take the tour** for the Guide and **Open** followed by the Page's name. The person can dismiss it.
+The invited person becomes an admin when they sign in with the invited address. They can see and edit the entire Model, invite others and manage billing. Check their row in **Settings → Workspace** to confirm they joined.
 
 ## Resend an invitation or fix one that did not arrive
 
@@ -59,19 +57,23 @@ An invitation stays pending, marked **Invited**, until the person joins. If they
 3. Send the email again: enter the same address under **Invite admin** and select **Add admin**, or ask Ari to resend the invitation. Resending keeps any welcome you added.
 4. Or skip the email: ask them to go to [app.cfo.ai](https://app.cfo.ai) and sign in with exactly the invited address. A pending invitation is accepted when that address signs in, and the workspace appears.
 
-You can invite a teammate at a personal address, such as a Gmail address, even when they have no cfo.ai account yet. They must sign in with exactly the address you invited. If they see **Use your work email**, they signed in with a personal address that has no pending invitation: check that the invitation is still marked **Invited** and that they used that address. An account with a personal address can join workspaces it is invited to, and cannot create a workspace of its own; see [Work email required for new accounts](/reference/interface#work-email-required-for-new-accounts).
+A personal address can accept an invitation. If your teammate sees **Use your work email**, have them open the invitation link and use the address it was sent to.
 
 If the person signs in with a different address, such as the one on their Slack profile, invite that address instead.
 
 ## Cancel an invitation
 
-In **Settings → Workspace**, open the menu on the person's **Invited** row, choose **Cancel invitation**, and confirm. A Workspace member invitation from before, marked **Invited as Workspace member**, is canceled the same way; it cannot be sent again. You can also ask Ari, for example "Cancel the invitation for dana@example.com." Ari names the invitation it will cancel and waits for you to confirm. Once it is canceled, they can no longer join through it. If they joined before you confirmed, they keep their access; to take it away, remove them.
+For a workspace invitation, choose **Cancel invitation** on the **Invited** row in **Settings → Workspace**. If the person already joined, review their access before removing them.
+
+### How do I cancel a guest invitation?
+
+For a guest invited to one Page, ask Ari in cfo.ai to cancel the invitation. Name the Page and the email address. If the guest already accepted, ask Ari to remove their access to that Page. Check for [other ways they can open it](/guides/share-a-page#see-every-link-your-workspace-has-shared).
 
 <a id="change-a-viewer-into-an-administrator"></a>
 
 ## Make someone with Page access an administrator
 
-If someone already belongs to the workspace without the administrator role, such as a guest invited to one Page, someone who signed in to keep a Page shared with a link, or a Workspace member the workspace still has, enter their address under **Invite admin** in **Settings → Workspace** and select **Add admin**, or ask Ari to make them an administrator. The change takes effect at once and sends no email.
+This grants full workspace access immediately and sends no email. In **Settings → Workspace → Invite admin**, enter the address the person uses for the Page and choose **Add admin**.
 
 ## Remove a teammate
 

@@ -1,10 +1,10 @@
 ---
 title: "Connect payroll, HR, CRM, payments, or a database"
 sidebarTitle: "Connect payroll, CRM, payments, or a database"
-description: "Connect Gusto, Rippling, HiBob, or another payroll or HR system, HubSpot or Salesforce, Stripe, or a database so Ari plans from your records. What each one needs, how long the first sync takes, what reaches your Model, how to have Ari build a connection to a system with no integration, and what to do when you cannot connect."
+description: "Connect HR, payroll, CRM, payments or a database, check the first import and find another route if your source is missing."
 ---
 
-Connect your other business systems when your plan needs more than your books: payroll and HR for headcount and pay, a CRM for pipeline and bookings, a payments system for revenue detail, or a database for your own records. Each one syncs every night, and cfo.ai only reads from it. To connect QuickBooks, Xero, NetSuite, or Rillet, see [Connect your accounting system](/guides/connect-accounting).
+Connect payroll, sales or payment data to build a plan from records you already keep. For bookkeeping software, use [Connect your accounting system](/guides/connect-accounting).
 
 ## Before you start
 
@@ -57,7 +57,7 @@ The [integrations directory](/reference/integrations) lists every source and how
         On the **Integrations** tab, search by name, or filter by type, such as **HR & Payroll** or **CRM**. Select **Connect** on the card.
       </Step>
       <Step title="Sign in">
-        An HR or payroll system opens a connection window that lists what cfo.ai can read. Select **Next**, then **Open window**. The system's sign-in page opens in a new window. Sign in with an admin account, the same way you usually sign in to that system, including single sign-on if your company uses it. Choose the company if asked, then approve the permissions cfo.ai requests. The window closes and you return to cfo.ai. If that window closes before you finish and the card reads **[Source] was not connected**, see [Setup not finished](/guides/fix-a-connection#setup-not-finished-finish-or-cancel-it). Rippling opens Fivetran's setup window, where you enter the Rippling API key. Stripe (Direct) opens Stripe, where you install cfo.ai's Stripe app with read-only access. Most other sources open Fivetran's setup window, where you sign in or enter the source's credentials.
+        Sign in to the account that holds the data and approve the requested permissions. If you see **Next → Open window**, finish there and return to cfo.ai. For Rippling, enter the API key in the setup window.
       </Step>
       <Step title="Choose tables, if asked">
         If the source offers a table picker, review the selection, then select **Finish setup & sync [N] tables**. See [Choose which tables a source syncs](/guides/choose-synced-tables).
@@ -71,49 +71,27 @@ The [integrations directory](/reference/integrations) lists every source and how
 
 ## How long the first sync takes
 
-| Source | Usual time |
-| --- | --- |
-| HR and payroll through Merge | Allow time for the provider to prepare its first report. |
-| HiBob | Minutes, or a few hours for a large company |
-| Rippling | Minutes |
-| HubSpot, Salesforce | Minutes to an hour |
-| Stripe (Direct) | A day or more for an account with a long history, because the first sync lists every object |
-| Databases and other sources through Fivetran | Depends on size. Fivetran copies each table's full history first, which can take many hours. |
-
+A roster or sales pipeline can be ready in minutes. A database or Stripe account with years of history can take longer. Check the connection before relying on a report.
 ## What to do while it syncs
 
-You can keep working while it syncs.
-
-- When you connect from a chat, Ari posts there when the first sync finishes or fails. In the sidebar, the orange dot disappears when the data is in.
-- Ask Ari whether the load is still running before you treat a long wait as a failure.
-- Do not connect the source again to speed things up. cfo.ai does not offer **Reconnect** while a sync is running.
-
+Keep working in another Page. If you started from chat, return there to check the result. Avoid making another connection to the same account.
 ## What reaches your Model
 
-| Source | What lands |
+| Source | What to verify |
 | --- | --- |
-| HR and payroll systems | An employee roster with jobs, pay, and groups such as departments. Ari writes the saved queries that bring the roster into your Model after the first sync; a connection made before late November 2026 keeps the one cfo.ai added then, **HRIS Employees**. Payroll systems that connect through Merge, such as Gusto, also sync each payroll run with each employee's gross and net pay; ask Ari for a saved query to bring them into your Model. Rippling syncs the roster tables, without payroll runs. |
-| HubSpot | Deals with their pipelines, stages, owners, contacts, companies, line items, and invoices. Ari writes the saved queries after the first sync; a connection made before late November 2026 keeps the one cfo.ai added then, **HubSpot Deals**. |
-| Salesforce | Opportunities, accounts, and users. Ari writes the saved queries after the first sync; a connection made before late November 2026 keeps the one cfo.ai added then, **Salesforce Opportunities**. |
-| Databases and data warehouses | The tables they sync. cfo.ai saves one query for each synced table, which loads that table's rows, and Ari writes any other saved query you ask for. For a table whose sync marks deleted records, the query cfo.ai saves leaves those rows out. A query saved before cfo.ai added this rule keeps loading every row until you ask Ari to change it; see [Saved queries](/reference/imported-data#saved-queries). |
-| Stripe, Shopify, and other apps | The tables they sync. Ari writes the saved queries that bring them into your Model after the first sync. |
+| [Payroll](/reference/payroll) | Compare a department's headcount with the roster. Check whether historical payroll is available. |
+| [CRM](/reference/crm) | Compare open deals by stage and close date. |
+| [Payments](/reference/commerce) | Check a month of transactions and the currency. |
+| [Database](/reference/databases) | Check that the tables and date fields you need are included. |
 
-If a connection reads **No queries yet**, its data synced but nothing brings it into your Model yet. Select **Set up queries with Ari** on its card.
-
+> Show the dates and row counts for the tables we imported. Which ones are ready for the forecast?
 ## Keep the data current
 
-After the first sync, each connection syncs every night on its own. Changes in the source, such as a new hire or a pay change, reach your Model after the next sync.
-
-To get newer data sooner, sync it yourself:
-
-- Open the connection's page from the sidebar and select **Sync now**.
-- Or ask Ari: "Sync Gusto now."
-
-See [Refresh data or change when it refreshes](/guides/refresh-data).
+Check **Last synced** before each reporting cycle. [Refresh now or change the schedule](/guides/refresh-data). To bring in another table, [check your selection](/guides/choose-synced-tables).
 
 ## Bring in data from a source that has no integration
 
-When a system is not in the directory, such as a tenant portal, a billing tool, or a vendor's API, ask Ari to build a connection to it. You store a login or an API key for the source, Ari writes a script that fetches the records you name, and cfo.ai runs that script again once a day. cfo.ai calls this a source connection. Use it for a source that signs you in with a username and password, a source that gives you an API key, or public data that needs no sign-in.
+If your system is missing from the directory, ask Ari to check whether it can fetch the records directly.
 
 You need to be a workspace admin, and you need a login or key for the source. Where the source lets you, create one for this connection with the least access it offers, such as a read-only user: the script signs in with it and can do in the source whatever that login can.
 
@@ -128,7 +106,7 @@ You need to be a workspace admin, and you need a login or key for the source. Wh
         Ari first checks whether an integration, an MCP server, or an API already carries the source, and uses that when one does.
       </Step>
       <Step title="Enter the login or key on the card">
-        Ari posts a card titled **Connect [source]** that shows the source's address. For a login, fill in **Username** and **Password**. Fill in **Authenticator setup key (optional)** only when the source asks for a code from an authenticator app. For a key, fill in **Key**. For a source that needs several values, such as an API key and an account ID, the card shows one field for each and names the domains the values are sent to. Then select **Connect**; the card reads **Connection added**. Type the login or key only on the card, never in the chat.
+        Review the address on the **Connect** card. Enter the login or key only on that card. Never paste a secret into chat.
       </Step>
       <Step title="Let Ari fetch">
         Ari starts the fetch as background work, and you can keep working. It signs in to the source, fetches the records you named, checks them, and loads each table as a data source. The chat gets Ari's report when the fetch finishes or stops.
@@ -147,7 +125,7 @@ You need to be a workspace admin, and you need a login or key for the source. Wh
         In the sidebar, point at **Connections** and select **+** (**Add integration**). On the **Integrations** tab, type the system's name in **Search integrations**.
       </Step>
       <Step title="Select Ask Ari to connect">
-        When nothing matches and no filter hides a match, select **Ask Ari to connect [what you searched for]** under the search box. A chat opens with your request to connect that system. If the directory reads **No integrations found** instead, clear the filter. [The directory in the app](/reference/integrations#the-directory-in-the-app) lists every line this step can show, including the one that appears while the workspace's AI usage is blocked.
+        Clear any filters, then select **Ask Ari to connect** under the search box. Tell Ari which records and date range you need.
       </Step>
       <Step title="Answer Ari and continue on the card">
         Ari checks whether an integration or MCP connector already covers the system. When none does, answer Ari's questions, and Ari posts the card. Continue from the second step of the **Ask Ari** tab.
@@ -156,32 +134,14 @@ You need to be a workspace admin, and you need a login or key for the source. Wh
   </Tab>
 </Tabs>
 
-For public data that needs no sign-in, such as exchange rates from a public API, Ari shows no card. It builds one table from up to eight public API addresses and refreshes it the same way.
-
-After the first fetch, cfo.ai repeats it once a day without you: when the nightly run starts at 02:00 UTC, or at a time of day you ask Ari to set, such as "Fetch the tenant portal at 6:30 AM Pacific." Each fetch replaces the whole table. To get newer data sooner, ask Ari to fetch from the source again. See [Refresh data or change when it refreshes](/guides/refresh-data#change-when-a-connection-refreshes).
-
-If a fetch stops:
-
-- When a fetch you asked for stops with a question, such as a login the source rejected, Ari tells you in the chat that asked for it.
-- The connection reads **Needs attention** when the latest fetch ended without data: it failed, it loaded no table, or nobody entered the code in time. Ask Ari to fetch from the source again.
-- A scheduled fetch does not stop with a question, except to wait for a sign-in code. When it gets some of the data and not the rest, or cannot load all it got, cfo.ai loads the tables that arrived whole, and Ari tells the person who made the connection in a chat, the first night it happens: what is missing and what it needs from you. Ari writes there once more on the first night nothing is missing, and not on the nights in between.
-- When a scheduled fetch fails and delivers nothing, even after Ari tried to repair its script, Ari tells the person who made the connection in a chat what the fetch tried, the first night it happens. Ari does not write again about later nights that deliver nothing, until a fetch has delivered data again. A fetch that someone stopped says nothing.
-- When a scheduled fetch changes the saved script, as a repair does, Ari tells the person who made the connection which revision the fetch saved and which earlier revision to restore to undo the change. Ari says so even when the data loaded. To restore a revision, see [A source Ari fetches waits for a code or needs attention](/guides/fix-a-connection#a-source-ari-fetches-waits-for-a-code-or-needs-attention).
-- cfo.ai has no form for changing a source connection's saved login or key. When the password or key changes, ask Ari to connect the source again, then remove the old connection in **Settings → Connections**.
-- cfo.ai does not open a browser to sign in for you. Ari's script signs in with web requests to the source's own domain, so a source that signs in only through a separate single sign-on provider or a browser check cannot be fetched this way. Use an API key if the source offers one, or export the data and [upload it as a CSV](/guides/upload-a-csv).
-
-[MCP and API connection statuses](/reference/connected-services#statuses-of-a-source-ari-fetches) lists each status and message, and [How connected data reaches your Model](/concepts/connected-data#a-source-with-no-integration) explains what Ari can and cannot see.
+When the first fetch finishes, compare a total and the date range with the original report. If a code expires or a fetch needs attention, [open the connection](/guides/fix-a-connection#a-source-ari-fetches-waits-for-a-code-or-needs-attention).
 
 ## If you cannot connect
 
-- If your system is not in the directory, such as Toast or bill.com, ask Ari to build a connection to it; see [Bring in data from a source that has no integration](#bring-in-data-from-a-source-that-has-no-integration). Or export the data and [upload it as a CSV](/guides/upload-a-csv). For payroll, a payroll register or an employee list with one row per employee or pay run works well. For payments, use a transactions export with a date and an amount on each row. You can also attach the export to a chat and ask Ari to load it.
-- If you are not an admin in the system, [invite the person who is](/guides/invite-teammates) to your workspace and ask them to connect it, or export the data yourself and upload it.
-- If you cannot get a Rippling API key, upload an employee export as a CSV. To let Ari look up people in Rippling without syncing, connect Rippling's MCP server, which needs a Rippling AI trial or subscription. See [Give Ari access to another service](/guides/give-ari-another-service).
-- If your data is in a database cfo.ai does not list, copy it into a PostgreSQL-compatible database if you can, and connect that database.
-- If you only need a live lookup, such as today's balance or an open invoice, connect the service's MCP server or API instead. See [How connected data reaches your Model](/concepts/connected-data#integrations-and-mcp-servers-do-different-jobs).
-- If the card asks you to choose or change a plan, check its tooltip. See [Directory cards](/reference/connection-setup#directory-cards) for what the plan and **Premium** labels mean.
-
-An upload does not refresh, so upload a new export when the numbers change.
+- If someone else has the login, [send a connect link](/guides/send-a-connect-link) where available.
+- If a plan notice replaces **Connect**, check the [directory card](/reference/connection-setup#directory-cards).
+- If you can export the records, [upload a CSV](/guides/upload-a-csv). Replace it when the source changes.
+- For a live lookup, [connect a service through an API or MCP](/guides/give-ari-another-service).
 
 ## If something goes wrong
 

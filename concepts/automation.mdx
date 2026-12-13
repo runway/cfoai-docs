@@ -1,88 +1,51 @@
 ---
 title: "Skills, Triggers, and Guides"
-description: "How Skills and Triggers let Ari repeat work, and how a Guide walks a person through it: what each one is for, how Ari picks a Skill, how a Trigger runs with nobody watching, what a run cannot do on its own, when a run fixes a problem itself or asks you for a decision, and the record each run keeps."
+description: "Choose a Skill for a procedure, a Trigger for a schedule or a Guide for a walkthrough."
 ---
 
-Skills and Triggers let Ari repeat work, so you explain a job once instead of every month, and the work happens on time even when you are not there. A **Skill** tells Ari how to do a job. A **Trigger** tells Ari when to do it. A **Guide** shows a person around the work, one step at a time.
-
-Take a month-end review. A Skill holds your steps: compare Actuals with Forecast for the closed month, flag any line more than 10% off, and write the summary in your usual format. A Trigger runs the review on the fifth of each month and emails you the summary. A Guide walks your board through the variance Page before the meeting.
+For a monthly board report, a Skill tells Ari how to check the figures. A Trigger tells Ari when to run that check. A Guide shows the board where to look.
 
 ## How Ari picks a Skill
 
-A Skill has a name, a description, and instructions. On every request, Ari sees the name and description of each Skill it has: the built-in Skills, the workspace's shared Skills, and your own Skills that apply in this workspace. When a request matches a description, Ari reads that Skill's instructions and follows them. Nobody has to name the Skill. That is why a description works best when it is written as "Use when…": it is what Ari matches against.
+Ari uses a Skill's name and description to decide when its instructions apply. “Use when preparing the monthly board report” describes a clearer occasion than “Use for finance.”
 
-Skills come in three kinds:
+- A **built-in Skill** comes with cfo.ai. Some are [optional](/guides/turn-on-built-in-skills).
+- A **personal Skill** follows you across workspaces unless you restrict it to one.
+- A **workspace Skill** gives the team a common procedure. If your personal Skill has the same name, Ari uses yours.
 
-- Built-in Skills come with cfo.ai, which keeps them up to date. Nobody can edit them. Most are always on; seven optional ones, **Entity consolidation**, **Model audit**, **Flash report**, **Investor review**, **Model migration tie-out**, **Source tie-out**, and **Workbook template fill**, stay off until someone in the workspace turns them on. A Trigger of yours that names an optional built-in in its instructions also gives that Skill to its runs and to your own chats in that workspace, while the Trigger is on or one of its runs is in progress, with the switch still off; see [Turn on a built-in Skill](/guides/turn-on-built-in-skills#a-trigger-that-names-a-built-in-skill).
-- Your own Skills belong to you, the person who saved them. Ari follows them whenever it works for you, in every workspace where you are a Workspace admin or a Workspace member, so a fractional CFO who saves a close review once has it in every client's workspace. Other people in a workspace have their own Skills, and yours do not change their chats unless you ask Ari to give them a copy. A Skill of yours cannot take a built-in Skill's name, and when cfo.ai later ships an optional built-in under a name you already use, the built-in wins only in a workspace that turns it on; see [Update or remove a Skill](/guides/save-a-skill#update-or-remove-a-skill).
-
-- Workspace Skills belong to one workspace: an administrator made one of their own Skills available to everyone there, and every member's Ari follows it. Any administrator can edit or delete it. When you have a personal Skill with the same name, Ari follows yours in that workspace; see [Make a Skill available to everyone in a workspace](/guides/save-a-skill#make-a-skill-available-to-everyone-in-a-workspace).
-
-A Skill of your own can also be limited to one workspace, for a procedure built on one company's own accounts, systems, people, or figures. Ari follows a limited Skill only in that workspace. [Save a workflow as a Skill](/guides/save-a-skill) shows how to limit one. Ari tells you where a Skill it saved applies.
-
-A new or changed Skill reaches a new chat at once, and a chat already open within a message or two. A Skill holds a process. A fact that everyone at a company should share, such as how the company defines bookings, belongs in workspace memory instead, which applies to every administrator's chats in the workspace; see [What Ari remembers](/concepts/ari-memory).
+For a definition such as what your company counts as revenue, [workspace memory](/concepts/ari-memory) is usually enough.
 
 ## Files saved with a Skill
 
-"Can my teammate run my report Skill without my template?" Yes, when the template is saved with the Skill. A Skill carries a file when its instructions refer to a file that the person saving the Skill uploaded in that workspace. The built-in **Workbook template fill** Skill has Ari do this with your workbook when it saves which cell gets which figure.
+Someone who can use a Skill can also ask Ari to use the files saved with it. Sharing a Skill that fills your investor template can give a teammate access to the template's contents through Ari. The original chat stays private.
 
-Ari can open a file saved with a Skill for each person it runs that Skill for. For your own Skill, that is you, in any of your chats in the workspace, even after you delete the chat you attached the file in. When you give a teammate a copy of the Skill, or make it available to everyone in the workspace, the file goes with it, and Ari can open it for those people too.
-
-Take a monthly investor workbook. Dana attaches the template, Ari fills it and saves the mapping as a Skill, and Dana gives Lee a copy of the Skill. Next month Lee asks Ari for the workbook, and Ari fills Dana's template without Lee attaching it.
-
-Lee does not see Dana's chat or the message she sent with the file. Ari does read the file and use what is in it for Lee, so treat a file saved with a Skill as shared with everyone who has that Skill.
-
-Three rules keep this narrow:
-
-- Only a file a person uploaded can be saved with a Skill, and only when that person is the one who saves the instructions that refer to it. A file Ari made and a copy of a connected Google Sheet cannot.
-- The file opens only in the workspace it was uploaded in, and only while the Skill's instructions still refer to it. Taking the reference out of the instructions takes the file off the Skill for everyone.
-- Sharing a Skill or making it a workspace Skill carries the files already saved with it, and never adds a file of the person who shares it.
-
-When Ari cannot open a file that a Skill refers to, the file is not available to that run: it is not saved with the Skill, or the Skill is running in a workspace other than the one the file was uploaded in. To save a Skill with a file, or to fix a Skill whose file does not open, see [Save a workflow as a Skill](/guides/save-a-skill#if-something-goes-wrong).
+Files remain tied to the workspace where you uploaded them. A Skill you can use across clients may still need a separate template in each workspace. [Save or share a Skill](/guides/save-a-skill).
 
 ## How a Trigger runs with nobody watching
 
-A Trigger is a saved request with a schedule that runs on the Trigger's own time zone, or with one date and time for a job that runs once, such as a reminder; see [Schedule a report or a reminder with a Trigger](/guides/schedule-a-trigger). At each scheduled time, cfo.ai starts a new chat for the run and Ari works through the saved instructions, with the access of the person who set up the Trigger. The saved instructions are the authorization for the run.
+A Trigger runs with its owner's access. It starts in Main unless the instructions name another Scenario. It has no Page open, so “check this table” leaves it guessing. “Compare the Cash forecast in Main with the approved budget” identifies the work.
 
-A run starts with no Page open and works in Main, unless the instructions name another Scenario. It works on exactly what the instructions name. If a connection the instructions name was removed, or was renamed and the instructions name it in plain words, the run reports that instead of using another connection. If a Page or a table they name was removed, or was renamed and the instructions name it in plain words, the run does not deliver figures from something that looks similar in its place. It can read likely replacements to tell which one serves the request. When one replacement clearly serves the same request, the run changes the Trigger's instructions to name it and then works from the changed instructions, which is a fix you can undo; see [When a run fixes a problem or needs your decision](#when-a-run-fixes-a-problem-or-needs-your-decision). When no replacement is clear, the run delivers the parts the missing Page or table does not affect and reports what is missing.
-
-A Trigger can follow an object after you rename it when the instructions include its reference. Check the saved instructions after renaming a source that you identified only by name.
-
-When a connection is removed, cfo.ai also pauses every Trigger whose instructions refer to it the way Ari writes a connection, so the Trigger does not fail run after run; a Trigger that names a removed connection the way Ari writes it, but escaped that pause, pauses on its first run that is refused there. The Triggers page keeps the reason. [Schedule a report or a reminder with a Trigger](/guides/schedule-a-trigger#if-something-goes-wrong) has the exact rule and how to resume the Trigger.
-
-Nobody reads the chat while a run works, so nobody can answer it. When Ari would ask you a question, it makes a reasonable assumption, keeps going, and states the assumption in its result. Its questions, plans, and buttons stay in the chat for you to read later. Answering one later starts a new turn in that chat; it does not change what the run already did. That turn is an ordinary chat turn, so Ari can ask you to approve a call in it.
+A second scheduled start is skipped while an earlier run is still active. Paused time isn't replayed. See [Schedule a Trigger](/guides/schedule-a-trigger).
 
 ## What a run cannot do on its own
 
-A run never waits for a person, so anything that needs a person's approval stops short:
+A scheduled run cannot press an approval button. An action set to **Ask first** won't run unattended. A message to a Slack destination you explicitly named can go out automatically.
 
-- A Scenario merge or deletion that the run prepares waits in its chat until someone presses the confirmation button.
-- A run does not delete imported data your Model still uses. A Variable or Dimension that a saved query loads stays while a formula, table, Canvas block, setting, or hand-added item reads it, or while it holds a formula of yours, even when the instructions say to delete it, its table, or its Page. The run reports what it kept. To remove it, ask Ari in a chat and confirm the list it shows; see [Saved queries](/reference/imported-data#saved-queries).
-- An email to anyone but you waits as a preview in the chat until someone presses **Send**.
-- A run reports to you in cfo.ai, as a message in the chat you created the Trigger from, or in your most recent chat in the workspace when that chat is gone; with no chat of yours in the workspace, nothing is posted and the run's record says so. It can email you or message you in Slack only when its instructions name that channel, apart from a decision the Trigger waits on, which cfo.ai sends you in a Slack direct message; see [When a run fixes a problem or needs your decision](#when-a-run-fixes-a-problem-or-needs-your-decision). Two Slack destinations reach other people, and only when you choose them. One is a Slack channel Ari is in, private or public: when you point the Trigger at one, or its instructions name one, its runs post the result there, and everyone who can read the channel reads what you could read. The other is one person's Slack direct messages: when you name a teammate in your connected Slack workspace by the email on their Slack profile, each run sends them the result, prepared with your access, whether or not they have a cfo.ai account. Ari refuses an email that Slack workspace does not know when it saves the Trigger. The run sends nothing on its own; the message is part of the saved task, so the instructions must still say what to send.
-- A connected action set to **Ask first** needs someone to approve it. An unattended Trigger cannot approve the request.
-
-A Trigger does one run at a time. When a run is still going at the next scheduled time, that time is skipped. A paused Trigger does not catch up: when you turn a recurring Trigger back on, it waits for its next scheduled time. Runs use AI usage like any chat with Ari; see [Plans, AI usage, and connection slots](/concepts/plans-and-usage).
+The destination matters. People in a channel can read what Ari posts with your access, even if they cannot open the source Page.
 
 ## When a run fixes a problem or needs your decision
 
-Why did a Trigger change its own instructions, or message you in Slack when its instructions never mention Slack? A run that meets the same problem every time does one of two things, and which one depends on whether the fix can be undone.
+A run can make a reversible correction, such as updating its instructions after a column changes names. The run chat records what changed.
 
-A run can fix a recurring problem by changing its saved instructions or making a Model edit you can undo. For example, if a source stops providing a column, review the run chat to see how the report changed.
-
-A choice only you can make stays yours: a change the instructions forbid or keep for you, or one that cannot be undone. A limit the instructions put on other changes, such as "Make no changes to data, models, pages, memories, or other schedules", does not stop a run from fixing the Trigger's own instructions. To keep the instructions as you wrote them, say so in them, for example "Never change this schedule's instructions yourself". A run then asks you instead of changing them. The run keeps doing the work it is allowed to do and records the choice as the decision the Trigger waits on. cfo.ai sends you that decision once, in a Slack direct message. When Slack has no way to reach you, for example because the workspace has no Slack connection or Slack has no account under your cfo.ai email, the message is posted in your cfo.ai chat instead. The Slack message goes to you alone, never to a Slack channel the Trigger posts in, and cfo.ai sends it even when the instructions name no Slack delivery. When the message cannot be delivered either way, for example because Slack cannot reach you and you have no chat in the workspace, the Trigger does not start waiting, and the next run that needs the decision sends it.
-
-Open the decision message in Slack or cfo.ai. Follow its link to the run chat and reply there. If the message could not be delivered, the next run tries to send it again.
+When a choice needs you, the decision message links to the run chat. Later runs can continue the remaining work while the decision stays open. [Respond to a decision](/guides/schedule-a-trigger#answer-a-decision-a-trigger-waits-on).
 
 ## The record each run keeps
 
-Each run's chat is its record, listed in the Trigger's history. A run ends by reporting its outcome: the saved task was done, it was not done, with the run's own sentence for why, or the run ended without reporting either. A result delivered with a part missing, such as a source the run could not read, is **Delivered with gaps**: it counts as a delivery, and the run's own sentence says what was missing, but the next run still catches up from the last run that delivered everything, so the missed work stays in scope. A Trigger that refreshes a connection succeeds only when the import that run started finishes. When three runs in a row deliver nothing and none of them reached you with a message, cfo.ai pauses the Trigger and tells you in your most recent chat; see [Schedule a Trigger](/guides/schedule-a-trigger#if-something-goes-wrong). When three runs in a row deliver with gaps and none of them reached you, cfo.ai keeps the Trigger running and tells you once, in your most recent chat and nowhere else; with no chat of yours in the workspace, the notice waits until you have one. The same section describes that notice.
-
-Each run's report stays in the run's record, not in Ari's memory. Memory holds only what a person states in a message or in a document they give Ari to remember, and no person's message starts a run, so a run cannot save a memory. A figure that later runs must compare against, such as last week's ending cash, belongs on a Page or in a table that the instructions name. When you reply in a run's chat, Ari can save what you state there, as in any chat. You can still ask Ari about earlier runs in any chat, such as "What did my cash Trigger find last month?": Ari reads the summary of the run you ask about from the Trigger's history. The next run reads the last run's record: what it found, how long that has held, what it already told you, and the decision the Trigger waits on, if any. A report the instructions ask for every time goes out every time. A warning goes out when something changes, so the same warning does not repeat on every run.
+The history of a Trigger links to each run's chat. A run may have started without delivering everything you requested. **Delivered with gaps** is a reason to check which sources or sections are missing before sending the report on.
 
 ## Guides show people around
 
-A Guide is a saved walkthrough that spotlights parts of the workspace, such as a Page, a block, or one cell, with a short note at each stop. A Guide can be a step-by-step tour, a walkthrough of an analysis, or a single explanation. Ari builds Guides from your description, and they are saved in the workspace for everyone. People start a saved Guide by asking Ari for it, or with the **Start tour** or **Start walkthrough** button Ari posts in the chat. A button in a Canvas block, or **Take the tour** on an invitation, can also start one. Saved Guides are not listed in the Help center. See [Walk someone through a Page with a Guide](/guides/create-a-guide).
+A Guide points to the cells or charts someone should inspect and explains each stop. A Guide about hiring might start at the proposed hires, show the extra payroll and finish at the lowest cash balance. [Create a Guide](/guides/create-a-guide).
 
 ## Choosing between them
 

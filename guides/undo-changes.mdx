@@ -1,7 +1,7 @@
 ---
 title: "Undo a change or restore an earlier version"
 sidebarTitle: "Undo a change"
-description: "Take back a change you or Ari made, find a change in version history, or return a Scenario to how it was at an earlier time."
+description: "Undo a single edit, reverse a change Ari made or restore an entire Scenario from version history."
 ---
 
 Every change to the Model is recorded in version history, whether you made it or Ari did, so you can undo a change or return a Scenario to an earlier point. Choose the method by whose change it is and how far back you want to go.
@@ -17,7 +17,7 @@ Every change to the Model is recorded in version history, whether you made it or
 
 Press **⌘ Z** (**Ctrl Z** on Windows and Linux) to take back the last change you made to the Model, and **⌘ Shift Z** (**Ctrl Shift Z** or **Ctrl Y** on Windows and Linux) to redo it.
 
-**⌘ Z** undoes only the edits you made in this browser tab since it opened. It does not undo Ari's changes or changes from an earlier visit; use version history for those. It does not undo Model changes while you are typing in a text field or the formula editor, or while you are viewing a past version; inside a Page's text, it undoes your typing instead. The notices undo and redo show are listed in [Keyboard shortcuts](/reference/keyboard-shortcuts#undo-and-redo).
+**⌘ Z** only covers your edits in this browser tab. For Ari's work, another person's edit or a change from an earlier session, use **Version history**.
 
 ## Ask Ari to undo
 
@@ -32,10 +32,10 @@ Ari reads version history and undoes the entries that made up the change. Entrie
     Select **Version history**, the clock icon in the Page header. Entries are listed newest first, each with who made the change, when, and what it touched. A phone or tablet browser does not show the button; ask Ari to undo the change, or ask your browser for its desktop site.
   </Step>
   <Step title="Find the change">
-    Use **Filter version history**, the filter icon at the top of the panel, to show only some people or kinds of change, or **Jump to date**, the calendar icon beside it, to move to a day. To see what an entry changed before you undo it, point at the entry and select the arrow that appears at its left edge (**Expand change details**). An entry for a change Ari made names who asked for it. When the request came from a chat in the cfo.ai web app, its details also show the message that asked, to that person and to administrators; see [The message that asked Ari](/reference/scenarios-and-history#the-message-that-asked-ari).
+    Use **Filter version history** or **Jump to date** to find the entry. Choose **Expand change details** to see what it changed. An entry with several edits will undo all of them together.
   </Step>
   <Step title="Undo it">
-    Point at the entry, select its **…** actions button, and choose **Undo this change**. On an entry that reads **[n] edits**, **Undo this change** undoes every change the entry holds; see [Version history panel](/reference/scenarios-and-history#version-history-panel). Undo puts back only what that change wrote, such as a Page's name or one formula, and keeps every later change. If a later change edited the same thing, nothing is undone, and a notice says what the later change edited: **A later change edited the [field] of [subject], so this change can’t be undone on its own.** Undo the later change first, then this one. In a Scenario, undoing its only edit to something it read from Main returns that item to Main's current version; see [Version history records every change](/concepts/scenarios#version-history-records-every-change). A change a Scenario inherited from Main, whose summary reads **in Main Scenario**, has no **Undo this change** inside the Scenario; undo it in Main. **Undo this change** is shown only when you can edit the Scenario.
+    Select **… → Undo this change**. You need edit access. If a later edit changed the same field, undo that edit first or correct the field directly to keep the later work. For a change marked **in Main Scenario**, open Main.
   </Step>
 </Steps>
 
@@ -43,13 +43,13 @@ The undone entry is struck through and marked **Undone**, and the new entry that
 
 ## Restore an earlier version
 
-Restoring returns the whole Scenario to an earlier point and rolls back every change made after it. You can ask Ari, naming the Scenario and the point, such as "Restore Main Scenario to how it was yesterday at 5 p.m.", or restore it yourself:
+Restoring rolls back **every change to this Scenario after the point you choose**, including teammates' work. You need full access. You can't restore a Snapshot. To check an earlier version without changing anyone's work, [take a Snapshot there](/guides/save-a-snapshot#snapshot-an-earlier-version).
 
 1. In version history, select the entry for the point you want. The Model shows how it looked then, with a banner that reads **Viewing [time] · Read only**.
 2. Select **Restore** in the banner, or open the entry's **…** actions button and choose **Restore this version**.
 3. Review the dialog, which gives the number of changes it will undo and who made them, and select **Restore version**.
 
-The restore is itself a recorded change, so you can undo it: select **Undo** on the notice that confirms the restore, or undo the restore's entry in version history. Restoring needs full access to the Scenario. On a Snapshot, which is pinned to one moment, **Undo this change** is not shown and **Restore this version** is turned off. In a Scenario other than Main, changes made in Main stay as they are. When Scenarios were branched from this one, the dialog offers to restore them to the same time as well.
+To reverse a restore, select **Undo** on the confirmation notice or undo the restore entry in version history.
 
 To leave the past version without restoring it, select **Back to latest**.
 

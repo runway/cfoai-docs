@@ -1,241 +1,121 @@
 ---
 title: "Table editing and menus"
-description: "Check what a cell reads, use the right-click menus and remove rows safely."
+description: "Trace a cell, edit a value or remove a row without deleting a Variable you still need."
 ---
+
+Right-click a cell to work on a single value. Right-click a row name or column heading to work on the whole row or column.
 
 ## Controls in the grid
 
-| Control | Where | What it does |
-| --- | --- | --- |
-| **Build your table** | A new, blank table | Hint: **Add a row below or a column above**. |
-| **Add row** | Last row of the table | Opens the [Create or search field](/reference/table-blocks#add-rows-and-columns-the-create-or-search-field) for rows. |
-| **Add column** | **+** at the right end of the column headers | Opens the Create or search field for columns. |
-| **Insert row below** | **+** at a row's left edge | Opens a new row with **Type a name or / to search**. A name and **Enter** creates a Variable there, or an item when the row above is an item. **/** opens the search. |
-| **Reorder row or open row menu** | Grip at a row's left edge | Drag to reorder; click for the row's menu. Dragging a Dimension's items sets its sort to **Manual**. The **+** and the grip appear when you point at a row and hide when a mouse-wheel scroll moves that row away from the pointer; they come back on the row under the pointer once you move it. |
-| **Edit variable formula** | *f* button when you point at a row name or column header | Opens the formula for the whole row or column. |
-| **Segment by** | Branch button beside a row name or column header | Break the row or column down by a Dimension. For example, segment Revenue by Region. |
-| **More header actions** | Button when you point at a column header | Opens the column's right-click menu. |
-| **Edit formula for [Dimension]** | Button when you point at a Dimension's label row | Opens the formula every item at that level shares. |
-| **Create [Dimension] item** | **+** at the end of a Dimension's items | Adds an item. Reads **Create [Dimension] item under [parent]** inside a nested breakdown. A paste that fills down from one cell and runs past the last item adds a row here for each extra pasted line, and each new row shows the notice an item you add by hand shows. A line gets a row when it holds a name in the column of row names or a value the new row can take. Where the new row would be a group heading, which holds no values, only a line with a name and no values gets a row. A line with no name is called **New item**, then **New item (1)**, and so on. A line whose name the table already has adds no row and saves nothing. Rows are added in pasted order after the items already there, and a Dimension with its own sort keeps that sort. A paste into rows you selected adds none, and neither does a paste where this button is unavailable. The button shows only for a Dimension of text items. One undo removes the added rows and puts back the values the paste changed. |
-| **Show formulas** / **Hide formulas** | *f* button at the top of the row-name column | Peeks at, opens, or closes the formula columns. |
-| Arrow beside a row name | A row with rows under it | Expands or collapses them. **Shift**-click, or **⌘**-click on a Mac, does it for every sibling row at that level. Your browser remembers rows you open or close. Rows you have not touched start open or closed by the table's [**Rows open to**](/reference/table-blocks#table-block-settings-menu) choice. |
-| Arrow in a column group's header | A group of columns, such as a region over its months | Collapses the group to its total column, or expands it. **Shift**-click, or **⌘**-click on a Mac, does it for every sibling group at that level. Groups you have not touched start open or closed by the table's [**Columns open to**](/reference/table-blocks#table-block-settings-menu) choice. The header's *f*, **Segment by**, and more-actions buttons appear to the right of the arrow and the group's name, so the arrow stays clickable; a group too narrow for both keeps them at its edge. |
-| **LC** | Last close period | Opens **Edit last close** if the table includes Last close and uses the Scenario’s default date granularity. Otherwise it only labels the period. See [Last close](/guides/set-dates-and-last-close). |
-| **Space** | A blank spacer row, when you point at it | Select it to replace the space with a row. |
-| Checkbox | Each value cell of a true-or-false Variable | Shows checked for true (`1`) and empty for false (`0`) or a blank cell. Select the box, or press **Space** on the selected cell, to switch it; the cell saves `1` or `0`, and you can undo it. A click beside the box only selects the cell. When the cell's own formula calculates the value, such as `Revenue > 0`, the box shows the result, and selecting it opens that formula instead. Double-click, or start typing, to edit the formula. The box is dimmed where you cannot edit the cell, such as on a phone, on a Page you can only read, and in a compared Scenario's columns. Total columns, row totals, **Variance** and **Variance %** cells, errors, and values other than true and false show as text. A true-or-false Dimension's items show as text. |
-| Underlined text | A value cell whose whole text is one web address that starts with `http://` or `https://`, such as `https://example.com/invoice` | The text is a link, underlined in the cell's own text color. Select the text to open the address in a new browser tab; the cell is selected too. A click beside the text only selects the cell. These also select without opening the link: a click with **Shift**, **⌘**, **Control**, or **⌥** held, a press held for half a second or longer, a drag, and the second click of a double-click. **Enter** still edits the cell; from the keyboard, open the [cell menu](#cell-menu) and choose **Open link**. On a phone or tablet, tap the text. Text that holds anything beside the address, such as `See https://example.com`, stays plain text, and so does an address with a space in it or one that starts another way, such as `mailto:`. Numbers, dates, checkboxes, picked items, and errors are never links, and neither is a row name or a column header. An Excel download writes most of these cells as links too; [What you get](/guides/download-a-spreadsheet#what-you-get) lists the cells it writes as plain text. |
-| Bar along the bottom edge | A table whose columns do not all fit. With a mouse or trackpad the bar always shows; on a touch screen it shows after you tap the table. | Scrolls the table sideways across its columns. **Shift** and the mouse wheel, a trackpad swipe, or a swipe on a touch screen do the same. A table whose columns all fit has no bar. The columns and date window are the same for everyone who opens the Page; whether a column group is open is remembered in your own browser. |
-| Bottom edge | Below the last row | Drag to resize the table. Double-click, or press **Enter**, to fit the table to its content. The height is saved in your browser. |
-| **Mention cell in chat** and **Open context menu** | Buttons above one selected cell, at its right edge, or below it when there is no room above | Add the cell to the current chat, or open the cell menu. |
+| Control | What it does |
+| --- | --- |
+| **Build your table** | Starts an empty table. |
+| **Add row** / **Add column** | Adds an existing field or creates one. |
+| **Edit variable formula** | Changes the formula for the Variable. |
+| **Segment by** | Shows a breakdown, such as payroll by department. |
+| **Show formulas** | Puts formulas beside their values. |
+| Arrow beside a group | Expands or collapses supporting detail. |
+| **LC** | Marks the boundary between Actuals and Forecast. |
+| **Mention cell in chat** | Gives Ari the selected cell as context. |
 
-Select a range of cells to see a bar at the lower right of the Page: **Count:**, **Sum:**, and **Avg:** for the numbers in the selection, rounded to two decimals. Cells without a number are not counted.
+See [Enter values](/guides/enter-values) for pasting, filling and clearing cells.
 
 ## Right-click menus
 
-Right-click (or **Control**-click) a row name, a column header, a Dimension's label row, or a cell. With a cell or name selected, **Shift F10** opens the same menu. Each menu shows only the actions that apply. **All tables** beside an action means it changes every table that shows that Variable or Dimension.
+On a Mac, you can also Control-click. Available actions depend on the selection and your access.
 
 ### Variable row or column menu
 
-A row or column for a Variable, such as Revenue, or a column that shows each row's item, such as Department.
-
-| Control | What it does |
+| To do this | Choose |
 | --- | --- |
-| **Edit formula** | Opens the formula for the whole row or column. |
-| **Edit formula for [Dimension]** | On a row with a breakdown: the formula for the items one level down. |
-| **Edit child formula** | The same, when there are several levels below; pick one. |
-| **Rename on this table** | Change the row label on this table. The Variable keeps its name elsewhere. |
-| **Add description** or **Edit description** | Opens a box for a plain-text note about the Variable, such as where its numbers come from. **All tables**: the description belongs to the Variable, so every table that shows the Variable in that Scenario shows the same text. The box is titled with the Variable's name and reads **Add a description** while empty, with **Shared across tables** under it. **Done**, **⌘ Enter** (**Ctrl Enter**), **Esc**, and a click outside the box each save what you typed; nothing discards it. Clearing the text removes the description. If the save fails, the box stays open with **Couldn’t save.** and **Try again**. The action reads **Edit description** once a description is saved. On a column it follows **Edit formula**. It is not offered on a table you cannot edit. Only a Variable takes a description; a Dimension and an item do not. A saved description shows as an info mark beside the name; see [What colors and marks mean](/reference/table-formatting#what-colors-and-marks-mean). |
-| **Show variable name** | On a row with its own name on this table: removes that name, so the row shows the Variable's name again. The Variable's name shows beside the action. |
-| **Segment by** | Breaks the row down by a Dimension. |
-| **Go to another table** | Opens another table that shows the Variable: the first one you can open, taking Pages in sidebar order. Shown only when such a table exists. |
-| **Copy** | Copies the row or column name. |
-| **Mention in chat** | Adds the row or column to the current chat. |
-| **Show formula column** / **Hide formula column** | On a column that heads a group: opens or closes its formula column. |
-| **Filter** | On a column that shows each record's item, such as Status: filters the rows by its value. |
-| **Use as row names** / **Stop using as row names** | On a column that shows each record's item, such as Name on a table with one row per Employee ID: shows each row's value in that column as the row's name, in place of its key. The key stays the row's identity in formulas, the formula bar, filters, and row actions, and such a name cannot be renamed by typing over it. A row with no value in the column shows its key. Saved with the table, for everyone. See [Show a field, such as Name, as the row names](/guides/format-a-table#show-a-field-such-as-name-as-the-row-names). |
-| **Sort ascending** / **Sort descending** / **Clear column sort** | Columns only. Orders the Dimension rows by their values in this column, each level inside its parent, and keeps that order as values change. Offered on a Variable or field column, one item of a column Dimension such as a month, and a comparison column. **Clear column sort** appears while this column orders the rows. Saved with the table, for everyone. See [Column sort](/reference/table-formatting#column-sort). |
-| **Pin column** / **Unpin column** | Columns only. Keeps the column beside the row names while you scroll, like a frozen column in a spreadsheet, for everyone. |
-| **Format and display** | Opens the [format options](/reference/table-formatting#format-and-display-options). |
-| **Use as** | For a Dimension shown as a mapping column: **Segmentation** or **Mapping**. |
-| **Insert above** / **Insert below** | Opens the Create or search field for a new row at that place. On a column: **Insert left** / **Insert right**. |
-| **Insert space** | Rows only. Adds a blank spacer row below. |
-| **Expand child rows** / **Collapse child rows** | Opens or closes the rows under it. |
-| **Expand all child rows** / **Collapse all child rows** | On a row name in the table. Opens or closes every row at this row's level; see the [Dimension item menu](#dimension-item-menu). |
-| **Remove item and drill-ins** | Removes the row, and any rows under it, from this table. When no other table shows the Variable, cfo.ai asks first; see [Removing and deleting](#removing-and-deleting). |
+| Change the calculation | **Edit formula**. For a breakdown, check whether you want the parent or a child formula. |
+| Use a different label here | **Rename on this table**. **Show variable name** restores the original. |
+| Explain the number | **Add description** or **Edit description**. |
+| Find another use | **Go to another table**. |
+| Show detail | **Segment by**, then choose a Dimension. |
+| Order rows by value | **Sort ascending** or **Sort descending** on the column header. |
+| Keep a column in view | **Pin column**. |
+| Use names instead of IDs as labels | **Use as row names** on the name column. |
+| Make room for another row | **Insert above**, **Insert below** or **Insert space**. |
+
+Check [what gets deleted](#removing-and-deleting) before using **Remove item and drill-ins**.
 
 ### Dimension item menu
 
-A row or column for one item, such as Sales.
-
-| Control | What it does |
-| --- | --- |
-| **Copy** | Copies the item's name. |
-| **Mention in chat** | Adds the item to the current chat. |
-| **Segment by** | Breaks this item down by another Dimension. |
-| **Filter out this item** | Hides the item on this table. Not offered on a read-only table, or on an item of a Dimension whose items are dates. |
-| **Expand child rows** / **Collapse child rows** | Opens or closes the rows under it. |
-| **Expand all child rows** / **Collapse all child rows** | On a row name in the table. Opens or closes every row at the same level of the same breakdown, under every parent, such as every department row under each region. It reads **Collapse all child rows** while any of those rows is open, and **Expand all child rows** when all are closed. Rows at other levels keep their state, so the rows under a closed row are as you left them when you open it again. |
-| **Format and display** | Opens the [format options](/reference/table-formatting#format-and-display-options). |
-| **Rename** | Renames the item. **All tables.** Unavailable, with **Only items you created can be renamed**, for items from connected data. |
-| **Delete [Dimension] item** | Only on the table where the Dimension was created: deletes the item. **All tables.** On an item from connected data that someone also added by hand, the hint reads **Hand-made copy**: the delete removes only the copy added by hand, and the imported item stays with its rows and formulas. Unavailable, with **Only items you created can be deleted**, for other items from connected data. |
-| **[Dimension] dimension settings** | Opens the [Dimension menu](#dimension-menu). |
+**Filter out this item** hides it here. **Rename** and **Delete** can change the item elsewhere in the Model. Open the Dimension settings to check where it appears first.
 
 ### Dimension menu
 
-Opens from a Dimension's label row, such as **DEPARTMENT**, or from **[Dimension] dimension settings** on any of its items.
-
-| Control | What it does |
+| Control | What it changes |
 | --- | --- |
-| **Go to another table** | Opens another table that shows the Dimension: the first one you can open, taking Pages in sidebar order. Shown only when such a table exists. |
-| **Default for every [Dimension]** | Opens the formula every item at this level shares. A nested breakdown offers one entry per level. |
-| **Edit dimension formula** | Rows only. Opens the formula that defines the Dimension's items, in a dialog titled **[Dimension] formula**. While the saved formula loads, the dialog reads **Loading the formula for [Dimension]…**. When the formula cannot load, the dialog reads **Couldn’t load the formula for [Dimension].** with **Try again**, and shows no editor, so nothing can be saved over the formula. A Dimension with no formula opens an empty editor. |
-| **Segment by** | Breaks every item at this level down by another Dimension. |
-| **Filter items** | Rows only. Chooses which items show. Shows the number of items kept when filtered. |
-| **Filter** | On a list of records: filters the rows by this column's value. |
-| **Sort** | **None**, **Ascending**, **Descending**, or **Manual**, by item name. Under **Manual**, items that join the Dimension later follow the ones you ordered, A to Z. For Date, **Sort** offers **None**, **Ascending**, and **Descending**, with no **Manual**: **None** and **Ascending** run the periods oldest first, and **Descending** runs them newest first. Reads **By column** while a [column sort](/reference/table-formatting#column-sort) orders the items, or **Column sort inactive** when the saved sort column has left the table; choosing any of these replaces the column sort. |
-| **Date granularity** | For Date: **Inherit**, **Raw**, **Day**, **Week**, **Month**, **Quarter**, **Half**, or **Year**. |
-| **Use as** | **Segmentation** or **Mapping**. Not offered for Date on columns, which always groups the columns by period. |
-| **Segment generation** | **Show only matching segments** shows the combinations that have data. **Expand to create all segments** shows every combination; for a Dimension of numbers, set **Start Value** and **End Value**, and for a Dimension of dates, set **Start / End dates**. The range is saved only when both ends are set, and clearing both removes it. |
-| **Format and display** → **Dimension color** | The color of the Dimension's item pills. **All tables.** |
-| **Format and display** → **Display as** | **Pill** or **Plain text**, on this table, saved for everyone. Shows the current choice beside it. |
-| **Create [Dimension] item** | Adds an item. **All tables.** Unavailable, with **Clear the filter to create a new item.**, while the Dimension shows only a chosen list of items; a filter by a condition does not block it. In the **Create item** box that the **+** button at the end of a breakdown opens, **Enter** saves the name, and so does **Tab** or a click elsewhere once you have typed one; **Esc** discards it. When the save fails, the name stays in the box with a warning mark; see [Other notices](/reference/table-formulas#other-notices). A row you add stays on screen, in place, while you work in it, even when the table leaves out empty items or a filter by a condition leaves the new item out, so you can fill in its values. When you move to another row or leave the table, the table's filter, and whether it leaves out empty items, decide whether the row still shows. |
-| **Insert above** / **Insert below** | Opens the Create or search field at that place. On a column: **Insert left** / **Insert right**. |
-| **Insert space** | Rows only. Adds a blank spacer row. |
-| **Pin column** / **Unpin column** | Columns only, not Date. |
-| **Hide totals** / **Show totals** | Columns only, on a level that has another level nested under it, such as Department over the months. Hides or shows the [total column](/reference/table-formatting#total-columns) of each of its groups while the group is expanded. Saved with the table, for everyone. |
-| **Remove dimension** | Removes the Dimension from this table. When no other table shows it, cfo.ai asks first; see [Removing and deleting](#removing-and-deleting). |
+| **Default for every [Dimension]** | The formula shared by the items at that level. |
+| **Edit dimension formula** | How the Dimension is calculated. |
+| **Filter items** / **Sort** | Which items appear and in what order. |
+| **Segment generation** | Whether to show matching combinations or create every combination. |
+| **Use as** | A breakdown (**Segmentation**) or one item per row (**Mapping**). |
+| **Hide totals** | Hides the summary for this Dimension. |
+| **Dimension color** | Changes the color used for the Dimension across tables. |
 
-For actions that change the layout, such as **Filter items**, **Sort**, and **Insert above**, the Dimension's level must be saved on this table. A level that **Segment by** added under one item only offers none of them. On a read-only table, the menu has no **Format and display**; the table shows the saved **Display as** choice, or pills when none is saved.
+See [Map Dimensions](/guides/map-dimensions) for matching one category to another.
 
 ### Cell menu
 
-| Control | What it does |
-| --- | --- |
-| **Open link** | First in the menu of a cell that shows a link: opens the cell's web address in a new browser tab. See **Underlined text** in [Controls in the grid](#controls-in-the-grid). |
-| **Fix** | On a cell that shows an error: starts a chat that asks Ari to fix it. |
-| **Edit formula** | Opens the formula editor for this cell. |
-| **Show source** | Opens a panel beside the menu that says where the cell's number came from: a formula, a typed-in value, or a saved query. See [Show source](#show-source-where-a-cells-number-came-from). |
-| **Format and display** | Format options for this cell only. |
-| **Copy** (**⌘ C**) | Copies the cell. Shown when the cell has a formula. The clipboard holds the value the cell shows, so the copy pastes into a spreadsheet as a number, or as text for a text cell; pasting it into a cfo.ai table in the same browser tab, with nothing else copied in between, writes the formula, and a paste in another tab or after a reload writes the shown value. |
-| **Copy value** (**⌃ ⌘ C**) | Copies the value as the cell shows it. A paste of this copy writes the value, not the formula. |
-| **Paste** | Pastes into the cell. |
-| **Mention cell in chat** | Adds the cell to the current chat. |
-| **Mention in new chat** | Starts a new chat with the cell in its message box and leaves the current chat as it is. |
+**Edit formula** changes this cell. **Fix** asks Ari to investigate an error. **Mention cell in chat** adds the cell to your draft message.
 
-With several cells selected, the menu reads **[N] items selected** and offers **Format and display**, for each selected cell, and **Paste**.
+Use **Copy value** for a fixed result. **Copy** can carry the formula when you paste into another cfo.ai cell in the same browser tab. Check the destination formula after pasting.
 
-The cell menu has no item that lists what depends on a cell. To see which formulas, tables, and blocks read a Variable, ask Ari; see [See what a number feeds into](/guides/ask-about-a-number#see-what-a-number-feeds-into).
+<a id="show-source-where-a-cells-number-came-from"></a>
 
 ### Show source: where a cell's number came from
 
-To see what set a cell's number, right-click the cell and choose **Show source**. A panel opens beside the menu, or over it when the window has no room beside it. The menu offers **Show source** on a cell that holds a Variable's value, on a read-only table too.
+Right-click one cell and choose **Show source**.
 
-| The cell's number comes from | The panel shows |
+| You see | What to check |
 | --- | --- |
-| A formula | **Formula**, with the formula. When the formula reads one saved query's table and nothing else, the panel adds **Query: [name]** and **Connection: [name]**, with **Open connection**. |
-| A value typed into the cell, by you, a teammate, or Ari | **Typed-in value**, with **Last changed by [name] on [date and time]**. When you cannot open the Scenario's version history, it reads **Last changed on [date and time]**. |
-| A value Ari read from a file attached to a chat, when Ari recorded the file with the value | **Read from [file name]**, then **In sheet [sheet], cell [B7]** (**cells [B4:M9]** for a block of cells, and **In cell [B7]** for a file with no sheets), then **Recorded with the value. Not checked against the file.** **Download file** downloads the file. Only a person who can open the chat that holds the file sees these lines; everyone else sees the typed-in value lines alone. |
-| A typed-in value that a Scenario holds itself, where its parent Scenario holds one too | **This scenario holds its own value here. Changes to the parent scenario do not update it.**, above the last change. |
-| A saved query, with no formula saved on the cell | **Loaded by a query**, with **Query: [name]**, **Connection: [name]**, and **Open connection**, which opens the connection's details. |
-| Nothing entered | **Source**, with **No formula or typed-in value sets this cell.** |
+| **Formula** | The calculation and any query it reads. |
+| **Typed-in value** | Who last changed it and when, if you can see history. |
+| **Read from** | The file and original location, when recorded. |
+| **Loaded by a query** | Use **Open connection** to check the import. |
+| **This scenario holds its own value here** | Changes in the parent Scenario no longer update this value. |
 
-On a table that compares Scenarios, **Show source** on a compared Scenario's cell, or on a **Variance** or **Variance %** cell beside it, shows the source of that Scenario's value, under **Scenario: [name]**. With one such cell selected, the formula bar shows that Scenario's formula after the Scenario's name, and does not open the editor.
-
-| Message | Meaning |
-| --- | --- |
-| **Loading source…** | The panel is reading the source. |
-| **Could not load this cell’s source.**, with **Try again** | The source did not load. |
-| **Preparing download…** | **Download file** is getting the file. |
-| **This file is unavailable or you do not have access to it.** | The file was removed, or you can no longer open its chat. |
-
-Keep in mind
-
-- The recorded file is what Ari stated when it saved the value. cfo.ai does not compare the value with the file.
-- **Show source** is not offered while you view an earlier version, with several cells selected, or on a time comparison's **Comparison value**, **Variance**, and **Variance %** cells.
-- A value that changes after Ari recorded its file loses the record, unless the new value is saved with a file too.
+On a Scenario comparison, a variance cell points to the compared Scenario's value. Check the Scenario name before tracing the difference. For time comparisons, open the underlying value cell.
 
 ### Menu for several selected rows
 
-Select a range that includes row names, or press **⌘ A**, and right-click a row name.
-
-| Control | What it does |
-| --- | --- |
-| **Copy [N] row labels** | Copies the names, one per line. |
-| **Filter selected items** | Hides the selected items on this table. Offered when every selected row is an item; a selection that includes a Variable row does not show it. |
-| **Format [N] variables** | Format options for every selected row. Reads **Format and display** when the selection mixes Variables and items. |
-| **Segment by** | Breaks every selected row down by a Dimension. |
-| **Expand child rows** / **Collapse child rows** | For every selected row. |
-| **Remove selected items and drill-ins** | Removes the selected Variable rows from this table. When no other table shows one of the Variables, cfo.ai asks first. |
-| **Remove [Dimension]** | Removes the Dimension of the selected items from this table. When no other table shows it, cfo.ai asks first. |
-| **Remove [N] rows** | In the table setup panel: removes the selected rows from this table. |
-| **Remove all drill-in rows** | In the table setup panel: removes the rows under the selected rows from this table. |
-| **No actions available** | Nothing applies to the whole selection. |
+Right-click the selected rows to copy labels, filter items, format Variables or change a breakdown together. Check the selection before removing rows. Some actions require rows of the same kind.
 
 ### Total column header menu
 
-Right-click a total column header to change its summary. Text and true-or-false values offer **None**, **Count** and **Last**. Dates also offer **Minimum** and **Maximum**. Numbers can also use **Sum** and **Average**. Choose **Hide totals** to hide totals at this level while groups are expanded. See [Total columns](/reference/table-formatting#total-columns).
+Right-click the total to choose a [summary](/reference/table-formatting#total-columns), such as **Sum** for revenue or **Last** for a balance.
 
 ### Formula column header menu
 
-| Control | What it does |
-| --- | --- |
-| **Pin column** / **Unpin column** | Keeps the formula column beside the row names. |
-| **Hide column** | Hides this formula column. On a split column, hides that range only. |
-| **Show [range] column** | Brings back a hidden range, such as **Show Forecast column**. |
-| **Hide all formula columns** / **Show all formula columns** | For a split formula column. |
+**Pin column** keeps it visible. **Hide column** hides one range. Use **Show all formula columns** to bring them back.
 
 ### Spacer row menu
 
-| Control | What it does |
-| --- | --- |
-| **Remove space** | Removes a spacer row. |
+**Remove space** removes the blank spacer.
 
 ## Removing and deleting
 
-No table owns a Variable or Dimension. The saved tables that show it, as a row, a column, or a drill-in, decide whether a removal is final.
+**Delete variable or dimension?** means confirming will remove it from the Model. Check the list of affected formulas and blocks. Cancel if you only want to hide the row.
 
-| You remove | What happens |
-| --- | --- |
-| A row or column, while another saved table still shows the Variable or Dimension | It leaves this table only. |
-| Its last row, column, or drill-in on any table | cfo.ai asks **Delete variable or dimension?** before anything changes. Confirming deletes it from the Model. |
-| A table, with **Delete block**, or that table's Page | A Variable or Dimension another table still shows is kept. One no other table shows is deleted with the table, after the same question. |
-| Delete a Variable used on several tables | Check where it appears first. Deleting the Variable changes every table that uses it. |
+Removing a row leaves the Variable in place if another saved table still shows it. Removing its last appearance can delete it. This also applies when deleting a whole Table block or Page.
 
-A table that Ari or a teammate deletes while you have its Page open leaves your Page without an error message, and undoing the deletion brings it back.
-
-The question is always asked, even when nothing else uses the Variable or Dimension:
-
-| Dialog | Text | Buttons |
-| --- | --- | --- |
-| **Delete variable or dimension?** (**Delete variables or dimensions?** for several) | **[name] will no longer appear on any table.** when nothing else uses it; otherwise **Deleting [name] will break [counts].** The counts can include formulas, blocks, Canvas blocks, property settings, and items or pins, and end with **including [N] dependents you can’t see** when you cannot open some of them. | **Cancel** keeps everything as it is. **Delete completely** deletes it from the Model and every table, and the formulas that read it break. The exception is a formula that no longer calculates any cell, because a newer formula covers the same cells or because its one period is outside its Actuals or Forecast range. Where removing it changes no value and you can edit its Variable, the delete removes that formula or empties it, so it does not break; an emptied formula shows a blank if its period later comes into its range. The count in the dialog still includes these formulas. |
-| **Delete item?** | **“[item]” is still used. Deleting it everywhere changes:** and a list of what reads the item. | **Cancel**, **Delete anyway**. Confirming also deletes the formulas whose condition selects only that item, such as the values typed into the item's row. Deleting only the hand-made copy of an imported item does not ask, because the imported item stays. |
-
-To see where a Variable or Dimension is shown, point at its row or column name: the mark beside a name that other tables also show reads **Shown on: [table] on [page]**. **Go to another table** in its right-click menu opens one of those tables.
+Use **Go to another table** to check other uses before you remove anything.
 
 ## What you can type into a cell
 
-For an imported value in a read-only cell, correct the record in the connected system and refresh the source. The examples below apply to editable cells.
+| In a cell of this type | Example | Result |
+| --- | --- | --- |
+| Number | `1,000` or `1e3` | 1,000 |
+| Number | `(500)` | −500 |
+| Number | `50%` | 0.5 |
+| Number | `=Revenue * 1.1` | A formula |
+| Text | `Finance assistant` | The words as entered |
+| Date | `2026-03-05` | March 5, 2026 |
+| True or false | `true` | A checked box |
 
-| You type | cfo.ai saves |
-| --- | --- |
-| `1,000` | 1000 |
-| `$1,250.75` or `1,250.75 €` | 1250.75, and shows the cell as **Currency** |
-| `50%` | 0.5, and shows the cell as **Percentage** |
-| `(500)` | -500 |
-| `-` | 0 |
-| `1e3` | 1000 |
-| A number with a letter suffix, such as `1.5k`, in a number cell | Not a number. cfo.ai saves it as a formula, and the cell shows an error such as `#VALUE!`. Type the full number, `1500`. |
-| `=Revenue * 1.1`, or `Revenue * 1.1` in a number cell | The formula `Revenue * 1.1` |
-| `Finance assistant`, `N/A`, or `2026-01-01` in a text cell | That text |
-| `=Level * 2` in a text cell | The formula `Level * 2` |
-| A function call such as `if(Level = "L5", "Senior", "Junior")` in a text cell | That formula, without an `=` |
-| A name such as `Engineering` pasted into an item cell, or typed in its formula editor | That item, the same value the list saves when you pick it. A name is never read as a formula here, even when a Variable has that name. |
-| A date such as `3/5/2026`, `Mar 5, 2026`, `5-Mar-26`, or `2026-03-05` pasted into a date cell, or typed in its formula editor | That day, March 5, 2026, the same value the calendar saves, including a day before 1970. A date with slashes is read month first, and day first when that gives no date: `15/03/2026` is March 15. A month, such as `Mar 2026`, saves its first day. The year needs four digits, or two, which are read as 1961 to 2060. A time alone, such as `12:30`, and other words, such as `TBD`, save as text. |
-| `=Start Date + 30`, or a function call such as `eomonth(Start Date, 1)`, in a date or item cell | That formula |
-| `true` or `false`, in any letter case, in a cell of a true-or-false Variable | 1 or 0, shown as a checked or empty checkbox. `=true` is read as a formula. |
+Type `1500` in full. A suffix such as `1.5k` can produce a formula error. For a value supplied by an integration, [trace the source](#show-source-where-a-cells-number-came-from). Correct the original record in the connected system and refresh the data.
 
-Recognized currency signs, before or after the number: `$`, `€`, `£`, `¥`, `₹`, `A$`, `C$`, and `NZ$`. A number cannot carry both a currency sign and `%`. A pasted cell is read by the same rules, but a paste does not change the cell's format: a pasted `$1,000` saves 1000 and a pasted `50%` saves 0.5, each shown in the format the cell already has. A formula copied from a cfo.ai table pastes as that formula while you stay in the same browser tab and copy nothing else in between; in another tab, or after a reload, it pastes as the value the cell showed. **⌘ Shift V** pastes values only, and a value pasted that way is never read as a formula: an item named `=Sales` pastes as that item, not as the formula `Sales`.
-
-On a table that nests a year level over months, a month cell takes typing like a cell of a monthly table: a value typed into the November 2026 cell under the 2026 column saves at November 2026.
-
-See also [Table block controls and messages](/reference/table-blocks).
+See also [Table block controls](/reference/table-blocks).

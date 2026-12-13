@@ -1,51 +1,47 @@
 ---
 title: "How cfo.ai works"
-description: "How your Model fits together: your workspace, Variables, Dimensions, formulas, Pages, connected data, Scenarios, and Ari, and why an answer from Ari leaves behind work you can open and change."
+description: "Follow one hiring decision from the payroll records to a cash forecast you can change."
 ---
 
-cfo.ai is built around one shared financial Model of your business. Ari, your AI finance coworker, answers your questions by reading and building that Model, and you can open, check, and change everything it builds. An answer from Ari leaves behind work you can use again.
+Can we afford to hire two engineers in April? Ari can use your records to build a forecast and leave the assumptions, formulas and results in a Model you can inspect.
 
 ## Your workspace
 
-A workspace is your company's home in cfo.ai. It holds the Model, the Pages that present it, the Scenarios you are testing, the systems you connected, and your team. Everything you or Ari build in the Model belongs to the workspace, not to a single chat. Some things are yours rather than the workspace's: your chats with Ari, and the files in them, which your teammates cannot open; your private memories, which apply only to your own chats in that workspace; your Skills, which go with you to every workspace where you are a Workspace admin or a Workspace member unless you limit one to a single workspace; and your Triggers, which your teammates cannot see or change. Two things reach past your chats in cfo.ai: version history shows the workspace's administrators the one message that asked Ari for a change to the Model, and Ari can open a file you saved with a Skill for the people it runs that Skill for. Neither lets a teammate open your chat; see [Your chats are yours](/concepts/sharing-and-access#your-chats-are-yours). What you ask Ari in a Slack channel is read by everyone in that channel. It goes into one chat that the channel shares, which the administrator who turned Ari on there can open in cfo.ai. See [What Ari remembers](/concepts/ari-memory#files-from-your-other-chats) and [Skills, Triggers, and Guides](/concepts/automation).
+A workspace holds one company's Model, reports, connected systems and conversations. If you work with several companies, check the workspace name before connecting data or asking Ari to make changes.
 
 ## How your Model fits together
 
-The Model is a live representation of how your business works across time. Three ideas carry it:
+Suppose the engineers would each earn \$150,000 a year.
 
-- Variables hold the values you care about, such as Revenue, Headcount, or Cash, and the assumptions behind them, such as a price. A Variable holds a value in each period it covers, and in each business category it is broken down by.
-- Dimensions organize those values into business categories, such as Department, Product, or Region, so Revenue can be read by Product as well as in total.
-- Formulas connect Variables to each other, so a change in one place flows to everything that depends on it.
+- A **Variable** holds a measure such as salary, headcount or payroll.
+- A **Dimension** breaks a measure down by something like department or employee.
+- A **formula** connects the measures. Two annual salaries divided by twelve add \$25,000 to monthly base pay.
 
-Take a hiring decision. Two engineers start in March. Headcount rises in March, payroll rises with it, expenses follow, and the cash balance in every later month goes down. You change one assumption, and the Model recalculates the rest.
-
-The timeline has two parts. Months up to your **Last close** are Actuals, usually read from your accounting system. Later months are the Forecast, calculated from your assumptions. See [Actuals, Forecast, and Last close](/concepts/actuals-and-forecast).
+Ari can show benefits and taxes separately so you can check what goes into the total. See [Variables and Dimensions](/concepts/variables-and-dimensions).
 
 ## Pages present the Model
 
-A Page is a report built from blocks: Table blocks that show Variables across time, Canvas blocks that draw charts and other visuals, and Text blocks you type in place for notes. Pages do not hold copies of numbers. A board report, a hiring plan, and a cash forecast can all show the same Cash Variable, and when Cash changes, every Page shows the new value. See [Pages, Table blocks, and Canvas blocks](/concepts/pages-and-blocks).
+The hiring Page can show names and start dates. The board Page can show total payroll and cash. Both Pages can use the same payroll figures, so a changed start date can update both reports.
 
 ## Ari works on the same Model you do
 
-When you ask Ari a question, it reads the Model, your connected data, and the Page you have open. When the answer needs something new, such as a forecast or a hiring Scenario, Ari builds it into the Model as Variables, formulas, and Pages. The result stays after the chat ends, and you can open it, trace any number to its source, and change it yourself. Every change to the Model, yours or Ari's, is recorded in version history. See [How Ari works with you](/concepts/working-with-ari).
+If you type a new salary, Ari can use it in the next forecast. If Ari changes it, you can inspect the same cell and use [version history](/guides/undo-changes) to reverse the edit.
 
-In the Model, Ari does not do the arithmetic. It writes formulas and inputs, and cfo.ai's calculation engine computes every calculated number from them. That is why you can check a result: open the cell's formula, follow its inputs, and see the data they read.
-
-Other AI tools can work on the same Model too. An AI client such as Claude Code connects through the cfo.ai MCP server and uses the tools Ari uses to read and change the Model, under your account. It does not get Ari's own helpers, such as web search or file delivery. See [cfo.ai for AI agents](/agents).
+A useful first question is “Which numbers came from our records and which did you estimate?”
 
 ## Data flows in from your systems
 
-Connected systems, such as QuickBooks, Xero, Gusto, or a Google Sheet, bring Actuals and operating data into the Model, and refresh once a day. An uploaded file is read once; to read a new version, replace it with **Update file**, or attach the new version to a chat and ask Ari to replace the file. Ari replaces it without asking you to confirm, and it can put the earlier file back when you ask. See [How connected data reaches your Model](/concepts/connected-data).
+Payroll records tell you who's already employed. Your books give you a starting cash balance. A planned hire belongs in the forecast until someone joins. See [how to avoid counting a hire twice](/guides/build-a-headcount-plan#how-do-i-avoid-counting-a-new-hire-twice).
 
 ## Scenarios hold alternatives
 
-Main is your plan. A Scenario is a branch of the Model where you can try a different plan, such as a hiring freeze or a price change, without changing Main, and then compare the two or adopt the change. A Snapshot keeps a plan as it was at one moment, such as the budget your board approved. See [Scenarios, Snapshots, and version history](/concepts/scenarios).
+Main holds your current plan. A Scenario lets you move both start dates to July and compare the outcome without changing Main. A Snapshot keeps the plan you presented, even as Main changes.
 
 ## What this means in practice
 
-- Each Scenario has one version of each number. Fix it once, and every Page and chat in that Scenario sees the fix, as does every Scenario that reads the number from it.
-- You can always see why a number is what it is: its formula, its inputs, and where its data came from.
-- You choose how to work. Ask Ari, edit a table yourself, or do both on the same Page.
+Moving both hires from April to July defers three months of salary, or \$75,000 before taxes and benefits. Check April through June on the payroll table, then compare June cash balances.
+
+[Build the headcount plan](/guides/build-a-headcount-plan) or [test the decision in a Scenario](/guides/test-a-decision-in-a-scenario).
 
 ## Related
 

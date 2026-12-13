@@ -1,6 +1,6 @@
 ---
 title: "Read and explain formulas"
-description: "For agents: read a Variable's or Dimension's saved formulas with inspect_table_blocks, connect them to the values a table shows, read at another grain or an earlier point, explain one cell's inputs, and handle a table that cannot calculate."
+description: "Trace a cell to a saved formula, select rows and columns and compare values across periods or Scenarios."
 searchable: false
 ---
 
@@ -260,6 +260,8 @@ When the calculation service cannot compute a table, `read` still returns the sa
 A table whose saved comparison names a Scenario that no longer exists still reads. The comparison columns are dropped for the calculation only, and a `table_problem` issue names the former Scenario. An `edit_scenarios` `delete` lists the readable tables that compared against the deleted Scenario as `tables_comparing_against_it`.
 
 A read can also report `mapping_warning` or `mapping_note`. Check for omitted groups and see [Read the receipt](/agents/validate-and-verify#read-the-receipt).
+
+<a id="explain-one-cells-inputs"></a>
 
 ## Explain one cell's inputs
 

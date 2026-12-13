@@ -1,6 +1,6 @@
 ---
 title: "Write a formula"
-description: "Write a formula in a Table block yourself: open the editor for a row, a breakdown, or one cell, reference other Variables, and save. Also filter a reference, make it absolute, or repoint it, override one cell or remove a row's formula, and copy common formula patterns."
+description: "Write a calculation for a row or one cell. Check where it applies and try examples for growth, running balances and payroll."
 ---
 
 Write a formula when a number should be calculated from other numbers, such as Gross Profit from Revenue and Cost of Goods Sold. A formula names Variables, not cells, so one formula on a row fills every month and every item that row shows. To learn how cfo.ai decides which formula fills a cell, read [How formulas work](/concepts/formulas).
@@ -41,21 +41,15 @@ The editor's title names the Variable and where the formula applies, such as **A
   </Step>
 </Steps>
 
-A leading `=` is optional, and cfo.ai removes it when it saves: `=Revenue * 1.1` saves as `Revenue * 1.1`. In a text, date, or item cell, start a formula with `=`; without it, cfo.ai saves what you type as text, a date, or an item. A function call, such as `if(Level = "L5", "Senior", "Junior")`, is the exception: it saves as a formula with or without the `=`. See [What you can type into a cell](/reference/table-editing#what-you-can-type-into-a-cell).
+A leading `=` is optional in the formula editor. Use the names in your Model and surround names containing spaces with backticks.
 
 For every operator and lookup, see [Formula syntax](/reference/formula-syntax). For every function, see [Formula functions](/reference/functions).
 
 ## Click or point at a cell to reference it
 
-While the editor is open, you can insert a reference by clicking, the way a spreadsheet does. A reference can go where the cursor sits in an empty editor, or after an operator, a bracket, a comma, or `and`.
+Click a cell, row name or period header where the expression expects a value. Check the reference in the editor and the matching outline on the table before saving.
 
-- With the cursor in such a place, click another cell, a row name, or a period header. Clicking the previous month's Revenue cell inserts `Revenue[-1]`, and clicking a period header inserts a date such as **Last month**. When the cursor is anywhere else, a click saves the formula and closes the editor.
-- In the editor that opens on a cell, put the cursor in such a place and press an arrow key to point at the neighboring cell. Keep pressing to move. **F2** also starts pointing. Press **Enter** to keep the reference, or **Esc** to cancel. Once you type after the reference, the arrow keys move the cursor again.
-- Double-clicking a cell opens that cell for editing instead. The editor saves first, without the reference the first click inserted.
-
-Each reference and the cells it reads share a color. Every cell the reference reads gets a dashed outline in that color, so you can see which part of a long formula reads which cells: `sum(Units[Channel in any])` outlines each channel's Units cell, and a plain `Price` outlines the Price cell that matches the row you are editing. A reference with a `where` clause, a mapping path such as `Employee.Department`, a date range, or a calculated filter value outlines only a cell that a click would insert as exactly that reference.
-
-When the cell you click has fewer Dimensions than the cell you are editing, such as a rate with no months, cfo.ai inserts an absolute reference. Every month then reads that one cell.
+For a specific row or period, inspect the reference's filters. Double-click opens a cell for editing, so use a single click to insert a reference.
 
 ## Filter a reference
 
@@ -75,7 +69,7 @@ An absolute reference does not adjust to the row or period being calculated. Wit
 `Reported June MRR`$
 ```
 
-To make a reference absolute or release it, select it and press the pin button in its panel, whose tooltip reads **Absolute reference: doesn't adjust to the current row or period (F4)**. Or press **F4** with the cursor on the reference. The `$` is what makes the reference absolute, and the chip shows a pin after its name while it is. Filters you wrote stay either way, and a filter that reads the current cell, such as `` `List Price`$[Plan = this.Plan] ``, still changes with that cell's Plan. A column of an imported table cannot be made absolute.
+Select the reference and press **F4** or use the pin in its panel. Press again to release it. You can't pin a column of an imported table.
 
 ## Point a reference at something else
 
@@ -87,11 +81,7 @@ To make a reference absolute or release it, select it and press the pin button i
 
 ## Go to a reference's source
 
-Point at a Variable's reference and select the arrow at its end to go to that Variable's row. The arrow reads **Go to its row in this table**, **Go to its row on this page**, or **Go to source in** and the table's name. Your draft stays open. In the full editor, **Back to cell** appears whenever the cell you are editing is off screen, after following the arrow or after scrolling away by hand, and returns you to it; it reads **Back to table** when you are editing a whole row or column. The editor that opens on a cell does not offer it. When the source is on another Page, a card holds your draft until you go back.
-
-For an imported Variable that is on no table, the arrow opens **About this variable’s source**, with **Open connection**.
-
-A Dimension's reference gets the same arrow when a table shows the Dimension as a mapping column. The arrow opens the mapping table in the Dimension's column and selects the row of the source item the edited cell names; when no row matches, it selects the whole column. Its labels are listed in [Where to open the formula editor](/reference/table-formulas#where-to-open-the-formula-editor). A Dimension with no table mapping shows no arrow.
+Point at a Variable in the formula and select the arrow to open its row. If the Variable appears on several tables, check which table you opened. Return to the editor to finish your draft.
 
 ## Save, cancel, or open the larger editor
 
@@ -99,7 +89,7 @@ A Dimension's reference gets the same arrow when a table shows the Dimension as 
 - **Esc** closes the editor without saving. In the larger editor, the close button also discards your changes.
 - To get more room, select the expand button (**Open full editor**) in the editor that opens on a cell.
 
-The formula saves in the Scenario the Page is open in. The sidebar's Scenario picker shows that Scenario until you pick another one there; with no chat open, the pick switches the Page on screen to that Scenario. A formula with a mistake still saves. A red line under the editor describes the problem as you type, and the cells show an error code such as `#NAME?` until you fix it. See [Fix a formula that shows an error or a wrong number](/guides/fix-formula-errors). When the server refuses a save, the editor reopens with your draft and a notice says why; see [When a change is not saved](/reference/table-formulas#when-a-change-is-not-saved).
+Check the Page's Scenario before saving. A formula with a mistake can still save. If the cell shows an error, [fix the formula](/guides/fix-formula-errors). If the save itself fails, [recover the edit](/reference/table-formulas#when-a-change-is-not-saved).
 
 ## Override one cell
 
@@ -113,7 +103,7 @@ Saving gives the cell its own formula, called an override. The cell keeps it whe
 
 ## See every formula a Variable has, and change any of them
 
-Select a cell, then select **All formulas** at the right end of the formula bar. The list shows each formula the Variable has and where it applies. **Applies here** marks the formula your cell uses, and **No date** marks a formula that applies to every period. Choose **Edit** beside a formula, or **Override** beside one marked **Source default**, change it, and select **Save formula**. This changes that formula everywhere it applies; it does not give the selected cell its own formula. If the formula bar is hidden, open the table's **…** menu and choose **Show formula bar**. Every part of the list is described in [All formulas in the formula bar](/reference/table-formulas#all-formulas-in-the-formula-bar).
+Select a cell and choose **All formulas** at the right of the formula bar. **Applies here** identifies the formula this cell uses. Check its condition, then choose **Edit**. See [All formulas](/reference/table-formulas#all-formulas-in-the-formula-bar).
 
 ## Remove an override or a row's formula
 
@@ -142,7 +132,7 @@ The formula columns start hidden.
 - Click the button to keep them open. Click it again, **Hide formulas**, to hide them. The choice is saved for this browser.
 - In a phone browser, open the table's **…** menu and choose **Show formula columns**.
 
-On a table that shows days, weeks, months, quarters, half-years, or years, the formula column splits into **Actuals Formula** and **Forecast Formula**. When those periods are not the Model's base periods, months unless your Model uses another grain, a row with no formula for the table's periods shows the formula saved for the base periods there, dimmed and read-only; to change it, switch the table to the base grain, usually **Monthly**, or select **All formulas** in the formula bar and choose **Edit**. To hide one of the columns or bring it back, see [Show the Actuals and Forecast formulas side by side](/guides/actuals-and-forecast-formulas#show-the-actuals-and-forecast-formulas-side-by-side).
+For a row that changes over time, [show Actuals and Forecast side by side](/guides/actuals-and-forecast-formulas#show-the-actuals-and-forecast-formulas-side-by-side) to check which calculation covers each period.
 
 ## Common patterns
 

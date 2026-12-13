@@ -1,12 +1,12 @@
 ---
 title: "Model several entities and consolidate them"
 sidebarTitle: "Consolidate entities"
-description: "Report each legal entity and the group total in one Model, also called multi-entity consolidation. Connect more than one QuickBooks Online company or Xero organisation, ask Ari for a P&L by entity, and handle shared Dimensions, account mapping, currencies, and intercompany transactions."
+description: "Bring several companies into one Model and compare their results with the consolidated total."
 ---
 
 Ask Ari for a P&L by entity when your business has more than one legal entity, such as a US company and a UK subsidiary. You get each entity's results and the group total in one Model. People call this multi-entity reporting or consolidation.
 
-Before you start, connect each entity's books. Connect each QuickBooks Online company or Xero organisation as its own connection; a workspace can hold several of each. Rillet is different: a workspace holds one Rillet connection, and it brings in every subsidiary. One NetSuite connection covers a whole NetSuite account, so its subsidiaries arrive together. To add a second company, see [Connect more than one company](/guides/connect-accounting#connect-more-than-one-company). Each connection uses a connection slot on your plan, so check that your plan has a slot for every company you connect; see [Plans, AI usage, and connection slots](/concepts/plans-and-usage).
+[Connect the books for each entity](/guides/connect-accounting#connect-more-than-one-company). QuickBooks Online and Xero use a separate connection for each company. Check which subsidiaries your NetSuite account or Rillet connection already includes.
 
 <Steps>
   <Step title="Ask Ari for the group report">
@@ -19,11 +19,9 @@ Before you start, connect each entity's books. Connect each QuickBooks Online co
 
     > Which column names the company and the currency in each of our statements?
 
-    The statements of a QuickBooks Online, Xero, or Rillet connection made before late November 2026 carry **Entity**, the company's name, and **Currency** on every row. Those older Rillet statements carry one set of rows for each subsidiary, with Entity naming the subsidiary. The statements of a NetSuite connection made before late November 2026 have no Entity or Currency column: the **NetSuite Income Statement** names each row's subsidiary in **Subsidiary** and the transaction's currency in **Currency Name**, and the **NetSuite Balance Sheet** names the subsidiary in **SUBS_NAME**, a column its query writes without quotes, so the warehouse returns it in capitals, and has no currency column.
+    Check that each company appears once and has a distinct name. Two systems may list the same company separately. Two subsidiaries with identical names can look like one.
 
-    When another company from the same accounting system loads for the first time, its columns that match the first company's by name and type, such as Entity and Currency, join the Dimensions the first company created. One Entity Dimension then lists every company, unless two companies share a name, as the next paragraph explains.
-
-    Companies in different accounting systems, such as one in QuickBooks Online and one in Xero, get separate Dimensions. A QuickBooks Online or Xero company with the same name as one already connected does not join the existing Entity Dimension; it gets an Entity Dimension of its own, so rename one company in its accounting system before connecting it. Two Rillet subsidiaries with the same name share one Entity item, because one connection carries both. To combine two compatible Dimensions, ask Ari:
+    If two systems have separate Dimensions for the same set of companies, review the matches before you ask Ari to combine them.
 
     > Combine the Entity Dimensions from QuickBooks Online and Xero into one.
 
@@ -37,7 +35,7 @@ Before you start, connect each entity's books. Connect each QuickBooks Online co
     See [Map one Dimension's items to another](/guides/map-dimensions).
   </Step>
   <Step title="Convert currencies, if your entities use more than one">
-    cfo.ai does not convert currencies on its own. Amounts load in the currency the source reports them in, so a total across companies that report in different currencies adds unlike numbers. A NetSuite connection made before late November 2026 is the exception: its two statements load each amount already converted to the parent subsidiary's currency at NetSuite's own consolidated exchange rates, so do not convert them again unless your reporting currency differs from the parent subsidiary's; see [NetSuite SuiteAnalytics](/reference/accounting#netsuite-suiteanalytics). On a newer NetSuite connection, ask Ari which currency its statements' amounts are in before you convert anything. For amounts that are not yet in your reporting currency, ask Ari to convert them at a rate you choose:
+    Ask which currency each statement uses. A NetSuite report may already be in the parent's currency. Convert only the amounts that still need it, using a rate you choose.
 
     > Convert the UK company's results from GBP to USD at 1.27, and show the group total in USD.
 

@@ -1,101 +1,59 @@
 ---
 title: "Assumptions and breakdowns: Variables and Dimensions"
 sidebarTitle: "Variables and Dimensions"
-description: "What a Variable (a line item or assumption) and a Dimension (a breakdown or category) are, how to choose between them, how segments and addresses name one number, and how spreadsheet, FP&A, and BI terms translate."
+description: "Tell a measure from a category and trace one value by department and month."
 ---
 
-Every number in your Model answers two questions: what is being measured, and for which part of the business. A **Variable** answers the first. It is a line of the Model, such as Revenue, Headcount, or Price per seat, and it is what most people call a line item or an assumption. A **Dimension** answers the second. It is a list of categories, such as Department or Region, that breaks a Variable down. Most people call these breakdowns or categories.
+“What was our revenue in March?” needs a measure and a month. “How much came from Sales?” adds a department. In cfo.ai, Revenue is a Variable. Date and Department are Dimensions.
 
 ## A Variable is a line of your Model, such as Revenue or an assumption
 
-A Variable is a named set of values, with one value for each period and each part of the business it is broken down by. Revenue is one Variable, even though its value for the West in March differs from its value for the East in April. A Variable does not have to change over time: a price for each plan, or an employee's start date, is one value with no period.
+A Variable names something you track or use in a calculation. Payroll changes over time. A tax rate might be the same in every period. A Variable can hold numbers, text, dates or true-or-false values.
 
-A Variable's values can come from three places:
-
-- A connected system, such as your accounting software.
-- Values you or Ari type in, such as a price or a starting cash balance.
-- A formula that calculates them from other Variables.
-
-The source can differ by period without changing what the Variable means. Revenue can read your books in closed months and come from a formula in later months, and it is still Revenue.
-
-Assumptions are Variables too. Price, churn rate, average salary, and conversion rate are inputs rather than results, but they are values you can change, compare, and use in formulas. When Ari estimates a value you did not give it, the value is saved under a plain name, such as `Churn Rate`, and Ari's reply says that it estimated the value and what the estimate rests on.
-
-Most Variables hold numbers. A Variable can also hold text, a date, or true or false, such as an employee's start date.
-
-A Variable is shared. The same Revenue Variable can appear on a P&L, a chart, and a board report, and when it changes, every place that shows it changes.
+Several Pages can display the same Variable. Changing its value in one table can change another report.
 
 ## Where to find every Variable
 
-There is no screen that lists every Variable in your Model. Workspace search (**⌘ K**, or **Ctrl K** on Windows and Linux) finds a Variable or Dimension by name and opens a table that shows it. It leaves out a Variable or Dimension that no table shows. Ari can list every Variable and Dimension in your Model, including those, find one by part of its name, and tell you where each one is used.
-
-You create a Variable when you add a row with a new name to a table, when Ari builds part of your Model, or when a connection brings in a column. See [Build a Table block by hand](/guides/build-a-table) and [Find a Page, number, or file](/guides/find-things).
+Workspace search (**⌘ K** or **Ctrl K**) can find a Variable by name. Ari can also list the Variables in your Model and the tables that use them. See [Find a Page, number or file](/guides/find-things).
 
 ## A Dimension is a breakdown, such as Department or Region
 
-A Dimension is a list of categories that breaks Variables down. Each entry in the list is a **Dimension item**, or item for short: Sales is an item of Department, and West is an item of Region. Common Dimensions are Department, Region, Product, Customer, Vendor, Account, Entity, and Date. A Dimension's items are added by hand or by Ari, imported from connected or uploaded data, or filled in by a formula from other Dimensions; Settings says which for each Dimension.
+A Dimension groups values into categories. Sales and Engineering are items in Department. The same Department Dimension can break down both headcount and payroll, so the same team names appear in both reports.
 
-One Dimension serves every Variable that uses it. Department splits Payroll, Headcount, and Expenses the same way, so when you add a new department, every Variable broken down by Department has a place for it. Because a Dimension belongs to the Model and not to one table, Settings lists the Dimensions you can read in one place, one Scenario at a time, each with its items and the tables and Variables that use it. The list leaves out the Dimensions cfo.ai generates, such as Date; see [See and change every Dimension in one place](/guides/break-down-a-number#see-and-change-every-dimension-in-one-place).
-
-A Dimension can play two roles on a table. It can break a Variable down into one row or column per item. It can also show which item each row belongs to, such as each employee's department; that second role is a mapping, explained in [Dimension mappings and shared Dimensions](/concepts/dimension-mappings).
+Items can come from a source, a formula or a list you maintain. [Settings](/reference/settings#dimensions) shows where a Dimension's items come from.
 
 ## Is the timeline always in months?
 
-No. Months are the default, and most Models calculate monthly. Each Scenario's **Default date granularity** sets its base time grain: **Day**, **Week**, **Month**, **Quarter**, **Half**, or **Year**. New tables in that Scenario show that grain, and a formula Ari saves without a table uses it. The setting has one more choice, **Raw**, which changes new tables only: they show each date without grouping it into periods, while the base grain stays at months, so a formula Ari saves without a table still uses months. A formula written through a table takes that table's grain, so one written on a table of years fills years, not months. Changing the setting leaves the tables and formulas you already have at their own grain. See [Set Last close and date defaults](/guides/set-dates-and-last-close).
-
-Date is a Dimension too. Its items are periods, and a period is one bucket of time at the base grain, such as March 2026 in a monthly Model. A table can show coarser periods than the base grain: quarters and years in a monthly Model come from each Variable's time rollup, explained in [Totals, aggregation, and time rollups](/concepts/totals-and-rollups). A table can also show finer periods, such as weeks in a monthly Model, but a formula written for months does not fill week columns; weeks need formulas written for weeks.
+No. A period can be a day, week, month, quarter, half-year or year. Many Models use months. Grouping months into a year raises a separate question. Should the year show the sum, an average or the final balance? See [Time rollups](/concepts/totals-and-rollups#time-rollups-how-months-become-quarters-and-years).
 
 ## Variable or Dimension: how to choose
 
-Ask one question: is this the value I want to measure, or the way I want to organize that value? A value is a Variable. A way of organizing values is a Dimension.
+| Question | Variable | Dimension |
+| --- | --- | --- |
+| What did each team spend? | Spending | Department |
+| Which product earned the most? | Revenue | Product |
+| Who is due a raise? | Next review date | Employee |
+| Which subscriptions renewed? | Renewed | Subscription |
 
-| Variables: values you measure | Dimensions: ways to organize them |
-| --- | --- |
-| Revenue, Cash balance, Headcount | Department, Legal entity, Region |
-| Units sold, Average salary, Gross margin | Product, Customer, Vendor |
-| Price, Churn rate, Conversion rate | Account, Date |
-
-Do not choose by the kind of data:
-
-- Employee ID holds numbers, but it identifies people, so it is a Dimension.
-- Gross margin is a percentage, but it is a calculated value, so it is a Variable.
-- Headcount is a count, not a list of people, so it is a Variable.
-- Date holds dates, but it organizes values across time, so it is a Dimension.
-
-Accounts are the common hard case. An account from your books, such as account 6100, classifies transactions, so Account is a Dimension. A line you report, such as Revenue or Operating expenses, is a Variable. When several accounts roll up into one line, a mapping says which accounts belong to it; see [Dimension mappings and shared Dimensions](/concepts/dimension-mappings).
-
-Alternative futures are neither. A base case, an upside, and a downside never happen together, so adding them up answers nothing. Each one is a Scenario; see [Scenarios, Snapshots, and version history](/concepts/scenarios).
+A code made of digits can still be a category. Employee ID identifies a person, so adding the IDs together would have no meaning.
 
 ## How Ari applies the choice
 
-Ari's modeling instructions make the same split. Parts of the business that exist side by side, such as departments, products, or customers, become items of one Dimension. Alternatives that cannot both happen become Scenarios.
-
-So Ari builds Payroll broken down by Department, not separate Engineering Payroll and Sales Payroll Variables, and it keeps base, upside, and downside cases in Scenarios, not as three Variables. This matters when the business grows: a new department is one new item in the Department Dimension, and every Variable broken down by Department has a place for it.
-
-These are instructions Ari follows, not a check cfo.ai runs on your Model. A Model can still hold a separate Variable for each department when someone creates them by hand.
+For a hiring plan, Ari can use Employee as a Dimension, Salary as a Variable and Department as a category assigned to each employee. That assignment is a [mapping](/concepts/dimension-mappings).
 
 ## Segments and addresses name one exact number
 
-A **segment** is a slice of a Variable named by one or more items: Revenue for Sales, or Revenue for Sales in the West. On a table, **Segment by** shows a Variable's segments as rows or columns. Moving a Dimension between rows and columns changes the layout, not the numbers.
-
-An **address** names one value completely: the Variable, an item from each of its Dimensions, and a period when the Variable changes over time. "Revenue for Sales in the West in March 2026" is one address. In a spreadsheet you would point at a cell such as B7; in cfo.ai you name what the number means, which is why a formula can work in every month and every department at once. See [How formulas work](/concepts/formulas).
+A **segment** is the part of a Variable you want to examine, such as Revenue for Sales. An **address** identifies one value by naming the Variable, its applicable Dimension items and the period if it changes over time. The Scenario determines which version you see.
 
 ## Worked example: revenue by department
 
-The question: how much revenue did each department bring in each month?
-
-- Revenue is the Variable, the value being measured.
-- Department is a Dimension that organizes Revenue by team. Sales, Marketing, and Engineering are its items.
-- Date is a Dimension that organizes Revenue by month.
-
-One result is "Revenue is 250,000 for Sales in January 2026." Revenue, Sales, and January 2026 together are its address. The Scenario you view, Main or another, supplies the rest of the context.
-
-Suppose Revenue's formula is:
+Suppose Sales sold 500 subscriptions at \$50 each in March. Revenue has this formula.
 
 ```text
 `Units Sold` * Price
 ```
 
-When the table breaks Revenue down by Department, and Units Sold and Price are broken down by Department too, the Sales row multiplies Sales' units sold by Sales' price. A name in a formula reads the same department and month as the cell it calculates. If Sales prices differently, Revenue can have a second formula that applies to Sales alone, while the first keeps applying to every other department.
+At the address Revenue, Sales, March, the formula uses Sales' units and price for March. That cell shows \$25,000. If Marketing sold 100 at the same price, its March cell shows \$5,000. The two rows together contribute \$30,000.
 
 ## For spreadsheet and FP&A users
 
@@ -126,8 +84,6 @@ A Page is closer to a report than to a worksheet: it holds Table blocks, charts,
 | Group by, slice, or dice | Segment by and filters |
 | Grain | The Dimensions and Date grain of a value |
 | Cube cell | A Variable's value at one address, in one Scenario |
-
-Grain matters because every address calculates its own formula with its own inputs. A margin shown by department is calculated from each department's revenue and cost; it is not derived from the company-wide margin. You do not need to design a star schema or a cube to work in cfo.ai: Variables hold values, Dimensions organize them, and an address names one result.
 
 ## Related
 

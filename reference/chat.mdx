@@ -1,9 +1,9 @@
 ---
 title: "Chat controls and messages"
-description: "Start a chat, mention a number, follow edits and find an earlier conversation."
+description: "Mention the right cell, redirect Ari mid-task and find a previous answer."
 ---
 
-Start a chat, mention a number, follow edits and find an earlier conversation.
+For a question about a number, start at the cell. For a different task, use **New chat**.
 
 - <a id="cards-in-the-chat"></a>[Chat cards and approvals](/reference/approvals)
 - <a id="reports-of-finished-background-work"></a><a id="when-a-reply-stops-early-or-shows-an-error"></a><a id="ari-and-your-other-workspaces"></a>[Background work and interrupted replies](/reference/background-work)
@@ -11,137 +11,62 @@ Start a chat, mention a number, follow edits and find an earlier conversation.
 
 ## Start a chat
 
-| Control | What it does |
-| --- | --- |
-| **New chat** | The button at the top of the **Chats** section of the sidebar. Opens an empty chat. |
-| **Mention cell in chat** | In a cell's right-click menu, and on the small toolbar above a single selected cell. Adds the cell to the message box of the current chat. |
-| **Mention in chat** | In a row or column label's right-click menu, and in a Canvas block's hover toolbar. A blank Canvas block offers **Mention block in chat**. |
-| **Mention table in chat** / **Mention canvas in chat** | In a block's menu, opened from the six-dot handle at its left edge. |
-| **Mention page in chat** | In the **Page actions** menu, the three-dot button on a Page's row in the sidebar. On a computer, the item's second line reads **Option/Alt-click to mention in a new chat**. |
-| **Mention formula in chat** | The **@** button in the formula editor. Adds the formula you are editing to the message box. |
-| **Mention in new chat** | Right under the menu's own mention item in the same right-click menus: **Mention in chat** in a table's row or column menu, **Mention cell in chat** in a cell's menu, and **Mention table in chat**, **Mention text in chat**, or **Mention canvas in chat** in a block's menu. Starts a new chat with the reference in its message box and leaves the current chat as it is. The compact mention buttons, such as the **@** in the formula editor and the button above a selected cell, do the same when you hold **⌥** (**Alt**) while you click; their tooltips say so. |
-| **Explain with Ari** | In a block's menu. Starts a new chat that asks Ari what the block shows, how it is built, and how to read it. |
-
-A mention appears in the message box as a chip. Ari reads the exact cell, row, block, or Page it points to, so you do not have to describe it. See [Ask Ari about a number](/guides/ask-about-a-number).
-
-Someone whose access does not include starting chats, such as a guest invited to one Page or a visitor who opened a share link, sees no **New chat** button. In the chat area they see **No chats shared with you** above the reason: **You can’t start chats with Ari in this workspace. Ask a workspace admin for access.**, or, for a signed-in address, **You’re signed in as [address], which can’t start chats with Ari in this workspace. A workspace admin can invite this address.** A chat refused for this reason shows the first sentence and no **Retry**, because sending again cannot succeed. cfo.ai starts no Welcome chat for such a person.
+Use **New chat** above **Chats**. Right-click a cell and choose **Mention cell in chat** to add it to your current message or **Mention in new chat** to start fresh. Check the mention before sending.
 
 ## Agents
 
-An agent is Ari with a name, an icon, and instructions that an administrator saves. You choose who a chat is with in the agent menu at the top of a new chat; it reads **Ari** until you choose another agent. After the first message the chat keeps its agent: the top of the chat shows the agent's name with no menu, and you cannot switch the chat to another agent. In the chat list, a chat with an agent shows the agent's name beside the chat's title. To set one up, see [Create an agent with its own name and instructions](/guides/create-an-agent).
-
-| Part of the agent menu | What it does |
-| --- | --- |
-| **Chat with** | The menu's heading. Under it are **Ari**, then the workspace's agents. Selecting one sets who the new chat is with. |
-| Filter | Shows **Active** agents (the default), **Archived** agents, or **All**. **Archived** leaves Ari out, and an archived agent cannot be selected. With none archived, the list reads **No archived agents**. |
-| **New agent** (plus) | Opens **New agent**. Administrators only; other people see no plus. |
-| **Edit** (pencil) | On an agent's row when you point at it, move to it with the keyboard, or use a touch screen. Opens **Edit [name]**. Administrators only. |
-| **Archive** / **Restore** (box) | Beside **Edit**. Opens **Archive [name]?** or **Restore [name]?**. Administrators only. |
-
-While the list loads it reads **Loading agents…**, and when it cannot load, **Could not load agents. Retry**.
+An agent gives Ari a name and a set of instructions for a job. Select the agent at the top of a new chat. Admins can [create an agent](/guides/create-an-agent) or edit one from the menu.
 
 ### Archive and restore an agent
 
-| Dialog | What it says and does |
-| --- | --- |
-| **Archive [name]?** | **This archives the agent and its chats, and pauses its triggers. Chat history is preserved.** **Archive agent** confirms. If the new chat you have open was set to that agent, it goes back to Ari. |
-| **Restore [name]?** | **The agent will be available for new chats and triggers again. Existing chats stay archived and triggers stay paused.** **Restore agent** confirms. |
-
-cfo.ai has no way to delete an agent. A Trigger whose agent is archived cannot be turned back on: saving reads **This agent is archived. Restore it before starting a new chat or trigger**. Restore the agent or choose another agent for the Trigger first.
-
-Ari can list the workspace's agents, and for an administrator it can create, change, archive, and restore them when asked.
+**Archive agent** archives its chats and pauses its Triggers. **Restore agent** makes it available again. Its previous chats stay archived and its Triggers stay paused until you restart them.
 
 ## The empty chat
 
-A new chat shows the heading **How can I help you?** and the placeholder **Ask anything about your business or data...** in the message box. Four chips below it open suggested prompts for four kinds of question: **Explain** (what something means), **Benchmark** (whether a number is good), **Decide** (what to do), and **Pressure-test** (whether you are wrong). Selecting a suggestion puts it in the message box.
+Type your question in the message box or start from a suggestion.
 
 ### Welcome back and suggestions from your recent chats
 
-Pick a suggestion to continue earlier work or type a new question.
+Use a recent suggestion to continue a task. For a separate question, write a new message.
 
 ## The message box
 
 | Control | What it does |
 | --- | --- |
-| **@** | Typing **@** in the message box lists the Pages you can open: up to six before you type a name, and up to twelve that match what you type. From two typed characters, the list adds the Table blocks whose name, and then the Canvas blocks whose title, contains what you typed, up to six of each, from any Page you can open. A block's row shows its name, then its kind and its Page, such as **Table block · Operating plan**. **Enter** or **Tab** adds the highlighted row as a chip, the same chip the block's own mention button adds, and **Esc** closes the list. When nothing matches, the list reads **No matches**, and **Enter** sends the message as usual. A space closes the list, so type one word of the name. A Table block with no name, a Canvas block with no title, and a Text block are not listed; mention those, or a cell or row, from their own menus. |
-| **Send** | Sends your message. While Ari is working, its tooltip reads **Steer Ari (Enter) · Queue for after this turn (⌥ Enter)** (**Alt+Enter** on Windows and Linux). |
-| **Stop** | Stops the current reply. Saved changes remain and actions already under way can still finish. |
-| **Attach files** | Opens a file picker. You can also paste a file, such as a screenshot, or drop it on the message box. A message can carry files with no text. |
-| **Data source** / **Chat only** | Import a CSV or use it only in this chat. |
-| **Use [n] CSVs as data sources** | Under the file tiles when two or more CSVs are attached and at least one is on **Chat only**. It switches each of those to **Data source**. [n] counts the files it switches, and for one file it reads **Use 1 CSV as a data source**. You can switch any file back on its tile. The action goes away once every CSV is on **Data source**. |
-| **Browse Canvas block library** | The palette icon at the bottom left. Opens the **Browse examples and components** window, with an **Examples** tab of ready-made Canvas blocks and a **Components** tab of single parts. See [Build a dashboard or board report](/guides/build-a-dashboard). |
-| Suggested reply | After Ari answers, the empty message box can show a suggested next message in faint text, followed by **Tab** or **→**. Press either key to place it in the box; it is never sent until you send it. |
-| Excerpt | A passage you quoted from one of Ari's answers. See [Reply to part of an answer](#reply-to-part-of-an-answer). |
-| A pasted table | Review the pasted cells before sending. |
-| A long paste | Look for the pasted text as an attachment. |
-
-The message box shows Markdown formatting as you type and keeps it when you send. Typing `1. ` or `* ` at the start of a line starts a numbered or bulleted list, `**bold**`, `_italic_`, and `` `code` `` show as formatted text, and headings, quotes, and dividers work the same way. A sent message keeps its formatting when you open it again. **Shift Enter** starts a new paragraph, continues a list, or leaves a list from an empty item; inside code it inserts a line break. **⌘ Enter** inserts a line break. Underlining is not kept, because Markdown has no underline. Ari reads `&`, `<`, and `>` as you typed them, so a name such as `P&L` or a comparison such as `>30` arrives unchanged, and text typed like a web-page tag, such as `<b>`, shows as those characters. A web or email address you type shows as a link in the sent message; the message box keeps it as plain text.
-
-A pasted link to Pages or a block that someone shared from cfo.ai for reuse becomes a chip, such as **[title] · shared pages** or **[title] · shared block**, and Ari reads what was shared and builds from it in your workspace when you send. A chip in a message sent earlier keeps the words it had then, such as **workspace template**. A link that cannot become a chip stays as text, with one line under the message box: **The person who shared this template turned its link off.**, **This template’s link needs a password. Open the link to enter it.**, **This link doesn’t open a template.**, **You can’t open this template. Ask the person who shared it for its link.**, or **Couldn’t open the template link. Try pasting it again.**
-
-A link of this kind that is still text when you send becomes the chip in the sent message, and Ari builds from it the same way. This covers a link you typed, a link you pasted together with other words, and a message you sent before the chip appeared. A link that is turned off or needs a password stays as text in the sent message.
+| **@** | Mentions an item in your message. |
+| **Attach files** | Adds files. You can also drag a file into the box. |
+| **Data source** / **Chat only** | Imports a CSV or uses it as a chat attachment. |
+| **Browse Canvas block library** | Gives Ari an example to work from. |
+| **Send** | Sends the message or redirects work in progress. |
+| **Stop** | Interrupts the current task. |
 
 ### Why Send is unavailable
 
-When **Send** cannot be used, its tooltip says why.
-
-| Message | Meaning |
-| --- | --- |
-| **No internet connection.** | Your browser is offline. |
-| **Sending your last message.** | The previous message is still on its way. |
-| **Wait for attachments to finish uploading.** | A file is still uploading. |
-| **Resolve attachment upload errors before sending.** | A file failed to upload. Remove it or attach it again. |
-| **Write a message to send with this excerpt.** | A quoted excerpt must be sent with a question or comment. |
+Check your connection and wait for the last message or upload to finish. Resolve any attachment warning. If the box asks for a message, describe what Ari should do with the item.
 
 ### Attachment messages
 
-Wait until uploads finish. Remove a failed file and attach it again. See [Attach files](/guides/attach-files).
+Check which files finished uploading. Remove or reattach a failed file before sending so Ari has the sources you intended.
 
 ## While Ari works
 
-Ari keeps working on cfo.ai's servers until it finishes, even if you close the tab or switch chats. When you come back, the chat shows everything Ari did.
-
-| What you see | Where | Meaning |
-| --- | --- | --- |
-| **Thinking…** | Status line above the message box | Your message is on its way or has arrived, and Ari has not taken its first step yet. The line and its clock appear the moment you send, before the server confirms it has the message. |
-| A short phrase and a meter | Status line | Ari is working. The phrase changes with what Ari is doing, such as reading results or writing its answer, and the meter counts the time and tokens used so far. |
-| **Retrying now…** | Status line | Ari is trying again. You can leave the chat open without resending your request. |
-| **I'm still working on your request…** | Status line | The reply is still in progress. Open **Activity** to check what Ari has done. |
-| **Activity** | Under your message | Ari's steps, each with a check mark when done. See [Activity group](#activity-group). |
-| A line of text, such as a sync in progress | Above the message box, under the status line | Work running beside the conversation. Select it to open its card. |
-| **Ari is working…** | Chat list, and a pill near the bottom of the Page while you follow Ari | Ari is still working in that chat. |
-| **Follow Ari’s work** / **Stop following** | End of the status line above the message box | Starts or stops following Ari. See [Follow Ari's work](#follow-aris-work-have-the-page-move-with-aris-edits). |
-| **Ari last edited [Page] · [Scenario]**, with **Show it** | Above the message box, after Ari finishes | Where Ari's last edit is, when it is not on your screen. |
+You can switch chats or close the tab. Return to **Chats** to see the result or answer a question.
 
 ### Activity group
 
-Expand Ari's activity to see which sources it checked or which edits it made.
+Expand **Activity** under your request to see the steps Ari took. Check [approvals](/reference/approvals) if a step needs you.
 
 ### Messages you send while Ari works
 
-| Status | Meaning |
-| --- | --- |
-| **Sending to the current turn** | You pressed **Enter**. Ari reads the message at its next step. |
-| **Queued for after this turn** | You pressed **⌥ Enter**. Ari reads the message after it finishes. |
+Press **Enter** to redirect the current task. Press **Option Enter** on Mac or **Alt Enter** on Windows or Linux to queue the next request.
 
-| Control | What it does |
-| --- | --- |
-| **Steer now** | On a queued message. Sends it to the current turn instead. If Ari already took it, a notice says **Ari already picked this message up**. |
-| **Edit pending message** | Takes the message back into the message box so you can change it and send it again. |
-| **Delete pending message** | Removes the message before Ari reads it. |
-
-Waiting messages sit above the message box until Ari takes them. A message Ari could not start on shows in the chat with the error under it; see [When a reply stops early or shows an error](/reference/background-work#when-a-reply-stops-early-or-shows-an-error). cfo.ai keeps them with the chat, so they show again after you reload the page, in a second browser tab, and to someone who reads the chat without a message box, oldest first and with the same status. A reader without a message box sees them with no **Steer now**, **Edit pending message**, or **Delete pending message**. A message leaves the waiting rows when Ari receives it, so an older queued message stays waiting when a newer message steers the current turn. While cfo.ai is handing a message to Ari, its row offers none of the three buttons. A message that started a turn cannot be edited or deleted. A message that is still sending has no **Edit pending message** button yet; wait a moment for it. Some waiting messages never have one: a message with files, a reply to a passage, a plan approval, and answers to Ari's questions. Delete one of those and send it again. Editing can show these notices:
-
-| Message | What to do |
-| --- | --- |
-| **Finish editing the other queued message first.** | You are already editing one; finish it first. |
-| **Clear the current draft before editing a queued message.** | The message box has text in it; clear it first. |
-
-For when to steer, queue, or stop, see [Steer, stop, or add to Ari's work](/guides/steer-ari).
+**Steer now** moves a queued message into the current task. Until Ari takes it, you can edit or delete a pending message. See [Steer Ari](/guides/steer-ari).
 
 ### Edits playing on the Page
 
-Ari highlights edited cells on the Page. Check the caption to see what changed.
+Ari highlights changes on the Page. **Show Ari’s edits as they happen** in [Settings](/reference/settings#thinking-animation) controls whether you see work in progress.
+
+<a id="follow-aris-work-have-the-page-move-with-aris-edits"></a>
 
 ### Follow Ari's work: have the Page move with Ari's edits
 
@@ -149,72 +74,35 @@ Ari highlights edited cells on the Page. Check the caption to see what changed.
 
 ## Links to Settings in Ari's answers
 
-Some steps stay with a person in Settings, such as changing the plan, signing a connected service in again, or letting Ari use a connected tool without asking. When Ari declines one of these in the cfo.ai web app, its answer can include a link named for the section that holds the step: **Settings → Billing**, **Settings → Usage**, **Settings → Connections**, or **Settings → Ari**. Selecting the link opens Settings on that section. A **Settings → Skills** link in an answer opens the same way.
-
-| Where you read the answer | What you get |
-| --- | --- |
-| A chat you started in the cfo.ai web app, while you can manage the workspace's settings | The link opens Settings on the named section. |
-| The same chat, when you cannot manage the workspace's settings | A notice titled **Settings is open to workspace admins**, with **Ask a workspace admin to make this change.** Settings stays closed. |
-| Slack, a client connected through the cfo.ai MCP server, a Trigger run, or other work Ari does in the background | The name of the Settings section in words, with no link, because a link to a Settings section opens only inside the web app. |
-
-The link only opens Settings. It changes no setting, and the step stays yours to take there.
+An answer can link to a setting you need to change. Opening the link leaves the setting unchanged. Check the workspace and the proposed change before saving.
 
 ## Copy an answer
 
-The most recent finished answer in a chat always shows its actions under the text, and keeps them while Ari writes the next answer. For an earlier answer, point at it or move keyboard focus into it; on a touch screen every answer's actions stay visible. **Copy answer** copies the whole answer two ways at once: as the Markdown Ari wrote, which plain-text editors take and which restores reference chips when pasted back into the message box, and as formatted text, which documents, email, and spreadsheets take with headings, lists, and tables intact. It is not offered while Ari is still writing. A selection you drag across more than one message copies exactly what is highlighted.
+Use **Copy answer** under a finished response. For an older answer, point at it to show the actions.
 
 ## Reply to part of an answer
 
-A **Reply** button appears above words you select in one of Ari's finished answers. **Reply**, or **⌘ L**, quotes the passage in the message box as an excerpt, for you to send with your question. The sent message shows the excerpt above your words, and selecting an excerpt scrolls to the original passage and highlights it. For the steps, see [Steer, stop, or add to Ari's work](/guides/steer-ari#reply-to-one-part-of-an-answer).
-
-- **Reply** is not offered while the answer is still being written, when the selection spans two answers, or in a read-only chat.
+Select the passage in a finished answer and choose **Reply**. The quoted text appears in the message box with space for your question.
 
 ## The chat list: find, rename, and archive chats
 
-The **Chats** section of the sidebar lists the chats you started in cfo.ai, newest activity first, or newest created first when you sort the list by **Created**. Selecting a chat keeps the Page on screen; see [Open Pages and chats from the sidebar](/reference/interface#open-pages-and-chats-from-the-sidebar). In **Last active** order, a chat moves up only when something happens in it, not when you open it. In **Created** order, a chat keeps its place. You cannot pin a chat to the top of the list, and you cannot delete a chat you sent a message in: **Archive chat** hides it and keeps its messages and files. To have data deleted, see [Cancel your subscription or delete your data](/guides/cancel-or-delete). Chats you had with Ari in Slack, and chats an AI assistant started over MCP, are left out until you include them with the filter; see [Chats that live somewhere else](#the-chat-list-find-rename-and-archive-chats).
-
-| Control | What it does |
+| Task | Control |
 | --- | --- |
-| Filter | Under **Status**, shows **Active** chats (the default), **Archived** chats, or **All**. Under **Include**, the checkbox **Slack, iMessage and MCP chats** adds the chats that live somewhere else; it starts off. Under **Sort by**, **Last active** (the default) lists the chat with the newest activity first, and **Created** lists the most recently created chat first. All three choices are saved in this browser for you in this workspace, so they survive a reload and a return to the workspace. Another workspace, or another person signed in on this browser, starts with **Active**, the checkbox off, and **Last active**. |
-| Pointing at a chat | Shows two lines, each a date and time in your browser's time zone: **Last active**, such as **Last active Nov 12, 2026, 3:41 PM**, and **Created**, such as **Created Oct 3, 2026, 9:02 AM**. **Last active** is the time the **Last active** order sorts by. The dates show only when a pointer rests on the chat, so a touch screen does not show them. To find a chat by when you started it, sort the list by **Created**. |
-| Scrolling the list | In a desktop browser, the list scrolls inside the **Chats** section, which starts tall enough for the first 8 chats in the list. Scrolling to the end loads older chats, showing **Loading older chats…**, or **Retry loading chats** if a page fails. To make the section taller or shorter, drag its bottom edge; see [Navigation sidebar](/reference/interface#navigation-sidebar). |
-| **Show more** | In the navigation drawer on a phone or tablet. The list starts with its first 8 chats; after you expand it, scrolling to the bottom loads older chats in the same way. |
-| **Archive chat** | Hides the chat from the active list. Its messages and files stay stored. Not offered on a chat that lives in Slack, because Ari would still answer the next message there. |
-| **Unarchive chat** | Returns an archived chat to the active list. |
-| **Discard chat** | Offered instead of **Archive chat** on a chat you have not sent anything in. |
-| Chat name | Double-click it to rename the chat. **Enter** saves the name and **Esc** cancels. Ari sees the new name when it looks back at past chats. |
-| Asking Ari | Ask Ari to rename or archive a chat of yours. |
+| Find a previous conversation | Filter by **Active**, **Archived** or **All**. Include **Slack, iMessage and MCP chats** for other channels. |
+| Rename a chat | Double-click the name. Press **Enter** to save. |
+| Hide a chat | **Archive chat**. Use **Unarchive chat** to bring it back. |
+| Remove an empty draft | **Discard chat**. |
 
-On a phone or tablet, changing the filter, or closing the **Chats** section and opening it again, returns the list to its short form.
-
-A mark beside a chat shows its status. Point at it to read the status.
-
-| Status | Meaning |
-| --- | --- |
-| **Ari is working…** | Ari is still working in the chat. |
-| **Needs your response** | Ari is waiting for you, such as an answer, an approval, or a sign-in. |
-| **Unread response** | Ari answered since you last looked. |
-| **Something went wrong** | The last turn ended with an error. |
-
-An empty list says **No chats yet.**, **No active chats.**, or **No archived chats.**, with a **Show Slack, iMessage and MCP chats** button under it while that option is off.
+**Needs your response** means Ari is waiting. Open the last message to answer, sign in or approve an action. **Unread response** means a reply is ready.
 
 ## Notifications when Ari finishes
 
-| Message | Meaning |
-| --- | --- |
-| **Notifications aren’t available** | This workspace's server is not set up to send them. |
-| **Couldn’t turn on notifications** | Turning them on failed. Try again in a moment. |
+Enable [notifications](/reference/settings#notifications) in the browser where you want the alert. Check the site permission if notifications are blocked.
 
 ## The Welcome chat and the starting card
 
-A new workspace opens on a chat named **Welcome**, with Ari's greeting and a starting card at the end of the chat, above the message box. If you sign in again before you have opened that chat or written in it, and the link you used names no page or chat, cfo.ai opens the Welcome chat instead of an empty one. A question you had already typed in the message box in that workspace moves into the chat cfo.ai opens and is not sent until you send it. A workspace Ari created for you opens on a different chat; see [A workspace Ari creates](/reference/background-work#a-workspace-ari-creates).
+Look above the message box in **Welcome**. If the starting card is gone, describe your business in a new chat.
 
 ### Starting card
 
-The card opens with two questions: where to start, and what you want to see first. Choosing **My business** or **Something hypothetical** adds one follow-up between them, and each answer you pick opens the next question. Answer and select **Get started** to send your answers. **Get started** also sends with a question left empty, and then counts it, as in **Get started (1 skipped)**. **Dismiss** sends the answers you already picked and declines only the open questions. If you connect a data source, such as your accounting system, while the card is still open, the chat closes the card: connecting counts as choosing **Connect my data**, and Ari builds your first Model when the import reports your records ready. Ari counts the card as unanswered only while you have written in no other chat. Once you have, what you wrote there steers the work: Ari is given the list of your other chats that hold newer messages, so it can read them before it decides what to build. When your answer can take files, **Attach files to your answer** appears beside **Dismiss** and **Get started**; files sent without text read **See attached files**.
-
-| Question | Options |
-| --- | --- |
-| **Where would you like to start?** | **My business** plans the company the research found or that you describe. **Something hypothetical** builds a complete model of a sample business, with the same Pages, records, controls, Scenarios, and walkthrough as a model of your own business, and ends with one next step to try. **Other…** takes a longer answer in your own words, with files. |
-| **What should I work from?** (after **My business**) | **Connect my data** builds from your own records, such as an accounting system or a file. **Upload an existing model** adds the attach button so you can send your workbook. **I want to type or upload context** takes your own description, with files. The note reads **Dismiss this to start from estimates and what you tell me.** |
-| **Which business should I use?** (after **Something hypothetical**) | **A business like mine** builds a sample that resembles yours, labeled as a sample. **Another business, I'll choose** takes a name. A name everyone ties to one well-known company means that company; for any other name, Ari builds from what you say about it. |
+Choose **My business** to start from your company or **Something hypothetical** to try a sample. [Build your first Model](/tutorials/first-model) walks through a cash forecast.

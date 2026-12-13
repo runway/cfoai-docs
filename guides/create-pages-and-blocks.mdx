@@ -1,12 +1,12 @@
 ---
 title: "Create and organize Pages and blocks"
 sidebarTitle: "Create and organize Pages"
-description: "Create, rename, nest, reorder, and delete Pages, use a Page with subpages as a folder, keep the Pages Ari creates in order, write headings and notes on a Page, add, move, copy, or delete the Table blocks and Canvas blocks on it, and collapse the tables on a long Page to their title bars."
+description: "Create and organize Pages. Move a table, copy a block and check what depends on it before deleting it."
 ---
 
-Use this guide to set up the Pages your team reads, such as a Board Page with one subpage per meeting, and to arrange the blocks on each Page. A Page is a document: Text blocks you type in place, with Table blocks and Canvas blocks between them. To learn what Pages and blocks are, read [Pages, Table blocks, and Canvas blocks](/concepts/pages-and-blocks).
+Organize a report into Pages, then put the numbers, charts and explanation where readers need them. A Board Page, for example, can have one subpage per meeting.
 
-You need a desktop browser. A phone or tablet browser shows Pages read-only.
+Use a desktop browser to edit. On a phone or tablet, request the desktop site first.
 
 ## Create a Page
 
@@ -32,7 +32,7 @@ You need a desktop browser. A phone or tablet browser shows Pages read-only.
   </Tab>
 </Tabs>
 
-A workspace with no Pages yet has no **Model** section. When you have a chat there, the workspace opens that chat: select **Expand model pane** at the top right of the chat, then **Create page** under **No pages yet**, to create the first Page with a blank Table block on it. When you have no chat there, the empty screen reads **Ready to model, [your name]?** Choose **Create with Ari**, or choose **Add block** and a block type to create the first Page with that block on it.
+If you have no Pages yet, ask Ari to make the first one. For example, “Create a Board summary Page with cash, revenue and headcount.”
 
 ## Rename a Page
 
@@ -84,43 +84,41 @@ To bring a Page back, press **⌘ Z** (**Ctrl Z**) in the same browser tab, or u
 
 A block goes where your cursor is. Click an empty line, or press **Enter** at the end of a paragraph to make one.
 
-- Type **/** on an empty line, or point at the left edge of a line and select its **+** button, **Add block**. The block list opens with **Table block** and **Canvas block** first, then the Text blocks, such as **Heading 1**, **Bullet List**, and **Toggle List**. Keep typing to narrow the list, and press **Enter** to add the highlighted block. [Writing on a Page](/reference/page-controls#writing-on-a-page) lists every block.
+- Type **/** on an empty line or select **Add block** (**+**). Type part of a block name, such as `Heading`, and press **Enter** to insert it.
 - A **Simple table** is a small grid of text. It reads no Model values; for numbers, add a **Table block**.
 
 The block list has no chart block. Ask Ari for a chart, and it builds one in a Canvas block; see [Change a chart or Canvas block](/guides/change-a-visual). To build a table, see [Build a Table block by hand](/guides/build-a-table). A workspace with no Pages yet offers **Add block** on its empty screen instead; see [Create a Page](#create-a-page).
 
 ## Move, copy, or delete a block
 
-Point at the left edge of a block or a paragraph to show its handle, a grip of six dots, **Open block menu**. Drag the handle up or down to move the block. Click the handle to open the block menu.
+Within a Page, drag a block by its six-dot handle. You can also cut and paste a selected Table block or Canvas block within that Page.
 
-You can also move a Table block or Canvas block with the keyboard: select it, press **⌘ X** (**Ctrl X**), click the line where it should go, and press **⌘ V** (**Ctrl V**). The same block comes back with its settings. **⌘ C** makes no copy of a block; to copy a table, ask Ari as described below. [Cut, copy, and paste on a Page](/reference/page-controls#cut-copy-and-paste-on-a-page) lists every rule. Or ask Ari, such as "move the hiring table below the summary"; the text around the blocks stays where it is.
+### How do I move a table to another Page?
 
-For a Table block or Canvas block:
+Select the six-dot handle beside the table to open the block menu. Choose **Move to page** and select the destination or **New page**. The table keeps its settings. You can move a Canvas block the same way.
 
-- To move the block to another Page, choose **Move to page**, then a Page, or **New page** to move it to a new one.
-- To copy a Table block, ask Ari, such as "copy the Hiring plan table to the Board Page". The menu of a Table block or Canvas block has no **Duplicate block**; for a second Canvas block, ask Ari to build one. A copy of a table shows the same Variables, not new ones, so a value you type in either table appears in both. To try different numbers without changing the plan, use a Scenario; see [Test a decision in a Scenario](/guides/test-a-decision-in-a-scenario).
-- To delete the block, choose **Delete block**.
+### Copy or delete a block
 
-For a Text block, such as a paragraph, heading, or list, the menu offers **Mention text in chat** (**Mention table in chat** on a simple table), **Mention in new chat**, **Duplicate block**, and **Delete block**. Text moves only within its Page.
+- Ask Ari to copy a table or rebuild a Canvas block. The copy uses the same Variables. To test different inputs, [create a Scenario](/guides/test-a-decision-in-a-scenario).
+- For text, open the block menu and choose **Duplicate block**.
+- Before choosing **Delete block**, check what else depends on the table.
 
-Moving a block, on its Page or to another Page, keeps all its settings. Deleting a block and building it again does not.
-
-There is no command to copy a whole Page. Ask Ari to create a new Page and copy each table to it, and to recreate any Canvas and Text blocks there; copying the tables does not bring them.
+To copy a whole Page, ask Ari to create a Page, copy the tables and recreate the text and Canvas blocks.
 
 ### Delete a table that other content uses
 
-No table owns a Variable or Dimension; the tables that show it decide what a delete does. When you delete a table or a Page:
+Before deleting a table or Page, check where its Variables and Dimensions appear.
 
 - A Variable or Dimension that another table still shows is kept.
-- One that no other table shows is deleted with the table, after cfo.ai asks **Delete variable or dimension?** Select **Cancel** to keep the table and everything on it. The dialog's text and buttons are listed in [Removing and deleting](/reference/table-editing#removing-and-deleting).
+- If this is its last appearance, check [what the deletion affects](/reference/table-editing#removing-and-deleting). Choose **Cancel** to keep the table and its Variables.
 
 To keep a Variable while you remove its table, first add it to another table, or move the table to another Page instead of deleting it.
 
 ## Copy a link to a table or Canvas block
 
-To point a teammate at one Table block or Canvas block, such as in an email or in a conversation outside cfo.ai, click the block's six-dot handle and choose **Copy link to block** in the menu that opens. When someone opens the link in a new browser tab, cfo.ai opens the Page in the Scenario it showed when you copied the link, and scrolls to the block.
+Open the six-dot handle beside the block and select **Copy link to block**. The link opens that block in the Scenario you were viewing.
 
-The link gives no access of its own. It opens for someone who is signed in to cfo.ai and can already open that Page. To show a Page to someone outside your workspace, see [Share a Page outside your workspace](/guides/share-a-page). Where the item sits in the menu, its messages, and which blocks have it are in [Writing on a Page](/reference/page-controls#writing-on-a-page).
+A block link works for people who already have access. For new readers, [share the Page](/guides/share-a-page).
 
 ## Collapse tables to scan a long Page
 

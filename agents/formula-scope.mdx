@@ -1,7 +1,7 @@
 ---
 title: "Formula scope and formula ranges"
 sidebarTitle: "Scope and ranges"
-description: "For agents: how a formula's condition sets which cells it controls, from Model-wide defaults to one segment or one cell; exact versus inheriting conditions; how results describe a formula's reach; and how Actuals and Forecast ranges follow Last close."
+description: "Check which cells a formula controls, what it inherits and how Last close affects its range."
 searchable: false
 ---
 
@@ -56,6 +56,8 @@ In a saved table, the exact form is what a cell write produces:
 The leading `$` belongs to the condition grammar. In an expression, an absolute reference puts `$` after the Variable's name instead: `Revenue$[Department = "Sales"]`. One expression form does start with `$`: a condition group followed by a dot lookup, such as `$[Department = "Sales"].Department`, which is the Dimension item Sales.
 
 Use exact scope only when the user intends that narrower behavior. A formula that leaves out Date cannot fill dated cells when it matches only its exact set of Dimensions.
+
+<a id="how-results-describe-a-formulas-reach"></a>
 
 ## How results describe a formula's reach
 

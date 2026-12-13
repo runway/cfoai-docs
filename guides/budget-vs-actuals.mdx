@@ -1,7 +1,7 @@
 ---
 title: "Build a budget and compare it with actuals"
 sidebarTitle: "Budget vs. actuals"
-description: "Build an annual or department budget, compare each closed month's actuals with it, show the variance in dollars and percent, and have Ari explain the largest differences."
+description: "Compare your budget with actual spending, calculate variance and explain the largest differences after close."
 ---
 
 Ask Ari to build a budget, for the year or by department, and then compare each closed month's actual results with it. You see the variance in dollars and percent, and the reasons behind the biggest differences. Actuals come from your connected accounting system; see [Connect QuickBooks, Xero, NetSuite, or Rillet](/guides/connect-accounting).
@@ -32,7 +32,9 @@ Ask Ari to build a budget, for the year or by department, and then compare each 
   </Tab>
 </Tabs>
 
-For a budget you compare every month, keep it in its own Variables, such as Budget Operating Expense, beside the Variables that hold your actuals. A sync never changes these Variables, and the variance is a formula on the same table. A budget amount typed into a month that is still in the Forecast applies only while that month is in the Forecast: once Last close moves past the month, the cell shows what Actuals gives it instead. For a budget typed by hand that is nothing, so the amount is gone and that month's budget counts as 0. After each close, check the closed month's budget row and type the amount again where it is gone; an amount typed into a closed month stays. When Ari moves Last close, its result lists the Variables this happened to, so you can ask Ari to put the closed month's budget back. See [Actuals, Forecast, and Last close](/concepts/actuals-and-forecast#a-variable-can-use-one-formula-for-actuals-and-another-for-forecast). To keep an approved budget exactly as it was on the day it was approved, also save a Snapshot; see [Save a plan as a Snapshot](/guides/save-a-snapshot).
+Keep budget amounts in their own Variables so a refresh of actuals leaves them alone. [Save a Snapshot](/guides/save-a-snapshot) when the budget is approved.
+
+**Before moving Last close**, keep a copy of any budget amounts you entered in Forecast months. They can disappear when those months switch to Actuals. Check the closed month's budget row and restore missing amounts from your approved budget.
 
 ## Compare actuals with the budget
 
@@ -73,7 +75,7 @@ Variance is actual minus budget. For a cost, a positive variance means you spent
 
 Compare the latest complete month covered by both the budget and actuals. Check [Last close](/guides/set-dates-and-last-close) first. If you use a partial month, label it clearly.
 
-To read the current month before it closes, use the built-in **Flash report** Skill, which compares its estimate of the whole month with your plan. It is optional; see [Turn on a built-in Skill](/guides/turn-on-built-in-skills) for how to turn it on and what it builds.
+Before the month closes, use the [Flash report Skill](/guides/turn-on-built-in-skills) to compare an estimate for the whole month with your plan.
 
 ## Explain the largest differences
 
@@ -87,11 +89,11 @@ Ask Ari to name the accounts, teams, or transactions behind each difference, and
 
 ## Keep another version of the budget in a Scenario
 
-Use a Scenario to try other versions of the plan, such as a budget with slower hiring. A Scenario reads everything it does not change from Main, including new actuals. Values you want to keep fixed must be entered in the Scenario itself, and a number typed into a Forecast month holds only until Last close moves past that month, as the end of this section explains; see [Scenarios, Snapshots, and version history](/concepts/scenarios).
+Use a Scenario to try a change such as slower hiring. To compare it with actuals, open the budget Scenario and add Main with **Compare**. With **Compared − Current**, the difference is Main minus budget.
 
-To compare a budget that lives in a Scenario, view the budget Scenario, show Main beside it on the table with **Compare**, and turn on **Variance** and **Variance %**. **Variance** is then Main minus the budget, the same direction as the formula above, and **Variance %** divides it by the budget's absolute value, as the formula above does. If you view Main and add the budget Scenario instead, **Variance** is the budget minus Main, and **Variance %** divides it by Main's absolute value. To get Main minus the budget on that table too, open **Compare** and set **Variance formula** to **Current − Compared**. **Variance %** then divides by the budget's absolute value. See [Compare Scenarios side by side](/guides/compare-scenarios).
+If you start in Main, choose **Current − Compared** for the same result. See [How variance works](/guides/compare-scenarios#how-variance-and-variance-are-calculated).
 
-A budget typed over Forecast formulas in a Scenario does not stay after you close the month. A Scenario follows Main's Last close until someone changes it in that Scenario, and a number typed into a Forecast month applies only while that month is in the Forecast. Once Last close moves past the month, the cell shows what Actuals gives it. A budget typed into its own Variables in Main follows the same rule, so check the budget row after each close, as [Build the budget](#build-the-budget) describes. See [Actuals, Forecast, and Last close](/concepts/actuals-and-forecast#what-moving-last-close-changes).
+A Scenario follows Main's Last close until you change it there. Check typed budget amounts after every close, even in the budget Scenario.
 
 ## Related
 

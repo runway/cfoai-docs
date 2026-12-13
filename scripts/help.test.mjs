@@ -43,6 +43,25 @@ async function fetchText(url) {
   return text;
 }
 
+test("Each help table has one header and at least one data row", async () => {
+  for (const page of pages) {
+    const source = await readFile(page + ".mdx", "utf8");
+    const prose = source.replace(/^ *```.*?^ *``` *$/gms, "");
+    for (const [table] of prose.matchAll(/(?:^ *\|.*\| *$(?:\n|$))+/gm)) {
+      const rows = table.trimEnd().split("\n");
+      const separators = rows.filter((row) =>
+        /^ *(?:\| *:?-+:? *)+\| *$/.test(row),
+      );
+      assert.ok(
+        rows.length >= 3 &&
+          separators.length === 1 &&
+          separators[0] === rows[1],
+        page + " has a broken table near " + rows[0],
+      );
+    }
+  }
+});
+
 test("Public help omits technical limits and fits a complete read", async () => {
   const failures = [];
   for (const page of pages) {
@@ -68,6 +87,69 @@ test("Public help omits technical limits and fits a complete read", async () => 
 });
 
 const questions = [
+  [
+    "How do I cancel a guest invitation?",
+    "guides/invite-teammates",
+    /ask Ari in cfo\.ai/i,
+    /cancel the invitation/i,
+    /already accepted/i,
+  ],
+  [
+    "Do I have to pay for an extra seat?",
+    "concepts/plans-and-usage",
+    /costs nothing extra/i,
+    /pay per workspace/i,
+  ],
+  [
+    "Can I edit a Snapshot?",
+    "concepts/scenarios",
+    /changes the Snapshot itself/i,
+    /duplicate scenario/i,
+  ],
+  [
+    "Will an edit in a Scenario change Main?",
+    "concepts/scenarios",
+    /stay in the Scenario until you merge/i,
+    /still edits Main/i,
+  ],
+  [
+    "How do I move a table to another Page?",
+    "guides/create-pages-and-blocks",
+    /six-dot handle/i,
+    /move to page/i,
+    /keeps its settings/i,
+  ],
+  [
+    "Why didn't my changes in Google Sheets update the forecast?",
+    "guides/connect-a-google-sheet",
+    /connection manager/i,
+    /ask Ari to keep the Model updated/i,
+  ],
+  [
+    "How do I avoid counting a new hire twice?",
+    "guides/build-a-headcount-plan",
+    /reduce the planned headcount/i,
+    /roster/i,
+  ],
+  [
+    "Why is my variance negative when actual revenue beat plan?",
+    "guides/compare-scenarios",
+    /current − compared/i,
+    /compared − current/i,
+    /baseline/i,
+  ],
+  [
+    "How do I get a correction to an older month into my report?",
+    "guides/refresh-data",
+    /older month/i,
+    /full history/i,
+  ],
+  [
+    "Why does my cash forecast start at zero after I close a month?",
+    "guides/forecast-cash",
+    /closing balance/i,
+    /Actuals formula/i,
+  ],
   [
     "Can board members see data behind a chart on a Page I share?",
     "guides/share-a-page",

@@ -4,7 +4,7 @@ sidebarTitle: "Connect a Google Sheet"
 description: "Connect a Google Sheet, import selected tabs and decide whether future changes update your Model."
 ---
 
-Connect a Google Sheet when numbers you still keep in a spreadsheet should feed your Model, such as a hiring tracker or a pricing table. Ari imports the spreadsheet's visible tabs and rebuilds them in your Model, leaving out only what you asked it to leave out, and cfo.ai re-reads the file every night. A file you connect from the connection manager updates your Model when it changes. A file you connect from a chat does so after you ask Ari to keep the Model updated. Use Google Drive to connect an Excel workbook or a CSV file the same way, and to give Ari documents such as contracts, PDFs, and Google Docs to read.
+Connect a Google Sheet or Drive file when you want to keep working in the original file and use its numbers in cfo.ai. To import just one tab, [start in chat](#import-one-tab-instead-of-the-whole-spreadsheet).
 
 ## Before you start
 
@@ -21,13 +21,13 @@ cfo.ai can open only the files you pick in Google's file picker, nothing else in
 
     > Connect our hiring tracker from Google Sheets and use it for the headcount plan.
 
-    Ari opens the connection manager with Google Sheets. Select **Connect**, sign in with Google, and pick the file. The file attaches to this chat. Ari reads it here and imports what you asked for, so it can ask you about the sheet while it works. A later change to the file does not change your Model until you ask for that; see [Turn automatic updates on or off](#turn-automatic-updates-on-or-off).
+    Select **Connect**, sign in and pick your file. Tell Ari which tabs to use. To keep them current, [ask for automatic updates](#turn-automatic-updates-on-or-off).
 
     To have every visible tab imported in the background instead, say so:
 
     > Connect our planning workbook from Google Sheets and import the whole workbook in the background.
 
-    Ari opens the same connection setup, and the file you pick attaches to no chat. It is imported the way a file connected by hand is; see the **By hand** tab. This works in a chat in the cfo.ai web app; [Google Sheets](/reference/files#google-sheets) has the rules.
+    A background import brings in all visible tabs and updates the Model when the file changes.
   </Tab>
   <Tab title="By hand">
     <Steps>
@@ -38,10 +38,10 @@ cfo.ai can open only the files you pick in Google's file picker, nothing else in
         On the **Integrations** tab, select **Connect** on **Google Sheets** for a spreadsheet, or on **Google Drive** for an Excel workbook (`.xlsx`), a CSV file, or several files at once. Both are listed under **Data upload** when you filter the directory by type.
       </Step>
       <Step title="Sign in and pick the file">
-        Sign in with Google. Google's file picker opens; choose the file. In Google Drive you can choose several files of any type. Each Google Sheet, Excel workbook, or CSV file you choose becomes its own connection, and Ari imports each one. Ari reads the other files, such as PDFs and Docs, when you ask about them. The card reads **Opening Google authentication…**, **Choosing in Google…**, **Completing connection…**, and then **Connected**.
+        Pick the files you want to share. Each spreadsheet or CSV gets its own connection. Google Drive also lets you choose documents for Ari to read.
       </Step>
       <Step title="Watch the import">
-        If none of the files you chose is a spreadsheet, nothing is imported, and the row says so; see [Google Drive](/reference/files#google-drive). Otherwise each spreadsheet has its own row, and Ari imports it in the background. No chat tells this import what you need, so it covers every visible tab unless a rule you stated about the file leaves some out; see [Import one tab instead of the whole spreadsheet](#import-one-tab-instead-of-the-whole-spreadsheet). Each row reads **Waiting for the first sync to read this file…**, then **Ari is importing this file…**. When the import is done, it reads **Imported to** and the Page Ari built, with **Ari updates the model when the file changes.** The row names a Page only when exactly one Page names the file and that Page is in Main; otherwise it reads only the second sentence. To learn how far a long import has got, ask Ari in a chat to follow it: Ari reads how many of the import's steps are done and which are under way; see [Reports of finished background work](/reference/background-work#reports-of-finished-background-work).
+        Check **Connections** for progress. When the spreadsheet is ready, open the import summary and check a total. Documents such as PDFs are available to Ari without creating tables.
       </Step>
     </Steps>
   </Tab>
@@ -57,30 +57,26 @@ To import only part of a spreadsheet, such as one tab, ask Ari in a chat to conn
 
 Ari opens the connection in the chat and imports the part you requested. Confirm the tab name and compare its totals with the original.
 
-Once automatic updates are on, a later change to the file updates what the first import recorded on its import summary Page; see [Keep the file in sync](#keep-the-file-in-sync). When the Model holds no import summary Page for the earlier version, see [When the Model no longer holds the import](#when-the-model-no-longer-holds-the-import).
-
 ## What Ari builds from the file
 
-Ari reads the spreadsheet's visible tabs with their formulas, values, and number formats, and the hidden cells they read; a hidden tab is otherwise left out unless you name it. It rebuilds the file in your Model the way it [imports a spreadsheet model](/guides/import-a-spreadsheet-model): tabs that hold assumptions, calculations, or reports become Pages, repeated sections become Dimensions, and formulas become cfo.ai formulas. A tab or file of plain records, such as a list of transactions, becomes no Page; it is imported as data.
+Visible sheets with assumptions, formulas or reports become Pages. A tab of transactions can become a data source instead. Ari reads hidden cells a visible formula needs. Name any other hidden sheet you want to include.
 
 Ari builds a workbook one tab at a time. As it finishes each tab, it adds that tab's checks against the file to a **Workbook tie-out** table on the import summary Page. [Workbook imports](/reference/imported-data#workbook-imports) describes the table and the steps a background import runs.
 
 ## Keep the file in sync
 
-cfo.ai checks connected files nightly. For a current copy, ask Ari to refresh the connection. When automatic updates are on, check the import summary for changes and compare the **Workbook tie-out** with the source. Review any differences where you edited numbers after importing.
+cfo.ai checks the file nightly. For an immediate check, ask Ari to refresh the connection. After an update, compare the **Workbook tie-out** with the file and review any cells you edited in the Model.
 
 ### Turn automatic updates on or off
 
-Whether a changed file updates your Model depends on where you connected it.
+If a change in Google Sheets hasn't reached your forecast, check **how you connected the file**. A refresh can fetch a new version without updating the Model.
 
-- A file you connected from the connection manager is imported at its first sync, and each changed version updates your Model. Connecting it there is your request. A file Ari connected for a background import counts the same way.
-- A file you connected from a chat does not. Ari imports what you ask for in that chat, and a later change to the file changes nothing in your Model until you ask.
+- **Connection manager or background import**. A changed version updates the Model automatically.
+- **Regular chat import**. Ask Ari to keep the Model updated. The person who connected the file must make this request in their own chat.
 
-To turn updates on, ask Ari after the file is connected:
+> Keep my hiring plan updated when the Google Sheet changes. Refresh it now and show me which rows changed.
 
-> Keep the Model updated when the hiring tracker sheet changes.
-
-The next sync picks up changes. If the file hasn't been imported yet, asking for updates also requests an import of the whole file.
+If the first import is still running, let it finish before asking for updates. If the file has never been imported, turning updates on requests an import of the whole file.
 
 To turn updates off, tell Ari not to import the file:
 

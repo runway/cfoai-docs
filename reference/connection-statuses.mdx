@@ -1,183 +1,158 @@
 ---
 title: "Connection statuses and actions"
-description: "Decide whether to wait, retry, reconnect or answer Ari when data stops updating."
+description: "Find the next step when a connection stops updating or the Model still shows old numbers."
 ---
 
-Decide whether to wait, retry, reconnect or answer Ari when data stops updating.
+Open the connection in the sidebar. Check **Last synced** and the tables behind your report before relying on the numbers. See [Fix a connection](/guides/fix-a-connection) for a walkthrough.
 
 - <a id="statuses-for-mcp-servers-and-apis"></a><a id="data-sync"></a><a id="messages-about-mcp-servers-and-apis"></a>[MCP and API connection statuses](/reference/connected-services)
 - <a id="directory-cards"></a><a id="messages-when-a-new-connection-is-refused"></a><a id="messages-when-you-make-a-connect-link"></a><a id="the-page-a-link-for-an-api-key-opens"></a><a id="messages-about-uploaded-files"></a><a id="messages-in-a-chat"></a>[Connection setup and file errors](/reference/connection-setup)
 
-[Fix a connection](/guides/fix-a-connection) by opening its row and checking the last successful sync.
-
 ## Sidebar marks
 
-The mark at the right end of a connection's row in the sidebar says whether anything needs you.
-
-| Mark | Meaning |
+| Mark | What to check |
 | --- | --- |
-| No mark | The data is in and current (**Synced**), an MCP server or API is ready (**Connected**), or a table too large for one sync is still being read (**Still loading**). |
-| Blinking orange dot | A sync is running (**Syncing**). |
-| Steady orange dot | Something is incomplete but usually needs nothing from you: the sync resumes by itself, cfo.ai must fix it, or someone else must act. Three cases do need you. A connected file that waits for a decision shows this mark, because nothing failed, and offers **Investigate with Ari**; see [Waiting for your decision](#waiting-for-your-decision). A **Partly synced** connection offers **Reconnect** when its source refused access to a table, or when every saved query reads a table the last sync could not refresh. A **Sync failed** on a source that syncs through Fivetran can stay until you select **Retry**, because the nightly refresh stops retrying most failures; see [When nightly retries of a Fivetran source stop](#when-nightly-retries-of-a-fivetran-source-stop). |
-| Red triangle | A problem you must act on. The card names it and offers the fix. |
-| Gray dot | Setup was not finished, someone stopped the latest sync, a connected source has not synced yet, or the source was added but not connected. |
+| Blinking orange dot | A sync is running. |
+| Steady orange dot | Open the status to see whether to wait or act. |
+| Red triangle | The connection needs attention. Look for the suggested action. |
+| Gray dot | Check whether setup or the first sync finished. |
+| No mark | Check the status for details, especially on a first import. |
 
 ## Statuses
 
+Match the label on the connection to the entry below.
+
 ### Synced
 
-The data reached your Model, and the last sync finished. Mark: none. Action: none. The card also shows **Last synced** and **Used in**.
-
-A connection with no saved query of its own also reads **Synced** when a saved query on another connection reads its tables, such as several QuickBooks companies whose tables are all read by the queries saved on one of them. Its line reads **Data synced. Read by queries on [connections].** and names the connections that hold those queries. Ari reads the same status and names the same connections. Only a connection you can see counts: when the queries sit on a connection you cannot see, the connection reads [**No queries yet**](#no-queries-yet) for you. A sync that is running, failed, or stopped keeps its own status.
+The last sync finished and the data reached your Model. **Used in** shows where it appears.
 
 ### Connected
 
-An MCP server or an API is ready for Ari to call. Mark: none. Its page and its sidebar card show two statuses: **Connection**, which reads **Connected** while Ari can call its tools or endpoints, and **Data sync**, which reads the state of the sync setups Ari saved for it, such as **Synced**, **Syncing**, **No queries yet**, **No data found**, or **Needs attention**. A working server can therefore read **Connection: Connected** beside **Data sync: Needs attention** when an import failed. A server with no sync setup has no **Last synced** time. When the data sync is failed or blocked, the **Data sync** section offers **Fix with Ari**, which starts a chat about that sync; someone who cannot edit the connection reads **Someone with edit access can fix this sync with Ari.** instead.
+Ari can call this MCP server or API. Check **Data sync** separately to see whether records reached the Model.
 
 ### Syncing
 
-The source is updating. Check the last successful sync before using the numbers.
+The source is updating. Wait for it to finish and check **Last synced**.
 
 ### Partly synced
 
-Some tables did not refresh. Check the affected tables before sharing a report. If the source refused access, select **Reconnect** when offered. Otherwise check again after the next sync.
+Some tables did not refresh. Check which ones your report uses. If the source refused access, choose **Reconnect** when offered.
 
 ### Still loading
 
-The last sync finished, and the only tables it left unfinished are too large to read in one sync. Each sync reads on from where the last one stopped, so the table fills over several syncs and nobody needs to act. Mark: none. Line: **Still loading [table] ([N] [records] read so far). Each sync picks up where the last one stopped. Everything else is up to date.**, such as **Still loading payment methods (144,300 customers read so far).** The line names up to three tables and counts the rest. The number is how far the read has got, not the size of the table. Action: none; **Reconnect** and **Retry** are not offered.
-
-Stripe (Direct) is the source that reads this way: Stripe lists payment methods one customer at a time, so an account with many customers needs several nightly syncs for that table; see [Stripe (Direct)](/reference/commerce#stripe-direct). Until the read finishes, Ari still treats the table as incomplete.
+More data will arrive over subsequent syncs. Wait for the tables you need before comparing totals.
 
 ### Setup not finished
 
-Someone started connecting the source and did not finish. The setup may have failed, been abandoned, or still be open in someone's tab. Mark: gray dot. Line: **Syncing won’t begin until setup is finished.** Actions: **Finish setup** continues the same connection, and **Cancel setup** removes it without asking, because it holds no data yet. **Send link**, beside **Finish setup** on the connection's page and its hover card, makes a link that continues the same setup for someone else who holds the source's sign-in; its tooltip reads **For someone else with the [source] sign-in**. See [Send a link so someone else can connect a source](/guides/send-a-connect-link).
-
-A source whose setup cannot be resumed, such as Stripe (Direct), offers only **Cancel setup** on the card, with **Setup wasn’t finished. Cancel it and connect [source] again.** On the connection's page, the line says **Remove it** and the button is **Remove connection**. People who cannot manage connections see the line and no button.
+Choose **Finish setup** or send a link to the person who can sign in. If only **Cancel setup** appears, cancel and connect the source again.
 
 ### Connection failed
 
-Setup failed before the source linked. Mark: red triangle. Line: the failure's reason, or **Retry to set it up again.** Action: **Retry**.
+The source never connected. Check the reason shown and choose **Retry**.
 
 ### cfo.ai lost access
 
-The source revoked cfo.ai's access, for example after a password change or an expired authorization. Mark: red triangle. Line: **Reconnect to start syncing again.** Action: **Reconnect**, then sign in to the same company the connection already holds. **Send link** beside it makes a link for someone else to do that sign-in; see [Send a link so someone else can connect a source](/guides/send-a-connect-link).
-
-Sign in again with **Reconnect**. Use the account that owns the original data. If the provider paused access, complete the setup window before checking the connection again.
+Choose **Reconnect** and sign in to the original company again.
 
 ### Missing access in [source]
 
-The source is not sharing some tables the reports need, such as **Missing access in NetSuite SuiteAnalytics**. Mark: red triangle. Line on the card: **[Source] isn’t sharing some tables the reports need. Open the connection for the steps to fix it.** A connection whose saved query fails because it reads one of those hidden tables also shows this status, not **Sync failed**, because another sync cannot help until the access is fixed. The connection's page shows an **Access missing** badge and the steps. For NetSuite they read: **NetSuite isn't sharing some tables cfo.ai needs for your financial statements. Have your NetSuite admin create an access token for the Data Warehouse Integrator role, then reconnect NetSuite with that token. Changing only the role ID won't work. Missing tables: …** Action: fix the access in the source, then **Reconnect**.
+Open **Access missing** and fix the permissions at the source before reconnecting.
+
+For NetSuite, ask your admin for a token for the **Data Warehouse Integrator** role. Reconnect with that token. Changing the role ID alone won't restore access.
+
+<a id="when-nightly-retries-of-a-fivetran-source-stop"></a>
 
 ### Sync failed
 
-Check the source's message and choose **Retry** if available. Reconnect when asked to restore access.
-
-#### When nightly retries of a Fivetran source stop
-
-If the source stays on **Sync failed**, check your sign-in and choose **Retry** from the connection page.
+Check the message on the connection. Choose **Retry** if available or **Investigate with Ari** if the cause is unclear.
 
 ### Syncs paused
 
-Resolve the cause shown on the connection before restarting the sync.
+Resolve the problem shown on the connection before restarting the sync.
 
 ### First sync not ready
 
-The first sync has not returned a result. Check the provider and use **Retry** when offered.
+The first sync has yet to return data. Check the source and choose **Retry** when offered.
 
 ### Paused until next sync
 
-The source's daily request allowance ran out. Mark: steady orange dot. Line: **[Source]’s daily limit was reached. Progress is saved, and syncing picks up on the next scheduled run.** Action: none. Signing in again would not change the limit, so the **Status** section offers no **Reconnect**.
+Progress is saved. Wait for the next sync.
 
 ### cfo.ai is fixing this
 
-Leave the connection in place. Check the last successful refresh before relying on a report. If the problem continues, contact support with the source name.
+Leave the connection in place. If the problem persists, send support the source name and the date of the last successful sync.
 
 ### Waiting for your decision
 
-The last sync of a Google Sheets or Google Drive file finished, and the next step waits for a person, because no sync takes it. Nothing failed. A connection reads this status in two cases:
-
-- The file changed, and no import or update of the new version started, because automatic updates are off for the connection or your Model holds no import of the earlier version.
-- An import stopped on a question that only a person can answer, such as a decision of yours.
-
-Select **Investigate with Ari** to understand the choices. The person who connected the file must make the decision in the import chat.
+A connected Google file changed or Ari needs an answer to continue the import. Choose **Investigate with Ari** to see the choices. The person who connected the file should answer in the import chat.
 
 ### Stopped
 
-Someone stopped the latest sync. Nothing broke. Mark: gray dot. Line: **This sync was stopped before it finished.** Action: **Retry**.
+Someone stopped the sync. Choose **Retry** to start again.
 
 ### Not synced yet
 
-The source is connected, and no sync has run or is queued for it. Nothing broke. Mark: gray dot. Line: **No sync has run yet. The next sync imports its data.** Action: **Sync now**, for people who manage connections.
+The connection is ready for its first import. Wait for the next sync or choose **Sync now**.
 
 ### No queries yet
 
-The source's data synced, but no saved query brings it into your Model yet: the connection has none of its own, and no saved query on another connection you can see reads its tables. Mark: red triangle, or a steady orange dot when someone else must set up the queries. Line: **Data synced. No queries saved yet.**, or **Data synced. Someone with access can set up queries with Ari.** Action: **Set up queries with Ari**, for people who can edit the connection.
+The data arrived, but the Model has no query to use it. Someone who can edit the connection can choose **Set up queries with Ari**.
 
 ### No data found
 
-The sync finished, but neither the source nor its queries returned any rows. Mark: red triangle. Line: **The last sync finished but found no data.** Action: **Investigate with Ari**.
+The sync returned no rows. Choose **Investigate with Ari** to check the source and query filters.
 
 ### Upload incomplete
 
-A file upload connection has no file attached yet. Upload the file again.
+Upload the file again.
 
 ### Needs attention
 
-The general status for a connection that stopped short of your Model. MCP servers and APIs show it with a next step, such as **Reconnect this source to continue.** for a server whose saved sign-in no longer works.
+Follow the suggested action on the connection. For a connected service, check [MCP and API statuses](/reference/connected-services).
 
 ### Not connected
 
-A source was added, for example from a list Ari asked you to connect, but nothing was connected yet. Mark: gray dot.
+The source is on your list, but someone still needs to connect it.
 
 ## Connection actions
 
-| Action | What it does | Offered when |
-| --- | --- | --- |
-| **Finish setup** | Continues the unfinished setup on the same connection. No second connection is created. | Setup was not finished and the source can resume it. |
-| **Cancel setup** | Removes an unfinished connection at once. It frees the plan slot the connection held. | Setup was not finished. |
-| **Send link** | Makes a connect link that continues this connection's setup or sign-in for someone else who holds the source's login; its tooltip reads **For someone else with the [source] sign-in**. The hover card calls it **Send them a link**. See [Send a link so someone else can connect a source](/guides/send-a-connect-link). | Beside **Finish setup** or **Reconnect**, for people who manage connections. |
-| **Reconnect** | Opens the source's sign-in again for the same connection. | The source revoked access, Fivetran paused the source's connector, a failed sync needs a new sign-in, a connection reads **Missing access in [source]** and the access has been fixed at the source, or a **Partly synced** connection's source refused access to a missed table, cfo.ai has not read why the table was missed, or every saved query reads a table the last sync could not refresh. A connection that finished setup also offers it at the bottom of its page, beside **Remove connection**, when the **Status** section does not; see [The connection's page](#the-connections-page). |
-| **Retry** | Runs the import again with the same sign-in, or starts setup again after **Connection failed**. It does not use another plan slot. | A sync failed and only the import needs to run again, a sync was stopped, setup failed, or the connection reads [**Syncs paused**](#syncs-paused), where it also resumes the nightly syncs. |
-| **Sync now** | Refreshes the source with the existing sign-in. | When no sync is running and the source supports a refresh. |
-| **Update file** | Replaces an uploaded CSV with a new file. | On a file upload. It is the only action when the file could not be read. |
-| **Set up queries with Ari** | Opens a new chat with a request for Ari to review what synced, propose saved queries, and set them up. You review the request before you send it. | **No queries yet** |
-| **Investigate with Ari** | Opens a new chat and asks Ari to find out why the sync failed or found nothing, and start it again if that helps. For **Waiting for your decision**, it asks Ari what the import waits on and what each choice would do. | **No data found**, a **Sync failed** with no known cause, or [**Waiting for your decision**](#waiting-for-your-decision) |
-| **Remove connection** | Asks **Do you want to remove this connection? This stops future imports and cannot be undone.** Data already in your Model stays, and stops updating. For a source that tells cfo.ai which company a sign-in is for, such as QuickBooks Online or Xero, cfo.ai keeps the removed connection's saved queries and synced data, and a later sign-in to the same company restores the connection; see [Signing in to a removed connection's company again](#signing-in-to-a-removed-connections-company-again). Removing a Google Sheets or Google Drive connection also stops an import or update of its file that Ari has not finished: Ari starts no further step and saves no further change, the import cannot be retried, and what it already built stays in your Model. A Trigger whose instructions refer to the connection the way Ari writes it, such as `Stripe#aa9`, is paused with the reason on the Triggers page; see [Schedule a report or a reminder with a Trigger](/guides/schedule-a-trigger#if-something-goes-wrong). | On the connection's page, for people who can manage connections |
-| **Remove file** | Asks **Do you want to remove this file? This cannot be undone.** A Trigger whose instructions refer to the file's connection the way Ari writes it is paused the same way as for **Remove connection**. | On a file upload's row and page |
-| **Manage**, **Disconnect** | **Manage** opens the server's or API's connection page, the same page its sidebar row opens, where its tools or endpoints and their permissions live. **Disconnect**, in the row's **…** menu, does the same as **Remove connection** on that page. Disconnecting a server warns **Ari will no longer be able to use this server's tools until you reconnect.** | MCP servers and APIs, in **Settings → Connections** and on the **MCP** and **API** tabs. **Manage** appears on every row, including a server whose setup is not finished. |
+**Retry** uses the existing sign-in. **Reconnect** renews access to the same company and keeps your saved queries. You can also look for **Reconnect** at the bottom of the connection page.
 
-Use **Retry** to keep the same sign-in or **Reconnect** to restore access. The status section offers the action that fits the problem.
+| Action | Result |
+| --- | --- |
+| **Finish setup** | Continues the existing setup. |
+| **Cancel setup** | Removes the unfinished connection and frees its slot. |
+| **Send link** | Lets someone else complete sign-in. |
+| **Sync now** | Refreshes the data with the current sign-in. |
+| **Update file** | Replaces an uploaded CSV. |
+| **Set up queries with Ari** | Opens a draft request for Ari to bring the data into the Model. |
+| **Investigate with Ari** | Asks Ari to diagnose a problem or explain a pending choice. |
+| **Manage** | Opens the service and its permissions. |
+| **Disconnect** | Removes the service. Ari loses access to its actions. |
+
+**Remove connection** and **Remove file** stop updates and can pause Triggers that use the source. Values already imported stay in the Model. Removing a Google file connection also ends an unfinished import. You cannot resume it.
+
+<a id="the-connections-page"></a>
 
 ## The connection's page
 
-Select a connection's row to open its page. Its sections, top to bottom:
-
-| Section | What it shows |
+| Section | What to look for |
 | --- | --- |
-| **Status** | The status, the line under it, any setup warning, and the actions. **Last synced** reads the date and time of the last finished sync, to the second, in your browser's time zone, such as **Oct 23, 2026, 6:02:14 PM PDT**, or **Not yet**; the sidebar card still shows how long ago, such as **Just now**. Beside the status, people who manage connections see **Sync now** on a linked integration; see [Connection actions](#connection-actions). **Used in** lists the Pages that use the connection's data. **Added** gives the date it was connected, and **File** names an uploaded file. For an MCP server or API, the facts are **Type**, **Address**, **Sign-in**, and **Added**, with **Last synced** and **Used in** once it syncs. |
-| **Source tables** | Check which tables refreshed. |
-| **Import** | **What Ari imported from this connection.** It appears for Google Sheets and Google Drive connections. |
-| **Available actions** | **Group permissions apply to current and future actions. You can set a different permission on an individual action.** It appears for an MCP server that finished sign-in, for people who can manage connections. It opens with **Connection health**: **Sign-in saved**, **Sign-in saved · expiry unknown**, **Access expired · renewal on next use**, **Reconnect required**, **Sign-in incomplete**, **Provider access not checked**, or **Provider access could not be verified** when the tool list could not be read. Under it, **Available actions checked: [date and time]** or **A saved sign-in does not confirm current provider access.**, and **Reconnect** for a server that signs in with OAuth. The server's tools are grouped as **View information** and **Change or delete**. Each group's heading has a menu that shows the group's permission: **Allow**, **Ask first**, or **Block**. It reads **Mixed** when a tool in the group has a different permission set on it. A permission chosen there applies to every tool in the group, replaces the permissions set on single tools, and applies to tools the server adds later. A group nobody has set, with no tool set differently, reads **Allow** for **View information** and **Ask first** for **Change or delete**. Each tool's row has its own **Allow**, **Ask first**, and **Block** buttons, and a permission set there holds until someone sets the group again. A tool's tooltip reads **Set by the group** or **Set on this action**. **Reset permissions** sorts every tool again, clears both groups' saved permissions and the permissions set on single tools, and returns the first group to **Allow** and the second to **Ask first**. A save that fails shows **Could not save tool permissions**. cfo.ai sorts the tools into these two groups, and sets the same permissions, the first time Ari uses the server or the first time this section opens, whichever comes first. A tool that its server labels as read-only, and does not label as able to delete or overwrite data, goes in **View information** on the server's word. cfo.ai sorts every other tool with AI, including a tool the server labels both ways. cfo.ai reads the labels each time it reads the server's tool list, so a tool labeled read-only that was sorted as **Change or delete** moves to **View information**. It then takes the **View information** group's permission, which is **Allow** unless someone set the group, when its old permission came from sorting or from its group; a permission set on the tool itself stays. cfo.ai does not check that a tool labeled read-only only reads; set it to **Ask first** or **Block** if you do not trust the label. A permission a person set on one tool, here or with **Always allow** on an approval card, is kept until someone sets its group's permission. A server with no tools reads **No actions are available from this service.** above the two groups, whose permissions can still be set for tools the server adds later. When the list fails, the error shows with **Try again**. Ari can also change these permissions when you ask; see [Permission change card](/reference/approvals#permission-change-card). |
-| **Endpoints** | **Choose which saved endpoints Ari may call without asking first.** It appears for an API, grouped as **Read endpoints** and **Write/delete endpoints**, with **Auto-classify**. Before any endpoint is saved it reads **No saved endpoints yet. Ari can discover API operations as needed. Operations that ask for approval appear here when first requested.** A path the specification leaves out joins the list once a call to it waited for approval, so you can set its permission; it stays in the list, with its permission, when a new specification is saved without it. Ari can also change these permissions when you ask; see [Permission change card](/reference/approvals#permission-change-card). |
-| **Fetch script** | **Ari saves the script that repeats this fetch. The next fetch runs the newest revision.** It appears instead of **Endpoints** on the page of a source Ari fetches, for people who can manage connections. Each time Ari changes the script, it saves a revision, listed newest first as **Revision [N]** with **Saved [date and time]** and Ari's note. The newest reads **Current**; each earlier one has **Restore**, which saves that revision again as the newest, so the next fetch runs it, and confirms **Revision [N] restored as revision [M]**. Before the first fetch it reads **No script saved yet. Ask Ari to fetch from this source to save the first one.** The section lists revisions only; it does not show the script's code. Ari can do the same when you ask: it lists each revision's number, when it was saved, whether a fetch or a restore saved it, and how the newest finished fetch that ran the revision ended and when, and it restores the revision you name as a new one. Restoring the revision that is already current saves nothing. Ari does this only for someone who can use **Restore** here, and it never shows the script's code or the saved login. |
-| **Syncs** | **What Ari copies from this connection into your data.** It appears on an MCP server's or API's page for people who can manage workspace settings, before the first sync as well. Under **Data freshness**, it reads **When each setup runs and when it last synced to the warehouse. Reconnecting does not refresh saved data.** and lists one row for each sync setup, or **No sync setups yet.** See [Sync setup rows](/reference/connected-services#sync-setup-rows). |
-| **Queries** | **Ari writes these queries to bring this data into your model. They are read-only.** Each saved query shows its last run, such as **Ran 2 hours ago · Completed**, **Queued**, **Running**, or **Never run**, with **Show SQL** and **Copy SQL**. On an integration's page, a query with no run yet reads **Waiting for this sync** when a sync that is under way will run it. A query saved after that sync chose its queries keeps **Never run** until the next sync. With no queries, it reads **No saved queries yet.** On an MCP server's or API's page it appears with **Syncs**, or once the connection has synced. |
+| **Status** | Last successful sync and actions you can take. |
+| **Source tables** | Which tables refreshed. |
+| **Import** | What Ari brought in from a Google file. |
+| **Available actions** or **Endpoints** | What Ari can call and which actions require approval. |
+| **Fetch script** or **Syncs** | How data comes in from a custom source or service. |
+| **Queries** | How source data feeds the Model. |
 
-At the bottom, people who can manage connections see **Remove connection**, or **Remove file** for an upload.
-
-A connection that finished setup also shows **Reconnect** there, beside **Remove connection**, so you can sign in to the source again without removing the connection, for example to grant permissions the source added since you connected. It shows on a connection that works and on one whose last sync failed or finished without some tables, including when the **Status** section offers **Retry**. Its tooltip reads **Sign in to [source] again to renew access or grant new permissions**. It opens the same sign-in as the **Reconnect** that repairs a connection: the connection keeps its saved queries and sync setup, a sign-in to a different company is refused, and the next sync uses the new sign-in. The button appears for a source that connects through Merge, such as QuickBooks Online, Xero, or an HR system, through Fivetran, through Plaid, as a bank does, or with a Rillet API key. It does not appear on a Google Sheets or Google Drive file, a Stripe (Direct) connection, or an upload; an MCP server that signs in with OAuth has its own **Reconnect** under **Available actions**. It is hidden while a sync is running, when the **Status** section already offers **Reconnect**, when the connection reads [**cfo.ai is fixing this**](#cfoai-is-fixing-this), and when cfo.ai has turned the source off.
-
-Each table that a source Ari fetches loads is a connection of its own, named for the source and the table and labeled **Custom integration** on its page. Its **Status** section opens with **Ari manages this integration using code saved for your workspace. Each sync replaces its full table. Ari repairs the code when a sync fails.**
+<a id="a-removed-connections-page"></a>
 
 ### A removed connection's page
 
-A link to a connection that was removed, such as a table cell's **View source**, opens a page headed **Connection removed**, with **No longer in this workspace** under it. Its **Status** section shows a **Removed** badge and reads **This connection was removed, so its data no longer updates. The values it already imported stay in your model until you replace them.** **Imported** names the saved queries that still read the connection, and **Used in** lists the Pages. **Replace with Ari** opens a new chat with an unsent request that names the connection and what it imported, so Ari can tell you which Variables and Pages use that data and help you replace it with a current source or a new file. When you have added a new connection to the same system and cfo.ai did not restore the removed one, Ari can move the removed connection's saved queries to the new connection; a moved query keeps the Variables and Dimensions of the columns it still returns. **Add a connection** opens the connection manager, for people who can add connections.
+**Connection removed** means the values have stopped updating. Check **Imported** and **Used in** to see which reports depend on them. **Replace with Ari** opens a draft request to move those reports to a current source.
 
 ### Signing in to a removed connection's company again
 
-When someone connects a source and signs in to the company of a connection that was removed, cfo.ai restores that connection instead of adding a new one. This happens for a source that tells cfo.ai which company the sign-in is for, such as QuickBooks Online or Xero.
+For sources that recognize the company, such as QuickBooks Online and Xero, signing in to the same company can restore the connection, its queries and its table selection. You need permission to change that connection.
 
-- The restored connection keeps its saved queries, its synced data, and its choice of tables. When the same company was removed more than once, cfo.ai restores the connection removed most recently.
-- A sync starts after the sign-in. Until it finishes, the saved queries show the rows from before the removal.
-- A Trigger that was paused when the connection was removed stays paused.
-- The person who signs in must be allowed to change the removed connection. When someone outside the workspace signs in from a connect link, the person who made the link must be allowed to change it.
+Wait for the first fresh sync before using the numbers. Check any paused Triggers separately. They stay paused until you restart them.

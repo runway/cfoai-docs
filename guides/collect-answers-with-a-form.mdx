@@ -1,101 +1,72 @@
 ---
 title: "Collect numbers and answers from people with a form"
 sidebarTitle: "Collect answers with a form"
-description: "Ask department heads, managers, or people outside cfo.ai for budget figures, hiring plans, or other inputs through a form Ari builds on a Page. The answers land as rows in a Table block. Send the form, read the Responses tab, add or discard held answers yourself or through Ari, remind people, and close the form."
+description: "Collect a budget from each department, review held answers and check the totals in your table."
 ---
 
-Use a form when the numbers you need live with other people: next year's budget from each department head, a hiring plan from each manager, or event costs from a vendor who has no cfo.ai account. Ari builds the form as a Canvas block on a Page, above the Table block its answers fill, and each person's answers become rows under their name. The form asks one question at a time, works on a phone, and needs no account to answer. To type numbers into a table yourself, see [Enter, paste, and clear values](/guides/enter-values).
+Use a form to collect numbers from other people without giving them edit access to your budget.
 
-You need edit access to the Page the form sits on. A form lives in the Scenario it was made in, and only there can it be sent, closed, or have answers added; see [Forms live in one Scenario](#forms-live-in-one-scenario).
+Work in the Scenario where the answers belong. You need permission to edit the Page, and to change its table when adding answers.
 
 <Steps>
-  <Step title="Ask Ari for the form">
-    Name the Page, the questions, and the due date:
+  <Step title="Create the form">
+    > On the Budget requests Page, ask each department for a project name, a monthly budget for next year and a short explanation. Put the answers in a table by department.
 
-    > Make a form on the Budget requests Page that asks each department head for their department, a short description of each planned purchase, its amount, and the month it lands. Due November 20.
-
-    Ari makes an empty table for the answers and writes the form. The block shows three tabs, **Form**, **Responses**, and **Links**, a status pill that reads **Open**, the due date as **Due [date]**, and **Adds to [table] in [Scenario]**. The **Form** tab shows the form as people see it, with a **Desktop** and **Phone** switch for its width. To change a question, select **Ask Ari to change it** (**Ask Ari** when the block is narrow).
-
-    To start by hand, add a Canvas block to the Page and select **Browse library**. On the library's **Components** tab, the **Send and collect** section has **Form**, with **Collect answers from people into a table on this page.** Select the card, then **Add (1)**. The block becomes **Untitled form**, and the chat opens with the block and **Write this form:** for you to finish. The chat's **Browse Canvas block library** button has the same card, which starts a message with **Make a form on [Page] that asks**. Until Ari writes it, the block reads **What should this form ask?** with **Build with Ari**.
+    Check the questions and destination table. To start with a blank form, add a Canvas block and choose **Browse library → Components → Send and collect → Form**.
   </Step>
   <Step title="Try it">
-    Select **Preview**. The form opens full size, headed **Preview · nothing is sent**, and nothing you answer there is saved. You do not have to answer anything: **Next**, **Review**, and **Submit** move on with every field empty, so you can read each question, the review screen, and the closing screen in order. **Close preview** returns to the Page.
+    Select **Preview**. Test a typical answer and check the units and months. Preview answers aren't saved.
   </Step>
-  <Step title="Send it">
-    Select **Send**. The chat opens with **Send [form] to**; add the people, by email address or by a name Ari knows. Ari posts a card titled **Send [form]** that reads **Form: [name] · [N] questions** and **Link: Everyone gets the form’s link. They give their name and email first. No account needed.** Nothing leaves until you press **Send** on the card. Each person gets their own email, from **[your name] via cfo.ai**, with an **Open the form** button; replies come to you. A card for more than 20 people sends in the background and reads **Sending… [n] of [total]**.
+  <Step title="Choose the audience">
+    Anyone who has the form link can answer without an account. The link opens the form alone. It doesn't give access to the budget Page.
 
-    To share the form yourself instead, open the **Links** tab, where the form's address reads **Anyone with this link can answer.**, and select **Copy link**. Everyone who can view the Page can also answer on the Page itself; see [Who can answer, and what they see](#who-can-answer-and-what-they-see).
+    Select **Send**, name the recipients in chat and check the card before pressing **Send** there. To distribute the link yourself, choose **Links → Copy link**.
   </Step>
-  <Step title="Read the answers">
-    The **Responses** tab counts the answers and lists them under **Held for review** and **Completed**. An answer whose rows are in the table reads **In the table**. An answer you discarded, or one a later answer replaced, leaves the list. An answer that passes cfo.ai's checks goes into the table on its own, as long as the person who made the form can still change the table (see [If something goes wrong](#if-something-goes-wrong)), as one entry in version history that reads **Added [N] answers from [form] automatically: [names]**, so you can undo it there.
+  <Step title="Review answers">
+    Open **Responses**. For each answer under **Held for review**, read **Why it was held** and check **What changes** if shown.
 
-    Open **Why it was held** and check **What changes** when available. Choose **Add to table** to accept the answer or **Discard response** to leave it out. For several responses, select them, check the **[N] selected** count, and choose **Add to table** or **Discard**. **Discard** always asks you to confirm. **Add to table** asks first only when there is a warning, such as replacing values someone typed; otherwise it adds the answers at once. Check what happens to existing rows in the [Responses tab](/reference/forms#responses-tab).
+    Choose **Add to table** or **Discard response**. For a group, check the selected count before choosing **Add to table** or **Discard**. Adding can take effect immediately. Review any warning about values the answers would replace.
   </Step>
-  <Step title="Remind the people who have not answered">
-    On the **Links** tab, **Sent to** lists each person the form was emailed to, with **Answered** or **Not yet**, and the filters **All**, **Answered**, and **Not yet**. Select **Remind [N]**. The chat opens with a reminder request, Ari posts a card titled **Remind about [form]**, and you press **Send**. cfo.ai sends no reminder on its own.
-  </Step>
-  <Step title="Close the form">
-    Open the block's **More actions** (**…**) menu and select **Close form**. People can no longer send or change answers, and nothing changes in the table. Answers stored before the close still go in once their checks pass, and **Add to table** still works. A form with a due date also closes on its own at noon UTC the day after that date, so the due day is whole everywhere on Earth. **Reopen form** opens it again; a due date that has passed is dropped, so the form stays open until you close it, unless you ask Ari for a new due date.
+  <Step title="Follow up and close">
+    Under **Links → Sent to**, filter for **Not yet**. Choose **Remind**, review the recipients in chat and press **Send**.
+
+    Choose **More actions → Close form** to stop new answers and edits. Check any outstanding responses before using the table total. Closing the form leaves existing rows in place.
   </Step>
 </Steps>
 
-The same menu has **Replace link**, which gives the form a new address; the old one then reads **This link no longer works.** It also has **Delete form**, which removes the block from the Page. The table keeps every row, the answers people sent are kept, and the form's link then reads **This form is not taking answers.** See the main controls in [Input forms](/reference/forms#input-forms).
-
 ## Ask Ari to act on a form
 
-Ari can do four of these jobs for you when you ask in a chat: add held answers to the table, discard answers, close the form, and replace its link. Ari can also tell you who has answered and total the numbers they sent. Ask in the form's own Scenario, and name the form:
+Ari can't read the text of held answers. Review them yourself before asking Ari to add one.
 
-> Who still has a held answer on the Budget requests form? Add Marco Ruiz's answer to the table and discard the two test answers.
+> Add Marco's held response to the Budget requests table. Show me the new department total.
 
-- Ari works with your access. You need edit access to the form's Page, and to add answers you also need to be able to change the form's table.
-- Ari cannot read the text of a held answer, so read it on the **Responses** tab before you ask Ari to add it.
-- Ari adds held answers only during a chat turn of yours. A Trigger's run, on its schedule or from **Run now**, can discard answers, close the form, and replace its link, but it cannot add a held answer.
-- An answer Ari discards stays out of the table from then on, and rows it already put there stay. To take the rows out too, discard the answer on the **Responses** tab and keep **Also remove its [N] rows from [table]** ticked.
-- An add that changes the table is one entry in version history. Undo it there, or ask Ari to undo it.
-- After Ari replaces the link, the old address stops working for good. Ask Ari for the new link, or copy it from the **Links** tab.
-
-To open a closed form again, select **Reopen form**, or ask Ari to reopen it. [What Ari can do with a form](/reference/forms#what-ari-can-do-with-a-form) lists each action and its limits.
+If Ari discards a response, rows it already added stay in the table. To remove those rows too, use **Discard response** yourself and check the removal option in the dialog. See [Form responses](/reference/forms#responses-tab).
 
 ## Rename a form
 
-Select the form's name in the block's header, type the new name, and press **Enter** or click anywhere else. The form's heading shows the new name on the Page, in **Preview**, and on the form's link, and the emails cfo.ai sends for the form use it too. You can also ask Ari to rename the form.
-
-You rename a form in a desktop browser, in the Scenario the form was made in. An empty name is not saved.
+Select the name at the top of the form, edit it and press **Enter**. The name appears on the form and in future emails.
 
 ## Who can answer, and what they see
 
-Every form takes answers two ways, and no setting turns either off:
+Anyone with the form link can enter their name and email. A signed-in Page reader can also answer on the Page. A Page editor sees the editor and can use **Preview**.
 
-- Anyone who has the form link, on a page of its own, with no account.
-- Everyone who can view the Page, signed in, on the Page itself. Someone who can edit the Page sees the form's editor instead and can use **Preview**. A visitor who opened the Page through a share link without signing in reads **Sign in to answer this form on its page.**
-
-Each person first gives their name and email on **About you**; on the Page, both come from their account. The form then asks one question at a time, shows **Check your answers**, and ends with **Submit**. Through the link, the person then reads **Thanks, [first name]. Your answers are in.** and gets a receipt email, **We got your answers to [form]**, with a **Change your answers** button that reopens their answers until the form closes. Anyone who holds that button's link can change those answers, so it should not be forwarded. Once the form closes, its link opens a page that reads **This form closed on [date].** and takes no answers.
+Respondents can follow **Change your answers** in their receipt while changes are allowed. To retire a link, choose **More actions → Replace link** and distribute the new address. The previous address stops working.
 
 ## How answers reach your table
 
-- **A person is their email.** Their latest answer counts and replaces their earlier one, and their rows sit under their name, such as **Marco Ruiz › Spring sale**. Two people with the same name are told apart by their emails.
-- **More than one answer per person.** When each answer should stand on its own, such as one purchase request at a time, turn on **Allow more than one response per person** in the **More actions** menu; its note reads **Each response adds its own rows.** A person's later answers take numbered rows, such as **Laptop (2)** and **Laptop (3)**, and discarding an earlier answer leaves the later numbers as they are. Turning the setting off asks **Allow only one response per person?**; each person's latest answer counts again, and the next add removes the rows of their earlier answers.
-- **A second answer from another browser is held.** When someone answers through the link for an email that already answered, from a browser that never answered for it, the review step warns **This email already sent answers to this form. Submitting again replaces them.** If they submit, the answer is held, and the earlier answer counts until you add it.
-- **Checks.** Each answer is checked before it goes in. Fixed rules refuse hidden characters, text that starts like a formula, and overlong row names; background checks flag text that looks like instructions to an AI, abuse, or personal data, and an unusual amount or one over the limit Ari set for review. A flagged answer is held, and the person who made the form gets an email about it. The checks use the workspace's AI usage; while none is left, answers wait. Press **Add to table** when a check got it wrong. [Input forms](/reference/forms#input-forms) lists each check and message.
-- **Typed values are never replaced silently.** A value or row someone typed into the table by hand is kept by every automatic add. **Add to table** does replace typed values in the picked answers' rows, and the dialog says so first: **This replaces [N] values someone typed in the table.**
-- **Discarding keeps rows unless you say otherwise.** A discarded answer is left out of every later add, and its rows stay in the table unless you tick the removal. A removed person's name leaves the table with their last row.
-- **An amount for each month.** A question that asks one amount per month, such as spend from January to June, offers **Total, spread evenly**, **Same each month**, and **Month by month**, and writes to a second table beside the first. An answer missing a month is held as **Needs an amount for each month** until the person gives one. When the question is a list, such as budget lines with a category and an amount for each month, a person on a computer answers in a grid with a row for each line and a column for each month, and can paste rows copied from a spreadsheet. A list that also asks for a long text answer, and any list in a narrow window or on a phone or tablet, shows each line as a card instead. You can ask Ari to start the list with one row for each category, so people only fill in the amounts.
-- **Answers that pick a Dimension item.** A choice question can fill a column that holds a Dimension's items, such as Team. Its options can be a list the form sets or that Dimension's own items, and a question that takes several picks must make a row for each pick. A question people type an answer to cannot fill such a column, so nobody answering can add items to a Dimension other tables share. Ask Ari for a choice question when the answers must match a Dimension.
+By default, the latest accepted response for an email address replaces the earlier one. A held replacement leaves the previous answer in effect until you add the new one.
+
+If every answer should count separately, as with individual purchase requests, turn on **Allow more than one response per person**. Check for duplicate requests before summing them.
 
 ## Forms live in one Scenario
 
-A form is made in a Scenario and stays there: sending it, its due date, closing and reopening, replacing its link, and adding or discarding answers all work in that Scenario only. From another Scenario the block reads **This form adds to [Scenario]. Switch to [Scenario] to add answers.** with a **Switch to [Scenario]** button. You can still ask Ari to change the questions in another Scenario as a draft; people answering see the home Scenario's questions until that Scenario is merged. See [Scenarios and Snapshots](/concepts/scenarios).
+Switch to the Scenario named on the form to send it, review responses or reopen it. A change to the form in that Scenario won't collect a second set of answers in Main.
 
 ## If something goes wrong
 
-- **This link no longer works.**, with **Ask the person who sent it for a new one.** The link was replaced. Send the new one from the **Links** tab.
-- **This form is not taking answers.** The form was deleted, or the workspace is not active.
-- If a respondent cannot change an answer, ask them to contact the person who sent the form.
-- **This form has taken as many answers through this link as it can. Ask the person who shared it for another way to answer.** The person answering sees this when the link reached its limit on stored answers. If you made the form, select **Replace link** in the **More actions** menu and share the new link; a new link starts its own count.
-- An answer that passed its checks sits under **Held for review** as **Not in table yet**. cfo.ai adds checked answers as the person who made the form. If that person left the workspace, or can no longer edit the Page or the table, the answers wait. Tick them and select **Add to table**.
-- **Discard responses from a computer.** Discarding, closing, reopening, replacing the link, and deleting need a desktop browser.
-
-See [Input forms](/reference/forms#input-forms) for the controls and messages.
+- If someone can't answer, check whether the form is closed or the link was replaced.
+- If an amount is missing, check **Held for review**, then confirm the month and Scenario.
+- To take back an addition, choose **Undo** on the notice or use [version history](/guides/undo-changes).
 
 ## Related
 

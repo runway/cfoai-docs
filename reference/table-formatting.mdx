@@ -1,35 +1,28 @@
 ---
 title: "Table formatting and sorting"
-description: "Look up number and date formats, total columns, row order and display marks."
+description: "Check which formatting changes affect other tables, what a total includes and why a cell is blue or underlined."
 ---
+
+Right-click the cell, row name or column heading and open **Format and display**. A cell format takes precedence over a column format, then a row format.
 
 ## Format and display options
 
-Right-click a row name, a column header, or a cell and choose **Format and display**. On a read-only table, the menu has none of these.
+| Option | What changes |
+| --- | --- |
+| **Background**, **Text color**, **Text style** | The selected cells on this table. |
+| **Indent** / **Outdent** | The row label’s position. |
+| **Format** | How to display numbers. Choosing **Date** changes the Variable's type across tables. |
+| **Currency** | The Variable's currency across tables. |
+| **Precision** / **Scale** | Decimal places and units such as thousands or millions on this table. |
+| **Negatives** | A minus sign or parentheses. |
+| **Color by sign** | Positive and negative colors on this table. |
+| **Variance colors** | Whether higher or lower is better for this Variable across tables. |
 
-| Option | Choices | Applies to |
-| --- | --- | --- |
-| **Background** | 13 colors, and **No fill**. Point at a color to see its name. In a workspace whose brand sets chart colors, the first colors are the brand's and read **Brand 1**, **Brand 2**, and **Brand 3**; see [Brand your workspace](/guides/brand-your-workspace). | This table, at the row, column, or cell you clicked |
-| **Text color** | The same colors, and **Default** | This table, at the row, column, or cell you clicked |
-| **Text style** | **Bold**, **Italic**, **Underline**, **Strikethrough**, **Wrap text** | This table, at the place you clicked. A check mark shows a style that is on. Selecting it again removes it at that place, so a wider choice, such as the column's, still applies. **Wrap text** breaks a text value that is too long for its column onto more lines and makes the row tall enough for its tallest wrapped cell. Set on a row, it also wraps the row name. Numbers and dates stay on one line. |
-| **Indent** / **Outdent** | Moves a row name one step in or out | This table, that row |
-| **Format** | **Auto**, **Number**, **Currency**, **Percentage**, **Integer**, **Multiple**, **Date**, **Reset** | This table, at the place you clicked. **Date** instead makes the Variable a date Variable on every table; it is not offered for cells or the Date axis. |
-| **Currency** | **USD (\$)**, **EUR (€)**, **JPY (¥)**, **GBP (£)**, **CNY (CN¥)**, **AUD (A\$)**, **CAD (CA\$)**, **CHF**, **HKD (HK\$)**, **NZD (NZ\$)** | The Variable, on every table. Appears after you choose **Currency**. |
-| **Date format** | See [Date formats](#date-formats) | This table. Appears for date headers and date Variables. |
-| **Precision** | Decimal places: **Default**, **1**, **1.0**, **1.00**, and so on, one more zero each, up to ten decimal places (**1.0000000000**) | This table, at the place you clicked |
-| **Scale** | **Whole number**, **Thousands**, **Millions**, **Billions** | This table, at the place you clicked. A scaled number shows a K, M, or B and one decimal unless **Precision** gives its own, such as `$27.5B`; the cell keeps its exact value. Not offered for percentages or multiples. |
-| **Negatives** | **Minus sign · -1,250**, **Parentheses · (1,250)** | This table, at the place you clicked. The row shows the current choice, such as **-1,250** or **(1,250)**. Parentheses apply in every number format at the cell's decimals and scale, so -1,250.50 as currency reads `($1,250.50)` and -12.5% reads `(12.5%)`; the saved value does not change, and a negative that rounds to zero shows no sign. Where nothing on the table chooses, the workspace's **Negative numbers** setting applies; see [Settings](/reference/settings#numbers). Not offered on a date row. |
-| **Color by sign** | **Off**, **Negatives red**, **Negatives red, positives green**, **Negatives green, positives red** | This table, at the place you clicked. The row shows the current choice. The color follows the number: it changes when the number changes sign, at any grain. A number that shows as zero, such as -0.2 shown as `$0`, is not colored, and neither is text. It does not color the **Variance** and **Variance %** cells of a comparison, which keep the green and red of the Variable's **Variance colors**; a variance row that a formula calculates holds ordinary numbers, so it is colored. Where it colors a number, its color replaces a **Text color**; a number it leaves uncolored keeps the **Text color**. **Off** stops a table-wide choice at that place. **Negatives green, positives red** suits costs, where a lower number is better. The saved value does not change, and an Excel download does not carry these colors. Not offered on a date row. To color the whole table, use [**Color by sign** in the settings menu](/reference/table-blocks#table-block-settings-menu). |
-| **Variance colors** | **Higher is better**, **Lower is better** | The Variable, on every table. See [What colors and marks mean](#what-colors-and-marks-mean). |
-| **Reset formatting** | Removes everything set at that place | This table |
-
-A cell's own format wins over its column's, and a column's over its row's. **Background**, **Text color**, and **Text style** stay on the row or column they are set on: a fill on a group's row, such as Payroll above its GL lines, or bold on Revenue above its Region breakdown, styles that row alone and none of the rows nested under it. **Format**, **Precision**, **Scale**, **Negatives**, **Color by sign**, and **Indent** set on a row also reach the rows nested under it. To style the nested rows, set the style on them. A downloaded spreadsheet follows the same rule. A Variable can also carry a default format that Ari sets; a table's own format wins over it. A format never changes how a Variable adds up. When several selected rows differ, an option shows **Mixed**.
-
-The [Dimension menu](/reference/table-editing#dimension-menu) has its own **Format and display** with **Dimension color** and **Display as**. **Display as** applies wherever this table shows the Dimension's items: row labels, headers, and value cells that hold an item, such as each employee's department. **Plain text** keeps the Dimension's color, and a **Text color**, **Bold**, or **Italic** saved on a cell still wins there; **Pill** shows the item's pill.
+Use **Reset formatting** to clear local formatting. See [Format a table](/guides/format-a-table).
 
 ## Date formats
 
-How each **Date format** shows a period at each grain. The examples use September 2, 2026, the week of August 24, 2026, and the third quarter of 2026.
+**Date format** changes how a date appears. Weeks run Monday through Sunday. **Month-first slash** shows a week by its ending Sunday.
 
 | Format | Day | Week | Month | Quarter | Half-year | Year |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,11 +36,9 @@ How each **Date format** shows a period at each grain. The examples use Septembe
 | **Day-first formal** | `02-Sep-2026` | `W35-2026` | `Sep-2026` | `Q3-2026` | `H2-2026` | `2026` |
 | **Descriptive** | `02-Sep-26` | `WE 30-Aug-26` | `Sep FY2026` | `Q3 FY2026` | `H2 FY2026` | `FY2026` |
 
-Weeks run Monday to Sunday. Most formats show a week by its number. **Month-first slash** shows a week as the Sunday that ends it, written like a day, such as `08/30/2026` for the week of August 24 to 30, 2026, and **Descriptive** shows the same Sunday after **WE**. A week that ends in the next year takes that year's date, so the week of December 28, 2026 reads `01/03/2027`. For week numbers, choose a format such as **Abbreviated** (`W35-26`) or **ISO standard** (`2026-W35`). **Raw** dates use the Day form.
-
 ## Total columns
 
-A total column, also called a summary column, summarizes the cells shown in its column group. It is the first column in the group, or the last when [**Total columns after details**](/reference/table-blocks#table-block-settings-menu) is on. A collapsed group always shows its total column. An expanded group shows it while [**Show total columns**](/reference/table-blocks#table-block-settings-menu) is on, unless **Hide totals** is set for its level. A total column saves no formula. It is not the same as a parent row that adds up the rows beneath it; see [Totals, aggregation, and time rollups](/concepts/totals-and-rollups#summary-columns-total-columns-at-the-start-or-end-of-a-group).
+A total column summarizes the displayed cells in a group. Right-click its header to choose the summary. Use **Sum** for monthly sales and **Last** for a closing balance.
 
 | Summary | Header | Shows |
 | --- | --- | --- |
@@ -59,44 +50,28 @@ A total column, also called a summary column, summarizes the cells shown in its 
 | **Last** | **LAST** | The last one |
 | **None** | **TOTAL** | The Variable's own value for the whole group, such as its year value beside its months |
 
-A table starts with **Sum**, or **Last** when it shows a Dimension's values. Text and true-or-false values offer only **None**, **Count**, and **Last**; dates add **Minimum** and **Maximum**. The summary is saved with the table.
-
-**Hide totals** hides the total columns of one level of column groups, such as every department's total, while those groups are expanded. It is in the total column's header menu, below the summaries, and in the [Dimension menu](/reference/table-editing#dimension-menu) of the level that holds the groups, where it reads **Show totals** once the totals are hidden. The choice is saved with the table, for everyone, and other levels keep their total columns. A collapsed group still shows its total column, and the summary stays as chosen: **None** does not hide a total column. No number changes. A table you cannot edit, and a table on a phone, shows the saved choice and offers no entry.
+Text and checkboxes support **Count**, **Last** and **None**. Dates also support **Minimum** and **Maximum**.
 
 ## Column sort
 
-A column sort orders a Dimension's rows by the values in one column, such as customers from oldest to newest by First ARR Month, and keeps that order as values change. Set it with **Sort ascending** or **Sort descending** in the column's [right-click menu](/reference/table-editing#variable-row-or-column-menu). For steps, see [Sort rows by a column's values](/guides/filter-and-sort-a-table#sort-rows-by-a-columns-values).
+Right-click the column header and choose **Sort ascending** or **Sort descending**. Each group sorts within its parent. With customers under regions, regions sort by their totals and customers sort within each region.
 
-| Rule | What happens |
-| --- | --- |
-| Where it applies | A table with a Dimension in its rows can sort by a Variable such as Revenue, a field such as Start date, a Date item such as March, or a comparison column such as **Variance**. Group headers, total columns and formula columns do not offer sorting. Choosing another column replaces the previous sort. |
-| Order | Each level sorts inside its parent: on a table that lists Regions with Customers under each, the Regions sort by their totals and the Customers within each Region by their own values. Blanks and errors come last in both directions. Text sorts without regard to case, and exact text breaks a tie between two spellings. Rows with equal values keep the same order every time. |
-| A new item | Waits at the end of the rows until the table's values refresh, then takes its place in the order. |
-| **By column** | **Sort** in the Dimension's menu and in the setup panel reads this while the column sort orders the rows. |
-| **Column sort inactive** | The sort is saved but cannot apply, because the sort column was removed from the table, was moved under another column level, or had a level added under it. The rows show the Dimension's normal item order; the saved direction never sorts the names. Choose **Sort ascending** or **Sort descending** on another column to sort again, or choose **None**, **Ascending**, **Descending**, or **Manual** under **Sort** to replace it. Adding a comparison, a spacer, or another level of rows does not stop the sort. |
-| Copies | A copy of the table that Ari makes keeps the sort on the copy's matching column. |
-| Everyone sees the same order | The rows are ordered when the table's values are calculated, so every reader, Ari, and a spreadsheet download get the same order. |
-| Saved | With the table, for everyone. When the save cannot be confirmed, the table shows **Couldn't confirm the table changes were saved** with **Retry**; see [When a change is not saved](/reference/table-formulas#when-a-change-is-not-saved). |
+Everyone sees the saved order. **Column sort inactive** means the column or layout changed. Choose a visible column and [sort again](/guides/filter-and-sort-a-table).
 
 ## What colors and marks mean
 
-| What you see | Meaning |
+| Mark | Meaning |
 | --- | --- |
-| A blue value | A typed value: a number, a percent, or text that someone typed, into that cell or once for its row, its column, or a group of items. A calculated value shows in the normal text color, and so does the 0 or blank of a cell that no formula covers. Totals, comparison columns, errors, and picked items are never blue, and neither is a typed true or false. A **Text color** set on the row, column, or cell replaces the blue, and so does a color that **Color by sign** gives the number. A newly typed value turns blue when its save finishes. Everyone who can see the table sees it, on a phone too. It cannot be turned off, and an Excel download does not carry it. |
-| A dashed underline under a value | The cell holds its own value or formula, saved at that exact cell, in place of its row's formula. A value can be blue without the underline: it was typed once for the whole row. A picked item or date shows no underline. Clear it with **Delete**; see [Enter, paste, and clear values](/guides/enter-values). |
-| A solid underline under text | The cell's text is a web address, and the cell shows it as a link. See **Underlined text** in [Controls in the grid](/reference/table-editing#controls-in-the-grid). |
-| A dimmed formula in a formula column that you cannot edit | The row has no formula for the table's periods, so the cell shows the formula saved for the Scenario's default periods, usually months, in the same range. Point at it for the reason, such as **This row has no yearly formula, so this cell shows its monthly formula. The monthly formula can be edited in a monthly table.** on a **Yearly** table; the note names the table's grain and the formula's grain. The cell takes no typing, double-click, paste, fill, or delete, and the formula bar shows the same formula without opening an editor. To change the formula, switch the table to that grain, or select **All formulas** in the formula bar and choose **Edit** on that formula. The values beside it do not change: a year or week cell that no formula covers still reads 0 or is empty. **Couldn’t load** in place of the formula means it could not be read; point at it for **The monthly formula for this row could not be loaded.** |
-| A dimmed value | A newer value is on the way. Right after you edit a cell, that cell shows dimmed until its new calculation arrives. When a change made elsewhere, such as by Ari or a teammate, is being recalculated, every value dims. |
-| A green or red number with **+** or **-** | A change in a **Variance** or **Variance %** comparison column: green is good and red is bad, by the Variable's **Variance colors**. **Color by sign** does not change these cells. A **Text color** set on the row, column, or cell replaces the green or red. |
-| A red or green number with no **+** | **Color by sign** is set on the table, or on that row, column, or cell. The color follows the number's sign and changes when the number does. See [Format and display options](#format-and-display-options). |
-| Colored pills | Items of a Dimension, in the Dimension's color. |
-| Colored references and outlined cells while you edit a formula | Each reference in the formula gets its own color, in order, and the cells it reads take the same color. The colors only tell references apart. See [Write a formula](/guides/write-a-formula). |
-| A logo beside a row name | The Variable reads a connected system, such as QuickBooks. |
-| A link mark beside a row name, when you point at the row | The Variable appears on other tables you can open too. Point at the mark for **[N] synced instances** and **Shown on: [table] on [page]**. |
-| An info mark beside a row name or column header | The Variable has a description. Point at the mark to read it, or select the mark to open it. On a table you can edit, you change the text there; on a table you can only read, you read it. See **Add description** in the [Variable row or column menu](/reference/table-editing#variable-row-or-column-menu). |
-| **LC** and a vertical line | Last close. Actuals are to the left, Forecast to the right. On a table whose Date runs newest first, the sides swap: Forecast is to the left and Actuals to the right. |
-| A funnel in a column header | The rows are filtered by that column's value, such as **Filtered: Status is Active**. A filter the list cannot show reads **Filtered by a custom condition on Status**. |
-| **No items** | The Dimension has no items yet. |
-| An error code such as `#DIV/0!` | See [Formula errors and warnings](/reference/formula-errors). |
+| Blue value | Someone entered the value directly. |
+| Dashed underline | This cell has its own value or formula in place of the row formula. |
+| Solid underline on text | A web link. |
+| Dimmed value | The table is updating. |
+| Dimmed, read-only formula | The formula belongs to a different period setting. |
+| Green or red variance | Favorable or unfavorable according to **Variance colors**. A lower expense can be green. |
+| Colored number outside a comparison | Check **Color by sign**. |
+| Logo | A direct connection to an imported source. |
+| Link mark on a row | Other tables use the same Variable. |
+| **LC** beside a vertical line | Last close separates Actuals and Forecast. |
+| Funnel | A filter is active. |
 
-See also [Table block controls and messages](/reference/table-blocks).
+To trace a value, use [Show source](/reference/table-editing#show-source-where-a-cells-number-came-from). For calculation errors, see [Formula errors](/reference/formula-errors).

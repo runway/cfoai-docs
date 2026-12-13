@@ -1,39 +1,35 @@
 ---
 title: "Compare Scenarios side by side"
 sidebarTitle: "Compare Scenarios"
-description: "Show another version of your plan, or an earlier period, beside a table's values: compare Scenarios or time periods, choose the variance measures, see how Variance and Variance % are calculated, and keep a table on one Scenario so one Page can show two Scenarios in separate tables."
+description: "Put two plans or periods on one table and check which one supplies the baseline."
 ---
 
-Use a comparison when you want to see two versions of your plan, such as Main and a Scenario, or this period against an earlier one, on the same table. A comparison is saved with the table, so everyone who opens the Page sees it, including readers of a share link.
+Everyone who can open the Page can see a saved comparison, including readers with a share link. For a private check, ask Ari to compare the numbers in chat.
 
 <Tabs>
   <Tab title="Ask Ari">
     > Add a comparison to the cash table showing the Hiring freeze Scenario beside Main, with the variance in dollars and percent.
 
-    Or create the Scenario and compare in one request:
-
-    > Create a Hiring freeze Scenario, pause new hires through December, and compare payroll and ending cash with Main.
-
-    To read values that already exist without changing any table:
+    To keep the comparison in chat, ask:
 
     > How does Operating Expense in the Hiring freeze Scenario compare with Main for next quarter? Don't change anything.
   </Tab>
   <Tab title="By hand">
     <Steps>
       <Step title="Open the comparison settings">
-        Select **Compare**, the two-arrows button in the table's header. It is not shown on a phone or tablet, or to anyone who cannot edit the table.
+        On a computer, select **Compare** in the table header. You need edit access.
       </Step>
       <Step title="Choose what to compare">
-        Under **Compare between**, choose **Scenarios** and pick the Scenarios to show beside the one you are viewing. Or choose **Time periods** to compare each period with an earlier one, and pick the earlier period, such as the previous period or a set number of periods ago. **None** removes the comparison, as **Reset** does. A time comparison needs exactly one Date row or column; the message the panel shows otherwise is in [Table block controls and messages](/reference/table-blocks#table-header).
+        Under **Compare between**, choose **Scenarios** and select your budget or another plan. For an earlier period, choose **Time periods** and select the period. Use **None** to remove the comparison.
       </Step>
       <Step title="Choose the layout">
-        Under **Display as**, show the comparisons in **Columns** or **Rows**. For a Scenario comparison in **Rows**, **Group by** orders them **By scenario** or **By variable**; this grouping is a view setting and is not saved with the table.
+        Under **Display as**, choose **Columns** or **Rows**. With Scenario rows you can group by Scenario or Variable.
       </Step>
       <Step title="Choose how Variance is calculated">
-        For a Scenario comparison, **Variance formula** sets the order of the subtraction: **Compared − Current**, the default, or **Current − Compared**. Choose **Current − Compared** when the compared Scenario is your budget and you want **Variance** to be your result minus the budget. Both formulas are under How Variance and Variance % are calculated, below. A time comparison has no **Variance formula**.
+        If Main shows actuals and you selected a budget to compare, choose **Current − Compared** for actuals minus budget. The default is **Compared − Current**. [See the worked example](#how-variance-and-variance-are-calculated). Time comparisons use a fixed formula.
       </Step>
       <Step title="Choose the measures">
-        Under **Variables**, turn on one or more of the available measures: **Value**, **Variance**, and **Variance %**; a time comparison also offers **Comparison value**. At least one stays on. A Scenario comparison starts with **Value** only, and a time comparison starts with **Value** and **Comparison value**.
+        Under **Variables**, choose **Value**, **Variance** or **Variance %**. For a time comparison, **Comparison value** shows the earlier period.
       </Step>
     </Steps>
 
@@ -41,7 +37,7 @@ Use a comparison when you want to see two versions of your plan, such as Main an
   </Tab>
 </Tabs>
 
-A table compares either Scenarios or time periods, not both at once. Comparing time periods needs exactly one Date row or column on the table.
+For a time comparison, the table needs exactly one Date row or column.
 
 ## Keep a table on one Scenario
 
@@ -71,11 +67,24 @@ You need a desktop browser, permission to edit the table on its Page, and access
   </Tab>
 </Tabs>
 
-The list holds your Snapshots as well as your Scenarios, and a table set to a Snapshot follows the same rules. A value, formula, row, column, or format you change in such a table saves in the Scenario or Snapshot it shows, not in the Scenario the Page is open in. The choice itself is saved with the table in the Page's Scenario. A reader who cannot open the chosen Scenario or Snapshot sees a note in place of the table's values. A spreadsheet download writes the table with the chosen Scenario's or Snapshot's numbers, or leaves the table out when the person downloading cannot open it. The rules and messages are in [A table that always shows one Scenario](/reference/table-blocks#a-table-that-always-shows-one-scenario).
+A fixed table shows its chosen Scenario or Snapshot even when you open the Page in another Scenario. Edits to the table's values, formulas and layout go to the version it shows.
+
+Readers without access to that version see a notice. Their exports omit the table. See [Fixed Scenario](/reference/table-blocks#a-table-that-always-shows-one-scenario).
+
+<a id="how-variance-and-variance-are-calculated"></a>
 
 ## How Variance and Variance % are calculated
 
-In a Scenario comparison, the table's **Variance formula** sets the direction. With **Compared − Current**, the default, **Variance** is the compared Scenario's value minus the value in the Scenario you are viewing. **Variance %** is that difference divided by the absolute value of the viewed value, and is blank when the viewed value is zero or empty. With **Current − Compared**, **Variance** is the viewed value minus the compared Scenario's value. **Variance %** is that difference divided by the absolute value of the compared value, and is blank when the compared value is zero or empty. For example, when you view Main with revenue of \$120 beside a board plan of \$100, **Compared − Current** shows -\$20 and -16.7%, and **Current − Compared** shows +\$20 and +20%. The choice is saved with the table and applies to every Scenario the table compares. **Reset** returns it to **Compared − Current**. In a time comparison, **Variance** is the current period minus the earlier one, and **Variance %** is that difference divided by the absolute value of the earlier period's value. It is blank when the earlier value is zero or empty. Dividing by the absolute value gives **Variance %** the same sign as **Variance**: a loss that shrinks from -4 to -2 has a **Variance** of +2 and a **Variance %** of +50%. An Excel download writes **Variance** and **Variance %** as formulas in the same direction, with the same divisor. Whether a positive variance shows as good or bad depends on the Variable's **Variance colors** setting, **Higher is better** or **Lower is better**. Change it on the Variable, and every table that shows it follows; see [Format and arrange a table](/guides/format-a-table).
+A negative variance can mean revenue beat plan. The sign depends on which number you subtract. Under **Compare → Variance formula**, choose the order that puts your baseline second.
+
+Suppose Main shows actual revenue of \$120 and the budget Scenario shows \$100. With Main open, the two choices give opposite signs.
+
+- **Compared − Current** is the default. Budget minus actuals gives −\$20, or −16.7% of actuals.
+- **Current − Compared** gives actuals minus budget. Revenue beat plan by \$20, or 20% of budget.
+
+The percentage uses the absolute value of the baseline. A zero or blank baseline leaves the percentage blank. For a time comparison, the earlier period is always the baseline.
+
+The choice applies to every Scenario comparison on the table. **Reset** restores the default. [Variance colors](/guides/format-a-table#why-a-number-is-green-or-red) show whether higher or lower is better.
 
 ## Related
 

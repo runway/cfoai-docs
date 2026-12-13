@@ -1,16 +1,16 @@
 ---
 title: "Answer Ari's questions and approve its actions"
 sidebarTitle: "Answer and approve"
-description: "Respond when Ari waits for you and the chat shows Needs your response. Answer a question form, approve or change a plan before a build, allow or decline a call to a connected service, finish a form from an MCP server, and review an email before it is sent."
+description: "Review a plan, a connected service request or an email before giving Ari permission."
 ---
 
-Use this when a chat shows **Needs your response**, or Ari stops and shows a card. Ari waits for you before details that change the answer, before a build whose plan you asked to review, before calls to connected services that need approval, and before emailing anyone but you. Answer in the chat, and Ari continues on its own.
+When a chat shows **Needs your response**, open the last card and check what Ari is waiting for.
 
 ## Answer a question form
 
 <Steps>
   <Step title="Pick or type each answer">
-    Choose an option, or press its letter. To answer in your own words, choose **Other…** and type. If Ari asked for a file, such as a screenshot or a workbook, select **Attach files to your answer**, which appears beside **Dismiss** when the answer you chose takes files.
+    Choose an option or use **Other** to type an answer. If Ari asks for a file, choose **Attach files to your answer**.
   </Step>
   <Step title="Skip what you do not know">
     Leave the question empty, or select **Dismiss** beside it. Either way Ari continues without it. **Undo** brings a dismissed question back before you send.
@@ -20,11 +20,11 @@ Use this when a chat shows **Needs your response**, or Ari stops and shows a car
   </Step>
 </Steps>
 
-If you scrolled up when the form arrived, select **Scroll to latest messages** to reach it. To skip every open question at once, select **Dismiss** at the bottom of the form; the answers you already picked are still sent. See [Question form](/reference/approvals#question-form) for every control, how the record of your answers marks a skipped or dismissed question, and how the button counts empty questions.
+Use **Scroll to latest messages** to return to the form. **Dismiss** at the bottom skips unanswered questions and sends the answers you already chose.
 
 ## Approve a plan
 
-When you ask Ari to show its plan before it builds, Ari shows a plan card and waits: what it will create and the assumptions it will use. Without that request, Ari starts a build, large or small, without waiting, because a Model change can be undone. Ari also shows a plan card before a high-risk decision that may not be reversible.
+Ask Ari to show a plan and wait for your approval if you want to review the assumptions before work begins. Otherwise, Ari can make reversible Model changes right away.
 
 <Steps>
   <Step title="Check the assumptions">
@@ -35,21 +35,21 @@ When you ask Ari to show its plan before it builds, Ari shows a plan card and wa
   </Step>
 </Steps>
 
-Your approval appears in the chat as **Build it — with these selected assumptions:** followed by the assumptions you changed, so the record of what you approved stays in the conversation.
+The chat keeps a record of the assumptions you approved.
 
 ## Allow or decline a call to a connected service
 
-When Ari wants to use an MCP server or API you connected, and the call needs approval, Ari pauses and shows **Ari is asking to run "[tool]" on [service].** For an API, read the **Request** block on the card first: it shows the full address, headers, and body that cfo.ai sends if you allow it.
+Check the action and service named on the card. For an API, **Request** shows the destination and data Ari will send.
 
 - Select **Allow** to run this one call.
-- Select **Always allow** to let Ari use this tool on this service without asking again, for the whole workspace. Only people who can manage workspace settings see it. On an API card, read the line under the buttons first: it says which later calls will then run without asking, in every chat and in scheduled runs. Some API cards have no **Always allow**: a call to a path the API's specification leaves out, and a call to an endpoint cfo.ai has not checked yet. The line says which. Select **Allow** to run that call; a later card for that endpoint offers **Always allow** once cfo.ai has checked it, as long as the endpoint's definition and the connection's address and provider have not changed since that check. When cfo.ai's check found that calls to the endpoint can move money or cannot be reversed, the card still offers **Always allow**, and the line first says why Ari suggests asking each time; see [Tool-call approval card](/reference/approvals#tool-call-approval-card).
+- **Always allow** lets Ari use the action across the workspace without asking each time. Check what the permission covers before choosing it. For an API it can cover different requests to the same endpoint.
 - Select **Decline** to skip the call. Ari continues without it.
 
-In cfo.ai, anyone in the chat can allow or decline one call. In a Slack channel, the request for an MCP server's tool posts in the thread with **Approve** and **Decline**, and only the person who asked can choose; see [Approve a tool call in a Slack channel](/reference/slack#approve-a-tool-call-in-a-slack-channel). After you choose, Ari usually continues without another message from you. If it stays paused, for example because a notice says the approval saved but Ari was not prompted to continue, send any message and Ari picks up from there. If the card can no longer be acted on, for example because a teammate already answered it, a notice says why. See [Chat cards and approvals](/reference/approvals#tool-call-approval-card). To change which tools ask first, see [Give Ari access to another service](/guides/give-ari-another-service).
+In Slack, only the person who requested the action can approve it. If a call fails after you approve it, check the service before repeating it.
 
 ## Finish a form from an MCP server
 
-Some MCP servers send their own form, such as a form to create an issue, filled with what Ari proposed. It appears in the chat under **View from [server]: [tool]**. Check the fields and finish it there, for example by selecting its **Create issue** button. If the form asks to run another call, approve it on the card that appears under the form. If it asks to open a page, check the address and select **Open link** or **Cancel**.
+Review the service's form, including the destination and values it will send. If something looks wrong, ask Ari to correct it before you submit.
 
 These forms appear only in chats in the cfo.ai web app.
 
@@ -59,27 +59,25 @@ Ari emails you at your sign-in address as soon as you ask. An email to anyone el
 
 <Steps>
   <Step title="Read the draft">
-    Check the recipients, the subject, and the message. The message shows formatted, with its bold text, lists, and tables, as it reads in the email.
+    Check the recipients, subject and message. Without **Cc**, each recipient gets a separate email. With **Cc**, everyone sees the other addresses and can reply to all.
   </Step>
   <Step title="Change it if needed">
-    Select **Edit**. Type addresses separated by commas or **Enter**; each becomes a removable chip. Change the **Subject**, or edit the **Message** as formatted text, the way you would in a document. Select **Preview email** to see your changes. To have Ari rewrite the email, for example "Can you shorten this?", ask in the chat: Ari prepares a new card with the revised draft, and the earlier card keeps its own draft and its own **Send**.
+    Select **Edit** to change the subject or message. You can edit addresses on a draft without **Cc**. For a shared email with **Cc**, ask Ari for a new card to change the recipients. Check the result in **Preview email**.
   </Step>
   <Step title="Send it">
-    Select **Send** on the card that holds the version you want. Nothing leaves cfo.ai until you do. Afterwards you can ask Ari where the email went; it learns what happened to each address with your next message.
+    Choose **Send** on the card with the right draft. If Ari prepared a revision, the earlier card can still send its own version.
   </Step>
 </Steps>
 
-Without Cc, each person in **To** gets their own email, and nobody sees who else got it. To send one shared email that everyone can see and reply to, ask Ari to copy people, such as "email the CFO and CC the controller". The card then shows a **Cc** row, and its addresses are fixed: **Edit** changes only the subject and the message, so ask Ari for a new card to change who is on the email. See [Copy people on an email (Cc)](/reference/approvals#copy-people-on-an-email-cc).
-
-Scheduled Triggers work the same way, so a run that would email someone else stops at the preview in its chat. See [Email preview card](/reference/approvals#email-preview-card) for every message the card shows.
+A scheduled Trigger also waits for you to [review an email to someone else](/reference/approvals#email-preview-card).
 
 ## Answer questions from a scheduled run
 
-A scheduled Trigger runs without you, so it cannot wait for an answer. Questions it asks stay in its chat, which shows **Needs your response**. When you open the chat, questions the run asked at different points appear together on one form, and one reply answers them all. A choice only you can make also reaches you once, in a Slack direct message or in your cfo.ai chat; see [Answer a decision a Trigger waits on](/guides/schedule-a-trigger#answer-a-decision-a-trigger-waits-on). In a scheduled run, an MCP tool or an API endpoint set to **Ask first** does not run, and no approval card appears in the run's chat; see [What a run cannot do on its own](/concepts/automation#what-a-run-cannot-do-on-its-own).
+Open the run's chat to review any assumptions and answer pending questions. A scheduled run can't approve a connected action on your behalf. See [Reply to a run](/guides/schedule-a-trigger#reply-to-a-run-that-needs-you).
 
 ## Confirm a Scenario merge, delete, or revert
 
-If you asked Ari to let you confirm before it merges, deletes, or reverts a Scenario, it shows a card with a button you press yourself; see [Scenario confirmation card](/reference/approvals#scenario-confirmation-card). See also [Merge a Scenario into Main](/guides/merge-a-scenario) and [Undo a change or restore an earlier version](/guides/undo-changes).
+Check the Scenario and any branches listed on the [confirmation card](/reference/approvals#scenario-confirmation-card). **Delete** and **Revert** take effect as soon as you press them. **Merge** opens a [review dialog](/guides/merge-a-scenario) first.
 
 ## Related
 

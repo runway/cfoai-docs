@@ -1,6 +1,6 @@
 ---
 title: "Formula syntax"
-description: "The syntax of a cfo.ai formula: how to name a Variable, filter by a Dimension item, read last month or a fixed period, and write dates, operators, and conditions, plus how cfo.ai formulas differ from Excel."
+description: "Write references, operators, filters and dates in a cfo.ai formula."
 ---
 
 A cfo.ai formula calculates a Variable's values from Variables, numbers, and functions, such as `Price * Quantity` or `Revenue[-1] * 1.1`. This page lists each part of the formula language and what it means. For the functions, see [Formula functions](/reference/functions). For the steps to write one, see [Write a formula](/guides/write-a-formula). To learn how cfo.ai picks which formula fills a cell, read [How formulas work](/concepts/formulas).
@@ -29,7 +29,9 @@ Names match exactly, including capital letters: `` `Deferred revenue` `` does no
 
 A cell that no formula or value covers has a default. A number reads 0, so sums keep working. A date or text Variable reads empty, so `` `End Date` = null `` is true for a person with no end date.
 
-Arithmetic treats an empty value as 0: `null + 1` is 1, and a minus sign in front gives 0, so `-Refund` is 0 in a month with no refund, the same as `0 - Refund`. Dividing by an empty value is a division by zero. `abs` keeps an empty value empty. `=` and `<>` treat an empty value as a value of its own, whether it is typed as `null` or calculated: an empty value equals another empty value, `Missing = 1` is false, and `Missing <> 1` is true. An ordering comparison with an empty value, `<`, `<=`, `>`, or `>=`, is itself empty, so `if` takes its third argument. Comparing a number with text that does not read as a number, such as 1 with `"x"`, makes `=` false and `<>` true, so `not (Bucket = "x")` is true for a number item; text that reads as the number, such as `"1"`, still equals 1.
+Arithmetic treats an empty value as zero. `null + 1` gives 1. Dividing by an empty value gives a division error. `abs(null)` stays empty.
+
+Two empty values compare equal. An ordering comparison such as `Missing > 0` returns empty, so `if` takes its third argument. Numeric text like `"1"` compares equal to 1.
 
 ## Operators
 
@@ -40,7 +42,7 @@ Arithmetic treats an empty value as 0: `null + 1` is 1, and a minus sign in fron
 | Logical | `and`, `or`, `not` | `Revenue > 0 and Margin > 0.2` |
 | Membership | `in`, `not in`, with a set `{...}` or a range `a:b` | `if(Tier in 1:3, 1, 0)` |
 
-`%` between two numbers is the remainder, so `17 % 5` is 2. A number written with `%`, such as `50%`, is one value, read before any operator applies: `75% - x` is `0.75 - x` and `2 ^ 50%` is `2 ^ 0.5`, as in a spreadsheet. `100 % 3` is still the remainder, because a value follows the `%`. A `%` after anything else, such as `(a + b)%`, is a percentage only when no value follows it, and it takes its place in the order below.
+`50%` means 0.5. Between two values, `%` gives the remainder, so `17 % 5` is 2.
 
 ### Order of operations
 
@@ -80,9 +82,9 @@ A lookup in brackets after a name changes which items the reference reads. Every
 
 When a lookup reads several items, wrap it in a function that says how to combine them, such as `sum`, `average`, or `count`: `average(Revenue[Department in any])`. See [Aggregation functions](/reference/functions#aggregation-functions).
 
-A lookup key matches items by the same `=` rule as the rest of the formula, whatever kind the item is. The number key in `Amount[Entity = 3019681]` reads a text item named `3019681`, a text key such as `"1"` reads the number item 1, and an aggregation over a lookup, such as `sum(Amount[Entity = 1])`, adds every item the key equals this way. A key that is empty reads the item with no value, the row a table shows as **None**: on the None row of a table by Title, `sum(Pay$[Title = this.Title])` adds the pay of the people who have no title. A formula's condition, which says where the formula applies, matches a number or a calculated value only against items of its own kind, so the condition `[Entity = 3019681]` does not reach a text item named `3019681`. Quoted text is read as each item's kind in a condition too, so `[Entity = "3019681"]` reaches the number item 3019681; see [Ari's save warnings](/reference/formula-errors#aris-save-warnings).
+Lookup keys use the usual `=` comparison. For example, `Amount[Entity = 3019681]` can match the text item `"3019681"`.
 
-Inside `where`, a plain name refers to the item being tested, and `this.` to the cell being calculated: `sum(Revenue[Department in any] where Revenue > this.Revenue)` adds the departments with more revenue than this one. `where` can also sit inside the brackets, after the Dimension it filters: `` Headcount[Employee where Department[Employee = Employee] = this.Department] `` keeps the employees whose department is this cell's. Within that `where`, the Dimension's own name, as in `Employee = Employee`, is the item being tested.
+Inside `where`, a plain name refers to the item being tested. `this.` refers to the cell being calculated. For example, `sum(Revenue[Department in any] where Revenue > this.Revenue)` adds revenue for departments above the current value.
 
 A lookup or offset attaches to a Variable's name, not to a calculation. `(Revenue - Cost)[-1]` is an error; write `Revenue[-1] - Cost[-1]`.
 
@@ -102,7 +104,7 @@ A `$` right after a name makes an absolute reference. It reads only the items yo
 | `Revenue$[Department = "Sales"]` | Sales, with no other Dimension from the cell |
 | `Revenue$[-1]` | An absolute reference with a period offset |
 
-In the formula editor, an absolute reference's chip keeps its icon and shows a pin after the name, where the `$` sits in the text. Pointing at the pin reads **Absolute reference: doesn't adjust to the current row or period**. **F4** or the pin button in the reference's panel makes the reference at the cursor absolute or releases it, and the saved text is the same as typing the `$`. A column of an imported table cannot be made absolute.
+The pin in the editor marks an absolute reference. It ignores the current cell’s Dimensions unless you name them.
 
 A `$` can also start a bracket group that a dot follows. `$[Region = "West"].Region` is the item West of the Region Dimension, and the formula editor shows it as a pill with the item's name. `$[Region = "West"].Revenue` reads the same value as `Revenue$[Region = "West"]`.
 
@@ -162,7 +164,7 @@ A range includes both ends. A range written from the later date to the earlier o
 
 ### Last close in a formula
 
-`` `Last close` `` in a formula is the Scenario's Last close date, your month-end. It is a built-in name, available in every Scenario beside the [names of your Variables and Dimensions](#names-of-variables-and-dimensions), and it holds the date set as that Scenario's Last close. A new workspace starts with Last close on the last day of the month before the workspace was created, and Last close cannot be removed, so move it to your own month-end before you rely on the formula. Write it in backticks, because the name has a space. Use it when a formula should read your latest closed month: the formula follows Last close when it moves, and no month is typed into it.
+`` `Last close` `` is the last closed date in the current Scenario. Use backticks because the name contains a space. A formula that uses it follows the date when you [move Last close](/guides/set-dates-and-last-close).
 
 | You write | It reads |
 | --- | --- |
@@ -237,7 +239,7 @@ Revenue * 1.1 // 10% uplift for the new price
 
 ## A leading equals sign
 
-You can start a formula with `=`, as in a spreadsheet. cfo.ai removes it when it saves, so `=Revenue * 1.1` saves as `Revenue * 1.1`. In a text, date, or item cell, start a formula with `=`; without it, cfo.ai saves what you type as text, a date, or an item. A function call, such as `if(Level = "L5", "Senior", "Junior")`, is the exception: it saves as a formula with or without the `=`. See [What you can type into a cell](/reference/table-editing#what-you-can-type-into-a-cell).
+You can start a formula with `=`. For example, `=Revenue * 1.1` saves as `Revenue * 1.1`. In a text, date or item cell, start your formula with `=` so the cell treats it as a calculation.
 
 Inside a formula, `=` compares two values. Docs and Ari sometimes write a relationship with `=` to say which Variable a formula belongs to:
 
@@ -258,7 +260,7 @@ Older formulas may write some operators another way. Those forms still work, but
 | `=` | `==` |
 | `<>` | `!=` |
 
-Older function names, such as `avg` for `average`, are listed in [Formula functions](/reference/functions#older-names).
+Function aliases, such as `avg` for `average`, are listed in [Formula functions](/reference/functions#function-aliases).
 
 ## How cfo.ai formulas differ from Excel and other spreadsheets
 

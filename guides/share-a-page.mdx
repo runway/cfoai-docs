@@ -1,7 +1,7 @@
 ---
 title: "Share a Page outside your workspace"
 sidebarTitle: "Share a Page"
-description: "Check what readers will see, send a view-only link to a board report or invite one person by email, then manage access."
+description: "Share a report by link, require a specific email address, and decide who keeps access when you turn off a link."
 ---
 
 Use a share link to send a board report without requiring a cfo.ai account. Anyone with the link can open the Pages and Scenarios you choose, subject to its password. To require a specific email address, [invite one person](#invite-one-person-by-email-to-view-a-page).
@@ -18,147 +18,76 @@ Ask Ari to narrow the data each block reads, then check it again. See [What a li
 
 <Tabs>
   <Tab title="Ask Ari">
-    Ask Ari for a view-only link and name the Page:
+    Name the Page readers should see first, the other Pages to include and the Scenario for each.
 
-    > Create a view-only link to the Board summary Page.
+    > Create a view-only link called Q4 investors. Open the Board summary in Main first. Include Cash forecast in the Downside Scenario.
 
-    Ari returns the link's address. To have one link open several Pages, name them all. The Page you name first is where the link lands, and every Page opens in the Scenario you name, or in your chat's Scenario when you name none:
-
-    > Create a view-only link to the Board summary Page that also opens the Cash forecast and Headcount plan Pages.
-
-    To have one link open Pages in several Scenarios, say which Scenario each Page belongs to:
-
-    > Create a view-only link to the Board summary Page in Main that also opens the Revenue model Page in the Downside Scenario.
-
-    To label the link for the people in your workspace, give Ari a name for it:
-
-    > Create a view-only link to the Board summary Page and name it "Board – Q4 investors".
-
-    Creating a link does not change the Model. Later, Ari can change the Pages the link opens, move it to another Scenario, give it a memorable address, or turn it off; see [Ask Ari to change a link or turn it off](#ask-ari-to-change-a-link-or-turn-it-off). Ari cannot rename a link, add or change a password, or edit the link's preview; do those in the **Share** panel.
+    Check the result before sending it. Use **Share** to set a password or change the preview.
   </Tab>
   <Tab title="By hand">
     <Steps>
-      <Step title="Open the Page readers should land on">
-        Open the Page in the Scenario readers should see first: pick the Scenario in the sidebar's Scenario picker, then select the Page from its list. The link opens on this Page, in this Scenario.
+      <Step title="Choose the landing Page">
+        Open the Scenario and Page you want readers to see first. Select **Share → External access → Create link**.
       </Step>
-      <Step title="Open the Share panel">
-        Select **Share** in the Page header. The panel's title names the Page, so you can confirm you are sharing the right one. It opens on its **Share** tab, which holds the links; the **Export** tab beside it [exports the Page to Excel](/guides/download-a-spreadsheet).
+      <Step title="Check the Pages and Scenarios">
+        In **New link**, check the Page marked **Opens here**. Select any other Pages. Use **Add scenario** to include another version and check its selection separately.
       </Step>
-      <Step title="Start a new link">
-        Under **External access**, select **Create link**. The panel changes to **New link**, which lists the Pages you can share in this Scenario. The Page you started from is ticked and marked **Opens here**; readers land on it.
+      <Step title="Create and protect the link">
+        Select **Create link**. To require a password, open **Link settings**, turn on **Require password** and select **Save changes**. Saving gives you a new address.
       </Step>
-      <Step title="Name the link, if you want">
-        In **Name**, type a label that says who the link is for, such as "Board – Q4 investors". Only people in your workspace see the name; readers never do.
-      </Step>
-      <Step title="Add more Pages, if you want them">
-        Tick each other Page the link should open, or **Select all**. **Find a page** narrows a long list.
-      </Step>
-      <Step title="Add more Scenarios, if you want them">
-        Select **Add scenario**, choose the Scenarios or Snapshots, then check which Pages each one includes. Leave out any Pages the recipient should not see.
-      </Step>
-      <Step title="Create the link">
-        Select **Create link**. The panel returns to the Page's links, and the new link appears with its **Link settings** open.
-      </Step>
-      <Step title="Add a password, if you want">
-        In **Link settings**, turn on **Require password**. Turning on the password fills in a generated password; type your own instead if you prefer. Select **Save changes**. Saving gives the link a new address, so copy it after you save.
-      </Step>
-      <Step title="Copy the link">
-        Select the copy button on the link (**Copy external link**) and send it to the reader. Send a password separately from the link.
+      <Step title="Send the final address">
+        Choose **Copy external link**. Send any password separately.
       </Step>
     </Steps>
   </Tab>
 </Tabs>
 
-The link works for anyone who has it until you turn it off, and cfo.ai does not list it publicly. It never lets an outside reader edit anything; a teammate who opens it keeps the access they already have. To see exactly what a reader can and cannot see, read [Sharing and access](/concepts/sharing-and-access).
+<a id="change-a-links-scenario-or-password"></a>
 
 ## Change a link's Scenario or password
 
-1. Open the Page and select **Share**.
-2. On the link, open **Link settings**.
-3. Change **Shared scenario**, turn **Require password** on or off, or select **Generate password** for a new one. **Show password** displays the current password. You can change **Shared scenario** only on a link whose Pages are all in one Scenario. A link that opens Pages in several Scenarios does not show it.
-4. Select **Save changes**.
+Changing the password or switching **Shared scenario** replaces the link. Anyone using the old address loses the access it gave them. Send the new address after saving.
 
-Saving replaces the link: the old address stops working, people who opened the Page through it lose that access, and the new address is shown in its place. A memorable address and an edited preview belong to the old link and do not move to the new one. cfo.ai never gives a used memorable address to another link, so choose a different one for the new link. Send the new address to everyone who should keep reading.
-
-To see what a link opens, select **Details** on it.
+1. Select **Share** and open **Link settings** for the link.
+2. Choose **Shared scenario** for a single-Scenario link, or change **Require password**.
+3. Select **Save changes**. Recreate any custom preview or memorable address you need.
 
 ## Name a link so you can tell links apart
 
-Give a link a name, such as "Board – Q4 investors", when a Page has several links and you need to know which one went to whom. The name is a label for people in your workspace. Readers never see it, and naming or renaming a link keeps its address, Pages, and password.
-
-1. Open the Page and select **Share**.
-2. On the link, select **Name this link** (the pencil icon). On a link that already has a name, the button reads **Rename link**.
-3. Type the name and press **Enter**, or click outside the field. **Esc** keeps the old name. To remove a name, clear the field and press **Enter**.
-
-The name becomes the link's title in the **Share** panel, with the address under it, and the question you confirm when you turn the link off names it. You can also rename a link from **Details**. Once a Page has more than five links, **Find a link** searches them by name, address, memorable address, or the person who made them. The length limit, who can rename a link, and each message are in [Page sharing controls](/reference/sharing#share-panel).
+In **Share**, choose **Name this link** or **Rename link**, enter a name and press **Enter**. The name is for your team. It doesn't appear to readers or change the address.
 
 ## Change the Pages a link opens
 
-You can add or remove a link's Pages and Scenarios without changing its address or password, so people who saved the link keep one address. **Edit pages** is not offered on a link whose first Page is in a Scenario that was deleted. For that link, create a new link, then turn off the old one.
+To keep the address and password, choose **Share → Details → Edit pages**. Adjust the Pages in each Scenario and select **Save**.
 
-1. Open one of the link's Pages and select **Share**.
-2. On the link, select **Details**, then **Edit pages**.
-3. Tick or untick Pages, and add or remove Scenarios, as you did when you created the link. The Page the link opens first stays ticked.
-4. Select **Save**. It stays off until the ticked Pages differ from the Pages the link opens.
-
-A Page you remove stops opening at once for everyone who opened the link. A Page you add opens the next time a reader opens the link's address. You cannot change the Page a link opens first; create a new link for that, then turn off the old one. You can also [ask Ari](#ask-ari-to-change-a-link-or-turn-it-off) to add or remove a link's Pages.
+Readers lose access through the link to removed Pages immediately. They can open added Pages on their next visit. To change the landing Page, create a new link and turn off the old one.
 
 ## Give the link a memorable address and a preview
 
-A link without a password gets a short public address and a preview card. The card is the picture, headline, and description that chat and social apps show when someone pastes the link. cfo.ai writes the first preview from the Page. The card names cfo.ai unless an administrator turns on **Show the brand on link previews** in **Settings → General → Brand**; see [Brand your workspace](/guides/brand-your-workspace#who-sees-the-brand).
+A memorable address can be guessed. Use it only for material anyone with the address can read. This option requires a link without a password.
 
-1. On the link, select **Edit share preview**.
-2. Edit the card's **Headline** and **Description**. For a different picture, select **Create new artwork** and choose one of the three options it makes.
-3. Select **Publish changes**.
-4. To give the link a readable address, type it under **Memorable address**, such as `board-update`, and select **Update**. **Copy link** copies the address.
-
-A memorable address can be guessed, so use a password-free link only for Pages you are happy for anyone with the address to read. Changing the address retires the old one for good: no link can use it again. A link that needs a password has no memorable address or preview to edit; its password prompt shows your brand when **Show the brand on link previews** is on.
+- Choose **Edit share preview** to change the headline, description or artwork. Review what will appear in messaging apps, then select **Publish changes**.
+- Enter a **Memorable address** such as `board-update`, select **Update** and copy the new link. You can't reuse a retired address.
 
 ## See every link your workspace has shared
 
-The **Share** panel lists the links of one Page. To see what the whole workspace has shared, ask Ari:
+Ask Ari for the active links you can manage. Workspace admins can review all active links.
 
-> What have we shared outside the workspace?
-
-Ask Ari for the active links you can manage. Paste a link into the chat to identify it. Check the Pages, Scenarios and password settings before forwarding the address.
-
-You can also ask Ari which Pages people outside the workspace can open; it answers for one Scenario at a time and names only Pages you have full access to.
+> List our external links. For each one, show the landing Page, the other Pages and Scenarios it opens, and whether it requires a password.
 
 ## See how often a link was opened
 
-To find out whether an investor or a board member opened a link, ask Ari:
+> How many times was the Q4 investors link opened? Who opened it and when?
 
-> How many times has the "Board – Q4 investors" link been opened?
-
-> Who opened the board link, and when?
-
-Ari answers for a link that is still on and that the list above shows you. It can tell you:
-
-- How many times the link was opened. Every open counts, including a second open by the same person and an open by a teammate who already has access.
-- How many accounts opened it. The number can be higher than the number of people: a reader who is not signed in counts again in another browser, or after their access in a browser has ended.
-- When the link was last opened.
-- Each open, newest first, with its time. An open by someone signed in to cfo.ai shows that person's name. An open by a reader who was not signed in shows no name, even if that reader signs in later.
-
-cfo.ai counts an open when someone opens the link's address and gets in. A wrong password adds nothing, and neither does moving on to the link's other Pages. Opens are counted from the time cfo.ai began recording them, and earlier opens are not listed, so a count of zero on an older link does not mean nobody read it. Ari can tell you when recording began. Once a link is turned off, Ari no longer reports its opens.
+Opens include repeat visits. One person can count more than once if they use different browsers or sign in after visiting anonymously. A signed-out visit won't tell you the reader's name.
 
 ## Ask Ari to change a link or turn it off
 
-Ari can turn a link off, change the Pages it opens, move it to another Scenario, or set its memorable address. Say which link you mean by its name, by the Pages it opens, or by when it was made. For a link whose maker cfo.ai recorded, you can also say who made it:
+Paste the link or name it. You can turn it off if you created it or have full access to every Page it opens. To add Pages, you need full access to them as well.
 
-> Turn off the "Board – Q4 investors" link.
+> Remove the hiring plan from the Q4 investors link. Keep the same address.
 
-> Add the Headcount plan Page to the "Board – Q4 investors" link and take the Cash forecast Page off it.
-
-Ari finds the link in the list described above, so it can change only a link that is still on and that the list shows you. You can also paste the link's address or its memorable address, and Ari matches it against that list.
-
-| You ask Ari to | What happens |
-| --- | --- |
-| Turn a link off | The address stops opening anything, and everyone who opened the Pages through the link loses that access, as with **Also remove access already granted by this link** in the **Share** panel. To let them keep their access, tell Ari to keep it. A link that is off cannot be turned back on; create a new link instead. |
-| Add or remove Pages | The link keeps its address, its password, and the Page it opens first. A Page you remove stops opening at once for everyone who opened the link. A Page you add opens the next time a reader opens the link's address, and it can be in another Scenario. Ari cannot change the Page a link opens first. For a link whose first Page is in a Scenario that was deleted, create a new link instead, as you would by hand. |
-| Move the link to another Scenario | Ari replaces the link with a new one that opens the same Pages in the new Scenario, under the same name. The old address stops working, people who opened the Pages through it lose that access, and Ari gives you the new address to send. This works for a link without a password whose Pages are all in one Scenario, when every Page exists in the new Scenario. A memorable address does not move to the new link, and cfo.ai never gives a used address to another link, so ask Ari to set a different one. |
-| Set, change, or remove a memorable address | Works for a link without a password. Changing the address retires the old one, and Ari gives you the new address. The rules for an address are in [Page sharing controls](/reference/sharing#share-preview). |
-
-Turning a link off works for the person who made it and for anyone with full access to every Page it opens. Changing a link also needs full access to every Page it opens after the change and, for anyone but the person who made the link, to every Page the change removes. Ari cannot rename a link, add, change, or remove its password, or edit its preview; do those in the **Share** panel.
+> Turn off the Q4 investors link and remove access granted through it.
 
 <a id="turn-a-link-off"></a>
 
@@ -171,11 +100,11 @@ Before you confirm, decide who should keep access.
 - Leave **Also remove access already granted by this link** checked to remove the access the link gave readers. If this was their only access, the Page closes at the next access check.
 - Clear the checkbox to let existing readers keep access while preventing anyone else from opening the link.
 
-Select **Turn off link**. You cannot turn it back on. To share the Page again, create a new link.
+Select **Turn off link**. You cannot turn it back on. Direct invitations and other links still work. Check [other active links](#see-every-link-your-workspace-has-shared) before assuming someone has lost access.
 
 ## Invite one person by email to view a Page
 
-Use an invitation when a Page should open only for a named person who signs in, such as your accountant, and a link that anyone could forward is too open. You do this by asking Ari in a chat in cfo.ai. The **Share** panel has no field for inviting a person by email, and Ari cannot prepare an invitation from Slack or from an AI tool you connected.
+For access tied to a specific email address, ask Ari in cfo.ai to invite the reader. Start in the app, even if you usually message Ari in Slack.
 
 <Steps>
   <Step title="Ask Ari">
@@ -192,9 +121,7 @@ Use an invitation when a Page should open only for a named person who signs in, 
   </Step>
 </Steps>
 
-Each person gets an email with a button that opens the Page. The Page opens only after they sign in with exactly the address you invited, so forwarding the email gives nobody else access. They can view that Page in that Scenario and nothing else, and they see it as a share link's reader does; see [What a link's reader sees](/concepts/sharing-and-access#what-a-links-reader-sees).
-
-An invitation is not a share link. The **Share** button shows no link icon for it, and the **Share** panel does not list the people you invited. **Settings → Workspace** does not list them either. To take the access away, ask Ari to cancel the person's invitation, or, once they have signed in, to remove them from the workspace. The card's labels and messages are in [Page invitation card](/reference/approvals#page-invitation-card).
+The guest must sign in with the invited address. Forwarding the email grants no access. Ask Ari in cfo.ai to cancel a pending invitation or remove a guest who already accepted.
 
 ## Related
 

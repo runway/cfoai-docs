@@ -11,8 +11,7 @@ description: "Find supported sources in CRM integrations and check what each con
 | --- | --- |
 | How it connects | Fivetran setup window, where you sign in to HubSpot |
 | Standard or premium | Standard |
-| What syncs | A fixed set of 20 tables: deals, deal pipelines and their stages, owners, contacts, companies, line items, products, and invoices; the links between deals, contacts, companies, line items, and invoices; and the property histories of line items, products, and invoices. A table HubSpot does not expose is skipped. There is no table picker. Ari can add other HubSpot tables later. Ari cannot turn off any of these 20, and can turn one back on if it has stopped syncing. |
-| Saved queries | Ari writes them after the first sync. A connection made before late November 2026 keeps the one cfo.ai added then, **HubSpot Deals**, which keeps every deal that is not deleted; a deal whose owner, stage, or pipeline HubSpot has no record for keeps its other details, and that one is left empty |
+| What syncs | Deals, pipelines, stages, owners, contacts, companies, line items, products, invoices and related records. |
 | Writes back | No |
 
 ### Salesforce
@@ -22,13 +21,48 @@ description: "Find supported sources in CRM integrations and check what each con
 | How it connects | Fivetran setup window, where you sign in to Salesforce |
 | Standard or premium | Standard |
 | What syncs | Opportunities, accounts, and users. There is no table picker. Ari can add other Salesforce objects later. Ari cannot turn off any of these three, and can turn one back on if it has stopped syncing. |
-| Saved queries | Ari writes them after the first sync. A connection made before late November 2026 keeps the one cfo.ai added then, **Salesforce Opportunities**. |
 | Writes back | No |
 
 ### Other CRMs
 
-These sync through Fivetran, with a table picker during setup. Sources marked "(premium)" are premium; the rest are standard. Pipedrive's picker starts with seven sales tables selected, for deal history and pipeline reporting with owner, account, currency, and custom-field context: `deal_history`, `deal_field`, `pipeline`, `stage`, `user`, `organization`, and `currency`; the picker reads **Recommended sales tables start selected when available. If none are recommended, choose at least one table. Add or remove tables before finishing setup. Ask Ari to change your selection later.** See [Choose which tables a source syncs](/guides/choose-synced-tables).
+Choose tables during setup. For Pipedrive, start with the recommended sales tables for deal history and pipeline reporting. [Change the selection with Ari](/guides/choose-synced-tables). Sources marked “premium” use a premium slot.
 
-AccuLynx, Amazon Selling Partner, Attio, Bigin by Zoho CRM, Boostr, Buildium, Centra, Clari, Clazar, Close, Cloudbeds, Copper, Crossbeam, DoorLoop, Duoplane, Freshsales, Freshsuccess, JobNimbus, Lemlist, Loop, Malomo, Microsoft Dynamics 365 CRM (premium), Odoo Synconics, Oracle Business Intelligence Publisher, Oracle Fusion Cloud Applications - CRM (premium), Outreach, Pipedrive, Planhat, RevOps, Ricochet360, Salesforce Sandbox, Salesloft, SugarCRM, Tive, Veeqo, Zendesk Sell, Zoho CRM
+- AccuLynx
+- Amazon Selling Partner
+- Attio
+- Bigin by Zoho CRM
+- Boostr
+- Buildium
+- Centra
+- Clari
+- Clazar
+- Close
+- Cloudbeds
+- Copper
+- Crossbeam
+- DoorLoop
+- Duoplane
+- Freshsales
+- Freshsuccess
+- JobNimbus
+- Lemlist
+- Loop
+- Malomo
+- Microsoft Dynamics 365 CRM (premium)
+- Odoo Synconics
+- Oracle Business Intelligence Publisher
+- Oracle Fusion Cloud Applications - CRM (premium)
+- Outreach
+- Pipedrive
+- Planhat
+- RevOps
+- Ricochet360
+- Salesforce Sandbox
+- Salesloft
+- SugarCRM
+- Tive
+- Veeqo
+- Zendesk Sell
+- Zoho CRM
 
 See also [Integrations directory](/reference/integrations).

@@ -1,7 +1,7 @@
 ---
 title: "Choose which tables a source syncs"
 sidebarTitle: "Choose synced tables"
-description: "Pick the tables a database or app syncs when you connect it, then ask Ari to add or remove tables later, such as syncing one more table from Postgres or dropping one you do not need."
+description: "Select the tables a connection imports and check what your reports need before removing one."
 ---
 
 Use this guide when you connect a database or an app through Fivetran, which can offer hundreds of tables, or when you want to add or drop a table later. Each connection syncs only the tables selected for it. You choose them in the table picker when you connect, and ask Ari to add or remove tables later. Fewer tables make the first sync faster, and you can always add one later.
@@ -12,7 +12,7 @@ Use this guide when you connect a database or an app through Fivetran, which can
 | --- | --- |
 | Databases and data warehouses, and most apps through Fivetran, such as Shopify or Sage Intacct | A table picker at setup. Every table starts selected. |
 | Pipedrive | A table picker at setup. Seven recommended sales tables start selected instead of every table; see [Other CRMs](/reference/crm#other-crms). |
-| NetSuite SuiteAnalytics | A table picker at setup. The 23 tables that financial statements are built from are locked; tables for NetSuite features you do not use start unchecked. A new connection starts with only those 23 tables. Ask Ari to add other tables later, which then sync too, or to remove one that no saved query reads. Ari cannot turn off one of the 23, and can turn one back on if it has stopped syncing. See [NetSuite SuiteAnalytics](/reference/accounting#netsuite-suiteanalytics). |
+| NetSuite SuiteAnalytics | Required tables stay selected. Ask Ari to add tables for the features your account uses. See [NetSuite](/reference/accounting#netsuite-suiteanalytics). |
 | HubSpot, Salesforce, Rippling | No picker. cfo.ai selects a fixed set of tables for each source. Ask Ari to add other tables later. Ari cannot turn off a table in that set, and can turn one back on if it has stopped syncing. |
 | Rillet | No picker. The statement tables always sync. Journal lines are the one optional table and start turned off; ask Ari to turn them on or off. See [Rillet](/reference/accounting#rillet). |
 | QuickBooks Online, Xero, Stripe (Direct), HR and payroll systems through Merge, Google Sheets, Google Drive, CSV uploads | No table choice |
@@ -52,7 +52,7 @@ When you add a table or turn one back on:
 - It loads its full history, as far back as the connection's other tables reach. Ari starts a sync for it. For a source that syncs through Fivetran, that sync waits while Fivetran copies the history, for as long as Fivetran reports the copy still running, and the connection reads **Syncing**. It does not finish early on a sync that Fivetran completed before you added the table. [Syncing](/reference/connection-statuses#syncing) lists what the line says while it waits.
 - It reaches the warehouse first and your Model only once a saved query reads it. Ask Ari for a query over it, such as "Load the subscriptions table into the Model."
 
-If you ask Ari about data the connection does not sync, such as usage records in Postgres, a search of the synced tables finds nothing. For a source with a table picker, and for HubSpot, Salesforce, Rippling, and NetSuite SuiteAnalytics, that search then also finds the tables the source offers under that name that are not selected, so Ari can name them and you can ask it to add one. A search that finds a synced table does not look at the unselected ones; ask Ari which tables the source offers when you want the full list.
+Ask Ari to check whether the source offers the missing table and whether it already syncs. For example, “Do we sync the usage records from Postgres? Show me the available tables.”
 
 ## What Ari refuses, and why
 
@@ -63,7 +63,7 @@ If you ask Ari about data the connection does not sync, such as usage records in
 - Removing a table in the fixed set that cfo.ai keeps syncing for HubSpot, Salesforce, Rippling, NetSuite, or Rillet. For HubSpot, Salesforce, Rippling, and NetSuite, only turning one off is refused: Ari can turn one back on.
 - Adding or removing a table that Fivetran itself has locked. Ari tells you the reason Fivetran gives, when it gives one.
 
-To see what a connection syncs, ask Ari "Which tables does our HubSpot connection sync?" Ari lists them in the source's own names. For a source with a table picker, and for HubSpot, Salesforce, Rippling, and NetSuite SuiteAnalytics, Ari can also list the tables the source offers that do not sync. It can say which tables it cannot turn off because they are in the source's fixed set, and which tables Fivetran has locked, with Fivetran's reason.
+Ask Ari which tables sync and which the provider requires. Check that the new table has rows before using it in a report.
 
 ## Related
 

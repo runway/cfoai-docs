@@ -1,9 +1,9 @@
 ---
 title: "The cfo.ai interface"
-description: "Sign in, switch Pages and chats, search the workspace and find help."
+description: "Sign in, switch between a Page and a chat, search a workspace or reach support."
 ---
 
-Sign in, switch Pages and chats, search the workspace and find help.
+Use the sidebar to move around your workspace. For controls inside a report, start with the relevant reference.
 
 - <a id="page-header"></a><a id="writing-on-a-page"></a><a id="canvas-blocks"></a><a id="chart-blocks"></a>[Page controls and Canvas blocks](/reference/page-controls)
 - <a id="triggers-page"></a>[Trigger schedules and results](/reference/triggers)
@@ -13,220 +13,100 @@ Sign in, switch Pages and chats, search the workspace and find help.
 
 ## Sign-in page
 
-The sign-in page has the cfo.ai wordmark as its heading, which a screen reader reads as **Sign in to cfo.ai**. The page where you create an account has the same controls under the title **Get started with cfo.ai**.
-
-| Control | What it does |
-| --- | --- |
-| **Continue with Google** / **Sign in with Microsoft** | Signs you in with that account. When these are offered, the sign-in page reads **Choose how you want to continue.**, and a line above the email field reads **or continue with email**. |
-| **Work email** | Your work address. The empty field shows **you@company.com**, and on the sign-in page the note under it reads **Enter your work email to sign in.** A new account needs an address at your company's own domain, unless a teammate invited your personal address; see [Work email required for new accounts](#work-email-required-for-new-accounts). |
-| **Continue** | Emails you a six-digit code and opens the code page. |
-
-Under the buttons, both pages read **By continuing, you agree to the Standard Terms and Conditions and acknowledge the Privacy Policy.**, with a link to each document. See [Privacy and legal](/reference/privacy-and-legal).
-
-A Google or Microsoft sign-in that fails shows **We couldn’t complete sign-in. Please try again.**
-
-When your sign-in ends while a workspace is open in a browser tab, the tab opens the sign-in page, whether or not it is the tab in front. After you sign in, cfo.ai returns you to the page you were on.
+At [app.cfo.ai](https://app.cfo.ai), choose **Continue with Google**, **Sign in with Microsoft** or enter your **Work email** and choose **Continue**.
 
 ### Work email required for new accounts
 
-A new account must use a work email address, unless a teammate invited the address to a workspace. An address at a free or disposable email provider, such as Gmail, Outlook, Yahoo, iCloud, or Proton Mail, is refused before a code is sent, and also when a Google or Microsoft sign-in would create the account. The form is replaced by a page titled **Use your work email**, with **Use a work email to create a workspace.**, **If someone invited you to a workspace, sign in with the email address they invited.**, and **Already have an account? You can still sign in with your existing email.** Select **Use a different email** to return to an empty **Work email** field. An account that already exists with a personal address keeps signing in with it. cfo.ai does not check that a custom domain belongs to a company.
-
-A personal address that has a pending invitation to a workspace is not refused. The person signs in with exactly the invited address, by code or with Google or Microsoft, and joins that workspace. An invitation that was canceled or already accepted, or one to a workspace that was deleted or deactivated, does not count. An account with a personal address cannot create a workspace: **Create workspace** in the account menu answers **Use a work email to create a workspace.**
-
-When **Continue** cannot send a code, the message shows under the email field:
-
-| Message | Meaning | What to do |
-| --- | --- | --- |
-| **That email address isn't valid.** | The sign-in service refused the address, for example a domain that ends in a one-letter label such as `.c`. | Check the address and send the code again. |
-| **No mail server was found for that address's domain, so it cannot receive a code.** | The domain has no mail server. | Use an address at a domain that receives mail. |
-| **Authentication is temporarily unavailable. Please try again.** | The sign-in service did not answer. | Try again in a moment. |
+Use an address at your company’s domain for a new account. If you see **Use your work email**, switch from a personal email address. Check the spelling of the domain if cfo.ai can’t find it.
 
 ### Sign-in code page
 
-The page is titled **Enter your code**, with **We sent a six-digit code to [email].** Its footer reads **Codes expire quickly. You can request a new one if needed.**
-
-| Control | What it does |
-| --- | --- |
-| Code boxes | The code is checked as soon as you type the sixth digit. |
-| **Continue** | Checks the code. It stays off while the boxes hold a code that was already refused. |
-| **Change email** | Goes back to the email step. |
-| **Resend code** | Sends a new code and says **We sent a fresh code to [email].** |
-
-When a Google or Microsoft sign-in matches an account that already exists, a code links the two sign-in methods. The page then says **We sent a six-digit code to [email] to safely link your sign-in methods.** and **This protects your existing cfo.ai account when adding another sign-in method.**, and offers **Start over** instead of **Change email**.
-
-If the browser has lost the email you typed, such as when the link opened in a different browser app, the page is titled **Confirm your email** with **Enter the email address where you received your code.** and a footer **Continue with the code already in your inbox. This won’t send a new code.** Type the address in **Email address** and select **Continue to code** to open the code boxes for the code you already have; no new code is sent unless you select **Resend code**. **Start over** returns to the email step.
+Enter the six-digit code sent to the address shown. Use **Change email** if the address is wrong or **Resend code** if the message never arrives.
 
 ## Navigation sidebar
 
-From top to bottom:
-
-| Control | What it does |
+| Section | What you can find |
 | --- | --- |
-| Logo | The cfo.ai logo, or your workspace brand's logo, is a link. Pointing at it shows where it goes: **New chat** when you can start a chat, or **Open** followed by the first Page's name when you cannot. **⌘**-click opens it in a new tab. |
-| **Collapse navigation** | Folds the sidebar to a narrow strip (**⌘ \\**, or **Ctrl \\** on Windows and Linux). On the strip, **Expand navigation** brings it back; pointing at the strip shows the sidebar over the page, and **Keep navigation open** pins it. Dragging the sidebar's edge resizes it, and dragging it narrow enough folds it. In a chat on a narrow window, the sidebar stays folded and the strip offers **Open navigation**. |
-| **Search** | Opens [workspace search](#workspace-search). |
-| **Chats** | Your chats, newest activity first unless you sort them by **Created**, with **New chat** and a filter. Selecting a chat keeps the Page on screen. Chats from Slack and from AI assistants are left out until the filter includes them. See [The chat list](/reference/chat#the-chat-list-find-rename-and-archive-chats). |
-| **Model** | Select **Model** to open or close the section. It holds the Scenario picker (**Scenario** followed by the Scenario's name, **Main Scenario** until you pick another) and the Pages of the Scenario the picker shows. **New page** (**+**) creates a Page named **New Page** in that Scenario, with one blank Table block titled **New Table Block** on it, and opens it, and a chat you have open stays open. The section appears once the workspace has its first Page. See [Scenario and version history controls](/reference/scenarios-and-history) and [Create and organize Pages and blocks](/guides/create-pages-and-blocks). |
-| **Connections** | Your connected systems, each with its status, and **Add integration** (**+**). Pointing at the heading shows a **…** menu with **Links sent** and, once a connection can take a link, **Select connections to send a link** (**⌥ click** on such a connection's row does the same). See [Connection statuses and actions](/reference/connection-statuses) and [Send a link so someone else can connect a source](/guides/send-a-connect-link). |
-| **Ari** | Opens or closes [Ari's profile](#aris-profile). A number on the row counts your chats where Ari is waiting for your answer, and those where its work failed and you have not opened the chat since. Someone who is not signed in, such as a reader of a shared link, sees **Feedback** in this row instead, which opens [Share feedback](#share-feedback). |
-| **Powered by cfo.ai** | Shown in a workspace with a brand. |
-| Your name and picture | Opens the [account menu](#account-menu). |
-
-The sidebar lists the Pages of the Scenario of the Page on screen. When that Page or its Scenario changes, for example when you open a link, press Back, or follow Ari, the Scenario picker and the Page list change with it. Picking a Scenario in the sidebar's picker lists that Scenario's Pages, and with no chat open it also switches the Page on screen to that Scenario; see [Scenario picker](/reference/scenarios-and-history#scenario-picker). With no Page on screen, the sidebar keeps the Scenario it last showed in this browser.
+| **Search** | Pages, chats, numbers and workspaces. |
+| **Chats** | Your conversations and what needs a reply. |
+| **Model** | Pages in the selected Scenario. |
+| **Connections** | Data sources and their [sync statuses](/reference/connection-statuses). |
+| **Ari** | Work in progress and changes Ari saved. |
+| Your name or picture | The account menu, workspace switcher and help. |
 
 ### Pages in the sidebar
 
-| Control | What it does |
-| --- | --- |
-| A Page row | Opens the Page and keeps the chat you have open; see [Open Pages and chats from the sidebar](#open-pages-and-chats-from-the-sidebar). Pointing at it, or moving keyboard focus to it, shows two buttons: **New subpage**, the **+**, and **Page actions**, the three dots. **Page actions** opens a menu with **Rename page**, **Mention page in chat**, and, under a divider, **Delete page**. The menu lists only the actions you may take on that Page, and the button is left out when there are none. A Page with subpages always shows an arrow after its name, **Expand subpages** or **Collapse subpages**; a Page without subpages has no arrow. A name too long for the row is cut short before the arrow. |
-
-| Message | Meaning |
-| --- | --- |
-| **Ari is building this page** | A mark on a Page that Ari is still building. |
-| **No pages in this scenario.** | The Scenario the sidebar's picker shows has no Pages. |
-| **Loading pages…** / **Couldn’t load pages.** with **Retry** | The list is loading, or it could not load. |
-| **Creating page…** / **Could not create the page.** | A new Page is being created, or it could not be created. |
-
-To move, nest, or rename Pages with the keyboard, see [Keyboard shortcuts](/reference/keyboard-shortcuts#pages-and-blocks). To organize Pages, see [Create and organize Pages and blocks](/guides/create-pages-and-blocks).
+If a Page seems missing, check the Scenario and expand any parent Page. **Ari is building this page** means more content is coming. [Organize Pages and blocks](/guides/create-pages-and-blocks).
 
 ### Open Pages and chats from the sidebar
 
-A click in the **Model** list changes the Page you see, and a click in the **Chats** list changes the chat you work with. Each keeps the other. The sidebar highlights both the Page on screen and the open chat.
+Choose a Page to read it alongside a chat. Option-click on Mac or Alt-click on Windows or Linux to open the Page or chat on its own. On Mac, Command-click opens a new tab.
 
-| You do | What happens |
-| --- | --- |
-| Select a Page while a chat is docked beside a Page | The Page replaces the one beside the chat. A folded model pane opens. |
-| Select a Page while a chat floats over a Page | The Page opens full-screen and the chat stays over it. A minimized chat stays minimized. |
-| **⌥**-click a Page (**Alt**-click on Windows and Linux) | The Page opens full-screen with no chat. Ari keeps working in the chat, and the chat stays in the **Chats** list. |
-| Select a chat while a Page is full-screen | The chat opens floating over the Page. Selecting the chat that already floats there docks it beside the Page. |
-| Select a chat while another chat is docked beside a Page | The chats swap. The Page, its Scenario, and a folded model pane stay as they are. |
-| Select a chat from another screen, such as the connection manager | The chat opens with the Page it last showed. |
-| **⌥**-click a chat (**Alt**-click) | The chat opens alone at full width. **Expand model pane** brings back the Page it last showed. |
-| **⌘**-click a Page or a chat | Opens it in a new browser tab. |
-
-To leave a chat without picking another Page, select **Close chat**; see [A chat and a Page together](/reference/page-controls#a-chat-and-a-page-together).
+Closing the chat leaves Ari working. Reopen it from **Chats**.
 
 ### A workspace with no Pages
 
-A workspace with no Pages opens the chat you already have there, such as the chat a new workspace starts with. Select **Expand model pane** at the top right of the chat to open the pane beside it, which reads **No pages yet** and **Create your first page to start modeling.** with a **Create page** button; for someone who cannot create Pages it reads **Pages will appear here when they are available.** and has no button. **Create page** creates a Page named **New Page** with one blank Table block on it and opens it beside the chat. When you have no chat there, it opens on **Ready to model, [your name]?**, with **Create with Ari** and **Add block** (**Table block**, **Text block**, or **Canvas block**). Someone who cannot create Pages sees **No pages yet** there and the reason, such as **This workspace has no pages.** or **Pages are read-only in this browser. Use Desktop Site to create a page.**
+Open **Expand model pane** to create a Page beside your chat. You can also ask Ari to [build your first Model](/tutorials/first-model).
+
+<a id="aris-profile"></a>
 
 ### Ari's profile
 
-**Ari** in the sidebar, in the row above your name, opens Ari's profile. The profile shows whether Ari is working right now and has two tabs. **Activity** lists the work Ari is doing in your chats and the changes Ari has made. **Profile** lists the tools you can connect so that you can reach Ari in Slack and Ari can read more about your business. Everyone who is signed in sees the profile. When **Profile** would hold nothing for you, because no tool is connected and you may not connect one, the profile shows **Activity** alone, with no tabs. To close it, select **Ari** again, select **Close Ari**, or press **Esc**.
-
-A number on the **Ari** row and on the **Activity** tab counts your chats where Ari is waiting for your answer, and those where its work failed and you have not opened the chat since. Above 99 it reads **99+**. Opening that chat clears it from the count. While the number shows, the profile opens on **Activity**; the rest of the time it opens on the tab you used last.
-
-In a desktop browser, the profile opens as a pane beside the sidebar, and the sidebar folds to its narrow strip. Whenever the sidebar is folded, the strip shows Ari's picture and your own at the bottom: Ari's opens or closes the profile, and yours opens the [account menu](#account-menu). Closing the profile puts the sidebar back the way it was. In a narrow window, the profile floats over the Page. On a phone or tablet, see [Phones and tablets](#phones-and-tablets).
-
-The top of the profile shows Ari's picture, the name **Ari**, and Ari's status: **Working** while Ari is working in one of your chats, and **Available** the rest of the time.
+Open **Ari** in the sidebar to check recent work or find ways to reach Ari.
 
 #### Activity tab: what Ari is doing and what Ari changed
 
-The **Activity** tab answers two questions: what is Ari working on for you right now, and what has Ari changed in the Model.
-
-| Section | What it shows |
-| --- | --- |
-| **Active now** | Your chats where Ari is working, is waiting for your answer, or failed and you have not opened the chat since. Chats that wait for your answer come first, then failed work, then running work. Each row has the chat's title, a time (**Now** while Ari is working, or the time Ari stopped), and a status: **Working**, **Needs you**, or **Failed**. When cfo.ai recorded where the work started, the status line adds it, such as **Working · Burn chart in Main**. Selecting a row opens that chat. A chat leaves the list when Ari finishes without needing you. Failed work stays until you open the chat. With nothing to list, the section reads **Ari isn’t working on anything right now.**, with **Start a new chat** for people who can start a chat. |
-| **Changes Ari made** | What Ari saved, newest first, in every Scenario you can open, under **Today**, **Yesterday**, or the date. One row holds everything Ari saved in one Scenario for one request: a headline, the time, and a line such as **Main · 3 changes**. Selecting a row opens [a card about that work](#the-card-about-one-piece-of-aris-work). When there are more, **Load older changes** at the end of the list loads them. Before Ari has changed anything, the section reads **Ari hasn’t changed anything yet.** People who cannot open version history do not have this section. |
-
-**Changes Ari made** follows the rules of [version history](/reference/scenarios-and-history): a change that version history hides from you is left out here too. It lists Ari's changes only. Undo, redo, restore, merge, and Snapshot entries are left out, and a change that was undone stays in the list and is marked **Undone** on its card. To see changes that people made, or to undo or restore a change, open version history.
+**Active now** shows chats in progress and those waiting for you. **Changes Ari made** lists saved changes by Scenario, newest first.
 
 #### The card about one piece of Ari's work
 
-Selecting a row under **Changes Ari made** opens a card that says why Ari made the change, what Ari did, and what came of it. In a desktop browser the card opens beside the profile; on a phone or tablet it opens below the row. One card is open at a time. The card stays where it opened while its steps open, and the inside of the card scrolls once the card reaches the edge of the window. To close it, select **Close**, select the row again, press **Esc**, or click elsewhere.
+Open a row in **Changes Ari made** to see the request, what Ari did and the result.
 
 #### Profile tab: ways to reach Ari and tools Ari can read
 
-| Part | What it shows |
-| --- | --- |
-| **Contact** | **Slack**, the way to reach Ari outside the app. Until a Slack workspace is connected, the row reads **Not connected** for people who may connect Slack, and other people see no **Slack** row. Once one is connected, the row shows no status, and selecting it opens the Slack section of [Settings](/reference/settings#slack). |
+**Contact** shows how to reach Ari in Slack. Check [Slack settings](/reference/settings#slack) if you need to connect a workspace.
 
 ## Account menu
 
-Select your name and picture at the bottom of the sidebar. From top to bottom:
+Select your name or picture at the bottom of the sidebar.
 
-| Control | What it does |
-| --- | --- |
-| Your name and email | Shows which account you are signed in with. |
-| **Appearance** | **Auto**, **Light**, or **Dark** for you alone. The current choice shows beside it. |
-| **Settings** | Opens Settings. See [Settings](/reference/settings). Shown only to administrators. |
-| **Help center** | Opens the [Help center](#help-center) (**⌘ ?**). |
-| **Feedback** | Opens [Share feedback](#share-feedback). |
-| **Talk to us on Slack** | Opens [Talk to the cfo.ai team on Slack](#talk-to-us-on-slack), which invites your workspace to a Slack channel shared with the cfo.ai team. |
-| **Manage memories** | Starts a chat in which Ari shows what it remembers about you and the workspace and helps you change it. See [What Ari remembers](/concepts/ari-memory). |
-| **Manage triggers** | Opens the [Triggers page](/reference/triggers#triggers-page). |
-| **Workspaces** | Every workspace you belong to, with a check beside the one you are in. Select another to switch to it; **⌘**-click opens it in a new tab. |
-| **Create workspace** | Opens a **Workspace name** field. Press **Enter**, or select **Create "[name]"** under the field, to create the workspace and open it. If it fails, the field says **Unable to create workspace right now.** For an account whose email address is personal, such as a Gmail address, the field says **Use a work email to create a workspace.** See [Create a second workspace or switch workspaces](/guides/manage-workspaces). |
-| **Log out** | Signs you out. |
-
-The list under **Workspaces** is the workspace switcher; there is no other switcher control. Workspace search also finds your other workspaces by name.
+- **Appearance** changes your display. Admins can open [Settings](/reference/settings) for workspace controls.
+- **Manage memories** opens a conversation about [what Ari remembers](/concepts/ari-memory).
+- **Manage triggers** opens [scheduled work](/reference/triggers).
+- **Workspaces** switches companies. **Create workspace** starts a separate workspace with its own billing.
+- **Log out** signs you out.
 
 ## Help center
 
-Open it with **Help center** in the account menu, or press **⌘ ?** (**Ctrl ?**) while the sidebar is open. With the sidebar collapsed, the shortcut does nothing. It lists short interactive walkthroughs of the app. **Search help** at the top narrows the list as you type; with no match it says **No help found** and links to these docs. The sections, from top to bottom:
-
-| Section | What it holds |
-| --- | --- |
-| **Recently viewed** | Walkthroughs and explanations you ran since the app last loaded, including ones Ari made. Each has a button that asks Ari to refresh it with your latest numbers. |
-| **Getting started** | **Get to know navigating your workspace**, **Ask Ari to change your model**, **Start from a Canvas example**, **Find your way around the model**, and **Ask a human**. |
-| **Tables & formulas** | **Get to know table blocks**, **Ask Ari about any number**, **Compare scenarios side by side**, and **See how a number is calculated**. |
-| **Collaboration** | **Share pages with a link** and **Find and undo a change**. |
-| **Data & integrations** | **Connect your data sources**. |
-| **Keyboard shortcuts** | The common shortcuts. |
-| **Additional resources** | **cfo.ai Docs** (these pages) and **System status** (service availability and incidents). Both open in a new tab. |
-
-**Ask Ari to change your model** opens a new chat with suggested prompts, such as **Explain my cash** and **Plan next year’s hiring**, and puts the one you pick in the message box. **Start from a Canvas example** points at the palette button under the message box and opens the Canvas block library.
-
-An entry added in the last 30 days shows **New** until you complete it, and a completed entry shows a check. Selecting an entry shows what it covers, its number of steps, and **Start walkthrough**. If the walkthrough needs something the workspace lacks, the button is off and a line says what to add, such as **This needs a table. Add a table to a page to try this.**, **This needs a page. Add a page to your model, then start this again.**, or **Open a page with a table, then start this again.** Add it, then select **Check again**.
-
-Guides your team saved are not listed in the Help center; ask Ari to start one. See [Walk someone through a Page with a Guide](/guides/create-a-guide).
-
-| Guide message | Meaning |
-| --- | --- |
-| **Couldn't open that guide** / **The guide or one of its targets may have been deleted or is no longer accessible.** | The Guide cannot start. Ask Ari to update it. |
-| **Guide step skipped**, with a line that says why | A step could not show, so the Guide moved on. Shown once per run. The line reads **The target for "[step title]" is unavailable** when the step's target was not on screen. For a step that does something in the app, it gives what the step lacked: **This step needs a table.**, **This table offers Compare only to people who can change it, on a computer.**, **This step needs a Canvas control.**, **This table can’t show its formulas here.**, **Version history isn’t available to you in this workspace.**, **This step needs the model’s pages.**, or **"[step title]" can't run here**. |
+Use **Help center** in the account menu for guides, recently viewed topics and [keyboard shortcuts](/reference/keyboard-shortcuts). If a Guide skips a step, check that the Page and control it needs are open.
 
 ### Contact support
 
-You can reach a person at cfo.ai in these ways.
+Use the account menu to reach the cfo.ai team. Include the Page, Scenario and what you expected to see.
 
 ### Ask a human
 
-The dialog is titled **Ask a human**, with **Tell us what's going on — this goes straight to our team.**
+**Ask a human** sends your question to the team. Check any screenshot for sensitive information before sending it.
 
 ### Talk to us on Slack
 
-**Talk to us on Slack** in the account menu opens the dialog **Talk to the cfo.ai team on Slack**. It lists every member of the workspace under **Workspace members**. While a member can still be invited, it reads **Get help, ask questions, and share feedback in a private Slack channel with our team. We’ll set it up and automatically email invitations to everyone in your workspace.**
+**Talk to us on Slack** helps your team get support in a private Slack channel. To ask Ari questions in Slack, [connect Ari separately](/guides/use-ari-in-slack).
 
 ### Share feedback
 
-**Feedback** in the account menu opens **Share feedback**, with the placeholder **Write your feedback and include any links here**, the same screenshot rules and messages as **Ask a human**, and **Submit feedback** (**⌘ Enter**). It confirms with **Feedback sent**, or shows **Could not send feedback** with the reason.
-
-You can also ask Ari to send feedback for you. Include what you expected and what happened.
+**Feedback** opens **Share feedback**. Include a link to the relevant Page and choose **Submit feedback**.
 
 ## Workspace search
 
-Press **⌘ K** (**Ctrl K**) or select **Search** in the sidebar. Press **⌘ K** again or **Esc** to close it; a touch screen shows a close button. The box reads **Search pages, chats, and more**.
-
-Search covers the Scenario the sidebar shows and lists only what you can open. It is not offered while you view a past version, or before you finish signing up.
+Press **⌘ K** on Mac or **Ctrl K** on Windows or Linux. Search uses the current Scenario and only shows results you can open.
 
 ### Before you type
 
-The window lists the Pages you opened recently in this browser, under **Today**, **Yesterday**, **Past week**, and **Past 30 days**. The Page you have open is left out.
+Recent Pages from this browser appear first. Start typing to look beyond that list.
 
 ### Results
 
-Results are grouped, up to eight in each group. The group with the best match comes first.
-
-| Group | What it finds |
-| --- | --- |
-| **Pages** | Pages by title, and from two characters also by the words in their text, including the text written in their Canvas blocks. A Page found by its text shows the passage. See [What search reads in a Canvas block](#results). |
-| **Blocks** | Named tables and titled Canvas blocks |
-| **Variables** | Variables that a table on one of your Pages shows |
-| **Dimensions** | Dimensions that a table on one of your Pages shows |
-| **Dimension items** | Items, such as a customer or a vendor, whose Dimension a table shows on its rows. Each shows its Dimension and, for an imported item, the saved query it came from, in the form **[Dimension] · from [saved query]**. A second line names the Page the result opens and, when the table has a name, the table. |
-| **Workspaces** | Your other workspaces, by name |
-| **Chats** | Your chats by title. When none of the chats already loaded match, search also looks through your older chats once you pause typing. |
+Results group Pages, blocks, Variables, Dimensions and their items separately. You can also find chats and switch workspaces by name.
 
 ### Search keys and what a result opens
 
@@ -238,25 +118,12 @@ Results are grouped, up to eight in each group. The group with the best match co
 | **⌥ Enter**, or **⌥**-click (**Alt** on Windows and Linux) | Open the result alone: a Page with no chat, or a chat with its Page folded away. The bar at the bottom of the window lists it as **Open alone**. |
 | **Esc** | Close search |
 
-A result opens the way the same row in the sidebar does. A Page opens in the sidebar's Scenario and keeps the chat you have open: beside a docked chat, or full-screen under a floating one. A block opens its Page, scrolls to the block, and flashes it. A Variable opens the table that shows it and marks its row. A Dimension item opens a table that lists its Dimension on rows, the one its second line names, and marks the item's row there. When several tables list the Dimension on their rows, search prefers a table whose saved row settings filter nothing, then a table with a saved filter that may still keep the item, and last a table whose saved list of items leaves the item out or whose rows for that Dimension are hidden. Search reads only saved settings, not the table's data, so the table it opens can still leave the item out. A Page found by its text scrolls to the passage. A workspace switches to that workspace. A chat opens over or beside the Page on screen; picking the chat that already floats over the Page docks it.
-
 ## When a new version of cfo.ai is available
 
-An open tab picks up a new version of cfo.ai on its own, either when you move to another page or when you return to the tab after it was hidden for at least five minutes; time the computer spends asleep counts. It reloads about half a second later, and only when nothing of yours would be lost: no save is in flight, no download you asked for is pending, the Ari message box holds no text and no file, the field you are typing in holds no text, no dialog such as Settings is open, and you have not pressed a key or clicked since you came back. Otherwise it waits for the next move or return. A reload resets scroll position and open panels.
+The app updates automatically. If you need to reload a tab, check for unsaved changes first.
 
 ## Phones and tablets
 
-A phone or tablet browser opens the same workspace in a reading layout, one screen at a time. A tablet gets the desktop layout only when its browser asks for the desktop site.
+Phone and tablet browsers show one screen at a time. Use **Open navigation** for the sidebar, **Open page panel** for the report and **Back to chat** to return.
 
-| Control | What it does |
-| --- | --- |
-| **Open navigation** | Opens a drawer with the logo, **Search**, your chats, the **Model** section with its Pages, **Connections**, and **Ari**. Picking a chat, a search result, or **New chat** closes it; so do **Close navigation** and a swipe to the left across the drawer. Selecting **Ari** shows [Ari's profile](#aris-profile) in the drawer in place of the navigation, and **Back to navigation** returns to it. Rows in the profile open no card there; use **Connect** on the row. |
-| **Open page panel** | In a chat's header. Opens the Page beside the conversation. |
-| **Back to chat** | On a Page opened from a chat. Returns to the conversation. |
-| **New chat** | On a Page. Starts a chat. |
-
-Pages are read-only in this layout, whatever your access. You can read tables and Canvas blocks, and a table's **Table block settings** menu offers **Show formula bar** and **Show formula columns**, and shows **Wrap column headings** dimmed with the saved choice, but you cannot edit cells, add rows or blocks, or create Pages or Scenarios. The Page header shows the Page's name and, on a Page with a table, **Collapse all tables**: **Share**, with its **Export** tab, **Download spreadsheet**, and **Version history** are not offered. One edit works here for someone who can edit the Page: text that Ari marked as editable in a Canvas block; see [Text you can edit in a Canvas block](/reference/page-controls#text-you-can-edit-in-a-canvas-block). Empty states say **Pages are read-only in this browser. Use Desktop Site to create a page.** and **Scenarios are read-only in this browser. Use Desktop Site to create one.**
-
-**Follow Ari’s work** is not offered in this layout, so Ari does not move your view there. When Ari finishes, **Show it** above the message box opens the Page it edited last.
-
-To edit on a phone or tablet, ask your browser for its desktop site. You get the full desktop app, editing included.
+Pages open for reading in this layout. Ask Ari for changes or request the desktop site in your browser to edit directly.

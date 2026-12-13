@@ -89,7 +89,9 @@ When a product change adds or changes a fact, put it where it belongs:
 | The first-run experience, onboarding, or a step a tutorial uses | The tutorial; then follow the tutorial end to end |
 | A tool, field, or call shape that external agents use | The page under `agents/` |
 
-Keep each paragraph to one idea. When an edge case needs more than a sentence, it is usually a row in a reference table, not more words in a paragraph.
+Keep each paragraph to one idea. Retain an exception only when it changes a reader's choice, the result they should expect or their next step. A table is subject to the same test.
+
+For example, a person looking at stale data needs to know whether to wait, reconnect or correct the source. Give the visible status and the action. Leave out the provider's retry sequence and the history of how imports worked.
 
 ## Write for search
 
@@ -103,7 +105,7 @@ Ari and the site search return short excerpts cut at headings, not whole pages, 
 
 ## Page structure
 
-Every page begins with a sentence-case `title` and a specific `description`. The description says who the page is for and what it covers; search results and Ari show it.
+Every page begins with a sentence-case `title` and a specific `description`. Use one sentence for the decision or result readers will find. Check it beside the title in the preview. Avoid repeating the title or listing every section.
 
 Use Mintlify components when they make the page easier to use: `<Steps>` for procedures, `<Tabs>` for "ask Ari" and "by hand" variants, `<Frame>` for screenshots, `<Accordion>` for short troubleshooting entries, and `<CardGroup>` on landing pages.
 
@@ -152,6 +154,8 @@ Keep Ari, the human interface, and external agents connected to the same Model. 
 - Store screenshots in `images/` with stable descriptive filenames.
 - Write alt text that explains what the image shows.
 - Keep the supplied light wordmark byte-identical to its source. The dark wordmark may change only black fills to white.
+
+Check section links in the rendered preview. Punctuation in headings can change the generated address. Keep a stable `<a id="…"></a>` just above the heading when a published link needs it.
 
 ## Truth
 

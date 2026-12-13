@@ -1,25 +1,25 @@
 ---
 title: "cfo.ai for AI agents"
 sidebarTitle: "All agent pages"
-description: "For AI agents connected to cfo.ai through its MCP server, and the developers who set them up: what the server offers, how an agent shares the Model with Ari and the user, how to start, and every agent page."
+description: "Connect a client, inspect the workspace and check changes to a live Model."
 searchable: false
 ---
 
-The cfo.ai MCP server, at `https://api.cfo.ai/mcp`, gives an AI agent Ari's public product tools. With them an agent can read a company's financial Model and, when the user asks, change it: Pages, Table blocks, Canvas blocks, formulas, Variables, Dimensions, Dimension mappings, and Scenarios, along with the workspace's connections, Skills, Triggers, Guides, memory, team and access, workspace settings, and the changelog's undo and redo. An agent can also hand a question to Ari: `edit_chats` starts or continues an Ari chat and `inspect_chats` reads Ari's answer. [MCP tools and call shapes](/agents/mcp-tools) lists every tool. These pages describe those tools for the agent and for the developer who connects it.
+Connect an AI client to cfo.ai at `https://api.cfo.ai/mcp`. The client can inspect a Model, make changes the user requests or start a conversation with Ari. See the [tool directory](/agents/mcp-tools).
 
 ## One Model for the user, Ari, and the agent
 
-The agent works in the user's live workspace, signed in as that user. There is no separate copy of the Model for agents. Whatever the agent builds appears in the workspace right away, where the user can inspect the assumptions, change the result, or continue the work with Ari. Every change to the Model, such as a formula, a Table block, or a Page edit, is recorded in the Model's changelog under the user's name and can be undone. Actions outside the Model are not in that changelog, and undo cannot reverse them: changes to connections, Skills, Triggers, Guides, memory, and access, such as invitations and share links, and emails sent. See [Work safely](/agent-instructions#work-safely).
+An agent works in the user's live workspace with that person's access. Model changes appear under their name in version history. Undo cannot recall an email, revoke an invitation or reverse changes to connected services. [Work safely](/agent-instructions#work-safely).
 
 ## How to start
 
 1. Connect the client and verify access with the [Agent instructions](/agent-instructions). A person setting up their own tool can follow [Connect an AI tool](/guides/connect-an-ai-client) instead.
-2. Search the user's private memories and the workspace's shared memories, where people save the workspace's rules, with `inspect_memory`, and apply a private memory only for that user. Then read the skills the server's instructions name, through `inspect_skills`: `build-model` before you create or change model logic, Variables, Dimensions, or saved tables; `formula-reference` for formula syntax, operators, and functions; `build-visualizations` before you add a Canvas block; and `import-model` before you rebuild a Model from a workbook or export.
+2. Check `inspect_memory` for relevant user and workspace preferences. Keep private facts scoped to the user. Follow the [setup instructions](/agent-instructions#understand-the-model-before-changing-it) for the Skills the task requires.
 3. Inspect the existing workspace before you create anything, and reuse its Variables, Dimensions, and Pages.
 
 ## Pages for agents
 
-Begin with the Agent instructions, which connect a client and set the rules for working in a live workspace. The reference pages beside them describe every published tool, Canvas blocks, and the layout of a table's rows and columns.
+Choose the task below. Tool names and request fields match the public MCP interface.
 
 <CardGroup cols={2}>
   <Card title="Agent instructions" href="/agent-instructions">
@@ -48,7 +48,7 @@ Two tools cover formula work: `inspect_table_blocks` reads saved formulas and th
     Read a Variable's saved formulas and the table values they produce, then explain them.
   </Card>
   <Card title="Create and update formulas" href="/agents/write-formulas">
-    Write formulas through saved tables or on a Variable, with every request and receipt shape.
+    Write through a saved table or directly on a Variable. Check what the change affects.
   </Card>
   <Card title="Formula scope and formula ranges" href="/agents/formula-scope">
     Conditions that say where a formula applies, and Actuals and Forecast ranges.
@@ -63,4 +63,4 @@ Two tools cover formula work: `inspect_table_blocks` reads saved formulas and th
 
 ## Reading these pages
 
-These pages are left out of the site search, so they do not crowd the answers customers look for. Every page has a Markdown version: add `.md` to its address, such as `https://docs.cfo.ai/agent-instructions.md`. [llms.txt](https://docs.cfo.ai/llms.txt) lists every page on the site.
+Append `.md` to any page URL for Markdown. Start with [agent-instructions.md](https://docs.cfo.ai/agent-instructions.md) or browse [llms.txt](https://docs.cfo.ai/llms.txt).

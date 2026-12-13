@@ -1,7 +1,7 @@
 ---
 title: "Enter, paste, and clear values"
 sidebarTitle: "Enter and clear values"
-description: "Change a number yourself in a Table block, such as a team member's salary: type numbers, text, and dates, paste from Excel or Google Sheets, fill cells, and total a selection. Also see whether a number is typed or calculated, and clear a cell's own value or formula so it follows its row again."
+description: "Type, paste or clear an input. Check whether you changed one cell or the value used across the Model."
 ---
 
 Use this guide to type or change the numbers in a table yourself, such as a new hire's salary or next quarter's price. It also shows how to remove a value you typed, so the cell goes back to its row's formula. To learn how a typed value and a row's formula work together, read [How formulas work](/concepts/formulas).
@@ -59,9 +59,9 @@ When an item column reads its values from a connected system, the list shows **S
 
 A typed value shows in blue, and a calculated value shows in the normal text color. Blue marks a number, a percent, or text that someone typed, whether into that cell or once for its row, its column, or a group of items, so a row that holds 4 in every month is blue in every month. Totals, comparison columns, and picked items are never blue; [What colors and marks mean](/reference/table-formatting#what-colors-and-marks-mean) lists every case.
 
-A dashed underline marks a cell that holds its own value or formula, such as a number someone typed into it. That value replaces the row's formula in this cell only. A cell without the underline takes its number from the row's formula or from a connected system, so a blue number without the underline was typed once for its row, its column, or a group of items. A picked item or date is the exception: it belongs to the cell but never shows the underline.
+A dashed underline marks a value or formula saved directly on a cell. Open the formula bar to check what applies there. See [What colors and marks mean](/reference/table-formatting#what-colors-and-marks-mean).
 
-A number typed into a Forecast month takes the range of the formula the cell was following. When that range is Forecast, the number applies while the month is in the Forecast: once Last close moves past the month, the cell shows what Actuals gives it instead. The typed number is kept, and it shows again if Last close moves back before that month. When the formula had no range, the typed number applies on both sides of Last close. The exact rule is in [Actuals, Forecast, and Last close](/concepts/actuals-and-forecast#a-variable-can-use-one-formula-for-actuals-and-another-for-forecast).
+A value entered in the Forecast range can stop applying when you close that month. Check the Actuals value after [moving Last close](/concepts/actuals-and-forecast#what-moving-last-close-changes).
 
 To see the formula behind a cell, open it. A formula the cell inherits shows dimmed; point at it to see **Inherited from** and where the formula comes from. See [Override one cell](/guides/write-a-formula#override-one-cell).
 
@@ -71,7 +71,7 @@ Select the cell, or several cells, and press **Delete** or **Backspace**. Each c
 
 You can also open the cell, delete everything in it, and press **Enter**.
 
-A cell with nothing of its own has nothing to clear. Its number comes from the row's formula or from a connected system, or is 0 or empty when neither covers it; see [A cell that no formula covers](/concepts/formulas#a-cell-that-no-formula-covers). To change a calculated number, change the row's formula; see [Write a formula](/guides/write-a-formula). To make one cell different from its row, type a value into it. Cells that come from a connected system can be changed only in that system.
+If clearing a cell leaves a number, check its row formula or source. Clearing an override reveals the value the cell inherits.
 
 ## Copy, cut, and paste
 
@@ -81,15 +81,11 @@ A cell with nothing of its own has nothing to clear. Its number comes from the r
 
 A cut works the way it does in Excel: the cut cells stay in place, outlined, until you paste, and the paste clears them. Press **Esc**, or copy something else, to cancel the cut. You can paste into another table.
 
-A copy holds what each cell shows, so the numeric cells in a range you copy with **⌘ C** paste into Excel or Google Sheets as numbers, and text cells stay text. Pasting the same copy back into a cfo.ai table writes the formulas while you stay in the same browser tab; the exact rule is in [What you can type into a cell](/reference/table-editing#what-you-can-type-into-a-cell). To copy a formula as text, open the cell's formula editor, or select **Copy formula** on the formula card Ari shows in the chat.
+A copy sent to Excel or Google Sheets contains the displayed values. When pasting within the same cfo.ai browser tab, a copied formula can stay a formula. Use **Copy value** if you want the result alone.
 
-You can paste a range from Excel or Google Sheets. Each pasted cell is read the way a typed entry is, so `$1,000` becomes 1000 and `(200)` becomes -200. A paste does not change a cell's format: a pasted `50%` saves 0.5 and shows in the format the cell already has. In a text Variable, text is saved exactly as copied, and a spreadsheet cell with line breaks stays one cell. In an item column, a pasted name such as `Engineering` saves as that item, and in a date cell a pasted date such as `3/5/2026` or `Mar 5, 2026` saves as that day. Words pasted into a number cell are read as a formula, as when you type them, so a word that is not a formula shows an error such as `#VALUE!`.
+When bringing in a range from a spreadsheet, start at the top-left destination cell. The destination keeps its formatting. Check the first and last rows and any percentages.
 
-A paste fills down from the cell you start in, or fills the rows you selected. It steps over a group heading, the row that names a group above its items and takes no values, so each number lands on the next row that takes one. In rows you selected, the pasted values repeat when they fit a whole number of times, such as two values over four rows; otherwise the rows after the pasted values keep what they hold. When you start in one cell and the paste runs past the last item of a list, such as eight rows pasted on the first of five stores, cfo.ai adds the three rows it needs under the last store and fills them. A name pasted into the column of row names names each new row. A row with no pasted name is called **New item**, then **New item (1)**, and so on. One **⌘ Z** removes the new rows and puts back every value the paste changed.
-
-cfo.ai adds rows only under the last item of a breakdown that has a **+** button for a new item. Rows of Variables do not grow, and a paste into rows you selected fills only those rows. There, cfo.ai saves the rows that fit and a notice says how many did not, such as **3 pasted rows didn't fit**. To place the rest, select more rows, or one cell in a breakdown that can add rows, and paste again.
-
-A cut whose rows do not all fit writes nothing, and the cells stay cut. The notices are listed in [When a change is not saved](/reference/table-formulas#when-a-change-is-not-saved), and the rule for new rows is in [Controls in the grid](/reference/table-editing#controls-in-the-grid).
+If you select a destination range, only those rows can fill. To add rows, paste at the end of a breakdown that has a **+** button for new items. If a notice says some rows didn't fit, check what saved before pasting again.
 
 ## Fill neighboring cells
 

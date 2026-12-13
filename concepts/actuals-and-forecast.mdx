@@ -1,72 +1,48 @@
 ---
 title: "Actuals, Forecast, and Last close"
 sidebarTitle: "Actuals and Forecast"
-description: "How Last close, your month-end boundary, splits the timeline into Actuals and Forecast, why a Variable can use a different formula on each side, what moving Last close changes, why it never moves on its own, and how fiscal years work."
+description: "Learn why a new sync can leave the forecast unchanged and what happens when you close a period."
 ---
 
-Why does January show your books while February shows a forecast? Every Model splits time at one date, **Last close**: the end of the last period you have closed, your month-end. Periods up to and including Last close are **Actuals**, which usually come from your accounting system. Later periods are the **Forecast**, calculated from your assumptions. A forecast is not a separate model: it is the later part of the same Model's timeline.
+Why does September still show the plan after QuickBooks refreshed? The connection brings in records. **Last close** determines which periods use Actuals.
 
 ## Last close is your month-end boundary
 
-Last close is the end of the last period whose books you have closed, such as March 31 when you have finished closing March. A new workspace starts with Last close at the end of the previous calendar month.
+With Last close at August 31, August belongs to Actuals and September belongs to Forecast. After the September close, moving the date to September 30 makes October the first Forecast month.
 
-Each Scenario has its own Last close. A new Scenario follows Main's Last close until someone changes it in that Scenario. To set it, see [Set Last close and date defaults](/guides/set-dates-and-last-close).
+A Scenario follows Main's Last close until you change it in that Scenario. See [Set Last close](/guides/set-dates-and-last-close).
 
 ## Last close does not move on its own
 
-Last close stays where it is until you or Ari move it. A sync never moves it: connected systems keep sending new data every night, but a month joins Actuals only when Last close moves past it. That is deliberate: a month whose books are still open would otherwise show partial numbers as Actuals. Ari can move Last close without being asked, under the rules below, when it judges that a later period is closed.
-
-So to have the Model pick up last month's actuals, move Last close forward when you finish each month's close. You can change it yourself, ask Ari to change it, or schedule a [Trigger](/guides/schedule-a-trigger) that asks Ari to move it on the same day every month, after your books usually close.
-
-Ari can move Last close when it sees that a later period has closed.
-
-- Ari judges whether a period later than Last close is closed. It is not held to a fixed list of signs. Your word and a close or lock date from your connected accounting system are the clearest ones, and Ari can also judge from other evidence in front of it.
-- When a later period is closed, Ari moves Last close to the end of the latest closed period without asking first. It tells you what it moved and how to undo it. It does not move Last close when you asked it to leave Last close where it is.
-
-For example, when you ask why October is empty and say that your bookkeeper closed October, Ari moves Last close from September 30 to October 31. So tell Ari when you finish a period's close, and tell it to leave Last close alone when you do not want it moved. These rules do not hold back a direct request. When you ask Ari to move Last close to a date, in a chat or in a Trigger's instructions, the request is your word that the period is closed.
+A sync alone doesn't move the boundary. You or Ari can move it when the books close. Ari can use a closing date from the source or your confirmation. Say “Leave Last close unchanged” if you're still reviewing the period.
 
 ## A change with no start date begins in the first Forecast period
 
-The Forecast begins in the first period after Last close: the next month at a monthly grain, the next week at a weekly one, the next day at a daily one. The grain is the table's when you ask through a table, and the Scenario's **Default date granularity**, months unless you changed it, when no table is in play, such as a change you describe in words alone; see [Set the default grain and date range](/guides/set-dates-and-last-close#set-the-default-grain-and-date-range-for-new-tables). When you ask Ari for a forecast change and name no start, such as "raise the growth rate to 4%" or "add a \$12,000 a month marketing program", the change applies from that first Forecast period. In a monthly Model with Last close at September 30, 2026, it starts in October 2026. Name the start period at that grain, such as a month, when you want the change to start later.
+If you ask for a new salary assumption without specifying a date, the first Forecast period is the natural starting point. Name the effective month when you want a different start.
 
 ## A Variable can use one formula for Actuals and another for Forecast
 
-Actuals and Forecast are the two **formula ranges** of the timeline. A Variable can have formulas in each range, and a range can hold several of them: the row's formula, a formula for one item such as Sales, and a value typed into one cell. Payroll, for example, can read your accounting system in Actuals and calculate this formula in Forecast:
+Payroll can read the books for closed months and multiply planned headcount by monthly pay for future months. It's still one Variable called Payroll.
 
-```text
-Headcount * `Average Salary`
-```
-
-The Variable keeps one meaning across both ranges: it is Payroll on both sides of Last close.
-
-A formula range is a span of time, so it applies only to a formula whose scope includes time. A formula written for Sales alone, with no time in its scope, applies in every period; it cannot be limited to Actuals or Forecast, and Ari refuses to save it with a range. Once a formula's scope includes time, a range combines with the rest of it, so Sales can have its own Forecast formula while every other department uses a broader one. A formula whose scope spans the months, shown as **All Months** in the editor's title, but that is saved with no range applies in Actuals only, as if it were an Actuals formula. See [How formulas work](/concepts/formulas) and [Use different formulas for Actuals and Forecast](/guides/actuals-and-forecast-formulas).
-
-A value typed into one month's cell takes the range of the formula the cell was following. A number typed into a Forecast month applies while that month is in the Forecast; once Last close moves past the month, the cell shows what Actuals gives it: its Actuals formula, the value its source loads, or 0 when it has neither. When the formula the cell was following has no range, the typed value has none either, and it applies on whichever side of Last close the month falls. A typed number that still shows after its month closes was saved with no range, and the cell shows what Actuals gives it once that number is cleared. When Ari moves Last close, the result of the move lists Variables that hold a one-month value whose range no longer includes its month, with those months; a move made by hand gives no such notice. What the list names, and its limits, are in [Ari's save warnings](/reference/formula-errors#aris-save-warnings).
+**Actuals** and **Forecast** are formula ranges. They apply to formulas with a time period. A single assumption with no time Dimension can apply across both ranges. See [Write separate formulas](/guides/actuals-and-forecast-formulas).
 
 ## What moving Last close changes
 
-Moving Last close changes which months use the Actuals formulas and which use the Forecast formulas. No formula is rewritten; each formula range follows Last close wherever it moves.
+A month that switches sides uses the formula for its new range. A figure typed into a Forecast month can stop applying after close. A missing Actuals formula can leave a balance blank, and a formula that reads it can start from zero.
 
-Say Last close moves from January 31 to February 28. February now reads your books through the Actuals formulas, and the Forecast starts in March. A forecast that grows from the last actual month now grows from February's actual instead of January's. Every table, chart, and Page shows the new split, because they all read the same Model.
+Imagine September closing cash funds October's payroll. If the forecast suddenly starts at zero, [check September's closing balance](/guides/forecast-cash#if-your-cash-forecast-starts-at-0-after-you-close-a-month) before changing October.
 
-When a Forecast month becomes an Actuals month, check what covers each cell. An imported value, an item or cell formula, or an Actuals row formula can provide the new value. If nothing covers the cell, a number reads 0 and a date or text value reads empty. A cash forecast that carries the balance forward can then start at 0. Check [the first Forecast month](/guides/forecast-cash#if-your-cash-forecast-starts-at-0-after-you-close-a-month).
-
-When Ari builds a Variable that carries forward from a starting value, such as an interest rate that repeats the month before it or a cash balance that adds each month's net cash flow, it types the starting value into the last Actuals month and saves the formula for both Actuals and Forecast. A month you close then calculates from the month before it instead of reading 0. The month that holds the starting value is already in Actuals, and a value typed there applies in Actuals whether it took the Actuals range or no range. That month shows the typed value before and after each later close: the Actuals formula does not replace it. The Actuals formula leaves the months before the starting value empty. A Variable that an import fills is the exception: Ari keeps its carry-forward formula in Forecast only, because an Actuals formula would replace the imported numbers. A Variable that already has only a Forecast formula stays that way until you or Ari give it an Actuals formula; see [If your cash forecast starts at 0 after you close a month](/guides/forecast-cash#if-your-cash-forecast-starts-at-0-after-you-close-a-month).
+A [Snapshot](/guides/save-a-snapshot) taken before close preserves the original forecast for comparison.
 
 ## Connected data before and after Last close
 
-What a Variable shows after Last close depends on whether it has a Forecast formula:
+A recorded transaction may be in the source before it appears on a Page. A Variable using its starting import formula reads the source through Last close. Beyond that date, a number can read zero and text or dates can be empty.
 
-- A Variable with a Forecast formula uses it in every month after Last close. The formula decides whether rows from your accounting system dated after Last close, such as this month's postings so far, are read: `` Headcount * `Average Salary` `` ignores them, while a Forecast formula that reads the connected column reads the rows dated in each Forecast month.
-- A Variable whose only formula is the starting `sum` over its connected column reads the source through Last close and shows 0 after it, the same as a Variable with no formula. Rows dated after Last close, such as this month's postings so far, reach a Forecast month only through a Forecast formula that reads the column.
-
-An imported number whose formula is still the starting `sum` therefore shows 0 in Forecast months, and an imported date or text Variable shows an empty value, until it gets a Forecast formula. A roster field from an HR source, such as pay rate, gets a different starting formula that carries each employee's latest value forward, so it keeps showing values. For how each imported column gets its starting formula, see [How imported data loads](/reference/imported-data).
+A Forecast formula can use future records such as unpaid invoices. The formula determines which records count.
 
 ## Fiscal years: quarters and years follow the calendar
 
-cfo.ai has no fiscal-year setting. Quarters, half-years, and years always follow the calendar, January to December, in every table and formula. The **Descriptive** date format labels periods as FY2026 or Q3 FY2026, but those labels name calendar years and calendar quarters.
-
-If your fiscal year starts in another month, such as February, keep the Model monthly and ask Ari for fiscal-year totals. Ari can add them as formulas that add up your fiscal months, such as February 2026 through January 2027, or as a Canvas block that groups months into your fiscal years. You can also set a table's date range to start in the first month of your fiscal year; that changes only which months the table shows, and its quarter and year columns still follow the calendar. Monthly numbers are the same either way; only the yearly grouping differs.
+Quarter and year columns follow the calendar. A date format changes the heading, not the months it includes. For a February fiscal year, a report can sum February through the following January from monthly values. Ask Ari to show which months contribute.
 
 ## Related
 

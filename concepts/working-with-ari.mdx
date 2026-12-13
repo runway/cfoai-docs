@@ -1,120 +1,73 @@
 ---
 title: "How Ari works with you"
-description: "What Ari, your AI finance coworker, can and cannot do, what it can see, when it reads your Model and when it changes it, what still needs you, and what happens during a long build."
+description: "Know when Ari changes your Model, what it can see and how to check its work."
 ---
 
-"What can you do?" is one of the first things people ask Ari. The short answer: Ari answers business questions about hiring, cash, growth, and costs by reading and building your Model, the live financial model of your company that you can open and change yourself. This page explains what Ari can see, when it changes your numbers, where it needs you, and where its job ends.
+“Why did payroll go up?” and “Move the start date to July” can both start in chat. The first asks Ari to explain a number. The second changes your forecast.
 
 ## What Ari can do for you
 
-Ari works on the same Model you do, so most of what it does leaves something behind that you can open and check:
+Ari can trace a cost back to payroll, build a forecast from your records and compare hiring dates in a Scenario. You can open the formulas, edit the assumptions and ask Ari to put the comparison on a Page.
 
-- Explain a number, a formula, a table, or an unusual change, and trace a number to its source.
-- Build a forecast, a hiring plan, financial statements, or a cash outlook from your data, your files, or a description of your business, or rebuild a spreadsheet model you already have.
-- Connect accounting, payroll, CRM, and other systems, and tell you when their data has loaded.
-- Create Scenarios to test a decision, and compare them with Main.
-- Build Pages with Table blocks and Canvas blocks, such as a board summary with charts.
-- Save a workflow you repeat as a Skill, schedule a Trigger that runs on its own, and build a Guide that walks someone through a Page.
-- Read files you attach, search the web for public information, and email you or message you in Slack.
-
-For prompts that get each of these, see the [Prompt library](/reference/prompt-library).
+For more examples, see the [Prompt library](/reference/prompt-library).
 
 ## What Ari and cfo.ai do not do
 
-cfo.ai works from your books and your other systems, and the jobs below stay in those systems.
+Your accounting system remains the place to keep and close the books.
 
 ### Bookkeeping
 
-cfo.ai reads your accounting system. It does not record transactions, categorize them, or post journal entries there.
+Record transactions and post journal entries in your accounting system.
 
 ### Posting changes back to QuickBooks or other systems
 
-Accounting, payroll, and other data connections bring data into cfo.ai and send nothing back. To change a number at its source, change it in that system; the next refresh brings it in. Ari can act in another service only through an MCP server or API you connect for it, and it asks before calls that need your approval. See [Give Ari access to another service](/guides/give-ari-another-service).
+Data connections bring records into cfo.ai. Editing imported numbers in your Model leaves the original records alone. Correct the source and [refresh the data](/guides/refresh-data) to carry a correction forward.
 
 ### Month-end close
 
-You close the books in your accounting system. After the close, cfo.ai reads the new Actuals, and Ari can compare them with your forecast and explain the differences. See [Actuals, Forecast, and Last close](/concepts/actuals-and-forecast).
+Once you close the books, Ari can compare the new Actuals with your forecast.
 
 ### Taxes and VAT
 
-cfo.ai does not prepare or file tax or VAT returns. You can plan tax payments in your forecast like any other cost.
+You can plan for tax payments in the forecast. cfo.ai does not prepare or file tax returns.
 
 ## What Ari can see
 
-When you ask Ari something, it can use:
+Ari works with your access in the current workspace. It can read the Model, connected data, your chat attachments and [saved memories](/concepts/ari-memory). Mention a cell or Page to direct Ari to the right place.
 
-- The Page you have open, and any cell, row, block, or Page you mention in the chat.
-- Your whole Model: its Pages, Table blocks, Variables, Dimensions, formulas, Scenarios, and the history of every change.
-- The data your connections brought in, down to the rows each source synced.
-- Files attached in this chat and in your other chats in the workspace. See [What Ari remembers](/concepts/ari-memory).
-- Facts you or your team asked it to remember, the built-in Skills, and your own Skills that apply in this workspace.
-- Public web pages, through web search, and these docs, when you ask how cfo.ai works.
-
-Ari acts as you. It can open and change what you can, and nothing more. It cannot read a teammate's private memory or the files in a teammate's chats.
-
-A chat with Ari works in one workspace, the one the chat is in. Say you advise several companies and ask Ari, in your firm's workspace, to review October's close in Client Co. Ari cannot read Client Co's Model from your firm's chat. It can list your other workspaces by name, with your role in each, and start a chat in Client Co with your task. That chat runs in Client Co with the access you have there, uses Client Co's AI usage, and keeps the answer there. Ari names your other workspaces only in your own chat in the cfo.ai web app, because a workspace's name can reveal a client to other people who read the reply somewhere else, such as a Slack channel. See [Start a task in another workspace without switching](/guides/manage-workspaces#start-a-task-in-another-workspace-without-switching).
-
-If web search fails because of a problem on cfo.ai's side, such as its search provider account running out of credit, Ari tells you so. Nothing in your request caused it, and web search stays unavailable until cfo.ai fixes it.
+If you work with several clients, [start the task in the client's workspace](/guides/manage-workspaces#start-a-task-in-another-workspace-without-switching). The answer and the AI usage stay there.
 
 ## Reading the Model versus changing it
 
-A question such as "Why did revenue fall in March?" can be answered by reading what the Model already holds, and nothing changes. A request such as "Build a revenue forecast" asks Ari to add to the Model, and the change is visible on your Pages.
+Ari can explain an existing formula without editing it. A new question, such as “What's our margin by product?”, may require adding a formula.
 
-Some questions sit in between. The answer may need a calculation the Model does not have yet, such as gross margin by product when no table shows it. Then Ari has to add that calculation to the Model to work it out. Every calculated number in the Model comes from cfo.ai's calculation engine and a saved formula, so a new calculation needs a saved formula. If you want Main left alone, ask Ari to do the work in a Scenario. See [Ask Ari about a number](/guides/ask-about-a-number).
-
-Asking for a file of figures is a read. When you ask for projected headcount by department as an Excel file, for example, Ari reads the values from the Model and writes the file itself; nothing is added to the Model to make it. Exporting a Page is a different task, with its own rules for which cells stay formulas; see [Export a Page to Excel](/guides/download-a-spreadsheet).
-
-Ari does not ask before each change to the Model, because every change is recorded and can be undone. It also does not ask before it looks up figures, makes an export, or gives you a file in the chat. Making a file is not permission to share or send it. Ari asks first before things it cannot take back, such as an email to someone other than you or a change to who can see your data.
-
-For a change you can undo, Ari can start work as soon as you ask. To review the plan first, say so in the same message.
+Ari can make reversible edits straight away. To review a proposal first, ask “Show me the changes you'd make and wait for my approval.” To keep Main untouched, ask Ari to work in a Scenario.
 
 ## How your numbers stay right
 
-Ari does not type finished results into your tables. It writes formulas and inputs, and the calculation engine computes every number from them, the same way for you, Ari, and anyone else. That is why you can trace any value: to the formula behind it, to the inputs that formula reads, and from an input to the source rows it came from. When an input is an estimate, Ari says so in its reply, with what the estimate rests on, so you know which numbers to replace with real ones. Your Pages show the names used in your Model, such as Enterprise or Churn Rate, while Ari keeps its notes on sources, methods, and what an estimate rests on in the chat. A label that marks a value as an estimate can stay beside that value on the Page.
+A forecast depends on its inputs. Ask Ari to show which numbers came from your books and which it estimated. Check one month against the original report before relying on the rest.
 
-To check a whole Model before your board sees it, ask Ari to review it, or turn on the built-in **Model audit** Skill. See [Turn on a built-in Skill](/guides/turn-on-built-in-skills).
+For a broader check, try the [Model audit Skill](/guides/turn-on-built-in-skills).
 
 ## Your plan and Ari's proposals
 
-When a result differs from a number you entered, ask Ari to show both figures and trace the difference before changing the plan.
-
-When two things you entered disagree, such as a growth rate beside monthly amounts you typed in full, Ari shows you both with its recommendation and keeps your plan until you choose.
+If your plan says revenue grows 5% a month but the amounts you entered imply 8%, ask Ari to show both forecasts side by side. Tell it which assumption to keep.
 
 ## What still needs you
 
-Ari does most of the work, but some steps are yours:
-
-- You connect each outside system yourself, by signing in to it or by entering its API key or access token. Ari cannot sign in for you.
-- You answer Ari's questions when a detail changes the answer, and approve its plan before a build when you asked to see the plan first. See [Answer Ari's questions and approve its actions](/guides/approve-ari-actions).
-- You approve calls to connected services that need approval, and emails Ari drafts to anyone other than you.
-- You give a share link its password, rename it, and edit its preview. Ari can create a read-only link to a Page, change the Pages it opens, and turn it off, but it cannot do those three. See [Share a Page outside your workspace](/guides/share-a-page#ask-ari-to-change-a-link-or-turn-it-off).
-- You start the plan for a workspace Ari creates: you choose one, or you accept the workspace's terms to start a trial that cfo.ai offered it. Ari can create a separate workspace when you ask for one and your account has a work email address, the same rule as creating one yourself. Creating it starts no plan and charges nothing. See [Create a second workspace or switch workspaces](/guides/manage-workspaces#create-a-workspace).
-
-Every change Ari makes to the Model is recorded in version history, so you can take back any of it. A share link that Ari turns off cannot be turned back on. See [Undo a change or restore an earlier version](/guides/undo-changes).
+You sign in to outside systems yourself. Review requests to share data, email someone else or use a connected service before approving them. [Version history](/guides/undo-changes) can undo a Model edit. It cannot recall an email.
 
 <a id="your-view-follows-ari-until-you-stop-it"></a>
 
 ## How do I stop Ari from moving me to another Page?
 
-Select **Stop following** to stay on the current Page while Ari continues working. To stay put on future requests, turn off **Follow Ari by default** in **Settings → Ari** if you have that option. Select **Follow Ari’s work** when you want to follow an edit again.
-
-Closing the chat also leaves Ari working. Reopen it from **Chats** to check the result.
+**Stop following** keeps you on the current Page while Ari works. To stay put in future chats, turn off **Follow Ari by default** in **Settings → Ari** if available. **Follow Ari’s work** takes you back to the action.
 
 ## During a long build
 
-A large build, such as a full Model from your accounting data, can take a while. A turn has no fixed length: it usually ends when the work is done or when Ari needs you. It also ends when you stop it, or when an error or a billing limit stops it early; see [When a reply stops early or shows an error](/reference/background-work#when-a-reply-stops-early-or-shows-an-error). While Ari works, the chat shows its steps as they happen. The Pages it builds appear in the sidebar one at a time, so you can read the first while the next one forms.
+You can close the tab and come back. In **Chats**, **Needs your response** means Ari is waiting for an answer, approval or sign-in. Open the chat and check the last message.
 
-Ari works on cfo.ai's servers, so you can close the tab, switch chats, or leave, and Ari keeps going. When you come back, the chat shows everything Ari did, and the Pages it built are in the sidebar.
-
-The chat list marks each chat with what Ari is doing:
-
-- **Ari is working…** while it works.
-- **Needs your response** when it is waiting for an answer, an approval, or a sign-in.
-- **Unread response** when it has finished.
-
-If a chat seems paused, look for **Needs your response**: the question or card Ari is waiting on is at the bottom of the chat. To be told when Ari finishes, turn on browser notifications. See [Chat controls and messages](/reference/chat#while-ari-works).
-
-You can redirect Ari at any point without waiting. See [Steer, stop, or add to Ari's work](/guides/steer-ari).
+You can also [redirect or stop Ari](/guides/steer-ari) while it works.
 
 ## Related
 

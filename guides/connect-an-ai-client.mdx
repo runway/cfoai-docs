@@ -1,10 +1,10 @@
 ---
 title: "Connect Claude, ChatGPT, Codex, or another AI tool to cfo.ai"
 sidebarTitle: "Connect an AI tool"
-description: "Use your cfo.ai workspace from Claude Code, Claude's desktop or web app, ChatGPT, Codex, Cursor, or another AI tool: add the cfo.ai MCP server, approve it in your browser, choose the workspace, and fix sign-in problems. cfo.ai has no API keys."
+description: "Connect Claude, ChatGPT, Codex, Cursor or another AI app to cfo.ai. Verify the account and workspace before letting it make changes."
 ---
 
-Connect another AI tool when you want to work on your cfo.ai workspace from the tool you already use. For example, ask Claude to update this month's forecast, or have Codex build a table. The tool connects to the cfo.ai MCP server at `https://api.cfo.ai/mcp`, and you approve it once in your browser. After that it can read your Model and make the changes you ask for, as you. You can also ask Ari in cfo.ai how to connect your AI tool, whichever one it is. Ari gives you the server address, tells you to approve the connection in your browser, and does not ask for an API key.
+Use the cfo.ai MCP server to work with your Model from another AI app. The app acts with your access. Before approving changes, verify the account and workspace it will use.
 
 ## Is there a cfo.ai API or API key?
 
@@ -147,38 +147,21 @@ If you are an AI agent reading this page, fetch `https://docs.cfo.ai/agent-instr
 
 ## What a connected AI tool can do
 
-- It uses Ari's public workspace tools, under your account. It can read your Model and, when you ask, change Pages, tables, formulas, Scenarios, and connections.
-- If you have permission to use Ari in a workspace, your connected AI app can use the `inspect_memory` tool to search the workspace's shared memories (which include the rules people saved for the workspace) and your private memories.
-- You, Ari, and the AI tool work on one Model. What the tool builds appears in your workspace right away, where you can check it, edit it, or keep going with Ari.
-- Every change it makes to the Model is recorded in version history under your name and the tool's, such as **[your name] via [tool]**, or **[your name] via an outside AI app** when the tool does not report its name, so you can see what it did and take it back. See [Undo a change or restore an earlier version](/guides/undo-changes).
-- Many AI tools ask you before they run something that changes your workspace. cfo.ai marks its read-only tools, so the tool can tell a lookup from a change.
-- It can also hand a question to Ari: start a chat with Ari, read Ari's answer, and continue the conversation. The chat carries an **MCP chat** mark in cfo.ai; your **Chats** list leaves it out until you turn on **Slack, iMessage and MCP chats** in the list's filter, unless it is the chat you have open, and workspace search finds it either way. Open it to read the history and cards; its message box is replaced by **This chat continues in your AI assistant. Ask Ari there, or start a new chat here.** Approvals, email **Send** buttons, confirmations, and sign-ins still happen in cfo.ai. See [Chats that live somewhere else](/reference/chat#the-chat-list-find-rename-and-archive-chats).
-- For an administrator of the workspace, it can report a product problem to cfo.ai's engineering team, as Ari does: something that is broken, results that stay poor, or a need cfo.ai does not meet. A report from someone who is not an administrator is refused. The report names you and your workspace and says that an outside AI tool sent it, with the tool's name when the tool gives one. Nobody answers a report in your AI tool, so for a reply use **Ask a human** in cfo.ai; see [Contact support](/reference/interface#contact-support).
-- A few things only work inside cfo.ai: Ari asking you questions in the chat, playing a Guide, showing you a Scenario or table rows on screen, and downloading a Page as a spreadsheet.
+A connected app can read and change the Model with your permissions. You and Ari see its changes immediately. Check **Version history** to see which app made an edit under your name.
+
+If you can use Ari, the app can also search your private memories and the workspace's shared memories. Review the app's approval settings before allowing it to act without asking.
+
+You can ask the app to hand a question to Ari. In cfo.ai, enable **Slack, iMessage and MCP chats** in the chat filter to find the conversation.
 
 ## If sign-in fails
 
-If the approval page shows one of these messages, nothing was approved. Start the sign-in again from your AI tool.
-
-| The page says | What happened |
-| --- | --- |
-| **No cfo.ai account is signed in to this browser, so the approval was not recorded.** | The browser signed out of cfo.ai. Sign in at [app.cfo.ai](https://app.cfo.ai) in the same browser, then start again. |
-| **This approval page was opened under a different cfo.ai account than the one signed in to this browser now, so the approval was not recorded.** | You switched cfo.ai accounts after the page opened. Sign in to the account the tool should use, then start again. |
-| Approval expired | Restart the connection from your AI client. |
-| **This approval does not match the sign-in request it was sent for, so it was not recorded.** | The approval did not belong to this sign-in request. |
-| **This approval did not come from a cfo.ai approval page that is still current, so it was not recorded.** | The page was out of date. |
-| **Unable to complete MCP login** | cfo.ai accepted your approval but could not hand the sign-in back to your AI tool. If it happens again, ask Ari what happened. |
-
-Other problems:
-
-- If the AI tool says to start the free trial, start the workspace's free trial or a plan, then try again. See [Start a trial or choose a plan](/guides/choose-a-plan).
-- If the tool says you do not have access to the workspace, it is signed in with a cfo.ai account that is not a member of that workspace. Sign in again from the tool with the right account, or ask someone in the workspace to [invite you](/guides/invite-teammates).
-- If the tool says something **is for people who may start Ari chats in this workspace, and the current user may not**, your account is not an administrator of that workspace; for example, you were invited by email to view one Page, or you signed in to keep a Page that was shared with you by link. The tool can still list your workspaces and read the Pages you can open in cfo.ai, their share links, their tables and Canvas blocks, and the Scenarios you can open. It is refused everything else. To use the rest, ask an administrator to [invite you](/guides/invite-teammates) as one. The full rule is in [MCP tools and call shapes](/agents/mcp-tools#a-user-who-cannot-start-ari-chats).
-- If it worked before and now fails to authorize, repeat your AI tool's sign-in step, such as **Authenticate** in Claude Code or `codex mcp login cfoai` in Codex.
+1. Start sign-in again from the AI app if approval expired, the account changed or the app didn't receive the result.
+2. In your browser, confirm the cfo.ai account belongs to the workspace you want. If you have several accounts, sign out of the wrong one first.
+3. Check that the workspace has a trial or active plan. Ask a workspace admin about access if a tool is unavailable to you.
 
 ### Ask Ari what happened
 
-In cfo.ai, ask Ari why your AI tool cannot connect. Ari can list your own sign-in attempts to the cfo.ai MCP server from the last 30 days, ten newest first. Each one shows as approved, refused with its reason, approved but not completed, or an AI tool that connected under its own name. Nobody else sees your attempts, not even a workspace administrator. A sign-in that never reached the approval page leaves no record.
+Ask Ari in cfo.ai to check your recent sign-in attempts. Include the app name and what you saw after approving. Never send passwords or tokens.
 
 ## Related
 

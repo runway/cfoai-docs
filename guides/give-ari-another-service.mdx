@@ -1,21 +1,21 @@
 ---
 title: "Give Ari access to another service with MCP or an API"
 sidebarTitle: "Connect an MCP server or API"
-description: "Connect an MCP server or an API so Ari can look things up or act in another service live, such as a bank balance in Mercury or issues in Linear; control which tools Ari may use; and have Ari save a nightly sync of a service's data into your Model."
+description: "Let Ari use a connected service. Choose which actions require approval and check what happens when you change an API address."
 ---
 
-Connect an MCP server or an API when you want Ari to look something up or act in another service while you chat. For example, Ari can read today's balance in Mercury, your open issues in Linear, or an exchange rate. Ari calls the service live each time it needs it, and nothing is copied into your Model unless you ask Ari to save a sync setup.
+Connect a service when you want Ari to look up a live balance, check a ticket or carry out a task in another app. Use an MCP server if the service offers one, or an API if you have its definition.
 
 An MCP server or an API does not replace an integration. An integration syncs a source's history into your Model every night; an MCP server answers questions about right now. [How connected data reaches your Model](/concepts/connected-data#integrations-and-mcp-servers-do-different-jobs) explains the difference.
 
-If the service has no MCP server and no API definition, Ari can fetch its data once a day with a saved script instead. The script signs in with a username and password or a key you save, as long as the service signs in with direct web requests and not through a separate single sign-on provider or a browser check; public data needs no sign-in. See [Bring in data from a source that has no integration](/guides/connect-other-sources#bring-in-data-from-a-source-that-has-no-integration).
+If neither is available, [ask Ari to fetch the records](/guides/connect-other-sources#bring-in-data-from-a-source-that-has-no-integration).
 
 ## Before you start
 
 - You need permission to manage connections and a started trial or an eligible plan. Ask a workspace admin if you lack access. If **Connections** stays hidden after you start a trial, finish any guided setup step asking you to connect a source or add a payment card.
 
 - For an MCP server: the service's MCP address, and a sign-in to the service, a token, or an API key. Many common servers are in the catalog with their address filled in.
-- For an API: an API key, or a username and password for an API that signs in with Basic authentication, unless the API needs none, and an OpenAPI 3 or Swagger 2.0 definition for an API that is not in the catalog: JSON or YAML at an address, or JSON when you paste it. When someone else holds the key to a listed API, ask Ari for a link they can enter it on; see [Send a link so someone else can enter an API key](/guides/send-a-connect-link#send-a-link-so-someone-else-can-enter-an-api-key).
+- For an API outside the catalog, get the OpenAPI 3 or Swagger 2.0 definition and the credentials the service requires.
 - MCP servers and APIs use no plan slot, with or without a sync setup.
 
 ## Connect a service
@@ -26,11 +26,9 @@ If the service has no MCP server and no API definition, Ari can fetch its data o
 
     > Connect Mercury's MCP server so you can read our bank balances.
 
-    Ari reads the provider's official documentation and posts a card titled **Connect [service]**. The card shows the service's logo, its address, how it signs in, such as **MCP token** for a server that takes a token, **API key in the X-API-Key header** for a server that takes an API key in a header, or **API key**, **Username and password, or API key**, **Values**, or **No sign-in required** for an API, and a **Connection instructions** link. Select **Connect**. A service that uses OAuth opens its sign-in window; one that takes a token or key shows a secure field on the card. An API that signs in with Basic authentication shows two fields: **Username**, already filled in when Ari proposed one, and **Password or API key**. Leave **Username** blank when the API key is the username. A service that needs more than one secret, such as a bearer token and an `AccessKey` header, shows one more secure field for each, labeled with the header's name, and a field left blank is refused with **The [name] field is required.** What you type there goes to cfo.ai's connection service, not to Ari or the chat. Never paste a key into a chat message.
+    Check the address on the connection card before signing in. Enter keys on the card, never in chat. If the provider requires a registered app, [use your own OAuth client](#sign-in-with-your-own-oauth-app).
 
-    Before Ari offers a Connect card for a server that signs in with OAuth, it checks whether the provider accepts cfo.ai as an app. When the provider accepts only apps registered with it in advance, the card adds two fields, **Client ID** and **Client secret**, for an OAuth app your workspace registered with the provider, and names the redirect URL that app must allow; see [Sign in with your own OAuth app](#sign-in-with-your-own-oauth-app). A check that cannot finish within ten seconds offers the usual card.
-
-    The card reads **Connecting…**, then **Checking connection…**, then **Connected** for an MCP server or **Connection added** for an API. Ari then checks that the tools or endpoints answer before it relies on them. **Connection added** means the specification loaded, not that the API answers, so Ari checks access with a read before relying on it, and for an API that takes a key that read also shows whether the key works; the card says **Ari will check access before using this connection.** If an MCP server's sign-in fails or you cancel it, Ari learns what went wrong in the same chat and can suggest what to try next. When an API's definition has parts cfo.ai cannot use but at least one usable operation, the connection imports the usable operations, and Ari's result lists the skipped ones with their reasons; a definition with no usable operation is refused instead, with the message listed in [MCP and API connection statuses](/reference/connected-services#messages-about-mcp-servers-and-apis).
+    Once connected, test a read before asking Ari to change anything.
   </Tab>
   <Tab title="By hand">
     <Steps>
@@ -38,27 +36,22 @@ If the service has no MCP server and no API definition, Ari can fetch its data o
         In the sidebar, point at **Connections**, select **+** (**Add integration**), and choose the **MCP** or **API** tab. You can also go to **Settings → Connections**.
       </Step>
       <Step title="Connect a listed service">
-        Search the catalog and select **Connect** on the service's card. An OAuth service opens its sign-in window; a service that uses a token or key asks for it. If the search finds nothing, the tab reads **No results for "[your search]"** and offers **Ask Ari to connect [your search]**, which opens a chat where Ari sets the service up.
+        Find the service, choose **Connect** and follow the provider's sign-in steps.
       </Step>
       <Step title="Or add one manually">
-        Select **Add manually**. For an MCP server, **Add MCP server** asks for a **Name** and the **MCP URL**. Under **Advanced**, choose the **Authentication**: **OAuth**, **Bearer token**, or **API key header**, which also takes a **Header name**, such as `X-API-Key`, and the **API key**. With **OAuth**, **Use my own OAuth client** signs in with an app you registered with the provider; see [Sign in with your own OAuth app](#sign-in-with-your-own-oauth-app).
+        For an MCP server, enter its name and **MCP URL**. Choose the authentication method under **Advanced**.
 
-        For an API, **Add API** asks for a **Display name**, the **Authentication** (**Bearer token**, **API key header**, **Basic authentication**, or **No authentication**), the **API key**, and the **OpenAPI specification**, as a **Specification URL** or with **Paste JSON**. With **Basic authentication**, the form adds a **Username** field and the key field reads **Password or API key**; leave **Username** blank when the API key is the username. The address may start with `http://`: cfo.ai fetches the definition at its `https://` address and never over plain HTTP. A specification that declares several servers also needs the **Base URL** under **Advanced**.
+        For an API, enter a display name and supply the definition using **Specification URL** or **Paste JSON**. Choose the required authentication and enter credentials on the form. If the definition lists several servers, select the correct **Base URL**.
 
-        When every operation in the definition loads, the dialog closes and a notice reads **API connected**. When cfo.ai could not import some operations, or kept some without a response schema, the dialog stays open: its title changes to **API connected**, it counts the operations it imported, and it lists the others, each with its reason. [MCP and API connection statuses](/reference/connected-services#messages-about-mcp-servers-and-apis) lists those labels and the dialog's buttons.
+        If some operations didn't import, check that the one you need appears under **Endpoints**.
       </Step>
       <Step title="Check that it connected">
         The service appears in the list with its status, such as **Ready for Ari**. Ask Ari a question that needs it.
 
-        When Ari opened the connection manager from a chat, a sign-in you start on its **MCP** tab reports to that chat how it ended, so Ari checks the connection and carries on with your request. When a new MCP server connects there, a notice reads **MCP server connected** and the connection manager closes over the chat; see [Messages about MCP servers and APIs](/reference/connected-services#messages-about-mcp-servers-and-apis).
       </Step>
     </Steps>
   </Tab>
 </Tabs>
-
-**Add with Ari** on the same tabs opens a chat that starts the Ask Ari path, and the connection picker closes once the chat is open. While the workspace cannot use AI, the button is off and a line under it reads **Add with Ari is unavailable.** with the reason, such as **This workspace is out of AI usage.** **Add manually** still works.
-
-For Notion, Linear, Intercom, or Attio, there is a shorter path: select **Ari** in the sidebar, in the row above your name, and select **Connect** on the service's row under **Context**. The service's sign-in window opens at once. **View all** there opens the **MCP** tab. See [Ari's profile](/reference/interface#aris-profile).
 
 ### Sign in with your own OAuth app
 
@@ -88,9 +81,11 @@ Add Rippling's server with **Add manually**. Once the **MCP URL** you type is on
 
 ### NetSuite's MCP server
 
-NetSuite accepts cfo.ai's sign-in only after a NetSuite administrator has allowed cfo.ai's redirect URI, the address NetSuite sends you back to. When the address is not yet allowed, the connection form reads **The provider must allow cfo.ai's redirect URI https://app.cfo.ai/integrations/mcp/callback before you can connect.**, and Ari receives the same address. Give it to your NetSuite administrator, who creates an integration record under **Setup → Integration → Manage Integrations → New** with **Authorization Code Grant**, **Public Client**, and **Dynamic Client Registration** checked, **NetSuite AI Connector Service** as the only OAuth 2.0 scope, that exact address as the **Redirect URI**, and every token-based authentication and client credentials box cleared. Once the record is saved, select **Retry** or **Connect** in cfo.ai and sign in with a role that is not Administrator and has the **MCP Server Connection** and **OAuth 2.0 Access Tokens** permissions. Ari can walk you and your administrator through these steps in the chat.
+Ask a NetSuite admin to register `https://app.cfo.ai/integrations/mcp/callback` as the redirect URI. The integration needs **Authorization Code Grant**, **Public Client**, **Dynamic Client Registration** and **NetSuite AI Connector Service** as its OAuth scope.
 
-What Ari reads through NetSuite's MCP server follows the NetSuite role you signed in with. NetSuite leaves out the records and transaction types that role cannot view, and it reports no error, so a role without access to journals returns totals that omit them. NetSuite's report tool selects by transaction date and subsidiary. It has no accounting-period filter, so it cannot select by the period a transaction posted to. When a total Ari read this way does not match NetSuite, check the role's permissions and the dates first.
+Sign in with a non-administrator role that has **MCP Server Connection** and **OAuth 2.0 Access Tokens** permissions.
+
+The role determines which records Ari can see. Compare a familiar report with NetSuite before assuming an empty result means there were no transactions.
 
 ## Choose what Ari may do
 
@@ -99,7 +94,7 @@ Each tool of an MCP server, and each endpoint of an API, has a permission:
 | Permission | What Ari does |
 | --- | --- |
 | **Allow** | Uses it without asking |
-| **Ask first** | Asks you to approve each call. See [Answer Ari's questions and approve its actions](/guides/approve-ari-actions). In a Trigger run, scheduled or started with **Run now**, nobody can approve, so a tool or endpoint on **Ask first** does not run; see [What a run cannot do on its own](/concepts/automation#what-a-run-cannot-do-on-its-own). |
+| **Ask first** | Waits for you to review each request. An unattended Trigger can't approve it. |
 | **Block** | Never uses it |
 
 Open **Settings → Connections** and select **Manage** for the service. For an MCP server, review **Available actions**. For an API, open **Endpoints**. A group permission can cover tools added later. Review [connection permissions](/reference/settings#connections) before changing a whole group.
@@ -137,11 +132,9 @@ Changing an API base URL clears saved **Always allow** approvals for the old add
 
 ## Reconnect an MCP server
 
-When a server's row in **Settings → Connections** reads **Reconnect required**, select **Reconnect** and sign in to the provider again. The connection and its sync setups stay as they are, and the new sign-in replaces the saved one when it completes. A row that reads **Access expired · renewal on next use** needs nothing from you; cfo.ai renews the sign-in the next time it uses the server.
+Select **Reconnect** on the service in **Settings → Connections** and sign in again. Or ask Ari to reconnect the server by name.
 
-You can also ask Ari, for example "Reconnect the Linear MCP server." For a server that signs in through the provider, Ari posts a card in the chat whose button reads **Reconnect**, or **Finish setup** for a server whose first sign-in never completed. The button starts the same sign-in as **Reconnect** in **Settings → Connections**, for the same people: those who can manage connections.
-
-To have a teammate sign in, ask Ari for a reconnect link. The recipient must sign in to this workspace and have permission to manage connections. The link contains no credentials.
+If a teammate needs to sign in, ask Ari for a reconnect link. They must belong to this workspace and have permission to manage connections.
 
 ## Finish a sign-in that did not complete
 

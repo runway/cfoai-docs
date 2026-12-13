@@ -1,7 +1,7 @@
 ---
 title: "Build a Table block by hand"
 sidebarTitle: "Build a table by hand"
-description: "The exact clicks to add a Table block, create a Variable or Dimension without Ari, add, insert, rename, and remove rows and columns, set the dates and the time grain, show quarters and years, and delete a Variable safely."
+description: "Create a Table block, add Variables and Dimensions, choose periods and remove a row safely."
 ---
 
 Use this guide to build or extend a table yourself, such as a hiring plan with Salary, Headcount, and Payroll by month. You can create Variables and Dimensions, add rows and columns, and set the dates without Ari. To learn what Variables and Dimensions are, read [Assumptions and breakdowns: Variables and Dimensions](/concepts/variables-and-dimensions).
@@ -16,7 +16,7 @@ You need a desktop browser and edit access to the Page.
 
 On the Page, type **/** on an empty line and choose **Table block**, or point at the left edge of a line and select its **+** button, **Add block**. For other ways to add a block, see [Create and organize Pages and blocks](/guides/create-pages-and-blocks#add-a-block-to-a-page).
 
-The new table is blank and reads **Build your table** and **Add a row below or a column above**. It starts with the default time grain of the Scenario you are viewing, months unless that Scenario uses another. The choices, which include **Raw** for dates that are not grouped into periods, are listed under [Date and time](/reference/settings#date-and-time). On a Page that has its own date range, the table starts with that range; on any other Page, it starts with the Scenario's default date range. See [The Page's date range](/concepts/pages-and-blocks#the-pages-date-range) and [Set Last close and date defaults](/guides/set-dates-and-last-close).
+Look for **Build your table**. The table starts with the Page's date range if set, otherwise the Scenario default. You can change the periods later.
 
 ## Create a new Variable without Ari
 
@@ -64,7 +64,7 @@ A Dimension is a list of categories, such as Department or Region.
   </Step>
 </Steps>
 
-A new Dimension shows **No items** until you add some. To add items, or to split an existing row such as Revenue by Department, see [Break a number down](/guides/break-down-a-number). To change the choice later, right-click the Dimension's label row (or choose **[Dimension] dimension settings** from one of its items), then **Use as**, then **Segmentation** or **Mapping**. A Dimension added as a mapping shows no label row and no item rows, only a cell on each row, so right-click its row name or column header instead. For mappings, see [Map one Dimension's items to another](/guides/map-dimensions).
+**No items** means the Dimension is empty. [Add an item](/guides/break-down-a-number#add-an-item-to-a-dimension) or [map existing items](/guides/map-dimensions). To change how the Dimension is used, right-click its label and choose **Use as → Segmentation** or **Mapping**.
 
 ## Rename a row, column, or table
 
@@ -101,15 +101,13 @@ Quarter and year cells read each Variable's time rollup, which adds up or carrie
 
 ### Show quarters and years at the same time
 
-A Date axis you build by hand shows one grain at a time. To see each year above its quarters in one table, ask Ari to nest a year level over the months, such as "add annual columns over the months on the Hiring plan table". The grain button then changes only the level under the years, so **Quarterly** shows each year's quarters. To see quarters and years as two separate tables instead, use two tables that show the same Variables. A Table block's menu has no command to copy it, so ask Ari, such as "make a copy of the Hiring plan table on this Page", or add a second Table block and add the same Variables to it from the search. Then set one table to **Quarterly** and the other to **Yearly**. Both tables show the same Variables, so they always agree.
+Ask Ari to show years above months. Then choose **Quarterly** for the level below each year. If you prefer two tables, add the same Variables to a second table and set one to **Quarterly** and the other to **Yearly**.
 
 ## Remove a row or delete a Variable
 
 Right-click the row name and choose **Remove item and drill-ins**. When another table still shows the Variable, the row, and any breakdown rows under it, leave this table only; the Variable stays in your Model and on every other table. In the table setup panel, point at the row and select **Remove from table**.
 
-When this row is the Variable's last row, column, or drill-in on any table, cfo.ai asks **Delete variable or dimension?** before anything changes. **Delete completely** deletes the Variable from your Model, and **Cancel** leaves it where it is. To keep the Variable, select **Cancel**, add it to another table or ask Ari to, and then remove this row. The dialog's text and buttons are listed in [Removing and deleting](/reference/table-editing#removing-and-deleting). A Dimension works the same way with **Remove dimension**.
-
-When you point at a row whose Variable also appears on other tables you can open, a mark appears beside its name; point at it for **[N] synced instances** and **Shown on: [table] on [page]**. Tables you cannot open are not counted. To go to a table that shows the Variable, right-click the row and choose **Go to another table**, which opens the first other table you can open that shows the Variable, taking Pages in sidebar order; you do not pick from a list. Deleting a whole table or Page keeps every Variable that another table still shows; see [Delete a table that other content uses](/guides/create-pages-and-blocks#delete-a-table-that-other-content-uses).
+**Delete completely** removes the Variable from your Model. If this is its last appearance and you want to keep it, choose **Cancel**, add the Variable to another table and remove the original row. See [Removing and deleting](/reference/table-editing#removing-and-deleting).
 
 ## Keep a large table fast
 

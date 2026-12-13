@@ -1,91 +1,60 @@
 ---
 title: "Totals, aggregation, and time rollups"
 sidebarTitle: "Totals and rollups"
-description: "How cfo.ai adds numbers up: breakdown totals on parent rows, summary columns on a table, time rollups for quarters and years, and the aggregation of imported rows. When percentages add up, and why a quarterly view can show zeros."
+description: "Choose the right total for revenue, closing cash and percentages. Diagnose empty quarterly values."
 ---
 
-cfo.ai adds numbers up in five places, and each one follows its own arithmetic. Knowing which kind of total you are looking at explains why a year column can add up monthly percentages, or why a quarterly view can show zeros:
-
-| Kind of total | Where you see it | How it calculates |
-| --- | --- | --- |
-| Breakdown total | A parent row above its breakdown, such as Revenue above its products | A formula cfo.ai saves on the Variable, when a table shows the breakdown, that adds up the rows directly beneath it |
-| Summary column | A total column at the start of a group of columns, or at its end when the table puts totals after details, headed **SUM**, **LAST**, or **TOTAL**, for example | A summary of the cells shown in the group, on that table only; no formula is saved |
-| Time rollup | Quarter, half-year, and year cells, and month cells for a Variable kept by week or day | A formula of the Variable's own at each coarser grain: the sum, last value, or average of the periods that hold its values, which are its months, or its weeks or days |
-| Source aggregation | A Variable that reads a connected system | How the source's rows in one period combine into one value |
-| Filter total | A table filtered to several items of a Dimension that is not a date and is not on its rows, columns, or a breakdown | The chosen items added up, in every cell of that table only; no formula is saved, and the cells cannot be edited. See [Item filter](/reference/table-blocks#item-filter). |
+Revenue for a quarter adds up. Cash at quarter-end uses the closing balance. Margin depends on profit and revenue together. A total only makes sense once you know which question it answers.
 
 ## Breakdown totals: parent rows add up the rows beneath them
 
-When a table breaks a number down, such as Revenue by Product and then Customer, each row above the bottom rows adds up the rows directly beneath it. Each customer row adds its lines, each product row adds its customers, and the Revenue row adds its products. These sums are ordinary formulas that cfo.ai saves for you, one for each level, and you can open them from the row.
+A breakdown total combines items. If East earned \$400 and West earned \$600, the Revenue parent can show \$1,000. That total is a formula saved on Revenue, so another table showing the same level can read it.
 
-When the bottom rows hold numbers you typed, cfo.ai also saves a formula of 0 on them, which every typed number overrides. A blank bottom row then counts as 0, and every total still adds up. Because each level adds the level beneath it, a change on any row reaches every total above it: set one line to 0, and its customer, its product, and Revenue all go down.
-
-When adding up is the wrong arithmetic, give the parent its own formula. Revenue per customer, for example, is total revenue divided by customer count, not a sum; a formula you write on a parent replaces the sum at its level, and cfo.ai keeps your version. Removing a level from every table that shows it removes that level's sum, and the level above then adds up the next level that remains. Inserting a level above the bottom rows, such as Department between Account and Vendor, keeps the bottom rows' own formula and gives every level above them that has no formula of its own the sum of the level now shown beneath it: Account adds up its departments, and each department adds up its vendors. A formula you wrote for one bottom item, such as a fixed amount for Rent, keeps winning on that item's rows.
-
-Grouping the rows by a Dimension that each bottom item already belongs to is different from inserting a level. Suppose each cost line has one Cost Centre, set by a formula on Cost Centre, and the cost lines have a formula of their own that does not name Cost Centre. Putting Cost Centre above the cost lines then changes only what the table shows. The Variable keeps every formula it had, and cfo.ai saves no new sums and no 0, so the Variable's total and the formulas that read it keep their values.
-
-Not every Variable gets these formulas:
-
-- Text, date, true-or-false, and ID Variables get neither the sums nor the 0.
-- An imported Variable gets no 0, because its bottom rows read the source.
-- A formula of your own on the Variable's row, or on any row above bottom rows that hold typed numbers, also calculates the rows beneath it, so the sums and the 0 are removed in that range.
-- A formula you write on one bottom row wins in that row only; the other rows keep the 0, and every total keeps its sum.
-- A default for every child of one parent, such as every customer under one product, covers that parent's children alone. The other rows keep the 0, and the totals keep their sums.
-
-A table of weeks in a monthly Model gets the same sums at week grain. A table that is saved without changing which levels it shows, for example after sorting or formatting, changes no formulas.
+If the parent needs different arithmetic, it can use its own formula. For example, the whole company's revenue per customer uses total revenue divided by the total customer count.
 
 <a id="percentages-and-ratios-are-not-added-up"></a>
 
 ## How percentage totals work
 
-A margin for all departments should divide total profit by total revenue. If your table adds margins instead, check whether you imported the percentages or chose **Sum** for a summary column.
+For a margin, divide total profit by total revenue. If a percentage adds up unexpectedly, check whether it was imported or the summary column uses **Sum**.
 
-Three rates of 5% do not make a rate of 15%, so a Variable whose own format is a percentage is not summed above its breakdown, unless it is imported. Each row above the bottom rows gets one of two formulas instead:
+| Team | Profit | Revenue | Margin |
+| --- | ---: | ---: | ---: |
+| East | \$40 | \$400 | 10% |
+| West | \$120 | \$600 | 20% |
+| Together | \$160 | \$1,000 | 16% |
 
-- The bottom rows' formula, calculated from the row's own inputs, when one formula calculates the bottom rows and everything it reads has a value on that row. A margin of `Profit / Revenue` above the segments then reads total profit over total revenue: the ratio of the totals.
-- A blank everywhere else. That covers bottom rows that hold typed-in rates, bottom rows that several formulas calculate, and a formula that needs the row's own item of a Dimension the row does not have. cfo.ai does not average rates, because no rate for the whole follows from the parts' rates without weights.
+Adding the two margins gives 30%. Averaging gives 15%. Neither accounts for the different amounts each team sold.
 
-An imported percentage gets neither formula. Every row combines the source's rows by the Variable's aggregation, so a sum adds the percentages. Ask Ari for a formula that divides the totals instead.
-
-A rate you type on one bottom row blanks the rows above it; remove it, and the formula returns.
-
-The Variable's own format decides this, not a table's. Formatting a row as a percentage on one table changes only how it looks there, and the Variable keeps adding up. To make a ratio stop adding up, ask Ari to make the Variable a percentage. A ratio written with no time in its formula, such as `` iferror(Revenue / `Paying customers`, NULL) ``, is right at every level and in every period, quarters and years included.
+A percentage Variable can recalculate the ratio above its breakdown when its inputs exist there. A parent with only typed rates and no way to recalculate can stay blank. An imported percentage follows its source aggregation. Changing a row's display format alone doesn't change the arithmetic.
 
 ## Summary columns: total columns at the start or end of a group
 
-A summary column summarizes the cells shown in its column group, such as the months under each year, on that one table. It sits first in the group, or last when the table's **Total columns after details** setting is on. It saves no formula, so it never changes a number anywhere else. Its header names the summary it uses, such as **SUM**, **AVG**, or **LAST**. The **None** summary is headed **TOTAL** and shows the Variable's own value for the whole group, such as its year value beside its months. Every summary, and the one each table starts with, is listed in [Table formatting and sorting](/reference/table-formatting#total-columns). To change a column's summary, or to hide the summary columns of one level with **Hide totals**, see [Format and arrange a table](/guides/format-a-table#show-hide-or-pin-total-columns).
+A summary column works with the visible columns in a group. **Sum** adds the periods you can see. **None** shows the Variable's own value for the whole period. If you show only April through June, the visible sum and the year's own value can differ.
 
-For a full-year total, the two most useful summaries differ. **Sum** adds the months the table shows. **None** shows the Variable's own year value, which comes from its time rollup or from a formula that applies to years. They agree for a flow such as revenue when the table shows all twelve months. They differ for a balance, for a ratio, and for a table that shows part of a year. A year column on Sum adds up monthly percentages, which is wrong; on None, a margin written with no time in its formula shows the year's profit over the year's revenue.
+A table filtered to several items of a Dimension can also show their combined value. Check the filter before comparing two reports. See [Total columns](/reference/table-formatting#total-columns).
 
 ## Time rollups: how months become quarters and years
 
-A formula written for months fills month cells only. Quarter, half-year, and year cells read the Variable's **time rollup**: a formula of its own at each coarser grain that combines the months. A Variable whose values sit in weeks or days, such as weekly cash balances imported into a monthly Model, has no month values to combine. When Ari gives such a Variable a rollup, its months, quarters, half-years, and years combine its own weeks or days.
+A time rollup tells cfo.ai how to combine shorter periods.
 
-| Rollup | What a quarter or year shows | Fits |
+| Question | Choice | Example |
 | --- | --- | --- |
-| **SUM** | The months added up, or the weeks or days of a Variable kept by week or day | Flows, such as revenue and expenses |
-| **LAST** | The last month's value, or the last week's or day's | Balances and counts, such as cash and headcount |
-| **AVERAGE** | The average of the months, or of the weeks or days | Means, such as average deal size |
+| How much did we earn? | **SUM** | Add monthly revenue. |
+| How much did we have at quarter-end? | **LAST** | Use the closing cash balance. |
+| What was our typical monthly headcount? | **AVERAGE** | Average the monthly counts. |
 
-**LAST** keeps a missing closing month empty instead of borrowing an earlier month's value.
-
-A quarter or year total can look complete while one of its months has no value, because a correct sum does not say whether every month was filled in. When Ari reads a table that shows a quarter or year beside its months, the read tells Ari which totals have some, but not all, of their months empty, and how many, such as 1 of 3. A month counts as empty when its cell is blank or shows 0 only because no formula, typed value, or source covers it; a 0 from a formula or a typed 0 counts as a value. The table on the Page shows no mark.
-
-For a yearly view, use **SUM** for flows such as revenue and **LAST** for balances such as closing cash. Check the result against the monthly values.
+**LAST** leaves a missing closing month empty. A sum can look complete even when one month has no value. Check the months before relying on a total.
 
 ## Why a quarterly view shows zeros
 
-A table that shows quarters or years reads each Variable's quarter or year value. A Variable with no time rollup, and no formula that applies at that grain, has no such value. Its quarter and year cells show 0, or a blank for text and dates. cfo.ai does not add up the months on its own. When Ari reads such a cell, the read marks it as not calculated, so Ari does not treat the 0 as a total. A cell on a row or column that has others nested under it is not marked.
+A monthly formula fills monthly cells. If the Variable has neither a formula for quarters nor a rollup, a quarterly number can read zero. Text and dates can appear blank. Check the underlying monthly values before adding a rollup.
 
-An imported Variable with a saved starting formula is the exception. Its source read covers quarters and years too: it combines the source rows of the whole quarter or year by the Variable's aggregation, so a Sum adds every row in the quarter, and a Last takes the latest-dated row anywhere in it, even when the quarter's closing month is empty. When the starting formula is exactly one aggregate over the source column, such as `sum` or `last`, this holds only for a quarter or year that is complete by Last close: with Last close on March 31, 2026, the 2025 year cell shows the source total and the 2026 year cell shows 0. An imported Variable with no saved formula reads its source only through Last close and shows its type's default after that; see [How imported data loads](/reference/imported-data#starting-formulas).
-
-To fix it, ask Ari to give the Variable a rollup, such as **SUM** for revenue or **LAST** for cash. Or show the months on the table with summary columns, which add up the months shown without a rollup.
+Imported data may already have a source aggregation. See [Fix unexpected values](/guides/fix-formula-errors#a-number-reads-0-where-you-expect-a-value).
 
 ## Source aggregation: how imported rows become one value
 
-A Variable that reads a connected system combines the source rows that fall in each period by its **aggregation**, a setting on the Variable. Sum adds the rows, which is right for transaction amounts. Last takes the latest row, which is right for a balance or for an employee's current department. The right setting depends on the source: changing every Variable to Last would break the sums of a transaction ledger. See [How imported data loads](/reference/imported-data).
-
-Formulas can also combine values on purpose. `sum(Revenue[Department in any])` adds up every department's revenue, and `average`, `min`, `max`, `count`, `median`, `first`, and `last` work the same way. If Sales has 50, Marketing 30, and Engineering 20, the sum is 100, the average is about 33.33, and the median is 30. Every aggregation function is listed in [Formula functions](/reference/functions).
+Source aggregation combines the records that match one cell. For example, March revenue can add every March invoice for a customer. A balance might instead need the last record. See [How imported data loads](/reference/imported-data#starting-formulas).
 
 ## Related
 

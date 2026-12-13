@@ -1,98 +1,63 @@
 ---
 title: "How formulas work"
-description: "How a formula calculates a Variable, where it applies, how cfo.ai picks one when several could fill a cell, and why a cell can have its own value, a different formula from its parent, or a circular reference."
+description: "Understand which formula a cell uses, why a typed value takes precedence and how a change reaches other reports."
 ---
 
-A formula tells cfo.ai how to calculate a Variable. It works like a spreadsheet formula, but it names what the numbers mean instead of where they sit. Gross Profit's formula is:
-
-```text
-Revenue - `Cost of Goods Sold`
-```
-
-That one formula calculates Gross Profit in every month and for every department, so there is nothing to copy across a row. Names that contain spaces are wrapped in backticks. For the full syntax and every function, see [Formula syntax](/reference/formula-syntax) and [Formula functions](/reference/functions).
+If you change a salary and one month's payroll stays the same, check which formula applies to that cell. A single typed value can take priority over a calculation shared by the rest of the row.
 
 ## A formula has an expression and a place where it applies
 
-Every formula has two parts. The **expression** says what to calculate, such as `Revenue - Expenses`. The formula's **scope** says which of the Variable's cells it calculates: every cell, one department, every department when the Variable is broken down by Department, only the Forecast months, or a single cell.
-
-Where you write a formula decides its scope. A formula on a Variable's row applies to the whole row; for a Variable that changes over time, on a table that shows periods, you write it for one formula range, Actuals or Forecast. A formula on one item's row, such as Sales, applies to that item. A formula typed into one cell applies to that cell alone. See [Write a formula](/guides/write-a-formula).
+The **expression** is the calculation, such as `Headcount * MonthlyPay`. The **condition** says where it applies, for example the Sales department. A formula range can also restrict the calculation to Actuals or Forecast.
 
 ## Names in a formula follow the cell being calculated
 
-A plain name in a formula reads the other Variable at the same address as the cell being calculated. When cfo.ai calculates Revenue for Sales in March, `Headcount` in Revenue's formula reads Headcount for Sales in March.
+A formula for March payroll in Sales normally reads headcount and pay for Sales in March. A filter can choose a different department, and a period offset can read another month.
 
-Brackets change part of that address and keep the rest. `Revenue[Department = "Sales"]` reads Sales whatever row the formula runs on, and `Revenue[-1]` reads the previous period.
-
-A plain name can only find a value that exists at that address. A value typed into a cell exists only at that cell's address. The exception is a cell with no item and no period, such as a single Tax Rate on a table with no months: its typed value is saved as the Variable's default, so every cell of the Variable reads it. If Price was typed in month by month with no department, there is no Sales price, and `Price` in a Sales cell reads 0. A formula on Price's row covers every department, so it does not leave that gap. An **absolute reference**, written with `$` after the name, does not adjust to the cell being calculated and keeps only the parts of the address you name. For example, `` `Reported June MRR`$ `` reads the same value in every row and every period.
+A value typed at one address doesn't automatically fill other addresses. A single cell with no period or Dimension item, such as a company-wide tax rate, can instead set the Variable's default.
 
 ## A Variable can have several formulas
 
-A Variable can use different formulas in different parts of the Model:
-
-- One default for the whole Variable.
-- A different formula for one item, such as Sales.
-- One formula for Actuals and another for Forecast; see [Actuals, Forecast, and Last close](/concepts/actuals-and-forecast).
-- A value typed into one cell.
-
-Keep one clear default, and add other formulas only where the business really works differently. Many overlapping exceptions make a Model hard to follow.
+Revenue might use invoices in Actuals and subscriptions multiplied by price in Forecast. It can also have a separate formula for one product. See [Actuals and Forecast](/concepts/actuals-and-forecast).
 
 ## How cfo.ai picks the formula for each cell
 
-When several formulas could fill a cell, cfo.ai uses the most specific one. It compares them in this order:
+Among formulas that cover the same cell, the most specific generally wins.
 
-1. A value or formula typed into one cell wins in that cell.
-2. A formula that names more Dimensions beats one that names fewer. A formula for every department in every region beats a formula for every department, which beats the Variable's default. Date counts as a Dimension here, so a formula for every department in every month beats a formula for Sales that has no time in its scope.
-3. Among formulas that name the same Dimensions, one that applies to its own rows only beats one that also applies to the rows beneath it.
-4. Then a formula for a named item beats one that covers every item, so a formula for Sales beats a formula for every department. One item beats a list of items.
-5. When two formulas are still tied, the one saved most recently wins.
+1. A value or formula saved directly in the cell wins there.
+2. A condition naming more Dimensions wins over one naming fewer. Date counts too.
+3. For the same Dimensions, a formula restricted to its own rows wins over one inherited by rows below.
+4. A named item wins over all items. One item wins over a list.
+5. If there is still a tie, the more recent save wins.
 
-Formulas that cfo.ai generates, such as the read of a connected column or the 0 for an empty cell, rank below every formula someone saved. A formula range, Actuals or Forecast, decides when a formula applies, not how it ranks.
-
-For example, Payroll has a default formula, a formula for every department, and a formula for Sales. The Sales cells use the Sales formula, Engineering uses the formula for every department, and the company total, which has no department, uses the default.
+Saved formulas take priority over generated defaults. [All formulas](/reference/table-formulas#all-formulas-in-the-formula-bar) shows which one applies.
 
 ## Why a cell has a different formula from its parent
 
-Each row and cell takes the most specific formula that covers it, so a row often has a different formula from the row above it. That is usually by design. Three reasons are common:
-
-- The parent is a breakdown total. When a table breaks a number down, the parent row adds up the rows beneath it, while the bottom rows use the Variable's own formula. A percentage is not added up above its breakdown, unless it is imported, and text and dates get no total; see [How percentage totals work](/concepts/totals-and-rollups#how-percentage-totals-work).
-- Someone gave the row or cell its own formula, such as a different price for one product, or typed a value into it. That is an override.
-- The cells fall in different formula ranges. A closed month uses the Actuals formula, and a later month uses the Forecast formula.
-
-To see which formula a cell uses and where that formula is saved, open the cell's formula, select **All formulas** in the table's formula bar for every formula the Variable has, or ask Ari about the cell; see [Ask Ari about a number](/guides/ask-about-a-number).
+A department can inherit its parent's formula or have one of its own. A total row can sum the departments while the departments calculate payroll from their employees. This is why the parent and child can have different expressions.
 
 ## A typed value is the cell's own formula: overrides
 
-When you or Ari type a number into a cell, cfo.ai saves it as that cell's own formula. The number is the expression. The scope is the cell's full address: its Variable, its items, and its period. A typed value is a formula that happens to be constant, so cfo.ai ranks it like every other formula. Nothing is more specific than one cell, so the typed value wins in that cell and nowhere else. This is an **override**: it overrides the formula the cell would otherwise take from its row.
-
-A typed number, percent, or text shows in blue, whether someone typed it into one cell or once for a whole row; [What colors and marks mean](/reference/table-formatting#what-colors-and-marks-mean) lists the values that are never blue. A dashed underline marks a cell whose formula is saved for that cell alone, such as a typed number. A cell that follows its row's formula has no underline, and neither does a cell where someone picked an item or a date from a list.
-
-An override appears when someone types or pastes into a cell, or when Ari sets a value for one period, such as an opening cash balance. To remove one, clear the cell's own value; the cell then follows its row's formula again. See [Enter, paste, and clear values](/guides/enter-values). If you are not sure which cells hold their own values, ask Ari to list the overrides on a Variable.
+Typing a value into one month can override the inherited formula for that month. A dashed underline marks a cell with its own formula. [Clearing the override](/guides/enter-values#clear-a-value-or-a-cells-own-formula) lets the inherited formula apply again.
 
 ## Breakdown totals and summary columns calculate differently
 
-A breakdown total, the parent row above a breakdown such as Revenue above its products, is a formula that cfo.ai saves on the Variable when a table shows the breakdown, so every table that shows that level reads it. You can replace it with your own, such as a ratio. A summary column, the first or last column in a group of columns, headed **SUM** or **LAST**, for example, saves no formula and summarizes only the cells shown on that table. For how each kind of total calculates, and why a percentage's parent row is not a sum unless the percentage is imported, see [Totals, aggregation, and time rollups](/concepts/totals-and-rollups).
+A breakdown total is a formula on the Variable. Other tables showing that level can use it. A summary column combines cells shown on one table. See [How totals work](/concepts/totals-and-rollups).
 
 ## A cell that no formula covers
 
-A cell that no formula covers and that holds no value reads a default that depends on the Variable's type: 0 for a number, and an empty value for text or a date. So a Salary nobody entered adds 0 to a total, and an End Date entered only for people who left is empty for everyone still employed.
-
-An imported Variable reads its connected column instead, but only through Last close; in later months it reads the same default. See [How imported data loads](/reference/imported-data). A quarter or year cell of a monthly Variable that has no time rollup also reads that default, 0 for a number; see [Why a quarterly view shows zeros](/concepts/totals-and-rollups#why-a-quarterly-view-shows-zeros).
+An uncovered cell can look empty. A calculation reading an uncovered number can get zero. Text and date values can be empty. This differs from a number someone deliberately entered as zero.
 
 ## A formula belongs to its Variable, so changing it changes every table
 
-A formula is saved on the Variable, not on the table where you wrote it. Every table, chart, and Page that shows the Variable reads the same formulas, so changing a formula from one table changes the number everywhere in the same Scenario. That is how one fix reaches every report. A change in Main also reaches the Scenarios that read that formula from Main; see [Scenarios, Snapshots, and version history](/concepts/scenarios#a-scenario-holds-only-what-is-different).
+An edit to Revenue for Sales in March reaches other tables that show the same address in the same Scenario. Hiding the row or renaming it on one table only changes its presentation.
 
-When one report needs a different calculation, use a different Variable, or a formula for a narrower part of the Model. Placing an existing Variable on another table leaves the formulas you wrote alone; a breakdown the table adds brings its own breakdown totals. After Ari changes a Variable that other tables show, ask Ari what its change replaced.
+If you need an alternative assumption, [test it in a Scenario](/guides/test-a-decision-in-a-scenario).
 
 ## Why a formula shows a circular reference
 
-A circular reference means that calculating a cell needs that same cell's result, so cfo.ai cannot finish. The cell shows `#CIRC!`. Three shapes cause most of them:
+A circular reference means a value depends on itself. If closing cash includes interest and interest uses the same closing cash, neither can be calculated first. Using opening cash for interest may make sense if that matches your loan.
 
-- Two Variables read each other in the same period: Interest reads this month's Cash, and Cash reads this month's Interest.
-- A Variable reads itself in the same period, such as a new formula for Cash that reads `Cash`.
-- A parent's formula reaches the rows beneath it. A formula written on a parent row also applies to the rows beneath it that have no formula of their own. If it adds those rows up, each of them ends up adding itself.
-
-Every cell in the loop shows `#CIRC!`; [Formula errors and warnings](/reference/formula-errors#circ) says what `iferror` can and cannot do about it. A formula that reads the previous period is not circular, because last month's value is already known. A running balance such as ``Cash[-1] + `Net Cash Flow` `` works for that reason. To break a loop, read the previous period instead of the current one, or give the rows beneath a parent their own formula. To have Ari find and fix it, see [Fix a formula that shows an error](/guides/fix-formula-errors). Every error code is listed in [Formula errors and warnings](/reference/formula-errors).
+Cells in the loop show `#CIRC!`. See [how to break the loop](/guides/fix-formula-errors#the-cell-shows-circ-a-circular-reference).
 
 ## Related
 

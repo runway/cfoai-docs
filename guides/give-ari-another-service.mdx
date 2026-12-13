@@ -83,11 +83,18 @@ Add Rippling's server with **Add manually**. Once the **MCP URL** you type is on
 
 ### NetSuite's MCP server
 
-Ask a NetSuite admin to register `https://app.cfo.ai/integrations/mcp/callback` as the redirect URI. The integration needs **Authorization Code Grant**, **Public Client**, **Dynamic Client Registration** and **NetSuite AI Connector Service** as its OAuth scope.
+Ask a NetSuite admin to open **Setup → Integration → Manage Integrations → New** and create a record with these settings.
+
+- Set **Redirect URI** to `https://app.cfo.ai/integrations/mcp/callback`.
+- Check **Authorization Code Grant**, **Public Client** and **Dynamic Client Registration**.
+- Select **NetSuite AI Connector Service** as the only OAuth 2.0 scope.
+- Clear the token-based authentication and client credentials options.
+
+Save the record, then choose **Retry** or **Connect** in cfo.ai.
 
 Sign in with a non-administrator role that has **MCP Server Connection** and **OAuth 2.0 Access Tokens** permissions.
 
-The role determines which records Ari can see. Compare a familiar report with NetSuite before assuming an empty result means there were no transactions.
+The role determines which records Ari can see. Check permissions, subsidiary and transaction dates if totals differ from NetSuite. The report uses transaction dates, which can differ from posting periods.
 
 ## Choose what Ari may do
 

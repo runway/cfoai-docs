@@ -63,27 +63,12 @@ Use **Add with Ari** for guided help or **Add manually**. An API can use OpenAPI
 
 ### A source with no integration
 
-If you can't find a connector, ask Ari to [connect another source](/guides/connect-other-sources). Name the records you need. Check the imported tables and their refresh dates before using them in a report.
+Ask Ari to [connect the source](/guides/connect-other-sources#bring-in-data-from-a-source-that-has-no-integration) and name the records you need. A workspace admin completes setup. Enter credentials only in the connection form.
 
-| Fact | Value |
-| --- | --- |
-| How to start | Ask Ari in a chat, or search the directory and select **Ask Ari to connect [your search]** |
-| Who can set one up | A workspace admin. Anyone else sees **A workspace admin must connect this service.** on Ari's card. |
-| Sign-in | A username and password, with an authenticator setup key when the source asks for codes from an authenticator app; or one API key or token; or the values the source needs, such as an API key and an account ID, each in its own field; or none, for public APIs. Ari can also build the script on an MCP server you already connected, when every tool the script calls is set to **Allow**. |
-| Address | A public `https://` address with a host name: the site of the sign-in page for a portal, or the base address for an API |
-| What the script can reach | The source's own domain and its subdomains, over `https`. For public data, up to eight public API addresses, read without a login, key, or cookie. |
-| What lands | One data source for each table, replaced whole by every fetch |
-| Refresh | Once a day: when the nightly run starts at 02:00 UTC, or at the connection's own time of day. See [Refresh schedule](/reference/imported-data#refresh-schedule). |
-| Plan slot | None, for the connection or for its tables |
-| Where it is listed | With your APIs in **Settings → Connections**, and each table under **Connections** in the sidebar. [MCP and API connection statuses](/reference/connected-services#statuses-of-a-source-ari-fetches) lists its statuses and messages. |
+Each refresh replaces the data in the tables it supplies. Look under **Connections** in the sidebar for those tables and **Settings → Connections** for the service. It uses no plan slot.
 
-What a source connection does not do:
+If the source requires a separate single sign-on provider, use an API key if available or [upload a CSV](/guides/upload-a-csv). If the saved password or key changes, connect the source again before removing the old connection.
 
-- cfo.ai does not open a browser to sign in to the source. The script signs in with web requests to the source's own domain, so a source that signs in only through a separate single sign-on provider or a browser check cannot be fetched. Use an API key if the source offers one, or export the data and [upload it as a CSV](/guides/upload-a-csv).
-- cfo.ai does not fetch a source more often than once a day on its own. Ask Ari to fetch from the source again when you need newer data.
-- Ari does not call a source connection live to look something up, and a source connection has no endpoint list and no sync setups. Its data comes only from a fetch.
-- A source connection's saved login or key cannot be changed. When the password or key changes, ask Ari to connect the source again, then remove the old connection.
-
-cfo.ai's own MCP server, which lets an outside AI client use cfo.ai, is a different thing; see [Use cfo.ai from Claude Code, Codex, or another AI client](/guides/connect-an-ai-client).
+To connect another AI client to cfo.ai, use [these instructions](/guides/connect-an-ai-client).
 
 See also [Integrations directory](/reference/integrations).

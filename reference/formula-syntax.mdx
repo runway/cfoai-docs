@@ -104,7 +104,7 @@ A `$` right after a name makes an absolute reference. It reads only the items yo
 | `Revenue$[Department = "Sales"]` | Sales, with no other Dimension from the cell |
 | `Revenue$[-1]` | An absolute reference with a period offset |
 
-A pin on the reference in the editor marks the part that stays fixed when copied.
+The pin in the editor marks an absolute reference. It ignores the current cell’s Dimensions unless you name them.
 
 A `$` can also start a bracket group that a dot follows. `$[Region = "West"].Region` is the item West of the Region Dimension, and the formula editor shows it as a pill with the item's name. `$[Region = "West"].Revenue` reads the same value as `Revenue$[Region = "West"]`.
 
@@ -239,7 +239,7 @@ Revenue * 1.1 // 10% uplift for the new price
 
 ## A leading equals sign
 
-You can start a formula with `=`. For example, `=Revenue * 1.1` saves as `Revenue * 1.1`. Include the leading equals sign in a text, date or item cell to make your intent clear.
+You can start a formula with `=`. For example, `=Revenue * 1.1` saves as `Revenue * 1.1`. In a text, date or item cell, start your formula with `=` so the cell treats it as a calculation.
 
 Inside a formula, `=` compares two values. Docs and Ari sometimes write a relationship with `=` to say which Variable a formula belongs to:
 

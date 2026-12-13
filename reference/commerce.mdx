@@ -13,7 +13,7 @@ description: "Find supported sources in Payments and commerce and check what eac
 | Standard or premium | Standard |
 | What syncs | Customers, subscriptions and their items and schedules, invoices with their lines and payments, charges, refunds, disputes, payment intents, balance transactions, payouts, products, plans, prices, coupons, discounts, credit notes, payment methods, and setup intents. An object Stripe deleted stays as a row marked deleted, so an invoice's customer is still there to look up. |
 | History | The first sync lists every object in the account. Later syncs apply Stripe's changes since the last one. |
-| First sync | Can take a day or more for an account with a long history. Stripe lists payment methods one customer at a time, so for an account with many customers that table fills over several syncs. Until it has filled, the connection reads [**Still loading**](/reference/connection-statuses#still-loading) with the number of customers read so far, and nothing needs fixing. |
+| First sync | If you see [Still loading](/reference/connection-statuses#still-loading), wait for the tables you need before comparing totals. |
 | Permissions | A table that needs a permission your installed version of cfo.ai's Stripe app does not have still syncs what other objects carry, and the sync completes. The table fills in full after an owner of the Stripe account approves an app version that includes the permission. Signing in again does not change the app's permissions. |
 | You need first | A Stripe login that can install apps on the account |
 | Writes back | No |

@@ -34,11 +34,23 @@ For more on moving from a spreadsheet, see [Import an existing spreadsheet model
 
 ## A Trigger that names a built-in Skill
 
-If your Trigger names a built-in Skill such as `flash-report`, Ari can use it in the Trigger and your chats while the Trigger is on or running. The switch in **Settings → Skills** stays off. Teammates' settings stay the same.
+To use a built-in Skill in your own Trigger without enabling it for teammates, include its exact name in the instructions. For example, “Use `flash-report` to compare this month with plan.”
+
+| Skill | Name to use |
+| --- | --- |
+| Entity consolidation | `consolidate-entities` |
+| Model audit | `model-audit` |
+| Flash report | `flash-report` |
+| Investor review | `investor-review` |
+| Model migration tie-out | `reconcile-source-model` |
+| Source tie-out | `tie-out-source-totals` |
+| Workbook template fill | `fill-workbook-template` |
+
+While your Trigger is enabled or running, the Skill is available to that Trigger and your chats in the workspace. The workspace switch stays off. If you have a personal Skill with the same name, Ari uses yours.
 
 ## Turn a built-in Skill off
 
-Turn off its switch in **Settings → Skills**. Ari stops using it for everyone in the workspace.
+Turn off its switch in **Settings → Skills** to stop offering it to everyone. A Trigger that names the Skill can still use it.
 
 cfo.ai keeps built-in Skills up to date, so you cannot edit them. To make one work differently for you, save your own Skill under a different name; see [Save a workflow as a Skill](/guides/save-a-skill).
 

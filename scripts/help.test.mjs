@@ -43,6 +43,25 @@ async function fetchText(url) {
   return text;
 }
 
+test("Each help table has one header and at least one data row", async () => {
+  for (const page of pages) {
+    const source = await readFile(page + ".mdx", "utf8");
+    const prose = source.replace(/^ *```.*?^ *``` *$/gms, "");
+    for (const [table] of prose.matchAll(/(?:^ *\|.*\| *$(?:\n|$))+/gm)) {
+      const rows = table.trimEnd().split("\n");
+      const separators = rows.filter((row) =>
+        /^ *(?:\| *:?-+:? *)+\| *$/.test(row),
+      );
+      assert.ok(
+        rows.length >= 3 &&
+          separators.length === 1 &&
+          separators[0] === rows[1],
+        page + " has a broken table near " + rows[0],
+      );
+    }
+  }
+});
+
 test("Public help omits technical limits and fits a complete read", async () => {
   const failures = [];
   for (const page of pages) {

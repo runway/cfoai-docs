@@ -88,6 +88,38 @@ test("Public help omits technical limits and fits a complete read", async () => 
 
 const questions = [
   [
+    "How do I cancel a guest invitation?",
+    "guides/invite-teammates",
+    /ask Ari in cfo\.ai/i,
+    /cancel the invitation/i,
+    /already accepted/i,
+  ],
+  [
+    "Do I have to pay for an extra seat?",
+    "concepts/plans-and-usage",
+    /costs nothing extra/i,
+    /pay per workspace/i,
+  ],
+  [
+    "Can I edit a Snapshot?",
+    "concepts/scenarios",
+    /changes the Snapshot itself/i,
+    /duplicate scenario/i,
+  ],
+  [
+    "Will an edit in a Scenario change Main?",
+    "concepts/scenarios",
+    /stay in the Scenario until you merge/i,
+    /still edits Main/i,
+  ],
+  [
+    "How do I move a table to another Page?",
+    "guides/create-pages-and-blocks",
+    /six-dot handle/i,
+    /move to page/i,
+    /keeps its settings/i,
+  ],
+  [
     "Why didn't my changes in Google Sheets update the forecast?",
     "guides/connect-a-google-sheet",
     /connection manager/i,

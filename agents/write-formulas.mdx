@@ -473,7 +473,7 @@ A request that would replace what the Variable holds is refused before anything 
 - A value on a timeless Variable that holds nothing is an addition.
 - Every aggregation that is set, `DO_NOT_AGGREGATE` included, is a setting a plain name does not replace.
 - The check does not read which items a condition names, so a formula for one item refuses a value on another item's cell.
-- An imported Variable, or one whose saved formula reads a source column, takes its numbers through Last close from that source. A plain name is refused when it adds a formula outside the Forecast range that is undated or at the Model's base grain, or a value dated through Last close. The refusal names the source, as in **the numbers its source `Bank transactions#d9f` supplies in the Actuals range (through Last close)**. A Forecast formula, a formula at a coarser grain, and a value after Last close that no formula calculates still save.
+- An imported Variable, or one whose only `[]` formula has no range and is exactly one aggregate over one source column, such as `sum(<source column>)`, takes its numbers through Last close from that source. A plain name is refused when it adds a formula outside the Forecast range that is undated or at the Model's base grain, or a value dated through Last close. The refusal names the source, as in **the numbers its source `Bank transactions#d9f` supplies in the Actuals range (through Last close)**. A Forecast formula, a formula at a coarser grain, and a value after Last close that no formula calculates still save.
 
 The refusal names the two ways forward:
 

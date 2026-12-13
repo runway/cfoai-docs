@@ -17,16 +17,10 @@ Premium, through Fivetran, with a table picker.
 
 ### BigQuery
 
-Premium, through Fivetran, with a table picker. If the sync fails with Fivetran's report **The user cannot access BigQuery tables/project (BigQueryConnectorTask_ACCESS_DENIED)**, the report does not say which permission is missing. cfo.ai follows the report with the access that Fivetran's BigQuery setup guide lists for the connection's service account, in two options:
+Premium. Choose tables during setup. If BigQuery reports **The user cannot access BigQuery tables/project**, ask your Google Cloud admin to check the service account's permissions.
+If your source dataset must stay read-only, ask your admin for a writable working dataset in the same region. Ask Ari to use it for the connection. Review the [settings change](/reference/integrations#settings-of-a-source-that-syncs-through-fivetran) before approving it.
 
-- BigQuery Admin on the project.
-- BigQuery Job User and BigQuery Read Session User on the project, plus a custom role on the dataset with `bigquery.datasets.get`, `bigquery.tables.get`, `bigquery.tables.getData`, `bigquery.tables.list`, `bigquery.tables.create`, `bigquery.tables.update`, and `bigquery.tables.updateData`. With a separate working dataset, only that dataset needs the last three.
-
-While it syncs, Fivetran creates and drops temporary tables, by default in the dataset it reads. To have it use a separate working dataset, create a dataset in the same region that Fivetran's service account can write to, and ask Ari to use it as the connection's working dataset. Ari saves the setting, Fivetran runs its setup tests, and Ari tells you each test's result and which parts of the change it can set back. Ari asks for your approval in the chat before it sets a working dataset where none was set, or changes the dataset's name on a connection that holds credentials; that part of the change has no undo. The change starts no sync, and tables Fivetran already left in the source dataset stay until you drop them in BigQuery. You need edit access to the connection. [Settings of a source that syncs through Fivetran](/reference/integrations#settings-of-a-source-that-syncs-through-fivetran) has the rules for every setting Ari reads or changes.
-
-A connection that reads **Sync failed** shows Fivetran's report and then the two options on the line under its name, and Ari gives the same when you ask why the sync failed. Have your Google Cloud admin grant one of the two, then select **Retry**.
-
-A connection that reads **cfo.ai lost access** shows only **Reconnect to start syncing again.** on that line, so the two options are in Ari's answer alone: ask Ari why the sync failed, have your Google Cloud admin grant one of the two, then select **Reconnect**.
+After the admin restores access, choose **Reconnect** if prompted. Otherwise, retry the sync and check the tables you need.
 
 ### Databricks
 

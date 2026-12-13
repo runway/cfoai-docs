@@ -1,177 +1,103 @@
 ---
 title: "How imported data loads"
-description: "The rules cfo.ai follows when it loads synced and uploaded data: CSV format and date parsing, how columns become Variables and Dimensions, starting formulas, accounting statement columns, saved query rules and limits, when data refreshes, how much history loads, workbook imports and their tie-out table, and sync setup limits."
+description: "Check how a file becomes a table, which figures add up and when changes reach your reports."
 ---
 
-This page lists the rules that decide how a source's rows become numbers in your Model: how a CSV is read, what each column becomes, when data refreshes, and how much history loads. A saved query is the query that brings a source's rows into your Model; see [Saved queries](#saved-queries). For the path data takes, read [How connected data reaches your Model](/concepts/connected-data). For a file's or a connection's messages, see [Connection statuses and actions](/reference/connection-statuses).
+If a total looks wrong after an import, check the source rows, the date column and how the Model combines values. [Compare your imported data with your books](/guides/check-imported-data).
 
 ## CSV files
 
-A CSV you upload as a data source loads as one table.
+Upload a single table with a header row. Check the file before replacing an existing source. A replacement with only column headings can clear every row.
 
-| Rule | Detail |
+| Check | What to use |
 | --- | --- |
-| File type | A nonempty CSV file. |
-| Encoding | UTF-8, or UTF-16 with a byte order mark, which is how spreadsheet tools save "Unicode text". A UTF-16 file without a byte order mark loads with a `?` between its characters. |
-| Where the table is | cfo.ai reads the file to find the line of column names, the last line of the table, and the separator, so a report with title lines above the table loads its table alone. A line that totals rows that are each a person, customer, vendor, invoice, or transaction, such as the **Grand Total** under a payroll report, is left out, whatever its columns or the file's name. A total line of a financial statement or an account schedule, such as **Investment Accounts Total** under a list of accounts, is one of the schedule's rows and loads. When cfo.ai cannot find a table, it reads the whole file as a comma-separated table from its first line. |
-| Separator | Comma, or the separator the file uses, such as a semicolon or a tab |
-| Rows | Every record in the table has as many fields as the line of column names, whatever the separator; a table with a record of another width fails to load, with a message from [Messages about uploaded files](/reference/connection-setup#messages-about-uploaded-files). A quoted field may hold line breaks, so one record can span several lines. |
-| Text cells | Keep the line breaks and tabs inside them; a line break or tab at either end is trimmed with the surrounding whitespace. Any other control character loads as `?`. |
-| Empty cells | A cell is empty when, ignoring case and surrounding spaces, it is exactly `NULL` or a spreadsheet error value such as `#N/A`, `#REF!`, `#DIV/0!`, `#VALUE!`, `#SPILL!`, or `#TIMEOUT!`. Text that only begins like one, such as `Nullable` or `#REFUND batch`, stays text. A number column keeps its type when some of its cells hold such a value, on the first load and on a reload alike; only a value that is text changes it, as [Replacing the file](#csv-files) describes. |
-| Codes and IDs | Check that customer codes and IDs with leading zeros came through as text. |
-| Replacing the file | A column that holds values keeps its stored type or widens it, never narrows it: whole numbers can become decimals, dates can gain times, and a column that receives a value that is not a number, date, yes/no, or an empty value as defined above becomes text, keeping every value, so an ID such as `C-1003` stays. A column that became text stays text even when the next file holds only numbers, so a saved query that read it as a number needs a cast. A column with no values in the current table is typed again from the new file. |
-| Replacing the file with column names and no rows | Empties the data source. The load succeeds with 0 rows, every row the earlier file loaded is removed, and each column keeps its stored type, so a saved query that reads those columns still runs and returns no rows. The file loads only when the earlier file already had every column it names, and its first line is the column names, separated by commas, semicolons, or tabs. A data source's first file must hold at least one row, and so must a file that names a column the earlier file did not have; both fail with the message in [Messages about uploaded files](/reference/connection-setup#messages-about-uploaded-files). A file that holds rows never empties the data source. Every column of an emptied data source is typed again from the next file that holds rows. |
-| Decimal commas | cfo.ai reads how the file writes numbers. In a file with a decimal comma, `1.234,56` and `1 234,56` load as 1234.56. For dates, see [Dates in CSV files](#dates-in-csv-files). |
-| Repeated column name | Still loads. Names are compared without letter case, and the later column is stored under its name and its own column number, so a second `Amount` in the fourth column becomes `Amount (column 4)`. |
-| Blank column name | Stored as `COLUMN_` and the column's number, such as `COLUMN_4` for the fourth column |
-| Each file | Becomes its own data source, named after the file until you rename it |
-| Refresh | Never. A new upload of the file replaces its rows. |
+| Format | CSV in UTF-8 or UTF-16 with a byte order mark. [Import workbooks separately](/guides/import-a-spreadsheet-model). |
+| Columns | A distinct name for each column and the same number of fields on each row. |
+| Separators | A consistent delimiter such as a comma, semicolon or tab. |
+| Missing values | Blank cells, `NULL` and spreadsheet errors such as `#N/A` count as empty. |
+| Codes and IDs | Check leading zeros in the original file and after upload. |
 
-A file fails with **The file couldn’t load**, followed by what was wrong, when a record has more or fewer fields than the line of column names. To load it, fix those records or let Ari clean up a copy; see [Upload a CSV as a data source](/guides/upload-a-csv). When the table cfo.ai located ends before the file's records do, the load succeeds with the located records only, and Ari's note on the load says how many records loaded out of how many the file holds.
-
-The **Upload** button does not take Excel workbooks or PDFs. Attach those to a chat and ask Ari to load the table you need.
+CSV files never refresh automatically. [Update the file](/guides/upload-a-csv) when the data changes.
 
 ## Dates in CSV files
 
-cfo.ai decides how to read dates for a whole column at once.
+Use one date format per column. A date like `03/04/2026` can mean March 4 or April 3. If the file doesn't settle the order, cfo.ai reads the month first. Use `2026-04-03` for April 3.
 
-- It reads every value in the column and picks the one day and month order that reads them all. A column that holds `13/04/2026` is read day-first throughout.
-- A column whose values all read either way, such as `03/04/2026`, follows the day and month order the file's other date columns use. When no other column settles it, the column is read month-first and the load note says the order was unsettled.
-- A column that needs both orders is not a date column, and it loads as text.
-- A date with a clock, such as `2026-09-25 00:56`, loads as a timestamp. A clock with a numeric time-zone offset, such as `2025-10-06 16:08:40 -0400`, loads as the same instant in UTC, `20:08:40`; a clock with no zone, with `Z`, or with `UTC` loads as written. A column that holds a zone abbreviation, such as `EST` or `CST`, is not a date column and loads as text, because the abbreviation does not name one offset.
-- Plain digit strings, such as `2024` or `20240229`, stay numbers unless the column's name says it holds dates. A column named exactly `yyyyMMdd`, or whose name has "date" as a word of its own, reads eight-digit values such as `20260105` as dates when every value that is not empty is a real calendar date. Spaces, punctuation, and changes of letter case separate the words, so `EcritureDate`, `Posting Date`, `invoice_date`, and `DATE` match, while `Order ID`, `Update`, `Candidate`, `Mandate`, `Dates`, and an all-capitals name such as `ECRITUREDATE` do not. A column the connection already holds as numbers keeps that type when you replace the file.
-
-A row whose date is empty has no place in a table that shows the source's dates by week, month, quarter, or year, so it is left out of those rows and columns; it still counts in totals that do not break down by date, and it appears under an empty item only when the date Dimension is shown without a grain.
-
-Check date columns for typos before relying on a time series.
-
-A column named `Date` does not place the rows on the calendar by itself. Tell Ari which column dates the rows, such as an invoice date or a period column, and Ari saves it as the source's date column. A table that shows a source with no date column by month cannot calculate it; see [Table calculation notices](/reference/formula-errors#table-calculation-notices).
+Tell Ari which date to use for the time axis. For example, invoice date and payment date can put the same sale in different months. Rows without a date won't appear in a monthly breakdown.
 
 ## How columns become Variables and Dimensions
 
-Each column a saved query returns becomes a Variable or a Dimension when it first loads.
-
-| Column | Becomes |
+| Source column | Usual role |
 | --- | --- |
-| Numbers | A Variable that adds up, unless its name marks it as an identifier. The warehouse's own type for the column decides what is a number: a column the query returns as a number, whole or decimal, loads as a number even when every row is empty. |
-| Numbers with an identifier name | A text Dimension, so a leading zero in `00400` and every digit of a long ID stay as written |
-| Text | Usually a Dimension. A column with many distinct values, such as record IDs, can become a Variable that keeps the latest value instead. |
-| Fivetran's sync bookkeeping columns: a column the query returns under a name that starts with `_fivetran_`, such as `_fivetran_synced` | A Variable, even when the column holds dates. The name the query returns decides it, so a bookkeeping column the query renames, such as `_fivetran_synced AS "Source Synced At"`, loads by its values like any other column. |
-| Dates | Dates, however many different values, so the time axis stays available |
-| Text from a database query | Numeric-looking text can stay text. Check the imported column before summing it. |
+| A number such as sales | A Variable you can total. |
+| A code such as Customer ID | A Dimension for grouping records, even if the code is numeric. |
+| Text such as department | A Dimension. Text with many distinct values can become a Variable instead. |
+| A date | A date you can use to group records over time. |
 
-A name marks an identifier when its last word is "id", including a camel-case ending such as `dealId`, or when it ends in "account number" or "account code". `Customer ID`, `deal_id`, `P&L Account Number`, and `SalesDefaultAccountCode` load as Dimensions. `Amount Paid`, `Account Balance`, and `Number of Accounts` still add up.
-
-Later loads keep the current column role. Ask Ari to change a column between a Variable and a Dimension in place. For CSV type changes, see [CSV files](#csv-files).
+Ask Ari to check the column’s role if you see totals for IDs or a separate row for each amount.
 
 ## Starting formulas
 
-When a column first loads, its Variable or Dimension gets a saved starting formula, which you can open, edit, or delete like any other formula:
+A sales amount usually starts with `sum`. A text field uses `last`. Check what one row represents before adding values across dates.
 
-| Loads as | Starting formula |
-| --- | --- |
-| Variable | `sum` over the source column |
-| Text loaded as a Variable or a sync bookkeeping column | `last` over the source column |
-| Dimension | `last` over the source column: the value with the latest date when the source has a date column. Without one, rows are ranked the same way in every calculation, but not by the source's row order; see [last](/reference/functions#last) |
-| A roster field from an HR source, such as pay rate | Each employee's latest value in each period. A period with no value carries the previous one forward, and an explicit zero replaces it. Department and company totals add each employee's latest value once. |
-| A number field from a saved query that records the same things at every sync, such as a bank account's **Current Balance** or a card's spend limit. Ari marks such a query when it writes it. The queries cfo.ai added to older bank and Ramp connections are marked too: **Plaid Accounts**, **Ramp Vendor Spend Totals**, **Ramp Cards**, **Ramp Spend Limits**, and **Ramp Card Balances**. | The same formulas as a roster field, with the bank account, vendor, card, spend limit, or Ramp connection in place of the employee: each one's latest value in each period, carried forward through a period with no value, and totals that add each one's latest value once. |
-
-A starting formula has no [formula range](/reference/glossary#formula-range), but while a Variable's starting formula is exactly the `sum` or `last` over the source column, the Variable reads the way a Variable with no formula does: it reads source rows through [Last close](/reference/glossary#last-close) and shows its type's default after that, 0 for a number or an empty value. A Dimension's starting formula reads its source in every period. A Forecast formula that reads the column, or any other expression, reads the rows dated in each period it applies to. A Variable with no saved formula, because it loaded before starting formulas existed or someone deleted its formula, also reads its source only through Last close. See [How formulas work](/concepts/formulas).
+For an employee's pay rate, the latest value carries forward until a new one arrives. A zero replaces it. For balances captured repeatedly, use the latest balance for each account so you don't count the same money twice.
 
 ## Accounting statement columns
 
-This table describes the statements cfo.ai added to QuickBooks Online, Xero, NetSuite, and Rillet connections made before late November 2026, which keep them. On a newer connection, Ari writes the statement queries after the first sync, so their names and columns can differ; ask Ari which saved queries the connection has and what each column holds.
+| Source | What to check |
+| --- | --- |
+| QuickBooks Online | Profit & Loss and Balance Sheet use the company's accounting basis. |
+| Xero | Check whether the Income Statement uses tracking categories. |
+| NetSuite SuiteAnalytics | Check **Subsidiary** and **Currency Name** on the Income Statement. |
+| Rillet | Check **Entity** and **Currency** for each subsidiary. |
 
-| Source | Saved queries | Columns |
-| --- | --- | --- |
-| QuickBooks Online | **QuickBooks Profit & Loss**, **QuickBooks Balance Sheet** | Amounts split into **Revenue**, **Cost of Goods Sold**, **Expense**, **Other Income**, **Other Expense**, and **Unclassified P&L Amount**, with the account, **Vendor**, **Entity**, and **Currency**. Both are on the company's accounting basis, cash or accrual; see [QuickBooks Online](/reference/accounting#quickbooks-online) for how the basis is read and switched. Each report is as QuickBooks returned it when a sync last wrote the month; [How much history loads](#how-much-history-loads) says which months a refresh rewrites. The balance sheet dates each month's balances by the month's last day, so the month in progress keeps one **Period** from its first sync until it closes. |
-| Xero | **Xero Income Statement** or **Xero Income Statement by Tracking Category**, **Xero Balance Sheet**, and, where the connection has it, **Xero Cash Flow** | Amounts by account, with **Entity** and **Currency**. The tracking-category statement has one row per journal line and up to three tracking categories as numbered column pairs. **Xero Cash Flow** has dated rows for each receipt or payment of cash, one row for each other line of its journal, with **Cash Movement** and a **Cash Flow Section** of **Operating**, **Investing**, **Financing**, or **Unclassified**. How the balance sheet files each account, and how the cash flow files each movement, is in [Xero](/reference/accounting#xero). |
-| NetSuite SuiteAnalytics | **NetSuite Income Statement**, **NetSuite Balance Sheet** | Amounts by account. Income Statement rows also carry **Subsidiary** and **Currency Name**. |
-| Rillet | **Rillet Income Statement**, **Rillet Balance Sheet** | One set of rows per subsidiary, with **Entity** and **Currency** |
-
-An amount whose account has no classification loads into the statement's unclassified amount, which stays part of the statement's total. Normal activity is positive within its category, and refunds and reversals reduce it.
-
-**Entity** holds the company's name, so each company's rows stay apart. When a second connection of the same integration loads for the first time, such as a second QuickBooks Online company, its compatible Dimensions, such as **Entity**, **Currency**, and the account, join the ones the first connection created, so both companies share one Entity Dimension. Dimensions from different integrations, such as QuickBooks Online and Xero, do not join on their own. See [Dimension mappings and shared Dimensions](/concepts/dimension-mappings) and [Consolidate entities](/guides/consolidate-entities).
+Unclassified amounts still count toward the total. Refunds and reversals reduce the amount in their category.
 
 ## Source logos
 
-A Variable or Dimension shows its integration's logo on table row and column labels and in formula reference chips when every reference in its formulas reads imported columns of one integration. Two connections of the same integration count as one. A formula that mixes integrations, or reads another Variable, shows no logo. An MCP server or API added by its address shows its company's logo when the address is a public company domain.
+A logo beside a Variable or Dimension identifies the integration it reads directly. A formula that combines sources may have no logo. Use [Show source](/reference/table-editing#show-source-where-a-cells-number-came-from) to trace a cell.
 
 ## Saved queries
 
-| Rule | Detail |
-| --- | --- |
-| Who writes them | Ari writes them after a connection's first sync, from the tables that synced. cfo.ai itself still saves a query in two cases: an uploaded CSV's first query, and one query for each synced table of a database or data warehouse. A connection made before late November 2026 keeps the saved queries cfo.ai added to it then, such as **QuickBooks Balance Sheet** or **HubSpot Deals**; [Integrations directory](/reference/integrations) names them for each source. You see a connection's saved queries read-only on its page under **Queries**. |
-| An uploaded CSV's first query | An upload starts with a query, saved as **Uploaded CSV** and listed under the file's name, that loads every column as it is. When Ari then writes its own query for the file, with business names and types, that query takes the place of the starting query, so the file loads once, under one set of Variables and Dimensions. The starting query stays beside Ari's query only when something already reads it: a formula, a table, or a value you changed in one of its columns. |
-| Scenarios | Saved queries belong to Main. Every ordinary Scenario reads Main's latest query and result. A Snapshot keeps the query and result it was pinned with. You cannot test a query change in one Scenario alone. Ari reads the saved queries of the Scenario its chat works in, and it can read those of any other Scenario you can read, so a chat that works in a Snapshot can still read Main's current queries. |
-| What a query can contain | One Snowflake query: a `SELECT` or `WITH` statement. cfo.ai sets no limit on its length, and Snowflake is the only judge of its SQL. cfo.ai keeps no list of allowed functions or syntax, so a query can use whatever Snowflake accepts in a query. Snowflake compiles the text as one query when it is saved and before each run, so a statement that changes data, or a second statement, is refused. cfo.ai checks two things itself: that no two columns the query returns share a name, compared without letter case, and that no column is named `TABLE_ID` or `TABLE_SOURCE_QUERY_NAME`, which cfo.ai reserves. |
-| Which tables a query can read | Any table in your workspace's warehouse, whichever connection synced it. A query saved on one connection can read and join another connection's tables, such as Stripe charges with HubSpot deals. Name each table with its schema, as `schema.table`: a query runs with no default schema, so Snowflake refuses a table named without one. A query reads your workspace's data only. |
-| When Snowflake rejects a query | Nothing is saved. Ari reads Snowflake's own error after the words **sql failed dry run:**, with line numbers counted from the query's first line. For a table that does not exist, or that your workspace cannot read, Snowflake's error reads **Object '[name]' does not exist or not authorized.** |
-| Check when a query is saved | Snowflake compiles the query and returns its columns without running it, so a save reads no rows, and a slow query is not refused for how long it runs. An error that shows only when rows are read, such as a value that cannot be turned into a number or a division by zero, shows at the query's first load. |
-| Fewer rows than the source | Can be on purpose: a query may filter the source to what you asked for. Ask Ari what the query keeps. |
-| Deleted rows | Ask Ari to check how the source marks deleted records before counting them. |
-| Rows a database deleted | A database or data warehouse that syncs through Fivetran marks the row of a deleted record in a column named `_FIVETRAN_DELETED`. The query cfo.ai saves for a table with that column loads the table without the marked rows; a row whose marker is empty counts as not deleted and loads. The query returns the same columns as the whole table. A whole-table query that is already saved for a database table keeps loading every row, deleted ones included, until you ask Ari to change it. |
-| A reserved word as a column name | Every saved query runs in Snowflake, which refuses one of its reserved words, such as `ROWS` or `ROW`, as a bare column alias. A query written as `COUNT(*) AS ROWS` or `COUNT(*) ROWS` is saved and run as `COUNT(*) AS "ROWS"` or `COUNT(*) "ROWS"`, which names the same column; Ari's save result says which aliases were quoted. Only a column alias is rewritten: the word after `AS`, or the word that ends a select-list item before a comma or `FROM`. A statement that repeats the word elsewhere, such as `ORDER BY ROWS`, still fails with Snowflake's own error. So does one that ends its select list with the bare alias and no `FROM`. Text inside quotes or comments is never changed. |
-| Updates to cfo.ai's own queries | The queries cfo.ai added to older QuickBooks Online, Xero, NetSuite, Rillet, Brex, Ramp, bank, HR, HubSpot, and Salesforce connections get no further updates from cfo.ai: each keeps the text it has, and Ari changes it when you ask or when it repairs a load that failed. |
-| Removing a query | Ari first lists what the removal retires: the Variables and Dimensions the query owns and the formulas and tables that read them. It deletes the query only after you confirm. A formula on another Variable or Dimension that reads the query's columns directly blocks the removal even after you confirm, because the removal would leave it with nothing to read. Ari can tell you which formula it is, with a table and Page that show its Variable or Dimension; change or delete that formula first. A Dimension that several queries fill keeps reading the other queries, and that alone does not block the removal. The connection and its other queries stay. If the query is loading, the load finishes first. In a Trigger run, or in work cfo.ai starts by itself, such as the repair of a source that stopped updating, nobody is there to confirm. Ari then deletes a query that has loaded Variables or Dimensions only when nothing would be lost: cfo.ai or Ari wrote the query, nothing in your Model reads it, and none of its Variables or Dimensions holds a formula other than its starting formula. For a query cfo.ai installed that records the same things at every sync, such as an HR roster or bank account balances, the formulas the import wrote to carry each latest value forward and to total them, listed in [Starting formulas](#starting-formulas), count as starting formulas while nobody has changed them and no other query also fills the Dimension that identifies each record, such as **Employee ID** or **Bank Account ID**. Otherwise the query stays, and Ari reports which of those conditions it did not meet. Work that one of your own chat messages started counts as you being there. |
-| Deleting an imported Variable or Dimension with nobody in the chat | In a Trigger run, or in work cfo.ai starts by itself, Ari does not delete a Variable or Dimension that a saved query loads while your Model still uses it. The Variable or Dimension stays when a formula, a table, a Canvas block, a setting, or a hand-added item reads it, or when it holds a formula other than its starting formula. Under this rule the carry-forward and total formulas of a roster or balance field count as other formulas, so a run keeps such a field; it can remove the whole query under the rule above. This applies when Ari is asked to delete the Variable or Dimension itself, a table that is the only table showing it, a block, or a Page. Nothing is deleted, and the run's report names what was kept. Ari can still delete an imported Variable or Dimension that nothing reads, and anything no saved query loads. To delete imported data that is in use, ask Ari in a chat and confirm the list it shows. |
-| Checks on a query's output | A saved query can carry checks Ari wrote with it, such as that a balance sheet balances in every month. After each load, cfo.ai runs the checks on the rows it stored. When a check finds rows that break it, Ari starts a background repair of the query, in a chat titled **[query name] checks**. A repair changes the query, never the check. |
-| An imported Variable or Dimension that you or Ari deleted | It stays deleted when its query loads again, in Main and in the Scenarios that inherit the query. The query still loads the column, so formulas that read the source column keep working. To get the Variable or Dimension back, undo the deletion in version history or ask Ari. Two kinds still come back by themselves: one that cfo.ai retired because its column left the query, when the column returns, and the columns that identify each record and its date in a query that records the same things at every sync, such as an HR roster. Ari cannot change the role of a column whose Variable or Dimension was deleted until the deletion is undone, and Ari names the change to undo. |
-| Changing a query | An edit that would drop columns your Model uses is refused until you approve the exact list of what it retires: columns read by a formula, a table, a Canvas block, a setting, a hand-added item, or a custom formula on the column itself, including formulas that read the source column directly and formulas in Scenarios that inherit the edit. An edit that stops loading a column nothing uses saves without asking, so Ari's background repair can retire such a column on its own. An edit cannot change the kind of a column that already loaded: number, text, or date. Whole numbers and decimals are both numbers, so an edit that still returns a number saves. |
+A saved query selects the rows and columns that feed the Model. It may filter out records or group them into totals. Ask Ari to compare its result with the source if rows seem to be missing.
+
+A query change in Main affects ordinary Scenarios too. A Snapshot keeps the result it captured. Review the Variables, Dimensions and reports that would lose data before approving a change or removal. Formulas that read the source directly may need to change first.
 
 ## Refresh schedule
 
-| Source | When it refreshes |
+| Source | When to expect new data |
 | --- | --- |
-| Integrations | Nightly. Check the connection for the latest successful update. |
-| A connection with its own refresh time | Once a day at that time of day, in its time zone, keeping that clock time across daylight saving changes. A new time applies from the next nightly run. |
-| Google Sheets and Google Drive | Nightly and when you ask Ari. An unchanged file starts no update. A changed file updates your Model only when automatic updates are on for the connection; see [Google Sheets](/reference/files#google-sheets). |
-| CSV uploads | Never |
-| MCP servers and APIs | Live when Ari calls them. A saved sync setup refreshes nightly, like an integration. |
-| A source Ari fetches | Daily after the first successful setup. |
-| Any source, on request | When you ask Ari to refresh it, or when someone who manages connections selects **Sync now** on a linked integration's page; see [Refresh data](/guides/refresh-data). |
+| Integrations | Nightly or at the connection's scheduled time. |
+| Google Sheets and Google Drive | A refresh checks the file. [Automatic updates](/reference/files#google-sheets) determine whether changes reach the Model. |
+| CSV | When you replace the file. |
+| MCP servers and APIs | When Ari calls the service or a saved sync runs. |
 
-The nightly refresh and refreshes you ask for work the same on every active plan, including a trial. A workspace with no plan, or whose billing is locked, does not refresh until it has an active plan again. A connection's last loaded time counts only syncs that finished; a failed or canceled sync does not move it.
+To check a change now, [refresh the data](/guides/refresh-data) and compare a recent row with the original.
 
 ## How much history loads
 
-| Source | History |
-| --- | --- |
-| QuickBooks Online, Xero | From January 1 of last year through today. The three most recent complete months load first, and the rest follows in the background. |
-| QuickBooks Online, Xero, full-history import | From a year you name, 2015 or later. The months it imports stay through later refreshes. A QuickBooks import also takes the balance sheet of the month before that year. |
-| Plaid, Stripe (Direct), Rillet, full-history refresh | The connection's whole history, re-read from the source with no year to name, and the connection's saved queries rerun into Main. Other sources refuse a full-history refresh. |
-| QuickBooks Online, nightly refresh | The last three months: the current month and the two before it. The whole range when the connection has not synced for more than a month. Also, for a company that reports in one currency, the older months of the same fiscal year when the balance sheet's year-to-date net income differs from the stored months by one constant amount, and the balance sheet of any older month that an earlier refresh still owes; see [QuickBooks Online](/reference/accounting#quickbooks-online). |
-| QuickBooks Online, vendor bills, bill payments, and vendor credits | Every record, whatever its date; the history range above does not limit them. They load with the rest of the history, after the three most recent months, and every later sync reads all of them again and replaces the stored copy. See [QuickBooks Online](/reference/accounting#quickbooks-online). |
-| Xero, nightly refresh | The whole range for the trial balance and balance sheet. Invoices, bills, credit notes, payments, and overpayments: only the ones that changed in Xero since the last sync. |
-| Rillet, nightly refresh | The current month and the two before it, and every month from the one in which Rillet's last closed period ends, each from its first day through its last day. The whole history when the connection has not synced for more than a month, or when Rillet reports that no period has been closed. See [Rillet](/reference/accounting#rillet). |
-| Sources through Fivetran | The full history of each selected table. A newly added table loads its full history. |
-| Stripe (Direct) | Every object on the first sync, then Stripe's changes since the last sync |
+QuickBooks Online and Xero normally start with January of last year. Recent months can appear before older ones.
+
+If a report is missing a prior year or a correction to a closed month, ask Ari for a [full history refresh](/guides/refresh-data) starting in the year you need. Compare the opening balance with your books.
 
 ## Workbook imports
 
-When Ari rebuilds a workbook as a Model, it builds one sheet at a time and records each finished sheet on the import summary Page. This applies to a workbook attached to a chat and to a Google Sheet or Excel workbook connected through Google Sheets or Google Drive. A connected CSV file has no sheets and gets no tie-out table. For the steps, see [Import an existing spreadsheet model](/guides/import-a-spreadsheet-model) and [Connect a Google Sheet or Drive file](/guides/connect-a-google-sheet).
+Use the [workbook import](/guides/import-a-spreadsheet-model) summary to compare the rebuilt Model with your spreadsheet.
 
 ### The import summary Page
 
-The import summary Page is a Page in Main that holds the import's plan and its record. Its text names the source file, which is how a later sync finds the Model built from that file.
-
-| On the Page | What it holds |
-| --- | --- |
-| The plan | Each sheet, its purpose, and where it goes in your Model, listed in build order: a sheet comes after the sheets it reads. |
-| **Workbook tie-out** | A table with a few rows for each rebuilt table: its total row, or its last row, checked against the workbook. The first sheet Ari finishes creates it, and its values recalculate with your Model. |
+The summary in Main maps sheets to their destinations. **Workbook tie-out** compares selected cells with the source file.
 
 ### The Workbook tie-out table
 
-| Row or column | What it holds |
+| Column | Meaning |
 | --- | --- |
-| **Workbook cell** | The checked cell, named by sheet and cell, such as `P&L!N24`. |
-| **Workbook value** | The cell's value in the file, typed in. |
-| **cfo.ai value** | A formula that reads the rebuilt Variable at that cell's period and Dimension items. |
-| **Tie-out difference** | **cfo.ai value** minus **Workbook value**. |
+| **Workbook cell** | The original sheet and cell. |
+| **Workbook value** | The value in the file. |
+| **cfo.ai value** | The result in your Model. |
+| **Tie-out difference** | cfo.ai value minus workbook value. |
 
-Each import has its own **Workbook tie-out** table. Ari names the table's Dimension of checked cells and its three Variables for the file, such as **Workbook cell (Wholesale plan)** and **Workbook value (Wholesale plan)**. An earlier import keeps the plain names above. When an earlier import shares them with another import, its next update moves its own file's rows to new ones named for its file and leaves the other import's rows in place.
-
-Ari adds a sheet's rows as its last change for that sheet. A sheet with rows in the table is finished. A sheet without rows is unfinished, even when its Page already holds tables. A sheet the plan leaves out, such as a sheet with no cells to check, is not built and gets no rows, and a resumed import does not wait for it. The table holds each rebuilt table's total row, or its last row, at the sheet's first and last periods, or once for a sheet with no periods. Ari compares other numbers while it rebuilds a sheet, and those comparisons add no rows. To check every cell, ask Ari in a chat: it loads the file's values as a data source that only the check reads, and adds no row for every cell to this table. An update from a newer version of the file enters the new file's values in **Workbook value**, replaces this file's earlier rows for a sheet it rebuilt, and adds a new sheet's rows to the table. An update never creates the table, and it adds no other check table or check text to a Page: for an import whose summary Page has no **Workbook tie-out** table, the update's checks are in its report only. The update's report, in the chat that handles the import, lists the checked cells of each sheet it rebuilt, and each entry gives the file's value, the Model's value, and the cause of any difference.
+Zero means that cell matches. A difference of 100 means the Model is 100 higher. Ask Ari to trace any unexpected difference to the inputs.
 
 ### When a workbook import stops
 
@@ -179,7 +105,7 @@ Check the connection status. If the import started in a chat, open it to answer 
 
 ## Sync setups for MCP servers and APIs
 
-A sync setup copies records from an approved read into your data. See [Copy data every night](/guides/give-ari-another-service#copy-a-services-data-into-your-model-every-night).
+A sync copies records from a connected service. Check how it treats existing records before relying on a total.
 
 | Type | What it keeps |
 | --- | --- |
@@ -187,8 +113,6 @@ A sync setup copies records from an approved read into your data. See [Copy data
 | **Snapshot · Keeps each capture** | Every successful capture, stamped with when it was taken |
 | **Upsert · Adds and updates matching records** | New records, and updates to records it already holds. It does not remove records a later response leaves out. |
 | **Append · Adds new records and keeps existing ones** | New records only. A record it already holds never changes. |
-
-If a sync stops before it finishes, check the date of the last complete result before using the numbers.
 
 ## Related
 

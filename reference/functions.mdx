@@ -136,7 +136,7 @@ count(`Deal Amount`[Deal in any])
 
 It takes 1 to 10 arguments. A value of 0 counts.
 
-A bracketed read keeps each Dimension it filters on, so `count` over a Dimension filtered by another Dimension counts each Deal and Region pair, not each Deal. `count(Deal[Region in {"East", "West"}])` counts a deal once for every one of those Region items its records carry, so a deal with records in both regions counts twice. On a deal's own row, the condition on Region replaces the row's Region, so the count covers that deal's records in those regions. To count each deal once:
+`count` counts combinations when a filter includes another Dimension. If one deal appears in two selected regions, counting deal-region pairs can count it twice.
 
 - For one total, `count(Deal$[Deal where count(Deal[Deal = Deal, Region in {"East", "West"}]) > 0])`: the `where` inside the brackets keeps each deal with a record in either region, and the `$` reads the whole Dimension rather than the cell's own deal (see [where inside the brackets](/reference/formula-syntax#lookups-and-filters)). On a deal table, every deal's row shows that same total, because the condition on Deal replaces the row's own deal.
 - For 1 or 0 on each deal's row, `if(count(Deal[Region in {"East", "West"}]) > 0, 1, 0)`.
@@ -152,7 +152,7 @@ first(Revenue[Date.Month in any])
 
 Over an imported table's rows, `first` returns the row with the earliest date in the source's date column. Rows on the same date, or rows in a source with no date column, are ranked the same way every time, in every calculation, but not by their position in the source; when the order inside one day matters, date the rows by a column that includes the time of day.
 
-`first` takes one or more arguments, and each one can be any expression, such as an imported column, a Variable, or a calculation. It reads each argument with `first` on its own, then returns the first argument's result that is not empty, left to right: `first(A, B)` returns A's first value, and B's only when A has none. Dates order the rows inside one argument; they do not rank one argument against another. An error in the chosen argument is returned as an error, and an error in an argument that was not chosen does not change the result.
+`first(A, B)` returns A's first value if A has one. Otherwise it uses B's first value. Dates order rows within each input. The order of arguments determines which input wins.
 
 ### last
 
@@ -163,9 +163,9 @@ last(value, source2, ...)
 last(`Cash Balance`[Date.Month in any])
 ```
 
-Over an imported table's rows, `last` returns the row with the latest date in the source's date column. Rows on the same date, or rows in a source with no date column, are ranked the same way every time, in every calculation, but not by their position in the source; when the order inside one day matters, date the rows by a column that includes the time of day. A reference to an imported column with no function around it reads the same way as `last`.
+For an imported column, `last` uses the latest date in the source's date column. Include the time of day when order within a day matters. File order alone doesn't determine the result.
 
-`last` takes one or more arguments, and each one can be any expression, such as an imported column, a Variable, or a calculation. It reads each argument with `last` on its own, then returns the last argument's result that is not empty, right to left: `last(A, B)` returns B's last value, and A's only when B has none. Dates order the rows inside one argument; they do not rank one argument against another, so `` last(`Vendor A`, `Vendor B`) `` returns Vendor B's latest entry whenever Vendor B has one, even when Vendor A's is more recent. Each input keeps its own filters. An error in the chosen argument is returned as an error, and an error in an argument that was not chosen does not change the result. This is how a Dimension combined from two accounting sources reads; see [Dimension mappings and shared Dimensions](/concepts/dimension-mappings).
+`last(A, B)` returns B's last value whenever B has one, even if A has a newer value. It uses A only when B is empty. See [shared Dimensions](/concepts/dimension-mappings).
 
 ### median
 
@@ -466,7 +466,7 @@ date(year, month, day)
 date(year(Date.Month), 12, 31)
 ```
 
-A month or day outside its range rolls into the next or previous month or year, so `date(2026, 13, 1)` is January 1, 2027. A year from 0 to 1899 has 1900 added. A fraction in the year, month, or day is dropped. Unlike Excel, February 29, 1900 does not exist. A year below 0 or above 9999, or a result outside the years 1 to 9999, returns `#NUM!`, and a value that is not a number returns `#VALUE!`. When the year, month, or day is empty, the result is empty.
+Out-of-range months and days roll into the next or previous period. For example, `date(2026, 13, 1)` returns January 1, 2027. Use four-digit years. Values from 0 to 1899 have 1900 added.
 
 ### edate
 
@@ -490,15 +490,11 @@ eomonth(Date.Month, 0)
 
 Use 0 for the date's own month, 1 for the next month, and -1 for the previous month. A fraction of a month is dropped. An empty date returns an empty value, and a result outside the years 1 to 9999 returns `#NUM!`.
 
-## Older names
+<a id="older-names"></a>
 
-These names still work in existing formulas. Write the preferred name in new ones.
+## Function aliases
 
-| Older name | Preferred name |
-| --- | --- |
-| `avg` | [`average`](#average) |
-| `stddev` | [`stdev`](#stdev) |
-| `variance` | [`var`](#var) |
+`avg`, `stddev` and `variance` are aliases for [`average`](#average), [`stdev`](#stdev) and [`var`](#var).
 
 ## Excel functions that are not available
 

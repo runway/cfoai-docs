@@ -54,8 +54,8 @@ Connect each QuickBooks Online company or Xero organisation separately. Connect 
 | Statements | Ask Ari which tables supply the figures in your reports. |
 | Currency | Confirm which currency your consolidated figures use. |
 | History | The full history of each table |
-| First sync | Can take many hours, because Fivetran copies every table's full history first |
-| Table choice | Setup shows a table picker. Required tables are locked. Tables for features your account does not use, **Multiple Currencies**, **Multiple Calendars**, or **Multi-Book Accounting**, start unchecked. After setup, Ari cannot turn off any of the 23 statement tables, and can turn one back on if it has stopped syncing. Ari can add another table, and can remove one that no saved query reads. A connection that syncs tables outside the 23 and has not finished its first sync can be narrowed to them: ask Ari to narrow the connection to the tables its reports read. Ari then starts a sync. Ari refuses when a saved query reads a table the change would turn off. Once a first sync has finished, the connection cannot be narrowed this way; ask Ari to remove tables one at a time. One failing table fails the whole first sync, so a failure on a table no statement reads says the connection can be narrowed; see [Sync failed](/reference/connection-statuses#sync-failed). |
+| First sync | Allow time for the full history. Check the statement periods before relying on totals. |
+| Table choice | Required tables stay selected. If the first sync fails on an optional table, ask Ari to sync only the tables your reports need. Check [which tables a source syncs](/guides/choose-synced-tables). |
 | You need first | A NetSuite admin creates an access token for the **Data Warehouse Integrator** role. Entering a different role ID with an existing token does not change what cfo.ai can see. |
 | Writes back | No |
 
@@ -67,7 +67,7 @@ If NetSuite hides a table the statements need, the connection reads **Missing ac
 | --- | --- |
 | How it connects | API key. Find or create one in Rillet under **Organization Settings → API access**. |
 | Standard or premium | Standard |
-| What syncs | Accounts, subsidiaries, custom fields, the income statement and balance sheet reports, customers, contracts, and invoices. Journal lines are Rillet's one optional table: each line with the entry's vendor or customer and its reporting fields, such as Department and Class, on the same row, plus a vendors table that names them. Every connection starts with journal lines turned off. Ask Ari to turn them on, for example "Sync journal lines from Rillet"; Ari starts a sync that loads every month the connection's history covers, newest first. Ask Ari to turn them off when nothing needs them; Ari refuses while a saved query reads them. The other Rillet tables always sync and cannot be turned off. |
+| What syncs | Accounts, subsidiaries, custom fields, income statement, balance sheet, customers, contracts and invoices. For vendor or department detail, ask Ari to turn on journal lines. They're off by default. |
 | Statements | Ask Ari to compare each report with the same period and subsidiary in Rillet. |
 | You need first | A Rillet API key |
 | Writes back | No |

@@ -45,8 +45,7 @@ description: "Find supported sources in Payments and commerce and check what eac
 | --- | --- |
 | How it connects | Through Fivetran's setup window; enter the credentials Brex asks for there. |
 | Standard or premium | Standard |
-| Saved queries | Ari writes them after the first sync, from the tables that synced, so their names and columns can differ between workspaces. A connection made before late November 2026 keeps the saved queries cfo.ai added to it then, one for each table that had synced: **Brex Cash Transactions**, **Brex Card Transactions**, **Brex Expenses**, **Brex Cash Statements**, and **Brex Card Statements**. |
-| Amounts | In the saved queries of an older connection, in currency units, such as dollars for USD. Brex stores every amount in the currency's smallest unit, such as cents, and those queries divide by that unit, so a ¥1,500 expense loads as 1,500. An amount in a currency whose precision cfo.ai does not know loads empty rather than as cents. Merchant category codes load as four-digit text, such as `0742`, not as numbers. |
+| What to check | Ask Ari which tables feed your report and verify the currency and units against one transaction. |
 | Writes back | No |
 
 ### Ramp
@@ -55,9 +54,7 @@ description: "Find supported sources in Payments and commerce and check what eac
 | --- | --- |
 | How it connects | Through Fivetran's setup window; enter the credentials Ramp asks for there. |
 | Standard or premium | Standard |
-| Saved queries | Ari writes them after the first sync, from the tables that synced, so their names and columns can differ between workspaces. A connection made before late November 2026 keeps the saved queries cfo.ai added to it then, one for each table that had synced: **Ramp Bills and Payments**, **Ramp Card Spend**, **Ramp Reimbursement Spend**, **Ramp Vendor Spend Totals**, **Ramp Cards**, **Ramp Spend Limits**, and **Ramp Card Balances**. |
-| What each query of an older connection keeps | **Ramp Bills and Payments** dates each bill by **Issue Date**, with **Due Date** and **Payment Date** beside it; a bill paid by card can also appear in card spend. **Ramp Card Spend** leaves out declined and errored transactions and keeps pending ones. **Ramp Reimbursement Spend** leaves out rejected, canceled, and failed reimbursements and keeps **Payment Direction**. **Ramp Vendor Spend Totals**, **Ramp Cards**, and **Ramp Spend Limits** are the current values at each sync, dated **Observed At**; they are not spend transactions. **Ramp Card Balances** keeps only the most recently synced balance. |
-| Amounts | In currency units, such as dollars for USD. Ramp stores bill, payment, reimbursement, vendor, and spend-limit amounts in the currency's smallest unit, such as cents, and the queries divide by the factor Ramp gives for that amount, or by the currency's standard precision; an amount with no usable factor loads empty. **Card Amount**, **Reimbursement Amount**, card limits, and card balances are already in currency units and load as Ramp reports them. |
+| What to check | Use the issue date for bills and the payment date for cash flow. Check that the report shows amounts in the right currency and units. |
 | Writes back | No |
 
 ### Other accounting, billing, and commerce systems

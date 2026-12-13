@@ -16,7 +16,7 @@ description: "Check the outcome of a scheduled run and see why a Trigger paused.
 | **Edit trigger** (pencil) | Opens **Edit trigger**. |
 | **Delete trigger** (trash can) | Opens **Delete [name]?**: **This trigger will stop running on its schedule. Runs already started will continue.** |
 | **Agent** | Who runs the Trigger: **Ari**, or the agent chosen for it. See [Agents](/reference/chat#agents). |
-| **Schedule** / **Time zone** / **Next scheduled** | The schedule, the time zone it runs in, and the next run, or **Nothing upcoming** for a paused Trigger and for a finished one-time Trigger. A Trigger that billing paused still shows its next scheduled time, because it turns back on by itself. A one-time Trigger shows no **Time zone** row; its date and time are written in your time zone. A schedule with its own time zone is described on that clock, such as **Daily at 2:15 PM**, with the note **Runs on [time zone] time. Next scheduled and history are shown in your timezone.** A schedule that runs in UTC is described in your time zone, with **Schedule and history are shown in your timezone.** |
+| **Schedule** / **Time zone** / **Next scheduled** | When the Trigger runs. **Nothing upcoming** can mean it’s paused or its one-time run has finished. |
 | **Instructions** | The saved instructions, with **Show full instructions** and **Show less**. |
 | **History** | **Open a run to see its conversation.** Every run, newest first, with its start time, its status, and, for a run that did not complete, its reason. **Show earlier** loads older runs. With none: **No history yet. Trigger runs will appear here.** |
 
@@ -55,6 +55,8 @@ The form has **Name** (placeholder **Weekday cash brief**), **Agent**, **Instruc
 - **Monthly**: **Day of month**, including **Last day**, which runs once a month on the month's last day, whatever its length. The line under the schedule, and the Trigger's row and details, then read **Last day of each month at [time]**.
 - **Advanced schedule**: **Edit advanced rule**, **Schedule expression ([time zone])**, a five-field cron expression read on that clock.
 
-The note under the schedule reads **Times in [time zone].**: your browser's time zone for a new Trigger or one that runs in UTC, and the Trigger's own time zone otherwise. Saving the schedule saves it with that time zone. A monthly day after the 28th adds **Months without this day are skipped. Choose Last day to run every month.** **Edit trigger** also has an **Enable trigger** switch (**Enabled** or **Disabled**). For a Trigger that billing paused, the switch reads **Enabled**; saving with it on keeps the automatic restart, and turning it off and saving keeps the Trigger paused. Turning a paused recurring Trigger back on starts no run for the times it missed; **Next scheduled** then shows its next scheduled time. Changing a finished one-time Trigger's date or time turns it back on. The buttons are **Create trigger** or **Save changes**, and **Cancel**.
+Check **Times in** before saving. To run at every month-end, choose **Last day**. A Trigger set for the 31st skips shorter months.
+
+Turning a recurring Trigger back on schedules its next run. It won't make up missed runs. Changing a completed one-time Trigger's date or time turns it on again.
 
 See also [The cfo.ai interface](/reference/interface).

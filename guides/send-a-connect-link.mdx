@@ -4,7 +4,7 @@ sidebarTitle: "Send a connect link"
 description: "Ask the person who holds a system's login, such as a founder or a controller, to connect QuickBooks, Ramp, or another source to your workspace, or to enter an API key, through a link that needs no cfo.ai account. Make the link in cfo.ai or ask Ari, see the links you sent, and turn one off."
 ---
 
-Send a connect link when the login a source needs belongs to someone outside your workspace, such as a founder whose QuickBooks you are setting up as their fractional CFO, or a controller who holds the Ramp sign-in. Whoever opens the link signs in to that source on a page that shows only that connection, and the connection lands in your workspace. A link you make in cfo.ai, or ask Ari for, is one anyone can open: no cfo.ai account is needed, and the opener sees none of your Pages, Model, or other connections. Ari can instead make a link that only a signed-in member of your workspace can open, when you ask for one.
+Send a connect link when someone else has the sign-in for a source. They can authorize the connection without seeing your Pages. Check the source and recipient before sending it.
 
 Send the link only to the person who should connect the source. It stops working after setup, when you turn it off or when it expires.
 
@@ -60,7 +60,7 @@ Ari posts the same card as for any connect link. Whoever opens the link sees a p
 
 ## What the person sees
 
-A link for one new source is headed **Connect [source]**, such as **Connect QuickBooks Online**, and opens that source's sign-in at once. When the person finishes, the page reads **[Source] connected** and **Your data is importing now. You can close this page.** A link for several sources is headed **Connect data to [workspace]**, or **Connect data to cfo.ai** in a workspace without a brand. It shows one card per source and a count, such as **1 of 3 connected**, and reads **All connected. You can close this page.** when every source is connected. Both pages read **Anyone with this link can connect [source] for [workspace] · Link expires [date]**, or **For members of [workspace] only · Link expires [date]** when only members of the workspace can open the link. A link for a lost connection is headed **Reconnect [source]** with **This connection stopped syncing. Sign in again to restore access.**
+A link for one source opens its setup. A link for several lists the sources to connect. After signing in, the recipient can close the window. Check **Connections** for the result.
 
 ## See the links you sent, and turn one off
 
@@ -77,13 +77,13 @@ To stop a link, ask Ari or turn it off in **Links sent**. Only someone who may c
     Give Ari the link you want to turn off. Check the source names before confirming.
   </Tab>
   <Tab title="By hand">
-    In **Links sent**, select **Turn off** on the link's row and confirm **Turn off this link? Whoever has it can’t use it anymore.** with **Turn off link**. When part of the link was already used, the question adds which sources stay connected. The row then reads **Turned off just now**, and a sign-in under way on that link stops too. If you can no longer change a connection the link names, the row reads **You can no longer change what this link connects.** and the link stays on.
+    In **Links sent**, choose **Turn off** next to the link and confirm. This stops people using the address. It doesn't disconnect sources they already connected.
   </Tab>
 </Tabs>
 
 ## If something goes wrong
 
-- The dialog says a source cannot go in the link, and why. A file upload, and a source whose setup someone else cannot continue, need you in the workspace: connect them yourself; see [Connect QuickBooks, Xero, NetSuite, or Rillet](/guides/connect-accounting) and [Connect other sources](/guides/connect-other-sources). The other reasons are not fixed that way: a connection with no setup to finish needs no link, a source cfo.ai has turned off waits for cfo.ai, and a connection or source you may not change needs an administrator.
+- If a source can't be included, connect it yourself or ask the owner for an export.
 - The dialog says the link would go over your plan's connection limit. Leave a source out of the link, or move to a plan with more slots; see [Plans, AI usage, and connection slots](/concepts/plans-and-usage#connection-slots-limit-what-you-can-sync).
 - The dialog says a source is left out of the link. Someone connected or removed the source while the dialog was open, so the link covers only what is left.
 

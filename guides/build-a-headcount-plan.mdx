@@ -1,50 +1,41 @@
 ---
 title: "Build a headcount plan"
-description: "Turn your HR system's employee records, or an uploaded roster, into a roster and a monthly headcount and payroll table, then add planned hires and see what they cost."
+description: "Forecast payroll by department, test planned hires and avoid counting an employee twice when they join."
 ---
 
-Ask Ari for a headcount plan to see who is employed each month, what they cost, and what planned hires will add. Ari builds a headcount Page from your employee records, with the formulas behind every number.
+Can we hire three salespeople in March? Build a monthly headcount plan to see what the hires would cost and how much cash would remain.
 
-Before you start, connect your HR or payroll system, such as Rippling, or upload an employee roster as a CSV; see [Connect payroll, HR, CRM, payments, or a database](/guides/connect-other-sources) or [Upload a CSV as a data source](/guides/upload-a-csv). Then set Last close to your last closed month; see [Set Last close and date defaults](/guides/set-dates-and-last-close). Months through Last close show what your records held. Later months carry each person's latest record forward and add your planned hires.
+[Connect HR or payroll](/guides/connect-other-sources) or [upload a roster](/guides/upload-a-csv). Without a roster, tell Ari how many people work in each department and what you expect to pay them.
 
 <Steps>
-  <Step title="Ask Ari for the plan">
-    > Build a headcount plan by department from our Rippling data, with loaded payroll cost.
+  <Step title="Build the plan">
+    > Build a headcount plan by department from our employee records. Show salary, employer taxes and benefits separately. Flag any estimates.
 
-    Ari reads the connection's fields and finds what the plan needs:
-
-    - Employee ID, which tells people apart. Two people with the same name stay two people.
-    - Start date and termination date, which decide who is employed in each month. An empty termination date means the person is still employed.
-    - Pay and how it is paid, such as annual, monthly, or hourly. Hourly pay needs an hours assumption, which Ari keeps as an input you can edit.
-    - Department, which groups people on the monthly table.
-
-    Job title, employment type, location, pay currency, and other fields come along when the source has them. Name the Page you want, or accept Ari's name for it.
+    Check the roster for a unique employee ID, department, start and end dates, pay rate and pay frequency. For hourly employees, check the hours assumption.
   </Step>
-  <Step title="Check the two tables">
-    The Page has two tables built from the same records:
+  <Step title="Reconcile one month">
+    Compare the headcount and payroll for one department with your payroll report. Check a person who started midmonth.
 
-    - A roster, with one row per employee, keyed by Employee ID, and each field in its own column. It shows each person's latest values. To show each person's name as the row name instead of the ID, see [Show a field, such as Name, as the row names](/guides/format-a-table#show-a-field-such-as-name-as-the-row-names).
-    - A monthly table of headcount and payroll cost, grouped by department. Each month reads each person's latest record dated in that month. A month with no record yet, such as a future month, carries the last one forward.
-
-    A connected HR system saves each sync's values as a dated record, so a raise or a transfer made after you connect shows in the month it happened. The dated records start with the first sync, so they hold no earlier pay rate or department. Some HR systems, such as Justworks, also sync their past payroll runs; [HR and payroll](/reference/payroll#hr-and-payroll) lists what each system syncs, and you can ask Ari to use those runs for what you paid in earlier months. A one-time roster upload has no history at all. In both cases Ari forecasts forward from the roster and tells you the date the roster is from. It does not apply a person's current pay or department to earlier months. Start and termination dates still decide which months count each person.
+    By default, headcount includes anyone employed during the month. Pay reflects the days worked. If you report headcount on the last day of the month, tell Ari.
   </Step>
-  <Step title="Check how Ari counts and pays">
-    Ari follows these conventions unless you tell it otherwise:
+  <Step title="Test a hiring decision">
+    > Create a Scenario with three sales hires starting in March at \$120,000 a year each. Compare payroll and ending cash with Main for the next two quarters.
 
-    - A month's headcount counts everyone employed at any point in the month, so the start month and the termination month both count. If you report month-end headcount, say so.
-    - Annual pay divided by twelve is a full month's pay, and a monthly rate is a month's pay as it stands. A start or termination month is paid for the days employed in it.
-    - Loaded cost, such as employer taxes and benefits, comes from your records when they hold it. The employee records an HR connection brings in hold pay, target bonus, and on-target commission, and no employer taxes or benefits. A system that also syncs payroll runs and benefits holds them in its own tables; ask Ari to use them. Otherwise Ari usually adds a loaded-cost assumption as an input you can change, and names it in its reply.
-  </Step>
-  <Step title="Add planned hires">
-    > Add three sales hires starting in March at \$120,000 a year each.
-
-    Ari adds the planned hires as rows you can edit, each with a department, start date, and pay. A row holds one hire, or several hires that start together on the same pay, with a headcount, such as one Sales row that counts three. If you want one row per person, say so. When you move a start date, headcount and payroll move with it. A planned hire is a row in your Model, not a record from your HR system, so a sync does not change it. When a planned hire starts and appears in your records, ask Ari to take that hire out of the plan so nobody is counted twice: lower the planned row's headcount by one, or remove the row when it holds only that hire. Ari also looks for this before it reports payroll. When a planned hire has the same name as someone in your records, or the same role and start month, Ari names the pair and each one's monthly pay before it gives a payroll total, and keeps both until you say which to keep. Two different people with the same role and start month can be named this way too, so say when they are not the same person. Ari adds the hires to the chat's Scenario, and names it in its reply when it is not the Scenario on screen; see [Each chat works in one Scenario](/concepts/scenarios#each-chat-works-in-one-scenario). To try a hiring plan without changing your main plan, ask for it in a Scenario:
-
-    > Create a Scenario with three more sales hires and show how they affect payroll and cash over the next two quarters.
+    At full pay, the three hires add \$30,000 a month in salary before benefits and taxes. Check that figure in the first full month. Move the start date and compare the cash balances again.
   </Step>
 </Steps>
 
-If you have no roster at all, tell Ari how many people you employ, in which departments, and roughly what they cost. Ari creates a row for each person, named by role and numbered, such as Software Engineer 2, or one row with a headcount for a group of people in the same role. Each row's pay is a rate for its role, and Ari reconciles the rows to the totals you gave.
+## How do I avoid counting a new hire twice?
+
+When a hire appears in payroll, remove the matching planned hire or reduce the planned headcount. An HR sync leaves planned rows in place.
+
+> Compare planned hires with the latest roster. Show possible duplicates by name, start month, role and pay before changing anything.
+
+Check each match. Two people can start in the same role in the same month. If one planned row covers three hires and one has joined, reduce the planned count to two.
+
+## Can I use today's roster for past payroll?
+
+A current roster doesn't tell you when someone got a raise or changed departments. Use historical payroll runs for earlier months where available. Otherwise, check the roster date and use those pay rates for the forecast.
 
 ## Related
 

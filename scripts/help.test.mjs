@@ -69,6 +69,37 @@ test("Public help omits technical limits and fits a complete read", async () => 
 
 const questions = [
   [
+    "Why didn't my changes in Google Sheets update the forecast?",
+    "guides/connect-a-google-sheet",
+    /connection manager/i,
+    /ask Ari to keep the Model updated/i,
+  ],
+  [
+    "How do I avoid counting a new hire twice?",
+    "guides/build-a-headcount-plan",
+    /reduce the planned headcount/i,
+    /roster/i,
+  ],
+  [
+    "Why is my variance negative when actual revenue beat plan?",
+    "guides/compare-scenarios",
+    /current − compared/i,
+    /compared − current/i,
+    /baseline/i,
+  ],
+  [
+    "How do I get a correction to an older month into my report?",
+    "guides/refresh-data",
+    /older month/i,
+    /full history/i,
+  ],
+  [
+    "Why does my cash forecast start at zero after I close a month?",
+    "guides/forecast-cash",
+    /closing balance/i,
+    /Actuals formula/i,
+  ],
+  [
     "Can board members see data behind a chart on a Page I share?",
     "guides/share-a-page",
     /rows the chart never draws/i,

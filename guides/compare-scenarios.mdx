@@ -1,10 +1,10 @@
 ---
 title: "Compare Scenarios side by side"
 sidebarTitle: "Compare Scenarios"
-description: "Show another version of your plan, or an earlier period, beside a table's values: compare Scenarios or time periods, choose the variance measures, see how Variance and Variance % are calculated, and keep a table on one Scenario so one Page can show two Scenarios in separate tables."
+description: "Compare two plans or time periods, choose the baseline and understand the sign of a variance."
 ---
 
-Use a comparison when you want to see two versions of your plan, such as Main and a Scenario, or this period against an earlier one, on the same table. A comparison is saved with the table, so everyone who opens the Page sees it, including readers of a share link.
+Compare two Scenarios or periods on one table. Everyone who can read the Page can see a comparison saved on it, including people with a share link.
 
 <Tabs>
   <Tab title="Ask Ari">
@@ -71,11 +71,26 @@ You need a desktop browser, permission to edit the table on its Page, and access
   </Tab>
 </Tabs>
 
-The list holds your Snapshots as well as your Scenarios, and a table set to a Snapshot follows the same rules. A value, formula, row, column, or format you change in such a table saves in the Scenario or Snapshot it shows, not in the Scenario the Page is open in. The choice itself is saved with the table in the Page's Scenario. A reader who cannot open the chosen Scenario or Snapshot sees a note in place of the table's values. A spreadsheet download writes the table with the chosen Scenario's or Snapshot's numbers, or leaves the table out when the person downloading cannot open it. The rules and messages are in [A table that always shows one Scenario](/reference/table-blocks#a-table-that-always-shows-one-scenario).
+A fixed table shows its chosen Scenario or Snapshot even when you open the Page in another Scenario. Edits to the table's values, formulas and layout go to the version it shows.
+
+Readers without access to that version see a notice. Their exports omit the table. See [Fixed Scenario](/reference/table-blocks#a-table-that-always-shows-one-scenario).
 
 ## How Variance and Variance % are calculated
 
-In a Scenario comparison, the table's **Variance formula** sets the direction. With **Compared − Current**, the default, **Variance** is the compared Scenario's value minus the value in the Scenario you are viewing. **Variance %** is that difference divided by the absolute value of the viewed value, and is blank when the viewed value is zero or empty. With **Current − Compared**, **Variance** is the viewed value minus the compared Scenario's value. **Variance %** is that difference divided by the absolute value of the compared value, and is blank when the compared value is zero or empty. For example, when you view Main with revenue of \$120 beside a board plan of \$100, **Compared − Current** shows -\$20 and -16.7%, and **Current − Compared** shows +\$20 and +20%. The choice is saved with the table and applies to every Scenario the table compares. **Reset** returns it to **Compared − Current**. In a time comparison, **Variance** is the current period minus the earlier one, and **Variance %** is that difference divided by the absolute value of the earlier period's value. It is blank when the earlier value is zero or empty. Dividing by the absolute value gives **Variance %** the same sign as **Variance**: a loss that shrinks from -4 to -2 has a **Variance** of +2 and a **Variance %** of +50%. An Excel download writes **Variance** and **Variance %** as formulas in the same direction, with the same divisor. Whether a positive variance shows as good or bad depends on the Variable's **Variance colors** setting, **Higher is better** or **Lower is better**. Change it on the Variable, and every table that shows it follows; see [Format and arrange a table](/guides/format-a-table).
+Why is the variance negative when revenue beat plan? Check which Scenario the table subtracts. The default subtracts the current Scenario from the one you added.
+
+Suppose you have Main open. Actual revenue is \$120 in Main and \$100 in the budget Scenario.
+
+| Variance formula | Difference | Variance % |
+| --- | --- | --- |
+| **Compared − Current** (default) | \$100 − \$120 = −\$20 | −16.7% |
+| **Current − Compared** | \$120 − \$100 = +\$20 | +20% |
+
+For actuals minus budget, choose **Current − Compared** in this example. The choice applies to every Scenario comparison on the table. **Reset** restores the default.
+
+The percentage divides the difference by the absolute value of the number you subtract. A zero or blank baseline leaves the percentage blank. For a time comparison, the earlier period is always the baseline.
+
+A positive difference can be good for revenue and bad for costs. [Variance colors](/guides/format-a-table#why-a-number-is-green-or-red) control how it appears.
 
 ## Related
 

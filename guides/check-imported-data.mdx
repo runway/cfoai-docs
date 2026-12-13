@@ -24,7 +24,7 @@ QuickBooks Online and Xero load your three most recent complete months first and
 
 ### Last close is not the month you think
 
-Your Model's **Last close**, your month-end, decides which months read as Actuals. In months after it, a Variable with a Forecast formula calculates that formula instead of reading your books. A Variable that only reads its connected column, with no Forecast formula, reads your books through Last close and shows its type's default after it, 0 for a number and an empty value for a date or text, so last month's postings appear once Last close includes that month. If last month still shows forecast numbers or zeros, move Last close; see [Set Last close and date defaults](/guides/set-dates-and-last-close) and [Connected data before and after Last close](/concepts/actuals-and-forecast#connected-data-before-and-after-last-close).
+Check **Last close**. A date after it uses Forecast formulas, even when the source already has actuals for that month. See [Actuals and Forecast](/concepts/actuals-and-forecast).
 
 ### A saved query filters rows on purpose
 
@@ -38,7 +38,7 @@ When two sources describe the same thing, a total can add both. For example, sal
 
 ### The source changed after the last sync
 
-A correction you made in your books reaches cfo.ai at the next sync, but QuickBooks Online re-reads only the last three months each night, plus, for a company that reports in one currency, the older months of the same fiscal year when the balance sheet's year-to-date net income differs from the stored months by one constant amount; see [QuickBooks Online](/reference/accounting#quickbooks-online). For any other older month, ask Ari to re-import the full history; see [Refresh data](/guides/refresh-data#re-import-past-months).
+If a correction to an older month hasn't appeared after a refresh, [re-import the affected history](/guides/refresh-data#re-import-past-months) and compare the corrected account again.
 
 ### The opening cash balance is an estimate
 
@@ -70,7 +70,7 @@ When the file or table holds more rows than your Model, Ari explains what the qu
 
 ## Read the saved queries
 
-Open the connection's page and find **Queries**. Each saved query shows when it last ran, such as **Ran 2 hours ago · Completed**, with **Show SQL** and **Copy SQL**. The queries are read-only there. To change one, ask Ari. Ari shows you what a change would remove from your Model before it saves. [How imported data loads](/reference/imported-data#saved-queries) lists the rules.
+On the connection page, check **Queries**. A current connection with a failed query can still show old numbers. Ask Ari to compare the last successful query with the newest source records.
 
 ## Fix a source that has no date column
 
@@ -86,7 +86,7 @@ A code or ID can load as a Variable that adds up, such as a store number summed 
 
 > Load Store Number as a Dimension instead.
 
-Ari switches the column in place, so formulas, tables, and filters that use it keep working, and later syncs keep the new role. A number column that becomes a Dimension keeps number items, so leading zeros do not come back. To keep them, ask Ari to load the column as text under a new name. A column that feeds a Dimension other queries also feed cannot switch roles for one query; Ari names the shared Dimension instead. [How imported data loads](/reference/imported-data#how-columns-become-variables-and-dimensions) explains how roles are first chosen.
+Ask Ari to show which formulas, tables and filters use the column before changing it. After the change, check a total and a breakdown. Later syncs keep the current column role.
 
 ## Check that the import ties to your accounting system
 
@@ -96,7 +96,7 @@ The optional **Source tie-out** Skill checks that the statements imported from Q
 
 ## Check a rebuilt workbook against the file
 
-When Ari rebuilds a workbook as a Model, it records its checks in a **Workbook tie-out** table on the import summary Page: the workbook's value, the value cfo.ai calculates, and the difference for each rebuilt table's total or last row. The table does not hold every cell; to compare every number, ask Ari to check every cell against the workbook. The table recalculates with your Model, so a later edit that breaks a tie shows as a difference. [Workbook imports](/reference/imported-data#the-workbook-tie-out-table) describes its columns. If your import has no such table, or you want every difference explained, see [Import an existing spreadsheet model](/guides/import-a-spreadsheet-model).
+Open **Workbook tie-out** on the import summary Page. Compare the source and Model values for the same period. Ask Ari to explain each difference before you use the rebuilt forecast.
 
 ## Run a Model audit
 

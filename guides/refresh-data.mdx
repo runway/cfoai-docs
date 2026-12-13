@@ -1,66 +1,61 @@
 ---
 title: "Refresh data or change when it refreshes"
 sidebarTitle: "Refresh or schedule a sync"
-description: "Sync QuickBooks or another connected source now with Sync now or by asking Ari, stop a running sync, re-import past months after you fix them in your books, and change the time a connection refreshes each night."
+description: "Refresh a connection now, pick its daily refresh time or bring in a correction to an earlier month."
 ---
 
-Use this guide when you need new numbers before the nightly sync, when you corrected a past month in your books, or when a source publishes its data after the nightly run and lands a day late. Integrations sync once a day on their own. Uploads, Google files, and MCP servers work differently; see [Sources that refresh differently](#sources-that-refresh-differently).
+If you changed a number in your books and need it in a report today, refresh the connection. Check the corrected number before sharing the report.
 
 ## Refresh a connection now
 
 <Tabs>
   <Tab title="Ask Ari">
-    > Refresh QuickBooks and tell me when the import has finished.
-
-    A line above the message box reads **Syncing** with the connection's name. Select it to see the sync's two steps, **Sync source data** and **Run saved queries**, with **View connection** and **Stop**. You can keep working. When the sync finishes or fails, Ari tells you in the same chat.
+    > Refresh QuickBooks and tell me when it's finished. Check September revenue against the updated P&L.
   </Tab>
   <Tab title="By hand">
-    Open the connection's page by selecting its row in the sidebar, and select **Sync now** beside its status. It is offered to people who manage connections, on a linked integration's page, when neither **Retry** nor **Reconnect** is offered. While the sync runs, the button reads **Syncing…** and is off. If the sync cannot start, a notice titled **Couldn't start sync** gives the reason. An uploaded file offers **Update file** instead, and an MCP server or API has no **Sync now**. [Connection actions](/reference/connection-statuses#connection-actions) lists when each action is offered.
+    <Steps>
+      <Step title="Open the connection">
+        Select the source in the sidebar. You need permission to manage connections.
+      </Step>
+      <Step title="Select Sync now">
+        When the refresh finishes, check **Last synced** and compare the affected account with your books.
+      </Step>
+    </Steps>
   </Tab>
 </Tabs>
 
-A refresh reruns the connection's saved queries as they are. If the refresh brings in a table nothing reads yet, ask Ari for a saved query over it.
-
-## Stop a running sync
-
-In the chat where you asked Ari for the sync, select the **Syncing** line above the message box, then **Stop**. A sync you started with **Sync now** shows no line in a chat; ask Ari to stop that connection's sync. Ari can stop the whole import, including one that is still writing its saved queries. The connection reads **Stopped**, with **This sync was stopped before it finished.** Nothing broke, and the data from the last finished sync stays. Select **Retry** on the connection when you want to run it again.
+If you see **Retry** or **Reconnect** instead, [fix the connection](/guides/fix-a-connection) first. If a new source table has arrived but the report doesn't use it, ask Ari to include it.
 
 ## Re-import past months
 
-The nightly refresh does not always re-read your whole history. QuickBooks Online re-reads the last three months, or the whole history when it has not synced for more than a month. For a company that reports in one currency, it also re-reads the older months of the same fiscal year when the balance sheet's year-to-date net income differs from the stored months by one constant amount, which is what an edit to an older month looks like, and the balance sheet of any older month that an earlier refresh still owes; see [QuickBooks Online](/reference/accounting#quickbooks-online). Any other correction to an older month reaches cfo.ai only when you re-import the full history. QuickBooks vendor bills, bill payments, and vendor credits are the exception: every sync reads all of them again, so a payment or an edit on an old bill arrives without a re-import. Xero re-reads its trial balance and balance sheet for its whole range every night, and reads only the invoices, bills, credit notes, and payments that changed in Xero since the last sync. Sources that sync through Fivetran keep each table's full history.
+A routine refresh can miss a correction to an older month. Ask Ari to re-import the full history, then compare the corrected month with the source.
 
-A full-history refresh is available for QuickBooks Online, Xero, Plaid, Stripe (Direct), and Rillet. It re-reads the history and, unless you name a starting year, reruns the connection's saved queries into Main. Ari tells you in the same chat when it has finished. Only QuickBooks Online and Xero take a starting year; Plaid, Stripe (Direct), and Rillet re-read their whole history. To re-import QuickBooks Online or Xero, ask Ari:
+> We corrected last year's books. Re-import the full QuickBooks history and check the June cash balance.
 
-> I corrected last year's books in QuickBooks. Re-import the full history.
-
-To reach further back than January 1 of last year, name the first year, 2015 or later:
-
-> Re-import QuickBooks' full history from 2021.
-
-A re-import from a year you name loads the source's months only; it is the one full-history refresh that does not rerun the saved queries. If your Pages lack the older months after Ari reports that the import finished, ask Ari to rerun the connection's saved queries; the next nightly refresh reruns them too.
-
-The months a full-history import brings in stay through later refreshes. A full-history import is slower than a routine refresh. Ari needs no separate approval for one: it starts the import when you ask, and it can start one itself when a first sync left earlier months out and nothing else is loading them.
+QuickBooks Online, Xero, Plaid, Stripe (Direct) and Rillet support a full-history refresh. For QuickBooks Online or Xero, you can also name a starting year. In that case, ask Ari to rerun the saved queries so your reports include those months.
 
 ## Change when a connection refreshes
 
-Integrations refresh in a shared nightly run that starts at 02:00 UTC, which is 7 PM Pacific the evening before during daylight saving time. Each workspace's connections start at the workspace's own fixed point within the hour after that, so they may begin up to an hour later, at the same time every night. The saved queries run once every source has finished syncing, or at a cutoff for the sources that have finished by then; a source still syncing at the cutoff gets its queries after its sync ends, so a slow sync does not cost the night's refresh. The cutoff and the late-sync window are in [Refresh schedule](/reference/imported-data#refresh-schedule). If a source publishes the day's data after that, give the connection its own time:
+Choose a time after the source publishes its daily numbers. Include your time zone.
 
-> Refresh QuickBooks at 6:30 AM Pacific every day.
+> Refresh QuickBooks every day at 6:30 AM PT, after our bookkeeper posts the prior day's transactions.
 
-Ari saves the time and time zone on the connection. From the next nightly run, the connection refreshes once a day at that time, without the workspace's delay, and reruns its saved queries when the refresh finishes. A time you set this morning takes effect tomorrow. To return the connection to the shared run, ask Ari to clear its refresh time. Ari tells you each connection's refresh time when you ask about your connections.
+The new time takes effect on the next daily cycle. Ask Ari to confirm the schedule or to clear it and return to the default nightly refresh.
+
+## Stop a running sync
+
+If you started the refresh in chat, select **Syncing** above the message box, then **Stop**. Otherwise, ask Ari to stop the sync by name. The last completed data stays available. Choose **Retry** on the connection to start again.
 
 ## Sources that refresh differently
 
-- CSV uploads never refresh. Upload the new version; see [Upload a CSV as a data source](/guides/upload-a-csv#replace-the-file-with-a-newer-version).
-- Google Sheets and Google Drive files are re-read every night, and when you ask Ari. An unchanged file starts no update. A file connected from a chat updates your Model only after the person who connected it asks Ari to keep the Model updated; see [Turn automatic updates on or off](/guides/connect-a-google-sheet#turn-automatic-updates-on-or-off).
-- MCP servers and APIs are called live when Ari needs them. A sync setup Ari saved for one refreshes nightly like an integration, and can take its own time. For people who can manage workspace settings, the connection's page shows each setup's **Schedule**, such as **Daily at 2:00 AM** in your time zone, and, when the connection is scheduled, its **Next run**; see [Sync setup rows](/reference/connected-services#sync-setup-rows).
-- A source with no integration that Ari fetches for you is fetched again once a day, and can take its own time. Its tables have no refresh of their own: to get newer data sooner, ask Ari to fetch from the source again. See [Bring in data from a source that has no integration](/guides/connect-other-sources#bring-in-data-from-a-source-that-has-no-integration).
+- **CSV uploads** stay as uploaded until you [replace the file](/guides/upload-a-csv#replace-the-file-with-a-newer-version).
+- **Google Sheets and Drive** can receive a newer file without changing the Model. Check [automatic updates](/guides/connect-a-google-sheet#turn-automatic-updates-on-or-off).
+- **MCP servers and APIs** answer live requests. To copy data regularly, [ask Ari to save a sync](/guides/give-ari-another-service#copy-a-services-data-into-your-model-every-night).
+- For a source Ari fetches directly, ask Ari to refresh the source by name.
 
 ## If a refresh does not run
 
-If the workspace has no active plan, or its billing is locked, the nightly refresh skips the workspace. A refresh you ask for does not start either, from Ari or from **Sync now**; [Messages in a chat](/reference/connection-setup#messages-in-a-chat) gives the message. Once the workspace has an active plan again, the next nightly refresh runs as usual. Choosing a plan starts no sync by itself, so ask Ari to refresh a connection, or select **Sync now**, when you want the data sooner.
-
-If the sync fails, the connection shows why and offers the fix. See [Fix a connection that needs attention](/guides/fix-a-connection).
+Check whether the workspace has an active trial or plan. If billing is locked, ask a workspace admin to [restore access](/reference/plans-and-billing#when-the-workspace-locks). Otherwise, open the connection and follow the [status instructions](/guides/fix-a-connection).
 
 ## Related
 

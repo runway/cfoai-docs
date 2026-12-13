@@ -1,12 +1,12 @@
 ---
 title: "Forecast cash and cash runway"
 sidebarTitle: "Forecast cash"
-description: "Have Ari forecast your monthly cash balance and cash runway, from the cash on your balance sheet plus forecast inflows and outflows, add a 13-week weekly view, and test a raise or a spending cut in a Scenario."
+description: "Find the month cash falls below your minimum. Compare hiring, financing or spending decisions in a Scenario."
 ---
 
-Ask Ari for a monthly cash forecast to see how long your cash lasts and what would change that. The forecast names the month cash falls below your minimum or runs out, and you can test the decisions that move that month. People also call this a burn forecast or a cash runway model.
+Ask Ari how long your cash will last and which decision would change that date. Start with a monthly forecast, then add a weekly view if the timing of payments matters.
 
-Before you start, connect your accounting system so the forecast starts from the cash on your balance sheet; see [Connect QuickBooks, Xero, NetSuite, or Rillet](/guides/connect-accounting). A revenue and expense forecast gives Ari the money coming in and going out; see [Build a revenue and expense forecast](/guides/build-a-forecast). Without either, tell Ari your cash balance and your main costs. Ari saves them as inputs you can edit, and its reply names which numbers are its estimates and what each rests on.
+Use the closing cash balance from [your books](/guides/connect-accounting) and a [revenue and expense forecast](/guides/build-a-forecast). If you're starting from estimates, give Ari your current cash balance and expected receipts and payments.
 
 <Steps>
   <Step title="Ask for a monthly cash forecast">
@@ -32,7 +32,9 @@ Before you start, connect your accounting system so the forecast starts from the
   <Step title="Add a 13-week view, if you need one">
     > Build a 13-week cash forecast by week, starting next week.
 
-    Ari builds a weekly table and writes formulas for weeks, because formulas written for months do not fill week columns. Your synced balance sheet holds one cash balance for each month, so weekly actuals need a source with a date on every transaction. A Xero connection syncs its journals with their dates, a QuickBooks Online connection syncs its dated bank postings, and with any accounting system you can also connect a US bank, which syncs its posted transactions with their dates. Ask Ari for a saved query of the dated transactions, or, for Xero, of the dated cash movements, because a journal also holds lines that move no cash. On a new Xero connection, a saved query that runs before the whole history has loaded holds only the months loaded so far, and the sync runs it again when the history finishes. A connection made before late November 2026 may already have one: **Xero Cash Flow**, **QuickBooks Bank Movements**, or **Plaid Transactions** for a bank. See [QuickBooks Online](/reference/accounting#quickbooks-online), [Xero](/reference/accounting#xero), and the **Other banks** row in [Check whether your system is supported](/reference/integrations#check-whether-your-system-is-supported). Or upload a bank export; see [Upload a CSV as a data source](/guides/upload-a-csv).
+    A monthly balance sheet can't tell you which week a payment cleared. Use dated bank transactions, [upload a bank export](/guides/upload-a-csv) or ask Ari to use cash movements from your accounting system.
+
+    Check the opening balance and one week's receipts and payments against the bank. Ask Ari to exclude journal entries that didn't move cash.
   </Step>
   <Step title="Test a raise or a cut in a Scenario">
     Try each decision in its own Scenario, so Main stays as it is:
@@ -51,13 +53,13 @@ Your cash actuals move forward when Last close moves past a month; see [Actuals,
 
 ## If your cash forecast starts at 0 after you close a month
 
-Give cash a formula that covers the month that moved into Actuals. A Variable with a Forecast formula and no Actuals formula has nothing covering that month, and a balance that reads its previous month runs forward from the 0 it finds there. On the table, the closed month's own cell can show empty, because no formula covers it and nothing is typed there, while a formula that reads it still gets 0; see [What moving Last close changes](/concepts/actuals-and-forecast#what-moving-last-close-changes). Ask Ari for the Actuals side:
+Check the cash balance in the month you just closed. A Forecast formula stops applying when the month moves to Actuals. If nothing replaces it, the next month can start from zero even when the closed cell looks blank.
 
 > Cash reads 0 in the month we just closed. Give cash an Actuals formula that reads the cash accounts on our balance sheet, so the forecast carries forward from the closed balance.
 
 If no accounting system is connected, ask Ari to save the cash formula for Actuals as well as Forecast, and to enter the closing balance in the month you closed. The entered balance shows in that month, and each month you close afterward calculates from the month before it.
 
-When Ari moves Last close, it names the Variables the move leaves without a formula in the months that changed side; a move you make by hand does not. See [Ari's save warnings](/reference/formula-errors#aris-save-warnings).
+Check that the first Forecast month now starts from the closing balance. See [What moving Last close changes](/concepts/actuals-and-forecast#what-moving-last-close-changes).
 
 ## Related
 

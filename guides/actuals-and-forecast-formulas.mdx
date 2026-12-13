@@ -4,9 +4,9 @@ sidebarTitle: "Actuals and Forecast formulas"
 description: "Give a Variable one formula for closed months (Actuals) and another for later months (Forecast), such as imported payroll before Last close and headcount times salary after it."
 ---
 
-Use separate formulas when closed months should show what your books recorded and later months should show a plan. For example, Payroll can read QuickBooks through **Last close** and calculate Headcount times Average Salary after it. Every workspace has two formula ranges: Actuals, the months through Last close, and Forecast, the months after it. A Variable can have a formula for each. To understand the boundary, read [Actuals, Forecast, and Last close](/concepts/actuals-and-forecast). To move it, see [Set Last close and date defaults](/guides/set-dates-and-last-close).
+Give a row an **Actuals** formula for closed months and a **Forecast** formula for the months ahead. First [check Last close](/guides/set-dates-and-last-close).
 
-A formula range applies only to a formula saved for periods, and that formula fills only the periods it was saved for. Save it for the Model's base periods: months, unless your Model uses another grain. A formula you save on a row of a table with those periods already covers them, and a row on a table with no periods has one formula for every period. Write range formulas on a table at the base grain. In a monthly Model, a formula written on a table by year is saved at year grain and fills only the year cells; the month cells do not read it.
+Match the formula to the periods you want to fill. A monthly formula fills months. A yearly formula fills years.
 
 <Tabs>
   <Tab title="Ask Ari">
@@ -46,7 +46,7 @@ A formula range applies only to a formula saved for periods, and that formula fi
   </Tab>
 </Tabs>
 
-Check the first Forecast month after you save. A formula that reads the previous month, such as `` `Cash Balance`[-1] + `Net Cash Flow` ``, starts from the last Actuals month, so that month needs a value. Save a formula that reads the previous month for both Actuals and Forecast: with a Forecast formula alone, a month you later close has no formula and reads 0. When the Variable's actuals come from your accounting system, give Actuals a formula that reads those accounts instead. See [If your cash forecast starts at 0 after you close a month](/guides/forecast-cash#if-your-cash-forecast-starts-at-0-after-you-close-a-month).
+Check the first Forecast month after you save. A balance carried forward from the prior month needs a closing value in Actuals. Use your books for that value, or cover both ranges and enter a starting balance. See [Cash starts at zero](/guides/forecast-cash#if-your-cash-forecast-starts-at-0-after-you-close-a-month).
 
 If a number you typed into one month still shows after that month closes, it was saved with no range. Clear the cell to show the actual.
 
@@ -70,7 +70,7 @@ On a table that shows days, weeks, months, quarters, half-years, or years, the f
 
 A row that cannot split by range, such as a row with no dates, shows its one formula in the first formula column shown.
 
-In a Model that calculates by month, a formula written for months fills month cells only. On a table of years, half-years, quarters, weeks, or days, a row with no formula for those periods shows its monthly formula in each column, Actuals or Forecast, dimmed, so you can read it without changing the table's grain. The dimmed formula is for reading only: it does not fill the cells beside it, so their values stay as they were. A column whose range has no monthly formula either shows 0. You cannot edit a dimmed formula there: switch the table to **Monthly** to change it, or select [**All formulas** in the formula bar](/reference/table-formulas#all-formulas-in-the-formula-bar) and choose **Edit** on the formula. A formula saved for the table's own periods shows at full strength and edits as usual. See [What colors and marks mean](/reference/table-formatting#what-colors-and-marks-mean).
+If a yearly table shows a dimmed monthly formula, switch to **Monthly** to edit it or choose **All formulas → Edit**. The dimmed formula is there for reference. It doesn't calculate the year. See [What colors and marks mean](/reference/table-formatting#what-colors-and-marks-mean).
 
 ## Related
 

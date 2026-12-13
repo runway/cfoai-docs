@@ -4,7 +4,7 @@ sidebarTitle: "Check numbers against your books"
 description: "Compare a report with your books and trace a difference to the source."
 ---
 
-When a number in cfo.ai does not match your books, compare one closed month with the source and have Ari list every account that differs. Most differences come from a handful of causes, and each one has a quick check.
+Start with one closed month. Compare the same company, dates and accounting basis on both reports.
 
 ## Compare one closed month with your books
 
@@ -20,7 +20,7 @@ Ari reads your Model and the synced source side by side and names each differenc
 
 QuickBooks Online and Xero load your three most recent complete months first and the rest of your history after, so older months can be missing for a while. Numbers that reach your Model before the history finishes cover only the months loaded so far. When the history finishes, the sync runs every saved query again, and the older months arrive without anything from you. Ask Ari which periods have loaded:
 
-> Which months has our QuickBooks connection loaded?
+Check the earliest month available. With QuickBooks Online and Xero, recent months can appear before the rest of your history.
 
 ### Last close is not the month you think
 
@@ -28,7 +28,7 @@ Check **Last close**. A date after it uses Forecast formulas, even when the sour
 
 ### A saved query filters rows on purpose
 
-A saved query brings in only the rows your Model needs, so your Model can hold fewer rows than the source. Ask Ari what the query keeps and what it leaves out before you treat a smaller count as missing data.
+A saved query selects which records feed the Model. Ask Ari which filters it applies and whether the missing accounts are included.
 
 ### The same cost is counted twice
 
@@ -50,23 +50,19 @@ Ask Ari to reconcile it month by month:
 
 > Check that assets equal liabilities plus equity for every month, and name the accounts behind any gap.
 
-An amount the source did not classify loads into the statement's unclassified amount, and it stays part of the total, so Ari can name it. A Xero statement that is out of balance because many credit cards sit under **Current Liabilities** does not correct itself at a sync, because cfo.ai no longer updates the **Xero Balance Sheet** query it added to older connections. Ask Ari to check how the query files those accounts; see [Xero](/reference/accounting#xero).
+Unclassified amounts still count toward the total. Ask Ari which accounts need a category before moving any amount.
 
 ## Trace a number to its source rows
 
-Right-click a cell and choose **Mention cell in chat**, then ask "Where does this number come from? Show me the source rows." Ari shows the formula and the source rows behind the value. See [Ask Ari about a number](/guides/ask-about-a-number). To split a total into the items that make it up, see [Break a number down](/guides/break-down-a-number).
+Right-click the cell and choose **Show source**. To see the underlying transactions, choose **Mention cell in chat** and ask Ari to list the rows that add up to the amount.
 
 ## Check which periods loaded
 
-Ask Ari, or open the connection's page: when two or more tables have synced, **Source tables** shows each table's **Last synced** time and the date its **Data through** reaches. [The connection's page](/reference/connection-statuses#the-connections-page) says what each date means.
+Ask Ari for the earliest and latest transaction dates in the table you need. **Last synced** on the [connection page](/reference/connection-statuses#the-connections-page) tells you when the data refreshed.
 
 ## Check how many rows loaded
 
-Ask Ari:
-
-> How many rows did the bank transactions upload load, and how many does its saved query keep?
-
-When the file or table holds more rows than your Model, Ari explains what the query filters. Ari can also tell you how many of a loaded column's rows hold a value, so an empty column, such as a pay rate the export never filled in, is reported as empty rather than as zero.
+> How many bank transactions did we import, how many reach this report and which rows did the query exclude?
 
 ## Read the saved queries
 
@@ -74,7 +70,7 @@ On the connection page, check **Queries**. A current connection with a failed qu
 
 ## Fix a source that has no date column
 
-A table that shows an imported source by month stops calculating when nothing tells cfo.ai which column dates the source's rows. Its error says the source **has no date column to read it by**, and names the source. A column named `Date` does not count by itself. Ask Ari to set the column that dates the rows:
+Tell Ari which date puts each record on the timeline. For a bank transaction, use the posting date to match your statement.
 
 > The Posted Date column dates each row of the bank transactions upload. Use it.
 

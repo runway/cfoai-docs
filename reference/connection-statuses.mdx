@@ -60,11 +60,11 @@ Open **Access missing** and fix the permissions at the source before reconnectin
 
 For NetSuite, ask your admin for a token for the **Data Warehouse Integrator** role. Reconnect with that token. Changing the role ID alone won't restore access.
 
+<a id="when-nightly-retries-of-a-fivetran-source-stop"></a>
+
 ### Sync failed
 
 Check the message on the connection. Choose **Retry** if available or **Investigate with Ari** if the cause is unclear.
-
-<a id="when-nightly-retries-of-a-fivetran-source-stop"></a>
 
 ### Syncs paused
 
@@ -132,6 +132,8 @@ The source is on your list, but someone still needs to connect it.
 
 **Remove connection** and **Remove file** stop updates and can pause Triggers that use the source. Values already imported stay in the Model. Removing a Google file connection also ends an unfinished import. You cannot resume it.
 
+<a id="the-connections-page"></a>
+
 ## The connection's page
 
 | Section | What to look for |
@@ -142,6 +144,8 @@ The source is on your list, but someone still needs to connect it.
 | **Available actions** or **Endpoints** | What Ari can call and which actions require approval. |
 | **Fetch script** or **Syncs** | How data comes in from a custom source or service. |
 | **Queries** | How source data feeds the Model. |
+
+<a id="a-removed-connections-page"></a>
 
 ### A removed connection's page
 

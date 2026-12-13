@@ -57,6 +57,8 @@ The leading `$` belongs to the condition grammar. In an expression, an absolute 
 
 Use exact scope only when the user intends that narrower behavior. A formula that leaves out Date cannot fill dated cells when it matches only its exact set of Dimensions.
 
+<a id="how-results-describe-a-formulas-reach"></a>
+
 ## How results describe a formula's reach
 
 Formula reads and write receipts describe each saved default's scope the same way. A `variable` read carries it as `scope`, on each formula saved with a condition other than `[]`. A table `read`, and the readback in a write receipt, carry it on each row and column under `edits`, when the call sets `include_edit_rules: true`. The description holds:

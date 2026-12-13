@@ -14,6 +14,8 @@ Point at the cell. The message says what went wrong. When the error started in a
 
 To keep a calculation going while you fix its input, wrap the risky part in `iferror`: `` iferror(`Gross Profit` / Revenue, 0) ``.
 
+<a id="the-cell-shows-circ-a-circular-reference"></a>
+
 ## The cell shows #CIRC!, a circular reference
 
 `#CIRC!` means the formula reads its own cell, directly or through other formulas, in the same period. cfo.ai cannot calculate a value that depends on itself. Check these causes:
@@ -37,6 +39,8 @@ A renamed Variable does not cause `#REF!`: formulas follow the Variable, not its
 ## The cell shows #NAME?
 
 The formula calls a function cfo.ai does not have, often a spreadsheet function such as `VLOOKUP` or `SUMIF`. Use the cfo.ai form listed in [Excel functions that are not available](/reference/functions#excel-functions-that-are-not-available).
+
+<a id="the-cell-shows-value"></a>
 
 ## The cell shows #VALUE!
 
@@ -76,6 +80,8 @@ cfo.ai shows 0 for a number cell that no formula or value covers. A formula read
 - A filter names an item that is written differently. `Step = "Committed"` reaches nothing when the item is `Committed out`. Copy the item's exact name, or pick it from the filter's list.
 - The first Forecast month reads an empty last Actuals month. A formula with `[-1]` starts from the last closed month. Give that month a value, such as an opening balance.
 - A quarter or year shows 0 but its months have values. The Variable has no time rollup, so its months are not added into the longer period. Ask Ari to give the Variable a time rollup; see [Why a quarterly view shows zeros](/concepts/totals-and-rollups#why-a-quarterly-view-shows-zeros).
+
+<a id="a-cell-does-not-follow-its-rows-formula"></a>
 
 ## A cell does not follow its row's formula
 

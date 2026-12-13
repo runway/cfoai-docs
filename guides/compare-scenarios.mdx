@@ -24,16 +24,16 @@ Compare two Scenarios or periods on one table. Everyone who can read the Page ca
         Select **Compare**, the two-arrows button in the table's header. It is not shown on a phone or tablet, or to anyone who cannot edit the table.
       </Step>
       <Step title="Choose what to compare">
-        Under **Compare between**, choose **Scenarios** and pick the Scenarios to show beside the one you are viewing. Or choose **Time periods** to compare each period with an earlier one, and pick the earlier period, such as the previous period or a set number of periods ago. **None** removes the comparison, as **Reset** does. A time comparison needs exactly one Date row or column; the message the panel shows otherwise is in [Table block controls and messages](/reference/table-blocks#table-header).
+        Under **Compare between**, choose **Scenarios** and select your budget or another plan. For an earlier period, choose **Time periods** and select the period. Use **None** to remove the comparison.
       </Step>
       <Step title="Choose the layout">
-        Under **Display as**, show the comparisons in **Columns** or **Rows**. For a Scenario comparison in **Rows**, **Group by** orders them **By scenario** or **By variable**; this grouping is a view setting and is not saved with the table.
+        Under **Display as**, choose **Columns** or **Rows**. With Scenario rows you can group by Scenario or Variable.
       </Step>
       <Step title="Choose how Variance is calculated">
-        For a Scenario comparison, **Variance formula** sets the order of the subtraction: **Compared − Current**, the default, or **Current − Compared**. Choose **Current − Compared** when the compared Scenario is your budget and you want **Variance** to be your result minus the budget. Both formulas are under How Variance and Variance % are calculated, below. A time comparison has no **Variance formula**.
+        If Main shows actuals and you selected a budget to compare, choose **Current − Compared** for actuals minus budget. The default is **Compared − Current**. [See the worked example](#how-variance-and-variance-are-calculated). Time comparisons use a fixed formula.
       </Step>
       <Step title="Choose the measures">
-        Under **Variables**, turn on one or more of the available measures: **Value**, **Variance**, and **Variance %**; a time comparison also offers **Comparison value**. At least one stays on. A Scenario comparison starts with **Value** only, and a time comparison starts with **Value** and **Comparison value**.
+        Under **Variables**, choose **Value**, **Variance** or **Variance %**. For a time comparison, **Comparison value** shows the earlier period.
       </Step>
     </Steps>
 
@@ -74,6 +74,8 @@ You need a desktop browser, permission to edit the table on its Page, and access
 A fixed table shows its chosen Scenario or Snapshot even when you open the Page in another Scenario. Edits to the table's values, formulas and layout go to the version it shows.
 
 Readers without access to that version see a notice. Their exports omit the table. See [Fixed Scenario](/reference/table-blocks#a-table-that-always-shows-one-scenario).
+
+<a id="how-variance-and-variance-are-calculated"></a>
 
 ## How Variance and Variance % are calculated
 

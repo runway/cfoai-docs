@@ -1,9 +1,9 @@
 ---
 title: "Formula functions"
-description: "Every function you can use in a cfo.ai formula, such as sum, average, if, and eomonth, with its arguments, what it returns, its limits, and an example. Includes older names and what to write instead of Excel functions cfo.ai does not have, such as SUMIF, VLOOKUP, and TODAY."
+description: "Find a formula function, check its inputs and compare the result with a worked example."
 ---
 
-cfo.ai formulas have 38 functions, listed here by category. Function names are not case-sensitive, so `SUM` and `sum` are the same function; write them in lowercase in new formulas. Each argument can be any expression, including a lookup, another function, or a condition. For operators, lookups, and filters, see [Formula syntax](/reference/formula-syntax).
+Use these examples to choose a function and check the result. Names ignore case. For operators, lookups and filters, see [Formula syntax](/reference/formula-syntax).
 
 In the formula editor, press **⌥ F12** (**Alt F12**) to see the syntax and a description of the function under the cursor.
 
@@ -11,17 +11,17 @@ In the formula editor, press **⌥ F12** (**Alt F12**) to see the syntax and a d
 
 | Function | Returns | Arguments |
 | --- | --- | --- |
-| [`sum`](#sum) | The total of the values | 1 to 10 |
-| [`product`](#product) | The values multiplied together | 1 to 10 |
-| [`average`](#average) | The mean of the values | 1 to 10 |
-| [`min`](#min) | The smallest value, or the earliest date | 1 to 10 |
-| [`max`](#max) | The largest value, or the latest date | 1 to 10 |
-| [`count`](#count) | How many values are not empty | 1 to 10 |
+| [`sum`](#sum) | The total of the values | One or several |
+| [`product`](#product) | The values multiplied together | One or several |
+| [`average`](#average) | The mean of the values | One or several |
+| [`min`](#min) | The smallest value, or the earliest date | One or several |
+| [`max`](#max) | The largest value, or the latest date | One or several |
+| [`count`](#count) | How many values are not empty | One or several |
 | [`first`](#first) | The first value that is not empty | 1 or more |
 | [`last`](#last) | The last value that is not empty | 1 or more |
 | [`median`](#median) | The middle value | Exactly 1 |
-| [`stdev`](#stdev) | The sample standard deviation | 1 to 10 |
-| [`var`](#var) | The sample variance | 1 to 10 |
+| [`stdev`](#stdev) | The sample standard deviation | One or several |
+| [`var`](#var) | The sample variance | One or several |
 | [`abs`](#abs) | The value without its sign | Exactly 1 |
 | [`sqrt`](#sqrt) | The square root | Exactly 1 |
 | [`ceiling`](#ceiling) | The number rounded up to a multiple | Exactly 2 |
@@ -50,11 +50,11 @@ In the formula editor, press **⌥ F12** (**Alt F12**) to see the syntax and a d
 | [`edate`](#edate) | A date moved by whole months | Exactly 2 |
 | [`eomonth`](#eomonth) | The last day of a month | Exactly 2 |
 
-A call with the wrong number of arguments shows `#VALUE!` in its cells, and the editor names the limit, such as **SUM requires between 1 and 10 arguments**. A name that is not on this list shows `#NAME?`. See [Formula errors and warnings](/reference/formula-errors).
+Check the arguments if a cell shows `#VALUE!`. Check the function name for `#NAME?`. See [Formula errors and warnings](/reference/formula-errors).
 
 ## Aggregation functions
 
-Aggregation functions combine several values into one, such as every department's revenue. The values usually come from a lookup that selects several items, such as `Revenue[Department in any]`. Empty values are skipped. Most take 1 to 10 arguments; `first` and `last` take one or more, and `median` takes exactly one.
+Aggregation functions combine values into a single result. Empty values are skipped.
 
 For example, when Revenue is 50 for Sales, 30 for Marketing, and 20 for Engineering:
 
@@ -79,7 +79,7 @@ sum(value, value2, ...)
 sum(Revenue[Department in any])
 ```
 
-It takes 1 to 10 arguments and adds the values of all of them: `` sum(Revenue[Region in any], `Other Income`[Region in any]) ``.
+To combine two groups of values, use `` sum(Revenue[Region in any], `Other Income`[Region in any]) ``.
 
 ### product
 
@@ -90,8 +90,6 @@ product(value, value2, ...)
 product(`Growth Factor`[Date.Month in [-2]:[0]])
 ```
 
-It takes 1 to 10 arguments.
-
 ### average
 
 `average` returns the arithmetic mean of numbers, or an empty value when there are none. `avg` is an older name that still works.
@@ -101,7 +99,7 @@ average(value, value2, ...)
 average(Revenue[Department in any])
 ```
 
-It takes 1 to 10 arguments. With several arguments, it averages all their values together, so each value counts once.
+With several arguments, it averages all their values together, so each value counts once.
 
 ### min
 
@@ -112,7 +110,7 @@ min(value, value2, ...)
 min(Revenue[Department in any])
 ```
 
-It takes 1 to 10 arguments. With one argument that holds dates, it returns the earliest date; when values mix numbers and dates, the numbers decide. With several arguments, every argument must be a number: a date among them is skipped, so `min` of two date arguments is empty.
+With one argument that holds dates, it returns the earliest date; when values mix numbers and dates, the numbers decide. With several arguments, every argument must be a number: a date among them is skipped, so `min` of two date arguments is empty.
 
 ### max
 
@@ -123,7 +121,7 @@ max(value, value2, ...)
 max(`Observed On`[Employee in any])
 ```
 
-It takes 1 to 10 arguments. With one argument that holds dates, it returns the latest date, so the example returns the newest observation. When values mix numbers and dates, the numbers decide. With several arguments, every argument must be a number: a date among them is skipped.
+With one argument that holds dates, it returns the latest date, so the example returns the newest observation. When values mix numbers and dates, the numbers decide. With several arguments, every argument must be a number: a date among them is skipped.
 
 ### count
 
@@ -134,7 +132,7 @@ count(value, value2, ...)
 count(`Deal Amount`[Deal in any])
 ```
 
-It takes 1 to 10 arguments. A value of 0 counts.
+A value of 0 counts.
 
 `count` counts combinations when a filter includes another Dimension. If one deal appears in two selected regions, counting deal-region pairs can count it twice.
 
@@ -187,7 +185,7 @@ stdev(value, value2, ...)
 stdev(Revenue[Region in any])
 ```
 
-It takes 1 to 10 arguments and pools all their values into one result.
+With several arguments, the function pools the values before calculating the result.
 
 ### var
 
@@ -198,7 +196,7 @@ var(value, value2, ...)
 var(Revenue[Region in any])
 ```
 
-It takes 1 to 10 arguments and pools all their values into one result.
+With several arguments, the function pools the values before calculating the result.
 
 ## Math functions
 

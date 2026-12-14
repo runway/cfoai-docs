@@ -22,7 +22,7 @@ Use `inspect_table_blocks` with its `read` block and the table that holds the va
 
 To narrow a follow-up to a visible row, cell, or subtree, copy row and column references from the response into `rows` and `columns`, and use `depth` to include the items beneath a selected row. [Read and explain formulas](/agents/read-formulas) covers everything a read returns.
 
-An unknown table ID and a table ID the user cannot read give the same result. If a lookup fails, check the Scenario and ask for a table the user can open. A failed lookup alone does not show that someone deleted the table.
+A raw table ID outside the user’s access looks like an unknown ID. Check the Scenario and ask for a table the user can open. A lookup by name or `Name#hex` can report a deletion date for a table the user could read before deletion.
 
 ## Compare or rank existing values
 

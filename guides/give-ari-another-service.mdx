@@ -1,7 +1,7 @@
 ---
 title: "Give Ari access to another service with MCP or an API"
 sidebarTitle: "Connect an MCP server or API"
-description: "Let Ari use a connected service. Choose which actions require approval and check what happens when you change an API address."
+description: "Let Ari use a connected service, choose which actions need your approval, and move an API to a new address or key."
 ---
 
 Connect a service when you want Ari to look up a live balance, check a ticket or carry out a task in another app. Use an MCP server if the service offers one, or an API if you have its definition.
@@ -124,22 +124,13 @@ Check **Syncs** on the connection page for the schedule and latest result. If a 
 
 <a id="change-a-connections-name-address-or-authentication"></a>
 
-## What happens to approvals when I change an API address?
+## Change an API's address, key, or authentication
 
-Changing an API base URL clears saved **Always allow** approvals for the old address. Review each new request before approving it. Leave **Replacement API key** blank to keep the current key. If you change the address of an API with additional secrets, enter those secrets again.
+You cannot change a saved MCP server's or API's address, name, or authentication. A connection keeps the details you entered when you connected it.
 
-<Tabs>
-  <Tab title="Ask Ari">
-    Name the connection as Ari lists it and say what to change:
+To move an API to a new address or a new key, connect the service again with the new details, confirm that Ari can read from it, then remove the old connection. See [Connect a service](#connect-a-service) and [Disconnect a service](#disconnect-a-service).
 
-    > Change the Light API connection so the key is sent as the Basic username.
-
-    Ari changes the name, provider name, address, and authentication type of a connection you added with a key or token, and only the name of one that signs in through the provider. A new key or token goes through the secure form Ari hands you, never through the chat: a card headed **Edit** followed by the connection's name, whose **Review changes** button opens the form, and nothing is saved until you submit it.
-  </Tab>
-  <Tab title="By hand">
-    In **Settings → Connections**, open the service menu and select **Edit configuration**. If you change the authentication method, check which credentials the form requests. For a provider sign-in, you can only change the name.
-  </Tab>
-</Tabs>
+The second connection starts with fresh permissions. cfo.ai classifies its endpoints again, so an **Always allow** you saved on the old connection does not carry over, and Ari asks before a write until you change that. See [Choose what Ari may do](#choose-what-ari-may-do).
 
 ## Reconnect an MCP server
 

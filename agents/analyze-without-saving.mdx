@@ -22,6 +22,8 @@ Use `inspect_table_blocks` with its `read` block and the table that holds the va
 
 To narrow a follow-up to a visible row, cell, or subtree, copy row and column references from the response into `rows` and `columns`, and use `depth` to include the items beneath a selected row. [Read and explain formulas](/agents/read-formulas) covers everything a read returns.
 
+An unknown table ID and a table ID the user cannot read give the same result. If a lookup fails, check the Scenario and ask for a table the user can open. A failed lookup alone does not show that someone deleted the table.
+
 ## Compare or rank existing values
 
 - Use the saved table's existing Scenario or time comparison when it already answers the question.

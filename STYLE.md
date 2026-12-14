@@ -124,7 +124,7 @@ Write a currency dollar sign as `\$` outside code, and as `\\$` inside a frontma
 
 ## Product story
 
-Ari is the AI finance coworker. The shared Model is how Ari answers a business question and leaves behind work you can inspect, change, and use again.
+Ari is your AI finance team. The shared Model is how Ari answers a business question and leaves behind work you can inspect, change, and use again.
 
 When explaining a customer workflow:
 
@@ -139,7 +139,7 @@ Keep Ari, the human interface, and external agents connected to the same Model. 
 ## Product language
 
 - Write the product and company name as `cfo.ai`, including at the start of a sentence.
-- Call Ari an AI finance coworker when describing its role. Use concrete examples to explain what that means.
+- Call Ari your AI finance team when describing its role, matching cfo.ai and its `llms.txt`. Ari works alongside finance leadership; never call it an AI CFO or imply it replaces one. Use concrete examples to explain what that means.
 - Use `Model`, `Scenario`, `Snapshot`, `Variable`, `Dimension`, `Dimension item`, `Page`, `Table block`, `Canvas block`, and `Text block` for their product concepts. Product names in the Terminology section of `runway/cfoai`'s `agent_docs/product-context.md` win when this list and that section disagree.
 - A Variable's saved calculation is a formula, not a rule. An entry in a Dimension is an item, not a member.
 - Use `Runway` and `drivers` only when referring to the older app and its terminology in the migration guide.

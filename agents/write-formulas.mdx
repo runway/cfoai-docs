@@ -225,6 +225,8 @@ A `child_defaults` clear on `create` goes through the same planner an update use
 
 ## An axis that only lists items has no formula to edit
 
+An `update` can insert a Variable and change both the formulas and formatting of an existing row in one save. Use a saved row reference. If the formatting needs a calculated row or column, save the structure first and read the table again.
+
 `formula` and `clear_formula` edit the formula of a calculated value: a Variable, a Dimension shown as a value through its mapping or formula, or the Variable that encloses a Dimension breakdown. An axis that only lists a Dimension's items has no calculated value, so a formula edit aimed at it is refused with a reason instead of a resolution error. The reason:
 
 - opens "this table axis shows its dimension with role DIMENSION: it lists the dimension's members, and no calculated value is on either axis";
@@ -329,8 +331,8 @@ An entry with `clear_formula: true` alone deletes the saved formula it names, wi
 }
 ```
 
-- One call deletes every formula it names in one change, or none of them, and one undo restores them. The receipt's `rule_changes` lists each one with `cleared: true`, its Variable or Dimension, and the `condition` and `range` it had, and no `formula`.
-- One call changes formulas and conditions or deletes formulas, not both. Entries that send `formula`, `condition`, or both can share one call. A `clear_formula` entry beside any of them is refused with **rules[0] and rules[1] differ: one call replaces formulas or deletes rules, not both**. An entry with `clear_formula: true` beside `formula` or `condition`, or with none of the three, is refused with **rules[0] holds clear_formula: true alongside a formula or condition. An entry accepts clear_formula: true alone, or a formula, a condition, or both.** or **rules[0] holds no formula, condition, or clear_formula: true. An entry accepts a formula, a condition, both, or clear_formula: true.**
+- One `rules` list can replace one formula and delete another. The changes save together. If an entry fails, none save. One undo restores the previous formulas.
+- For each `target`, send `formula`, `condition`, or both to make a change. To delete it, send `clear_formula: true` without either field. The receipt’s `rule_changes` lists each deletion with `cleared: true`, its Variable or Dimension, and its previous `condition` and `range`.
 - The caller needs full access to each formula and permission to edit its Variable or Dimension, the access the app's own formula delete takes.
 - The formula of a Variable or Dimension the Model generates, such as Date, is refused: **rules[0].target Rule#3f2a is the rule of Date, which the model generates; clear_formula deletes rules of the variables and dimensions people make**. A mapping row is refused as it is for a replacement.
 

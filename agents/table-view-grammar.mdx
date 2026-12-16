@@ -83,7 +83,13 @@ In an `edit_table_blocks` update, set `hide_zero_rows: true` to hide rows with o
 
 To remove the column filter, send `"row_value_filter": {"clear": true}`. Set `hide_zero_rows: false` separately to show zero rows.
 
-For a window update, `2026-03` in `start` means March 1 and in `end` means March 31.
+For example, keep departments with nonzero revenue. Copy the column reference from the table read when names repeat.
+
+```json
+{"update":{"target":"Departments","row_value_filter":{"column":"Revenue","operator":"NOT_EQUAL","value":0}}}
+```
+
+Use `EQUAL`, `NOT_EQUAL`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN` or `LESS_THAN_OR_EQUAL` with a numeric value.
 
 ## Canvas dataset layouts
 

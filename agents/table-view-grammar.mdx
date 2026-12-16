@@ -77,6 +77,14 @@ How the items of two nested levels pair depends on what relates the levels:
 - **One source table's rows carry both.** The items pair as they do in those rows.
 - **Neither relates them.** Every item of one level pairs with every item of the other.
 
+## Filter rows by calculated values
+
+In an `edit_table_blocks` update, set `hide_zero_rows: true` to hide rows with only zeros or blanks in the window. To filter one column, pass `row_value_filter` with its returned column reference in `column`, an `operator` and a `value`. Blanks count as zero and errors stay visible. Matching rows keep their ancestors. Neither setting changes totals.
+
+To remove the column filter, send `"row_value_filter": {"clear": true}`. Set `hide_zero_rows: false` separately to show zero rows.
+
+For a window update, `2026-03` in `start` means March 1 and in `end` means March 31.
+
 ## Canvas dataset layouts
 
 A Canvas dataset declares the same visible shape in a flatter form, under its `layout.rows` and `layout.columns`. `inspect_canvas_blocks` reads each saved dataset back in this same form, as [Read saved Canvas blocks](/agents/canvas-blocks#read-saved-canvas-blocks) describes, so an entry that carries `layout` copied from a read writes back unchanged; an entry that carries `layout_problem` instead has a saved layout this notation cannot express, and it must be rewritten before it is sent:

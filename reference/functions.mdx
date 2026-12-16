@@ -110,7 +110,7 @@ min(value, value2, ...)
 min(Revenue[Department in any])
 ```
 
-With one argument that holds dates, it returns the earliest date; when values mix numbers and dates, the numbers decide. With several arguments, every argument must be a number: a date among them is skipped, so `min` of two date arguments is empty.
+With one or more date or datetime inputs, `min` returns the earliest one. For example, `min(Ordered, Shipped)` compares two dates. If any input is a number, only numbers count.
 
 ### max
 
@@ -121,7 +121,7 @@ max(value, value2, ...)
 max(`Observed On`[Employee in any])
 ```
 
-With one argument that holds dates, it returns the latest date, so the example returns the newest observation. When values mix numbers and dates, the numbers decide. With several arguments, every argument must be a number: a date among them is skipped.
+With one or more date or datetime inputs, `max` returns the latest one. For example, `max(Ordered, Shipped)` compares two dates. If any input is a number, only numbers count.
 
 ### count
 

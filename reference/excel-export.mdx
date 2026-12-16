@@ -14,12 +14,14 @@ In the reading layout on a phone or tablet, ask your browser for the desktop sit
 | Cover | The Page name, Scenario and text when the Page has text. |
 | Table | One sheet for each table. A table set to a fixed Scenario keeps that Scenario's numbers. Look below the title for the Scenario name. |
 | Model inputs | Values from outside the Page that Excel formulas need. A values-only workbook leaves this out. |
-| Canvas data | Data the Canvas block reads, including rows a chart may leave out. Check these sheets before forwarding the file. The drawing stays in cfo.ai. |
+| Canvas data | A block can limit the download to selected rows, series or periods. Check the sheet before forwarding the file. It can include data the chart hides. The drawing stays in cfo.ai. |
 | Export notes | Check for omitted Pages or fixed values before changing assumptions. |
 
 ## Why a formula came through as a value
 
 A formula Excel cannot represent or an input the workbook cannot include can leave a fixed value in a formula workbook. Check **Export notes** and compare the cell with the original Page. A values-only workbook keeps Model values fixed by design. Subtotals and comparisons can still use Excel formulas.
+
+If **Export notes** says a filter kept the rows selected at export, changing amounts still updates the total. Changing a filter input won’t change which rows count. Update the filter in cfo.ai and export again to include different rows.
 
 ## A Page reader's file
 

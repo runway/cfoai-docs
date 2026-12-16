@@ -7,6 +7,8 @@ searchable: false
 
 [Connect your client](/agent-instructions), check the workspace with `list_orgs` and choose a tool below. Use the server's current tool schema for required fields.
 
+Check `annotations.destructiveHint` before calling a tool. A value of `true` means the tool can overwrite or delete data. A value of `false` also covers tools that only add data. Check `readOnlyHint` to identify reads.
+
 ## Server
 
 | Fact | Value |

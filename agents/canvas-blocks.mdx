@@ -68,7 +68,7 @@ A `read` returns each entry's instructions, its props skeleton, and its runtime 
 
 ### What the source must be
 
-`source` is one complete component, `Block({ data, timeSettings, theme, state, action, emit })`, run in a sandbox:
+`source` is one complete component, `Block({ data, timeSettings, theme, state, action, model, emit })`, run in a sandbox:
 
 - React is injected. Reach hooks through it, such as `React.useState(...)`; a bare `useState(...)` is refused, and `window.React` is unavailable.
 - Imports, network access, and direct AgCharts are forbidden. Custom font families are refused.
@@ -91,8 +91,8 @@ To keep a manual item selected after a rename or sort, match its ID on refresh. 
 
 To save table values, bind a dataset to a table in the current Scenario. Use the block's `model` prop. Keep drafts local and reserve `state` for display settings.
 
-1. Call `model.read(dataset, cells)` with the original row index and series key. Keep each editable cell's version. Hide editing controls in read-only views.
-2. Show which values will change. Call `model.commit(dataset, edits, event, id)` directly from the save button's click handler. Include the original versions. On a conflict, show the current values before asking the reader to choose.
+1. Call `model.read(dataset, cells)` with an array of `{ row, series }` addresses. Use the original zero-based row index and series key. Edit only results with a `version` field. Hide editing controls in read-only views.
+2. Show which values will change. Call `model.commit(dataset, edits, event, id)` directly from the save button's click handler. Pass the React click event as `event` and use `model.newRequestId()` for `id`. Each entry in the `edits` array takes `{ row, series, version, value }` with the version returned by the read. Replace `value` with `clear: true` to remove an override. On a conflict, show the current values before asking the reader to choose.
 3. If the outcome is uncertain, check `model.pendingRequests()` and call `model.recover(id)` for each pending request. Pause edits until you know the outcome. Don't resend under a new ID. Read the current values again after confirmation.
 
 A dataset is a live, read-only table read that the block receives as `data.<name>`. A block can declare any number of datasets; each one is one more table calculation, a write's receipt and `validate_code_blocks` calculate four at a time, and the datasets' grids share one part of the receipt, so a block with many datasets gets fewer sample rows for each. The save check reads every `data.<name>` in the source as a dataset, and refuses a name the block does not declare: **source reads data.[name] but the block declares no dataset named "[name]"; an undeclared dataset is undefined at render time and the block fails to render**. When every such read is of a `const`, `let`, or `var` named `data` that the source declares outside `Block`, such as a helper's own list, the refusal adds **this `data` is a local declared outside `Block`; the check reads any `data.<name>` as a dataset, so another name is not checked, and a local holding the block's datasets still fails at render**. Give the helper's local another name.

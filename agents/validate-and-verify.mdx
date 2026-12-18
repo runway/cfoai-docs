@@ -81,7 +81,7 @@ For a mapping change, check the saved mapping and the affected tables before ret
 
 If the client lost the response, check the saved revision and change log before retrying. An interrupted client can miss a successful write.
 
-If a gateway error interrupts a table write, use `inspect_history` to check the written Scenario’s changelog for the returned `tool_call_id`. If no entry appears, wait and check again. Read the target to confirm what saved. Never resend while the outcome is unknown.
+If a gateway error interrupts a table write, use `inspect_history` to review recent changelog entries in the Scenario you wrote to. Look for the intended change to the table. If no entry appears, wait and check again. Read the target to confirm what saved. Never resend while the outcome is unknown.
 
 ## Verify the calculated values
 

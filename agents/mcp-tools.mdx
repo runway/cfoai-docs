@@ -140,7 +140,7 @@ Two MCP-only tools let a client hand a question to Ari instead of calling tools 
 
 ## Choose a connection action
 
-- To rebuild Fivetran reports from current warehouse data, use `edit_integrations` with `start_full_refresh` and the connection as `target`. This skips source history and saved queries. Track progress with `inspect_integrations` and `report_refresh`, then check the figures.
+- To rebuild Fivetran reports from current warehouse data, use `edit_integrations` with `start_full_refresh` and the connection as `target`. This skips source history and saved queries. Track progress using `inspect_integrations` with the `report_refresh` action, then check the figures.
 - For a delegated source fetch with `start_ingestion`, supply the full request in `user_intent` unless the previous run has instructions you want to reuse.
 
 ## Fields every tool accepts

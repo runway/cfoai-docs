@@ -142,7 +142,6 @@ Two MCP-only tools let a client hand a question to Ari instead of calling tools 
 
 - To rebuild Fivetran reports from current warehouse data, use `edit_integrations` with `start_full_refresh` and the connection as `target`. This skips source history and saved queries. Track progress with `inspect_integrations` and `report_refresh`, then check the figures.
 - For a delegated source fetch with `start_ingestion`, supply the full request in `user_intent` unless the previous run has instructions you want to reuse.
-- To schedule an additional GET request on a direct QuickBooks connection, use `save_setup` on that connection.
 
 ## Fields every tool accepts
 

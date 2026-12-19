@@ -375,9 +375,9 @@ Each tool carries standard MCP annotations, which clients use to decide which ca
 
 - `title`, the tool's own title, on every tool. A connector directory that reads a tool's listing name from its annotations shows that title.
 
-- `readOnlyHint: true` identifies a read, such as `list_connections`.
-- `openWorldHint: true` on tools that can reach outside cfo.ai or send an invitation.
-- Check `destructiveHint` before a write. Confirm destructive actions with the user.
+- `readOnlyHint: true` identifies every `inspect_*` tool, `validate_code_blocks`, `list_orgs`, `search_data_sources`, `list_connections`, `list_source_tables`, `check_imports`, `list_import_queries` and `read_import_query_rows`.
+- `openWorldHint: true` means the tool can reach outside cfo.ai. Examples include `edit_team`, which can invite people, and `save_import_query`. A read can carry this hint too, as `validate_code_blocks` does.
+- `destructiveHint: true` means a write can change or remove existing data, as `edit_scenarios` can when merging. Confirm the action first. Reads and writes that only add something, such as `create_connection_link`, have `destructiveHint: false`.
 
 ## What the server does not publish
 

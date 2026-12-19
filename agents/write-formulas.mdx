@@ -292,7 +292,7 @@ A table read marks a default that has older copies with the `duplicate_default_f
 
 ## Replace a saved formula and keep its scope
 
-An `edit_table_blocks` `update` with `rules` replaces the formula of saved formulas you name by reference, moves a Variable's saved formula to a new condition, or both, without placing their Variable or Dimension on a table. Each entry gives `target`, the reference a `variable` or `dimension` read prints on each saved definition, and `formula`, the new expression, or `condition`, the new condition, or both. A reference is `Rule#` and all 32 hex digits of the formula's ID, such as `Rule#3f2a91c04d7e4b18a6f25c0e9d7b1a34`. It does not change when other formulas are saved or deleted, so a reference copied from an earlier read or receipt keeps naming the same formula. A refused delete's `formula_rules` and a forced delete's receipt give the same reference in each entry's `rule`. Use it for a formula whose condition names items no table shows, such as one formula per Account and month, and for the formula that generates a Dimension's items.
+An `edit_table_blocks` `update` with `rules` replaces the formula of saved formulas you name by reference, moves a Variable's saved formula to a new condition, or both, without placing their Variable or Dimension on a table. For a replacement or move, each entry gives `target`, the reference a `variable` or `dimension` read prints on each saved definition, and `formula`, the new expression, or `condition`, the new condition, or both. A reference is `Rule#` and all 32 hex digits of the formula's ID, such as `Rule#3f2a91c04d7e4b18a6f25c0e9d7b1a34`. It does not change when other formulas are saved or deleted, so a reference copied from an earlier read or receipt keeps naming the same formula. A refused delete's `formula_rules` and a forced delete's receipt give the same reference in each entry's `rule`. Use it for a formula whose condition names items no table shows, such as one formula per Account and month, and for the formula that generates a Dimension's items.
 
 ```json
 {
@@ -333,6 +333,12 @@ An entry with `clear_formula: true` alone deletes the saved formula it names, wi
 - One call changes formulas and conditions or deletes formulas, not both. Entries that send `formula`, `condition`, or both can share one call. A `clear_formula` entry beside any of them is refused with **rules[0] and rules[1] differ: one call replaces formulas or deletes rules, not both**. An entry with `clear_formula: true` beside `formula` or `condition`, or with none of the three, is refused with **rules[0] holds clear_formula: true alongside a formula or condition. An entry accepts clear_formula: true alone, or a formula, a condition, or both.** or **rules[0] holds no formula, condition, or clear_formula: true. An entry accepts a formula, a condition, both, or clear_formula: true.**
 - The caller needs full access to each formula and permission to edit its Variable or Dimension, the access the app's own formula delete takes.
 - The formula of a Variable or Dimension the Model generates, such as Date, is refused: **rules[0].target Rule#3f2a is the rule of Date, which the model generates; clear_formula deletes rules of the variables and dimensions people make**. A mapping row is refused as it is for a replacement.
+
+### Restore formula inheritance
+
+After an explicit transfer, check the saved rule in the child Scenario and its parent. Both must already have the same Variable rule, scope, expression and recorded source.
+
+In the child Scenario, send an `edit_table_blocks` `update` with `rules`. Each entry must contain only the rule reference in `target` and `inherit_formula: true`. This removes the child’s expression override so future parent changes apply. Send formula replacements and condition changes in a separate update.
 
 ## Set where a source's rows sit on the calendar
 

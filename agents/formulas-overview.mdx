@@ -43,6 +43,8 @@ Add a returned reference's short suffix only when two names collide. After a bac
 
 ## Respect the Scenario
 
+Check the table’s `fixed_scenario` before explaining a number on a Page. If present, request that Scenario to read the layout, values and formulas the person sees. A read in another Scenario returns that Scenario’s copy.
+
 Formulas are Scenario-scoped. Use the Scenario the user is working in, or the one they asked for, and pass it as `scenario` beside the action block. If a write could reasonably go to more than one Scenario, settle which one before you change the Model.
 
 ## Keep the condition and the expression apart

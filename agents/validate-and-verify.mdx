@@ -81,6 +81,8 @@ For a mapping change, check the saved mapping and the affected tables before ret
 
 If the client lost the response, check the saved revision and change log before retrying. An interrupted client can miss a successful write.
 
+If a gateway error interrupts a table write, use `inspect_history` to review recent changelog entries in the Scenario you wrote to. Look for the intended change to the table. If no entry appears, wait and check again. Read the target to confirm what saved. Never resend while the outcome is unknown.
+
 ## Verify the calculated values
 
 After a material change, use `inspect_table_blocks` on the saved table. Check representative dates, segments, saved formulas, and source information.
@@ -103,6 +105,8 @@ Examples of checks:
 - Check a Department formula for two different Departments.
 - Check both sides of Last close after a formula-range change.
 - Compare the intended Scenario with the Scenario that was written.
+
+Check for `text_in_numeric_cell` when a numeric Variable returns text. The count covers only cells in this response. Inspect those cells before using the values in a total.
 
 ## Report clearly
 

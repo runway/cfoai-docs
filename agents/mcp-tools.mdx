@@ -369,7 +369,7 @@ Each tool carries standard MCP annotations, which clients use to decide which ca
 
 - `readOnlyHint: true` on every `inspect_*` tool, `inspect_chats` included, `validate_code_blocks`, and `list_orgs`.
 - `openWorldHint: true` on tools that can reach outside cfo.ai, notify a person, send an invitation, or change an outside integration: `edit_pages`, `edit_triggers`, `edit_profile`, `edit_integrations`, `edit_team`, `edit_org`, `edit_chats`, `inspect_connected_api`, `edit_connected_api`, `notify_user`, `notify_engineering`, and `validate_code_blocks`. `inspect_connected_api` carries both hints: it changes nothing, and it reaches a third-party API.
-- `destructiveHint` on every tool that is not read-only: `false` on `notify_user` and `notify_engineering`, which only add, and `true` on every other write. A read-only tool carries no `destructiveHint`.
+- Every tool returns `destructiveHint`. Reads and actions marked as additive, such as `notify_user` and `notify_engineering`, return `false`. Treat other writes as potentially destructive (`true`). Check `readOnlyHint` to distinguish a read from an action that adds data.
 
 ## What the server does not publish
 

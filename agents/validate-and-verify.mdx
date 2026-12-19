@@ -68,6 +68,8 @@ Inspect the write's result before you move on. A table write's receipt reports:
 
 To see the calculated values without a second read, ask for a readback in the same call with `readback.rows` and `readback.columns`. A selector the readback cannot resolve appears in the issues as `readback_selector_unresolved`, with the nearest coordinates, and the other selections still read.
 
+For a batch of formula edits, look in the receipt’s `issues` for `code: "rule_notice"`. Its `message` lists each affected entry by index and target before the shared warning. Check every listed rule.
+
 ## Deadlines and readbacks
 
 Check the receipt before retrying. If the write saved but the readback did not finish, read the affected cells separately. A failed readback alone does not mean the write failed.

@@ -54,6 +54,14 @@ When you add a table or turn one back on:
 
 Ask Ari to check whether the source offers the missing table and whether it already syncs. For example, “Do we sync the usage records from Postgres? Show me the available tables.”
 
+## Choose fields in a Fivetran table
+
+Ask Ari to check [which fields Fivetran copies](/reference/integrations#settings-of-a-source-that-syncs-through-fivetran) from a selected table and which ones are locked. Name the fields to change and ask Ari to verify the saved selection. Changing fields alone starts no sync.
+
+> Stop copying the Notes field from the contacts table. Show me which fields are still selected.
+
+If a new table is missing, ask Ari to refresh the list without copying data. If automatic selection prevents the check, ask Ari to review the [Fivetran settings](/reference/integrations#settings-of-a-source-that-syncs-through-fivetran) with you before enabling new tables.
+
 ## What Ari refuses, and why
 
 - A table used by a saved query. Check which reports depend on it, then ask Ari to change or delete the query before turning off the table.

@@ -53,7 +53,7 @@ These are the systems customers ask about most. Search the rest of this page, or
 | SharePoint, Box, Dropbox | Supported through Fivetran, standard. Every file in the folder you choose is copied, PDFs and Word documents included, and Ari can list and read any of them. See [Document stores](/reference/files#document-stores). |
 | OneDrive | Supported through Fivetran, standard. Spreadsheet, CSV, JSON, and similar data files load as tables; PDFs and Word documents do not load. See [Other file sources](/reference/files#other-file-sources). |
 | Carta | Available as an [MCP connector](/reference/service-directory#mcp-connectors) for Ari |
-| Gmail | Not available. cfo.ai does not copy a mailbox; see [What cfo.ai does not do with your sources](#what-cfoai-does-not-do-with-your-sources). |
+| Gmail | New Fivetran Gmail connections are unavailable. An existing connection can keep copying messages from its original mailbox. If verification pauses the sync, reconnect with that mailbox. If verification still fails, the owner can contact support. |
 
 ## The directory in the app
 
@@ -119,6 +119,8 @@ Most sources connect through Merge or Fivetran, outside services that copy a sou
 When a sign-in asks for a permission you do not have, the person who administers that system must connect it, or grant you access first. See each source below for what it needs.
 
 ### Settings of a source that syncs through Fivetran
+
+For one enabled table at a time, Ari can check which fields Fivetran copies and change the selection for unlocked fields. A field selection alone starts no transfer. Ask Ari to verify the selection before the next sync.
 
 Ask Ari to check the source settings. Enter passwords and keys yourself through **Reconnect**.
 

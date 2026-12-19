@@ -169,7 +169,7 @@ A saved block compiles, but only a browser shows whether it renders.
 
 To try a change without saving, call `validate_code_blocks` on one Page block with either `draft.source` or `draft.source_patches`. Omit `source_revision`. Pin `as_of_point` to compare designs with the same data and state. Check the result’s `draft` field before reporting what you verified.
 
-To test a control alongside the saved source, define `async function canvasChecks(check, mount)`. Mount the component with sample data, use `await act(() => button.click())` with the `act` returned by `mount`, then call `check(name, actual, expected)` on the displayed result.
+To test a control alongside the saved source, define `async function canvasChecks(check, mount)`. Mount the component with sample data, use `await act(() => button.click())` with the `act` returned by `mount`, then call `check(name, actual, expected)` on the displayed result. Inspect `checks.passed` and `checks.failures` after validation. Missing checks don’t establish that the control works.
 
 - A Canvas write that no browser rendered returns a `render_unverified` warning: **The block is saved and compiles; whether it renders is proven only when validate_code_blocks opens it in a browser.**
 - With `validate: true`, inspect `receipt.validation` in the write receipt. A successful save alone does not establish that the browser rendered the block.

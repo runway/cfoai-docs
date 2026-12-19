@@ -57,6 +57,7 @@ Read with `include_text` to get `markdown` and `document_revision`. Pass the rev
 
 - Check `landing_page`, `other_pages` and the Scenario of each Page. A landing Page with `every_scenario: true` spans Scenarios.
 - Use the link’s `ref` as `target` for `update_share_link` and `revoke_share_link`. Give readers `url` or `memorable_url`, never the internal reference.
+- For a protected link, pass `require_password: true` to `create_share_link`. Send the owner to **Share** to set the password and finish creation. Never request the password in chat.
 - Check `password_protected` and `expires_at`. Use `share_dialog_url` for the owner to manage access.
 - `views` counts opens since `views_recorded_from`. `accounts_granted_access` counts accounts still holding access, including anonymous ones. Neither tells you how many distinct people saw the Page.
 - Revocation also removes granted access unless `keep_granted_access` is true. Verify the user's intent first.

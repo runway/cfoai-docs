@@ -43,6 +43,8 @@ Add a returned reference's short suffix only when two names collide. After a bac
 
 ## Respect the Scenario
 
+Copying a formula keeps the child Scenario’s override. After an explicit transfer, you can [restore inheritance from the parent](/agents/write-formulas#restore-formula-inheritance).
+
 Formulas are Scenario-scoped. Use the Scenario the user is working in, or the one they asked for, and pass it as `scenario` beside the action block. If a write could reasonably go to more than one Scenario, settle which one before you change the Model.
 
 ## Keep the condition and the expression apart

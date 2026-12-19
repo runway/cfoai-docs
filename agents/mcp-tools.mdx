@@ -35,7 +35,7 @@ The last column lists actions or, for a single-purpose tool, the fields to pass 
 
 Read the target and its existing keys first. Use `map.replaces_keys` to replace one lookup and its rules in a single save. Avoid overlapping inputs on the same source. A key with additional fields takes precedence over a less specific one. Date grain is part of the key.
 
-If a warning says only some table comparisons finished, the mapping saved. The effect on the remaining tables is unknown. Check those tables before reporting the impact.
+Check `warnings[]` for a `code` of `note` with a `message` beginning **The mapping saved. Comparisons finished for**. The counts tell you how many listed tables were compared. The effect on the remaining tables is unknown. Check those tables before reporting the impact.
 
 Removing the final lookup also clears its `catch_all`. Check `removed` and the returned fallback before reporting success. If a write saved but its receipt is missing, read the mapping again before considering another write.
 
@@ -91,7 +91,7 @@ Before a merge, check `scenario_summary`. In `changes_between_points`, `changes`
 | `choose_sync_tables` | Change only the named tables. | `connection`, `turn_on`, `turn_off` |
 | `set_up_sync` | Describe a new import. | `connection`, `request` |
 | `run_sync` | Refresh an existing sync in Main. | `connection` |
-| `check_imports` | Check data readiness and jobs. | `connection`, `job`, `status`, `limit` |
+| `check_imports` | Check data readiness and jobs. Verify row counts and loaded tables before using imported data. | `connection`, `job`, `status`, `limit` |
 | `import_csv` | Import a complete CSV with headers. | `filename`, `csv_content`, `instructions`, `connection` |
 | `list_import_queries` | Find a saved query. | `connection`, `query`, `limit`, `after` |
 | `read_import_query_rows` | Read one saved query’s results. | `query` |
@@ -111,7 +111,7 @@ Before a merge, check `scenario_summary`. In `changes_between_points`, `changes`
 | `inspect_guides` | Use `include_content` for saved steps. Check `available` and `found_in` before using a target. | `query`, `include_content` |
 | `edit_guides` | An `update` replaces the title and steps together. Omit read-only `available` and `found_in`. Resolve unavailable targets or use `none` for narration. | `create`, `update`, `delete` |
 | `inspect_memory` | Search saved facts. Keep private results scoped to the requesting user. | `query`, `scope`, `tags`, `batch`, `include_superseded`, `limit` |
-| `inspect_comments` | List discussions or read one by `target`. Use `before` for older replies. | `target`, `block`, `scenario`, `before`, `resolved` |
+| `inspect_comments` | With access to Ari, list discussions or read one by `target`. Use `before` for older replies. | `target`, `block`, `scenario`, `before`, `resolved` |
 | `edit_comments` | Start a discussion on a block or cell. For a cell, supply the row and column references from the table read. | `create`, `reply`, `resolve`, `reopen`, `follow`, `mute`, `delete` |
 | `inspect_team` | Inspect people and invitations. Use [usage and access history](#usage-and-access-history) separately. | `query`, `target`, `ari_usage`, `access_history` |
 | `edit_team` | Get explicit confirmation. `invite` and `update_member` accept `admin` only. Verify the target before removal or cancellation, including a guest invited to a Page. | `invite`, `update_member`, `remove_member`, `cancel_invite` |

@@ -336,9 +336,9 @@ An entry with `clear_formula: true` alone deletes the saved formula it names, wi
 
 ### Restore formula inheritance
 
-After an explicit transfer, check the saved rule in the child Scenario and its parent. Both must already have the same Variable rule, scope, expression and recorded source.
+After an explicit transfer, check the saved formula for the Variable in the child Scenario and its parent. It must be the same saved formula in both, with matching scope, expression and recorded source.
 
-In the child Scenario, send an `edit_table_blocks` `update` with `rules`. Each entry must contain only the rule reference in `target` and `inherit_formula: true`. This removes the child’s expression override so future parent changes apply. Send formula replacements and condition changes in a separate update.
+In the child Scenario, send an `edit_table_blocks` `update` with `rules`. Each entry must contain only the saved formula’s reference in `target` and `inherit_formula: true`. This removes the child’s expression override so future parent changes apply. Send formula replacements and condition changes in a separate update.
 
 ## Set where a source's rows sit on the calendar
 

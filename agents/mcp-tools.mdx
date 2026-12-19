@@ -111,8 +111,8 @@ Before a merge, check `scenario_summary`. In `changes_between_points`, `changes`
 | `inspect_guides` | Use `include_content` for saved steps. Check `available` and `found_in` before using a target. | `query`, `include_content` |
 | `edit_guides` | An `update` replaces the title and steps together. Omit read-only `available` and `found_in`. Resolve unavailable targets or use `none` for narration. | `create`, `update`, `delete` |
 | `inspect_memory` | Search saved facts. Keep private results scoped to the requesting user. | `query`, `scope`, `tags`, `batch`, `include_superseded`, `limit` |
-| `inspect_comments` | With access to Ari, list discussions or read one by `target`. Use `before` for older replies. | `target`, `block`, `scenario`, `before`, `resolved` |
-| `edit_comments` | Start a discussion on a block or cell. For a cell, supply the row and column references from the table read. | `create`, `reply`, `resolve`, `reopen`, `follow`, `mute`, `delete` |
+| `inspect_comments` | If you can start Ari chats, list discussions or read one by `target`. Use `before` for older replies. | `target`, `block`, `scenario`, `before`, `resolved` |
+| `edit_comments` | If you can start Ari chats, start a discussion on a block or cell. For a cell, supply the row and column references from the table read. | `create`, `reply`, `resolve`, `reopen`, `follow`, `mute`, `delete` |
 | `inspect_team` | Inspect people and invitations. Use [usage and access history](#usage-and-access-history) separately. | `query`, `target`, `ari_usage`, `access_history` |
 | `edit_team` | Get explicit confirmation. `invite` and `update_member` accept `admin` only. Verify the target before removal or cancellation, including a guest invited to a Page. | `invite`, `update_member`, `remove_member`, `cancel_invite` |
 | `inspect_agents` | Read workspace agents. Use `target` for saved instructions or pass `next_cursor` as `cursor` to continue. | `target`, `cursor` |

@@ -7,7 +7,7 @@ searchable: false
 
 A Canvas block is a chart or custom visual on a Page: a sandboxed React component that reads Model values through named datasets. Four tools work with them:
 
-- `inspect_canvas_library` finds the components and templates a block can use.
+- `inspect_canvas_library` finds the components and templates a block can use. To get just the runtime reference, send `{"read":{}}` and read `runtime_contract`.
 - `edit_canvas_blocks` creates a block or changes a saved one.
 - `validate_code_blocks` renders saved blocks in a browser and reports what it saw.
 - `inspect_canvas_blocks` reads saved blocks.
@@ -222,6 +222,8 @@ A read of several blocks returns every selected block whole, whatever the size o
 - When no part of the source fits one result beside the block's other fields, the read is not refused: the block comes back with all of its source, or all that remains from `source_offset`.
 
 ## Links a block opens
+
+On a mobile Page, a button can send a message immediately with `startAriChat`. An unsent draft (`draftAriMessage`) requires an editable Canvas.
 
 On a user click, `emit({type: 'navigate', url})` opens a page or block link that a tool result returned, or another app address in the current workspace, through normal browser history. It keeps Scenario query parameters and `#block-anchor-<block-id>`. The link can also be a `/s/p_...` share link that belongs to the current workspace, which opens in the link's Scenario; a share link to another workspace opens nothing. External addresses are not supported, and `navigate` is off while the block is shown on a publicly shared Page. From a button's click, `emit` with `type: 'download'` and a saved chat file's reference, in the form the `build-visualizations` skill describes, downloads that file in the browser without starting Ari; only the person whose chat holds the file can download it, and everyone else sees the same unavailable-file notice as for a missing file, so a shared Page shares no chat files. The `runtime_contract` that an `inspect_canvas_library` `read` returns covers the block's other actions, such as saving presentation `state` and starting an Ari action.
 

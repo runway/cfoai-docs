@@ -106,7 +106,7 @@ cfo.ai records the write before sending it and adds the outcome afterward. If th
 | `inspect_guides` | Use `include_content` for saved steps. Check `available` and `found_in` before using a target. | `query`, `include_content` |
 | `edit_guides` | An `update` replaces the title and steps together. Omit read-only `available` and `found_in`. Resolve unavailable targets or use `none` for narration. | `create`, `update`, `delete` |
 | `inspect_memory` | Search saved facts. Keep private results scoped to the requesting user. | `query`, `scope`, `tags`, `batch`, `include_superseded`, `limit` |
-| `edit_memory` | Save, replace or forget facts. To replace one fact within the same scope, pass its saved document UUID as `supersedes_memory_id`. Check the intended audience before saving a workspace fact. | `retain`, `retain_document`, `forget` |
+| `edit_memory` | Save, replace or forget facts. To replace one fact, find it with `inspect_memory` and pass its memory UUID as `supersedes_memory_id` in the same scope. Check the intended audience before saving a workspace fact. | `retain`, `retain_document`, `forget` |
 | `inspect_team` | Inspect people and invitations. Use [usage and access history](#usage-and-access-history) separately. | `query`, `target`, `ari_usage`, `access_history` |
 | `edit_team` | Get explicit confirmation. `invite` and `update_member` accept `admin` only. Verify the target before removal or cancellation, including a guest invited to a Page. | `invite`, `update_member`, `remove_member`, `cancel_invite` |
 | `inspect_agents` | Read workspace agents. Use `target` for saved instructions or pass `next_cursor` as `cursor` to continue. | `target`, `cursor` |

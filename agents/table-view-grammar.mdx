@@ -136,7 +136,7 @@ Two rows that resolve to the same Dimension are refused with `two rows name the 
 
 ## When a table comes back empty
 
-If each filtered Dimension selects one item, a missing value stays blank. When you switch a monthly breakdown to days, a blank day has no allocation. An explicit zero still appears as zero.
+When you select one item per filtered Dimension, a cell with no value stays blank. With the Date grain set to `DAY`, a monthly amount can appear above blank days if no amount was assigned to those days. An explicit zero still appears as zero.
 
 An empty result on a table with dates often means the table's window, the date range and grain it is set to show, does not cover the dates that hold values. Writing dated values does not move the window: a `values` write that names a period outside it is refused, and the same request can widen `window` and write the new periods, as [Write values into dated columns](/agents/write-formulas#write-values-into-dated-columns) describes. A wrong window is fixed on the table itself, with `window`. To read values outside the window without changing the table, name the periods in a `read`; see [Pagination and truncation](/agents/mcp-tools#pagination-and-truncation). Two other causes are common:
 

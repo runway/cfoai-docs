@@ -9,9 +9,9 @@ Validation checks a formula's syntax and references before a write saves. Verifi
 
 ## Validate before you save
 
-Check the edit rules for rows and columns that accept typed values. Only some cells may be writable. If two rows share a label, use the distinct row names in the error to identify the intended breakdown.
+Read the table with `include_edit_rules: true` to find rows and columns that accept typed values. Only some cells may be writable. If two rows share a label, use the row references in the error to identify the intended breakdown.
 
-Before deleting a Variable, check which other tables use it. If the edit would break another report and the tool rejects the deletion, the request stays unsaved. Remove the Variable from the cleanup request and retry.
+Before deleting a Variable, read its dependents, explain which reports could break and ask the user how to proceed. Some deletions can leave broken references. If the tool rejects a cleanup because other tables use the Variable, leave it out of the request and review the remaining changes with the user.
 
 Every `edit_table_blocks` write validates before it saves, and a write is atomic: the whole change saves, or none of it does. A refused write saves nothing and says which field caused the refusal. Validation errors block a write; formula warnings do not. When the calculation check refuses a formula or a condition, the reason starts with the part of the formula that failed, in backticks, followed by the check's sentence, such as `` `mod`: Unknown function ``. A reason about the whole formula quotes no part, and a warning quotes none.
 

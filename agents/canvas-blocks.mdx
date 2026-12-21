@@ -87,11 +87,14 @@ A `read` returns each entry's instructions, its props skeleton, and its runtime 
 
 ## Datasets
 
+To reuse a saved table, pass a dataset such as `{"name":"sales","table":"Sales by region"}` instead of writing a layout. The values stay live. Send the table again to pick up layout changes. Name the Scenario if the table is fixed to one. If the table hides rows or columns, declare the visible layout explicitly.
+
 A dataset is a live, read-only table read that the block receives as `data.<name>`. A block can declare any number of datasets; each one is one more table calculation, and the datasets' grids share one part of the receipt, so a block with many datasets gets fewer sample rows for each. The save check reads every `data.<name>` in the source as a dataset, and refuses a name the block does not declare: **source reads data.[name] but the block declares no dataset named "[name]"; an undeclared dataset is undefined at render time and the block fails to render**. When every such read is of a `const`, `let`, or `var` named `data` that the source declares outside `Block`, such as a helper's own list, the refusal adds **this `data` is a local declared outside `Block`; the check reads any `data.<name>` as a dataset, so another name is not checked, and a local holding the block's datasets still fails at render**. Give the helper's local another name.
 
 | Field | Meaning |
 | --- | --- |
 | `name` | Use a short identifier that begins with a letter and contains only letters, digits and underscores. Check the tool schema before saving. The block reads it as `data.<name>`. |
+| `table` | A saved table name or reference in place of `layout`. Use `scenario` alongside it for a table fixed to that Scenario. |
 | `layout.rows`, `layout.columns` | The visible shape, as a table declares it. Variables, with any breakdown, go on rows; the shared dates or categories go on columns. [Table view grammar](/agents/table-view-grammar#canvas-dataset-layouts) has the layout fields. |
 | `scenario` | Optional Scenario for a comparison dataset. Without it, the dataset reads the Scenario in view. A block's datasets can read any number of Scenarios, so one block can compare four or more. A save checks the person's access to each named Scenario once, however many datasets read it. `validate_code_blocks` marks a block whose dataset names a deleted Scenario invalid and still checks the others. |
 | `window` | Optional `start`, `end` (as `YYYY-MM-DD`), `granularity`, and `pinned`. Without a window, the workspace default applies. Saving the Page's date range sets the window of every table and Canvas dataset on the Page to the Page's range; `pinned: true` keeps this dataset's `start` and `end` through that change, for a fixed period such as a forecast, a prior year, or a full year, and `false` or absent lets the Page set them. A pin needs both dates and is otherwise refused: **dataset "forecast": window.pinned keeps the window's start and end when the page's date range changes, and this window names no start and end**. `inspect_canvas_blocks` reads `pinned` back in the saved dataset config and in the `dataset_layouts` window. A saved table's window has no `pinned`. |
@@ -113,7 +116,7 @@ Each row carries each Variable's own value under its series key:
 | Date | An ISO day, such as `2026-01-30` |
 | Boolean | `"true"` or `"false"` |
 | Date and time | A complete UTC instant in ISO form, such as `2026-01-30T00:00:00.000Z`, for a field that carries a time |
-| Empty cell or calculation error | `null` |
+| Empty cell or calculation error | `null`. For series `s`, check `s.errors?.[i]` at the original row index `i` for a calculation error code |
 
 `row.date` is a display label, and `periodStart`, when present, is the ISO start of the period. A dataset that failed has empty `rows` and `series` and an `error` string. A comparison dataset also carries `scenario.label`, `scenario.isCurrent`, and `scenario.lastClose`, and `timeSettings.lastClose` is the current Scenario's close date or `null`.
 
@@ -168,7 +171,7 @@ A saved block compiles, but only a browser shows whether it renders.
 
 - A Canvas write that no browser rendered returns a `render_unverified` warning: **The block is saved and compiles; whether it renders is proven only when validate_code_blocks opens it in a browser.**
 - With `validate: true`, inspect `validation` in the write receipt: at the top level for a `create`, and on the block's entry in `items` for an `update`. A successful save alone does not establish that the browser rendered the block.
-- `visual_review` beside the write also asks for a picture of the saved block from that same render, so the write and its review take one call. It implies `validate: true`. It takes the fields that `validate_code_blocks` `visual_review` takes, described below: `target`, `theme`, `view` with an optional `brief`, `viewport`, `top`, and `steps`. The review is always of the block the write saved, so `target` is optional and, when sent, must name that block. A fixed `view` returns the same design assessment, billed to the workspace as it is on `validate_code_blocks`. The review comes back inside the write's `validation`, as `visualReview`. A `visual_review` that is not valid never refuses the write: an unknown field, a value of the wrong type, `steps` or a positive `top` with a `view`, or a `target` that names another block. The write saves and gets the plain render check, and `validation.note` ends **Visual review was skipped:** followed by the reason, such as **visual_review.top does not apply to a view**. Only `validate_code_blocks` returns the picture as image content.
+- `visual_review` beside the write also asks for a picture of the saved block from that same render, so the write and its review take one call. It implies `validate: true`. It takes the fields that `validate_code_blocks` `visual_review` takes, described below: `target`, `theme`, `view`, `viewport`, `top`, and `steps`. The review is always of the block the write saved, so `target` is optional and, when sent, must name that block. A fixed `view` returns the same design assessment, billed to the workspace as it is on `validate_code_blocks`. The review comes back inside the write's `validation`, as `visualReview`. A `visual_review` that is not valid never refuses the write: an unknown field, a value of the wrong type, `viewport` or a positive `top` with a `view`, or a `target` that names another block. The write saves and gets the plain render check, and `validation.note` ends **Visual review was skipped:** followed by the reason, such as **visual_review.top does not apply to a view**. Only `validate_code_blocks` returns the picture as image content.
 - `validate_code_blocks` checks saved blocks on their own:
 
 ```json
@@ -190,7 +193,7 @@ A saved block compiles, but only a browser shows whether it renders.
 - Use `visual_review` to inspect the rendered block in one theme.
 - Set `viewport` to check a particular width and height.
 - Set `top` to inspect content lower down in a tall block.
-- Use `steps` to exercise controls before the image is taken. These actions do not change the saved block.
+- Use `steps` with `view` set to `desktop-opening` or `phone-opening` to exercise controls before capture without saving changes. Each step names a `data-guide-anchor` in `anchor`. For example, use `{"action":"read","anchor":"total"}` before and after a change. Compare the two `steps[].text` results. Use `fill` for text or number fields, `select` for an option, `set` for a slider or number field and `click` for a button.
 - In an Ari chat, the `visual_review` picture is also saved as a chat file, and the result names it under `visualReview.file` with `fileId`, `filename`, `mimeType`, and `sizeBytes`, so a tool that takes a saved file, such as `notify_user` `slack.file`, can send the exact render that was reviewed. A direct MCP call has no chat to save the picture in: the picture still returns as image content, `file` is absent, and `visualReview.fileError` reads **The picture was not saved as a file: this call has no chat to save it in.**
 
 ### When a render does not happen
@@ -226,18 +229,22 @@ A read of several blocks returns every selected block whole, whatever the size o
 
 ## Links a block opens
 
-On a user click, `emit({type: 'navigate', url})` opens a page or block link that a tool result returned, or another app address in the current workspace, through normal browser history. It keeps Scenario query parameters and `#block-anchor-<block-id>`. The link can also be a `/s/p_...` share link that belongs to the current workspace, which opens in the link's Scenario; a share link to another workspace opens nothing. External addresses are not supported, and `navigate` is off while the block is shown on a publicly shared Page. From a button's click, `emit` with `type: 'download'` and a saved chat file's reference, in the form the `build-visualizations` skill describes, downloads that file in the browser without starting Ari; only the person whose chat holds the file can download it, and everyone else sees the same unavailable-file notice as for a missing file, so a shared Page shares no chat files. The `runtime_contract` that an `inspect_canvas_library` `read` returns covers the block's other actions, such as saving presentation `state` and starting an Ari action.
+On a user click, `emit({type: 'navigate', url})` opens a page or block link that a tool result returned, or another app address in the current workspace, through normal browser history. It keeps Scenario query parameters and `#block-anchor-<block-id>`. The link can also be a `/s/p_...` share link that belongs to the current workspace, which opens in the link's Scenario; a share link to another workspace opens nothing. `navigate` rejects external addresses and is off while the block is shown on a publicly shared Page. From a button's click, `emit` with `type: 'download'` and a saved chat file's reference, in the form the `build-visualizations` skill describes, downloads that file in the browser without starting Ari; only the person whose chat holds the file can download it, and everyone else sees the same unavailable-file notice as for a missing file, so a shared Page shares no chat files. The `runtime_contract` that an `inspect_canvas_library` `read` returns covers the block's other actions, such as saving presentation `state` and starting an Ari action.
+
+For a source record, use `<ExternalLink href={row.url}>View record</ExternalLink>`. The viewer confirms before opening a new tab. Use a complete HTTPS address from a dataset cell or a literal in the source. Don’t assemble it at runtime or include credentials.
+
+To let someone review a message before sending it, use `emit({type: 'draftAriMessage', message})`. It opens an editable draft.
 
 ## Periods a block shows in the Excel download
 
 `emit({type: 'shownWindows', windows: {<dataset name>: {start: 'YYYY-MM-DD', end: 'YYYY-MM-DD'}}})` tells the Page which periods the block shows of each dataset it names. On that dataset's sheet, the Page's Excel download then writes only the period columns whose period starts from `start` through `end`.
 
-- A period column is a column on the built-in Date or on a date-type Dimension, such as Invoice Date. Columns with no period stay, and every row stays.
-- A dataset the event does not name exports as saved. So does a dataset with no period columns, such as a record list or one with its dates on rows.
+- A period column is a column on the built-in Date or on a date-type Dimension, such as Invoice Date. A date range alone keeps every row and columns without periods.
+- A dataset the event does not name exports as saved. To narrow a dataset further or select records without periods, supply `rows` (original zero-based row indices), `series` (series keys), or both alongside or instead of the date pair. An omitted list leaves that axis unrestricted. An empty list selects nothing.
 - Each call replaces the windows the block named before. An entry whose dates are not calendar dates, or whose `start` is after its `end`, is ignored.
 - The Page keeps the windows in the browser tab only. It forgets them when the block's source or Scenario changes, or when the block shows a render error.
 - A download uses the windows in effect when the person chooses the export's format.
-- The event works for every viewer, needs no click, and carries dates only. Send it on first render and again when the picked period changes, for example from a `React.useEffect` on the picked period.
+- The event works for every viewer, needs no click, and can include row and series selections. Send it on first render and again when the picked period changes, for example from a `React.useEffect` on the picked period.
 - An export Ari starts writes every dataset as saved.
 
 ## Name blocks in page edits

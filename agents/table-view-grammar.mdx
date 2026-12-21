@@ -144,7 +144,7 @@ A layout that puts values on both axes, such as a Department mapped field, which
 
 ## Member tables
 
-A table whose rows are one or more plain Dimension rows and whose `columns` is an explicit empty list is a member table: each row lists one Dimension's items, an empty Dimension included, and no calculated value is on either axis. `create` accepts this shape.
+A member table lists the items of one or more Dimensions without calculated values. In `create`, pass one plain row per Dimension and `columns: []`. A single Dimension is enough, even if it has no items.
 
 A read of such a saved table, the Model page's shared **Dimensions** table included, returns one row per Dimension with `columns: []`. Each row is named by the qualified reference `create` resolves, such as `Entity#1a2b`, not by the Dimension's name, so two Dimensions whose names differ only in case read back as two rows. A row narrowed by a formula condition is not a member table row: it reads through the general layout, which keeps its `members` condition.
 

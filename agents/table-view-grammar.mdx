@@ -132,6 +132,8 @@ An `update` splits one saved row by Dimensions with `row_updates[].breakdown`, t
 - Items the level declares that an existing Dimension lacks are added to it. That needs write access to the Dimension, on a `create` and a `reshape` as well; without it the whole write is refused. A Dimension the same request creates needs no such check.
 - A breakdown cannot create a Variable or a time axis, or set a Variable's formula, data type, or rollup. It is refused with **row_updates[0].breakdown declares a new variable or time axis, or a variable's formula, data_type, or rollup; a breakdown replacement creates dimensions only, reshape creates variables, and variable settings belong in variables**.
 
+For a Dimension on rows, set `row_updates[].row_fields` to an ordered list of distinct mapped Dimensions. Each field appears once beside the row name across all periods. The list replaces the previous selection. Send `[]` to clear it.
+
 ## Orientation
 
 By default, a view with a measured Variable keeps values on rows, and its Dimensions, including time, on columns. A flipped view puts the Variables on columns instead. A mapping-only view has no Variable to mark a side. The side that carries a `filter`, a `when`, or `branches` is the key side, because only the record breakdown holds those; with none on either side, the longer side shows the mapped fields and the other side the keys. Such an entry on both sides is refused, because the side chosen for the fields cannot hold one. To read keys down the rows, put a `filter`, `when`, or `branches` on the key rows, or keep the `columns` list at least as long as the `rows` list. A node kept from the saved table keeps the saved orientation.

@@ -67,7 +67,7 @@ A `read` returns each entry's instructions, its props skeleton, and its runtime 
 
 ### What the source must be
 
-`source` is one complete component, `Block({ data, timeSettings, theme, state, action, model, emit })`, run in a sandbox:
+`source` is one complete component, `Block({ data, timeSettings, theme, state, viewState = {}, action, model, emit })`, run in a sandbox:
 
 - React is injected. Reach hooks through it, such as `React.useState(...)`; a bare `useState(...)` is refused, and `window.React` is unavailable.
 - Imports, network access, and direct AgCharts are forbidden. Custom font families are refused.
@@ -137,6 +137,17 @@ Each row carries each Variable's own value under its series key:
 - Headings take their typeface, size, and weight from the theme: `h1` to `h6` and the `heading` and `title` variants of `Text` read `--cb-font-heading`, `--cb-text-heading` or `--cb-text-title`, and `--cb-weight-semibold`, and a `style` or `className` changes these only by setting those values. Their color is the author's to set: `h1` to `h6` inherit the color of the text around them, the `Text` variants use `text.default`, and a color in their own `style` or `className` replaces either, so a white heading on a dark panel stays white.
 - A workspace brand can set the heading typeface, the accent color, and the corner shape. A block follows the brand through `theme.tokens.fontHeading` or `--cb-font-heading`, `theme.tokens.accent` or `--cb-accent`, and `theme.tokens.radius` or `--cb-radius`, in every workspace it is copied to.
 
+## Keep display choices personal
+
+For a choice such as a chart scale, read `viewState` in `Block` and call `emit({type: 'setViewState', patch: {scale: 2}})` when the viewer changes it. For signed-in viewers, this browser can remember choices by account, Scenario and block until sign-out. For shared Scenario settings, read `state` and call `emit({type: 'setState', patch: {scale: 2}})`.
+
+## Save changes to a connected table
+
+On a Page, `Block` receives `model` outside form frames. Use `model.read` to fetch values and versions. Offer saves only when `model.mode` is `editable`. Keep drafts while access is `pending`. Check that each input has a version before editing it. Start the save directly from a button click.
+
+- To add a record to a manual list, call `model.create` with a unique item name and the bound table’s Dimension and field names. If you get `item_exists`, check the existing item before trying another name.
+- If a decision depends on another editable cell, include its address and original version with `check: true` in `model.commit`. This guards against a changed input without writing to it. Use distinct cells in one dataset and include at least one edit.
+
 ## Change a saved block
 
 `edit_canvas_blocks` `update` names the block with `target`, by name, ID, or as `inspect_pages` prints it. Fields you leave out keep their saved values, and the block keeps its identity and position.
@@ -201,12 +212,16 @@ A saved block compiles, but only a browser shows whether it renders.
 - A control that opens a closed part of the block names the anchors it reveals with `data-guide-reveals="liquidity holdings"` and keeps `aria-expanded` current. A walkthrough step on an anchor the block does not draw clicks that control first, once, and never when it is already expanded; without such a control the step lights the whole block. `validate_code_blocks` warns, in both themes, when a Page block's `data-guide-reveals` names an id that no `data-guide-anchor` in the source declares.
 - `guide_targets` lists visible anchors. Check `guideAnchors` for visibility and ambiguity in each theme.
 - Use `visual_review` to inspect the rendered block in one theme.
-- Set `viewport` to check a particular width and height.
+- Set `viewport` to check a particular width and height. Set `touch` inside it to `true` for touch input or `false` for a mouse.
 - Set `top` to inspect content lower down in a tall block.
 - Use `steps` with `view` set to `desktop-opening` or `phone-opening` to exercise controls before capture without saving changes. Each step names a `data-guide-anchor` in `anchor`. For example, use `{"action":"read","anchor":"total"}` before and after a change. Compare the two `steps[].text` results. Use `fill` for text or number fields, `select` for an option, `set` for a slider or number field and `click` for a button.
 - In an Ari chat, the `visual_review` picture is also saved as a chat file, and the result names it under `visualReview.file` with `fileId`, `filename`, `mimeType`, and `sizeBytes`, so a tool that takes a saved file, such as `notify_user` `slack.file`, can send the exact render that was reviewed. A direct MCP call has no chat to save the picture in: the picture still returns as image content, `file` is absent, and `visualReview.fileError` reads **The picture was not saved as a file: this call has no chat to save it in.**
 
 ### When a render does not happen
+
+To compare two versions of a chart on the same figures, run `validate_code_blocks` twice. When the tool schema lists both fields, use the same `as_of_point` with a `change_log_id` for both calls to hold data, bindings and state fixed. Set `source_revision` to each exact saved code revision in turn. If either field is unavailable, compare the saved outputs and disclose that the underlying figures may differ.
+
+To test a calculation separately from the chart, save a top-level `function canvasChecks(check)` that calls `check(name, actual, expected)` with synthetic examples. Inspect `checks.passed` and `checks.failures` after browser validation. A successful render alone cannot verify the numbers.
 
 Check validation for each block separately. If validation is unavailable or the render did not finish, report that the saved block was not visually verified. If the data failed to calculate, fix the query before repeating the check.
 

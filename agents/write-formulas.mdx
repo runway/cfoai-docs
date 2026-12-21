@@ -44,7 +44,7 @@ Then send the related formula edits together in one `update`, with the same `sce
 }
 ```
 
-- A row with no Date scope takes `formula`. A row that runs across time takes `default_formulas`, with an `actuals` entry, a `forecast` entry, or both. An entry you leave out stays unchanged.
+- A row with no Date scope takes `formula`. A Variable row that runs across time takes `default_formulas`, with an `actuals` entry, a `forecast` entry, or both. An entry you leave out stays unchanged.
 - `clear_formula: true` in place of `formula` removes the formula the row owns for that range.
 - The server derives the Variable, the cell address, the formula range, and the write permissions from the visible target. Copy references from the inspection result, such as `Gross Profit#3f2`, instead of inventing IDs, positions, or range identifiers.
 

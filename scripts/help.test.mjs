@@ -88,6 +88,13 @@ test("Public help omits technical limits and fits a complete read", async () => 
 
 const questions = [
   [
+    "How do I leave a comment on a table cell?",
+    "reference/glossary",
+    /right-click.*Comment/i,
+    /triangle.*read or reply/i,
+    /formula comment.*no triangle/i,
+  ],
+  [
     "How do I cancel a guest invitation?",
     "guides/invite-teammates",
     /ask Ari in cfo\.ai/i,

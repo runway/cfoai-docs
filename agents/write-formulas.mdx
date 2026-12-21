@@ -401,6 +401,8 @@ A table formula or mapping write is refused, and nothing saves, when it leaves a
 
 ## Set a table's window and grain
 
+On create, set `row_header_width` in pixels to leave room for long row names. For a row of dates, set `format.dateFormat` on the new row.
+
 `window` is the table's own date range and grain.
 
 - On a `create`, it holds `start`, `end`, and `granularity`. A dated table names its grain, such as `MONTH`; a timeless table names `NO_GRANULARITY`, as the `tables` example above does. `NO_GRANULARITY` creates a table with no Date column, and a `create` that names it with a Date row or column in the layout is refused.
@@ -410,6 +412,8 @@ A table formula or mapping write is refused, and nothing saves, when it leaves a
 - `grain` on a row or column node sets the display grain of a datetime axis only. On a Variable row it is refused, and the refusal states where a Variable's grain comes from, such as "grain on a row or column sets the display grain of a datetime axis; \"Revenue\" has data type FLOAT. A variable's default_formulas save at the table's Date grain: the grain of its Date axis, which time sets on create and grain sets on update or reshape." That sentence describes a formula written through a table; [Save a Variable's formula without a table](/agents/write-formulas#save-a-variables-formula-without-a-table) states the grain a `variables` entry saves at.
 
 ### Write values into dated columns
+
+For a monthly input that should give way to actuals at close, set `"range": "forecast"` on `values` or the individual `cell_updates` entry. The input applies only after **Last close**. Use `"range": "actuals"` for periods through **Last close**. This range belongs to the dated Variable and is separate from `read_from.range`, which identifies source cells.
 
 - A `values` write names each Date column by the start of its period at the table's grain. On a table with yearly columns, `2024-01`, `2024`, `FY2024`, and `2024-01-01` all write the 2024 cell; `2024-02` is refused as a date inside a YEAR period, and the refusal names the form that works.
 - A Date row takes the same names as a Date column. On a table with Date on rows, a `values` row or a `cell_updates` selector may name the period the way people write it, such as `2026-03`, and a Date row nested under an item or a Variable resolves the same way: `West[2026-03]` and `Revenue[2026-03]` work on rows as they do on columns.

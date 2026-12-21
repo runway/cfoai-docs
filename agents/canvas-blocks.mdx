@@ -7,7 +7,7 @@ searchable: false
 
 A Canvas block is a chart or custom visual on a Page: a sandboxed React component that reads Model values through named datasets. Four tools work with them:
 
-- `inspect_canvas_library` finds the components and templates a block can use.
+- `inspect_canvas_library` finds the components and templates a block can use. To get just the runtime reference, send `{"read":{}}` and read `runtime_contract`.
 - `edit_canvas_blocks` creates a block or changes a saved one.
 - `validate_code_blocks` renders saved blocks in a browser and reports what it saw.
 - `inspect_canvas_blocks` reads saved blocks.
@@ -190,6 +190,8 @@ On a Page, `Block` receives `model` outside form frames. Use `model.read` to fet
 
 ## Check that a block renders
 
+Check each dataset’s `status` in the save receipt’s `dataset_evidence`. With `zero_only`, every usable value is zero. Blank cells can still be present. With `empty`, no values came through. A `locked` result can hide values, so don’t report it as zero.
+
 A saved block compiles, but only a browser shows whether it renders.
 
 To try a change without saving, call `validate_code_blocks` on one Page block with either `draft.source` or `draft.source_patches`. Omit `source_revision`. Pin `as_of_point` to compare designs with the same data and state. Check the result’s `draft` field before reporting what you verified.
@@ -265,6 +267,8 @@ On a user click, `emit({type: 'navigate', url})` opens a page or block link that
 For a source record, use `<ExternalLink href={row.url}>View record</ExternalLink>`. The viewer confirms before opening a new tab. Use a complete HTTPS address from a dataset cell or a literal in the source. Don’t assemble it at runtime or include credentials.
 
 To let the viewer edit a message before sending it, use `emit({type: 'draftAriMessage', message})`. Saved buttons that use `askAri` with `message` open the same draft. Use `startAriChat` to start a chat instead.
+
+On a mobile Page, a button can send a message immediately with `startAriChat`. An unsent draft (`draftAriMessage`) requires an editable Canvas.
 
 From a button's click, `emit` with `type: 'download'` and a saved chat file's reference, in the form the `build-visualizations` skill describes, downloads that file in the browser without starting Ari; only the person whose chat holds the file can download it, and everyone else sees the same unavailable-file notice as for a missing file, so a shared Page shares no chat files. The `runtime_contract` that an `inspect_canvas_library` `read` returns covers the block's other actions, such as saving presentation `state` and starting an Ari action.
 

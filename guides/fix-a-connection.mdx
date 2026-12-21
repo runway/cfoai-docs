@@ -12,6 +12,10 @@ If setup fails and you need records in your Model, ask Ari about a separate secu
 
 If several saved queries share a connection, ask Ari which query finished and how many rows it returned. Check the connection status separately before relying on all its data.
 
+If you can open a connection but cannot sync or remove it, ask a workspace admin to check your access. Syncing requires permission to manage connections and start a sync job. Removing the connection requires full access to it.
+
+A failed saved query can still show its last successful result while other queries refresh. Check whether the query reads a table from a removed connection before using those numbers.
+
 - **Reconnect** means the source needs you to sign in or grant access again.
 - **Retry** starts another attempt with the existing sign-in.
 - **Waiting for your decision** means you need to answer Ari in the import chat.

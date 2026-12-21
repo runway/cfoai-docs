@@ -203,7 +203,9 @@ When a person's browser hits a runtime failure while rendering a saved block, it
 
 ## Read saved Canvas blocks
 
-`inspect_canvas_blocks` takes `target`, a block name, ID, or reference, or a list of any number of blocks, and optionally `page` to constrain them. An empty list or a blank entry is refused with **target must name 1+ Canvas blocks**. It returns each block's exact saved source, its `source_hash` (the hash of the whole saved source, also when the source comes back in part), `copy_owner`, dataset layouts and Scenario bindings, display state, position, revision, and references. All blocks are read at one snapshot, the latest unless `as_of_point` names an earlier one. It does not calculate datasets, and saved code is no proof of a successful render.
+`inspect_canvas_blocks` takes `target`, a block name, ID, or reference, or a list of any number of blocks, and optionally `page` to constrain them. An empty list or a blank entry is refused with **target must name 1+ Canvas blocks**. By default it returns each block's saved source, its `source_hash` (the hash of the whole saved source, also when the source comes back in part), `copy_owner`, dataset layouts and Scenario bindings, display state, position, revision, and references. All blocks are read at one snapshot, the latest unless `as_of_point` names an earlier one. It does not calculate datasets, and saved code is no proof of a successful render.
+
+Use the returned `page` reference to open the containing Page, even when several Pages share a name.
 
 `copy_owner` says which Scenario's copy of the content a block shows. A Scenario shows its parent's source, title, and datasets until an edit in that Scenario changes them; from then on it keeps its own copy, and later edits in the parent do not reach it. `copy_owner.scenario` is the reference of the Scenario that owns the content, or `null` when that Scenario is not one the user can list. `copy_owner.inherited` is `true` when the content comes from an ancestor Scenario and `false` when this Scenario owns its copy. A display state saved in the Scenario does not make a copy.
 

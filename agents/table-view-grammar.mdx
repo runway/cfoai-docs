@@ -141,4 +141,4 @@ An empty result on a table with dates often means the table's window, the date r
 - An item whose cells are all empty is hidden when the table hides empty items. `show_empty_members` sets this: `false` hides only Dimension items that are nested under a Variable on the same axis and whose values in the date window are all zero or null. It keeps date items, hand-added items, the parents of kept items, and items that a typed value or a formula's condition names. Omitted, `create` uses the workspace default and `update` keeps the saved setting.
 - An item outside a formula's condition reads empty.
 
-Check the table's window before you rework its breakdown.
+If one item is missing, check the saved `members` condition as well. A live condition can exclude the item from the read even after an edit saved.

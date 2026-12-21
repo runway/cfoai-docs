@@ -23,6 +23,10 @@ No `edit_table_blocks` action takes `dry_run`, so validation happens in the writ
 
 ## Read the receipt
 
+If a saved condition excludes a row from the sample, check the save result before retrying. Read the Variable directly to verify its formula.
+
+Check the [time rollup](/agents/write-formulas#a-new-dated-row-gets-a-time-rollup) for a new ratio. If the receipt warns that cfo.ai skipped automatic sums for percentages, check a quarter as well as a month. A quarter without its own formula can show zero. For gross margin, a formula without a Date condition can divide gross profit by revenue at each grain when no dated formulas remain.
+
 Inspect the write's result before you move on. A table write's receipt reports:
 
 - **What it touched.** Each row and column touched, with the formula it now carries per range.

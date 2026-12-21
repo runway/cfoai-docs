@@ -86,6 +86,10 @@ Before a merge, check `scenario_summary`. In `changes_between_points`, `changes`
 | `inspect_connected_api` | Read one endpoint using `GET`, `HEAD` or `OPTIONS`. Check connection permissions and the returned status. Handle missing or withheld results explicitly. | `connection`, `endpoint`, `grantId`, `pathParams`, `query`, `headers`, `body` |
 | `edit_connected_api` | For a request that can change the connected service, check the endpoint, workspace permissions and approval status first. Use `inspect_connected_api` for `GET`, `HEAD` and `OPTIONS`. See [Connected API requests](#connected-api-requests) for approvals, evidence and recovery. | `connection`, `endpoint`, `grantId`, `pathParams`, `query`, `headers`, `body`, `previous_state` |
 
+#### Check when the source last refreshed
+
+For a connection that uses a saved script, check `source_refresh` in the `ingestion` result when present. Its `state` describes the latest attempt. When present, `last_verified_at` tells you when cfo.ai last verified a load, even if another attempt is running. A report rerun alone does not confirm a new import. Use the task's `run_id` to follow the refresh and check `waiting_for_user` before asking the user to act.
+
 #### Connected API requests
 
 Use `connection` and `endpoint` to identify the API and operation. Supply `pathParams`, `query`, `headers` and `body` as needed. The connection supplies its credentials. For an approved request with a `grantId`, set `connection` and `endpoint` to `null` and keep the approved arguments unchanged.

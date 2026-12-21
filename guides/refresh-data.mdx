@@ -8,6 +8,8 @@ If you changed a number in your books and need it in a report today, refresh the
 
 ## Refresh a connection now
 
+For an import started outside a chat, follow the action on the connection. Ari can also send progress to your most recent private chat when the import has no linked chat.
+
 <Tabs>
   <Tab title="Ask Ari">
     > Refresh QuickBooks and tell me when it's finished. Check September revenue against the updated P&L.
@@ -25,6 +27,10 @@ If you changed a number in your books and need it in a report today, refresh the
 </Tabs>
 
 If you see **Retry** or **Reconnect** instead, [fix the connection](/guides/fix-a-connection) first. If a new source table has arrived but the report doesn't use it, ask Ari to include it.
+
+If the numbers still look old, ask Ari which tables changed, which returned no rows and whether every saved query finished for this refresh. A previous result can still be available while a new query is running or after it fails.
+
+A successful import can still leave the Model unchanged. Ask Ari which saved queries ran for that refresh and which failed. If there are no queries yet, ask Ari to load the imported rows into the Model.
 
 ## Re-import past months
 
@@ -44,7 +50,7 @@ The new time takes effect on the next daily cycle. Ask Ari to confirm the schedu
 
 ## Stop a running sync
 
-If you started the refresh in chat, select **Syncing** above the message box, then **Stop**. Otherwise, ask Ari to stop the sync by name. The last completed data stays available. Choose **Retry** on the connection to start again.
+If you started the refresh in chat, select **Syncing** above the message box, then **Stop**. You can also give Ari the refresh ID. Stopping a refresh in cfo.ai keeps the connection and any data already written. The provider may still be copying data. Choose **Retry** on the connection to start again.
 
 ## Sources that refresh differently
 
@@ -60,6 +66,8 @@ If a QuickBooks report looks stale, ask Ari which periods failed to refresh. Ask
 If a query reports two output columns with the same name, use their positions to find them. Ask Ari to rename the outputs and rerun the saved query.
 
 ## If a refresh does not run
+
+If the nightly import fails, cfo.ai skips the scheduled queries for that connection. Retry the import and ask Ari to check which queries ran against the new data.
 
 Check whether the workspace has an active trial or plan. If billing is locked, ask a workspace admin to [restore access](/reference/plans-and-billing#when-the-workspace-locks). Otherwise, open the connection and follow the [status instructions](/guides/fix-a-connection).
 

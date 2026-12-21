@@ -33,6 +33,10 @@ Use a recent suggestion to continue a task. For a separate question, write a new
 
 ## The message box
 
+Press Up in an empty message box to recall an earlier prompt from this chat. At the end of a recalled prompt, press Down to move forward. Going past the newest prompt restores your unsent draft and cursor position.
+
+With text in the box, Up at the start moves to the status line above the box if one is present. Otherwise it recalls an earlier prompt.
+
 | Control | What it does |
 | --- | --- |
 | **@** | Mentions an item in your message. |
@@ -50,6 +54,10 @@ Check your connection and wait for the last message or upload to finish. Resolve
 
 Check which files finished uploading. Remove or reattach a failed file before sending so Ari has the sources you intended.
 
+## Read JSON in a reply
+
+Use **Fold** beside an object or list to hide its contents and **Open** to show them again. Copying the JSON includes the folded contents.
+
 ## While Ari works
 
 You can switch chats or close the tab. Return to **Chats** to see the result or answer a question.
@@ -57,6 +65,10 @@ You can switch chats or close the tab. Return to **Chats** to see the result or 
 ### Activity group
 
 Expand **Activity** under your request to see the steps Ari took. Check [approvals](/reference/approvals) if a step needs you.
+
+A minus sign marks a group with an unfinished step. **Didn’t run** means the step never started. **Didn’t finish** can mean Ari stopped waiting while work continued. Ask Ari to check the result before repeating the request.
+
+**Calculations incomplete** means Ari found the table but could not calculate all its values. **No calculated values returned** means the read supplied none. Check the calculation before treating a missing value as zero.
 
 ### Messages you send while Ari works
 

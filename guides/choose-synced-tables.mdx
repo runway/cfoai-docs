@@ -6,6 +6,8 @@ description: "Select the tables a connection imports and check what your reports
 
 Use this guide when you connect a database or an app through Fivetran, which can offer hundreds of tables, or when you want to add or drop a table later. Each connection syncs only the tables selected for it. You choose them in the table picker when you connect, and ask Ari to add or remove tables later. Fewer tables make the first sync faster, and you can always add one later.
 
+Fivetran can skip an empty table. If that table is optional, the other tables can still sync. If a built-in report requires the missing table, the update stops. Ask Ari which tables the report needs before changing your selection.
+
 ## Which sources let you choose
 
 | Source | Table choice |
@@ -53,6 +55,14 @@ When you add a table or turn one back on:
 - It reaches the warehouse first and your Model only once a saved query reads it. Ask Ari for a query over it, such as "Load the subscriptions table into the Model."
 
 Ask Ari to check whether the source offers the missing table and whether it already syncs. For example, “Do we sync the usage records from Postgres? Show me the available tables.”
+
+## Choose fields in a Fivetran table
+
+Ask Ari to check [which fields Fivetran copies](/reference/integrations#settings-of-a-source-that-syncs-through-fivetran) from a selected table and which ones are locked. Name the fields to change and ask Ari to verify the saved selection. Changing fields alone starts no sync.
+
+> Stop copying the Notes field from the contacts table. Show me which fields are still selected.
+
+If a new table is missing, ask Ari to refresh the list without copying data. If automatic selection prevents the check, ask Ari to review the [Fivetran settings](/reference/integrations#settings-of-a-source-that-syncs-through-fivetran) with you before enabling new tables.
 
 ## What Ari refuses, and why
 

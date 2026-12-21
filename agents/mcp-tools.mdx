@@ -35,9 +35,12 @@ The last column lists actions or, for a single-purpose tool, the fields to pass 
 
 Read the target and its existing keys first. Use `map.replaces_keys` to replace one lookup and its rules in a single save. Avoid overlapping inputs on the same source. A key with additional fields takes precedence over a less specific one. Date grain is part of the key.
 
+Check `warnings[]` for a `code` of `note` with a `message` beginning **The mapping saved. Comparisons finished for**. The counts tell you how many listed tables were compared. The effect on the remaining tables is unknown. Check those tables before reporting the impact.
+
 Removing the final lookup also clears its `catch_all`. Check `removed` and the returned fallback before reporting success. If a write saved but its receipt is missing, read the mapping again before considering another write.
 
 `combine_dimension` updates formulas, table layouts and saved items. It can merge duplicate items. Inspect `kept_references` and `canvas_repairs`. Canvas source stays unchanged, so review affected blocks with `inspect_canvas_blocks` before making any separate repair.
+
 ### Pages and Canvas blocks
 
 | Tool | What it does | Actions or fields |
@@ -47,7 +50,7 @@ Removing the final lookup also clears its `catch_all`. Check `removed` and the r
 | `inspect_canvas_blocks` | Read saved source, `source_hash`, `copy_owner` and datasets. Use [Canvas reads](/agents/canvas-blocks#read-saved-canvas-blocks) for large blocks. | `target`, `page`, `scenario`, `as_of_point`, `source_offset`, `include_source` |
 | `edit_canvas_blocks` | [Create or update a block](/agents/canvas-blocks) and verify the saved result. | `create`, `update` |
 | `inspect_canvas_library` | Read-only. Finds Canvas components and templates, and reads their instructions and props. | `list`, `read` |
-| `validate_code_blocks` | [Check the rendered block](/agents/canvas-blocks#check-that-a-block-renders) and review any errors. | `target`, `scenario`, `visual_review` |
+| `validate_code_blocks` | [Check the rendered block](/agents/canvas-blocks#check-that-a-block-renders) and review any errors. | `target`, `scenario`, `as_of_point`, `source_revision`, `draft`, `visual_review` |
 
 #### Page text and sharing
 
@@ -57,6 +60,7 @@ Read with `include_text` to get `markdown` and `document_revision`. Pass the rev
 
 - Check `landing_page`, `other_pages` and the Scenario of each Page. A landing Page with `every_scenario: true` spans Scenarios.
 - Use the link’s `ref` as `target` for `update_share_link` and `revoke_share_link`. Give readers `url` or `memorable_url`, never the internal reference.
+- For a protected link, pass `require_password: true` to `create_share_link`. Send the owner to **Share** to set the password and finish creation. Never request the password in chat.
 - Check `password_protected` and `expires_at`. Use `share_dialog_url` for the owner to manage access.
 - `views` counts opens since `views_recorded_from`. `accounts_granted_access` counts accounts still holding access, including anonymous ones. Neither tells you how many distinct people saw the Page.
 - Revocation also removes granted access unless `keep_granted_access` is true. Verify the user's intent first.
@@ -68,7 +72,7 @@ Read with `include_text` to get `markdown` and `document_revision`. Pass the rev
 | Tool | What it does | Actions or fields |
 | --- | --- | --- |
 | `inspect_scenarios` | Read-only. Reads Scenarios, their owners, Snapshots, and descendant trees. | `list`, `read`, `subtree` |
-| `edit_scenarios` | Choose [the starting version](#scenario-changes) explicitly. Check the destination before a merge or deletion. | `create`, `rename`, `snapshot`, `merge`, `delete` |
+| `edit_scenarios` | Choose [the starting version](#scenario-changes) explicitly. Check the destination before a merge or deletion. | `create`, `rename`, `snapshot`, `archive`, `restore`, `merge`, `delete` |
 | `inspect_history` | Check `changelog` for individual edits, `changes_between_points` for net changes or `scenario_summary` for merge impact. | `changelog`, `changes_between_points`, `scenario_summary`, `read` |
 | `edit_history` | Undo or redo specific changes, or revert a Scenario. Confirm the affected branches before reverting. | `undo`, `redo`, `revert` |
 
@@ -81,18 +85,20 @@ Before a merge, check `scenario_summary`. In `changes_between_points`, `changes`
 
 | Tool | What it does | Actions or fields |
 | --- | --- | --- |
-| `inspect_integrations` | Read connection state and catalog entries. For ingestion, follow `available_action` and check `outcome` for row counts and loaded tables before using data. For `api_operations` check `provider_supports_writes`, `write_status` and `write_next_action`. A provider can support writes while the workspace disables them. | `catalog`, `connections`, `outcomes`, `endpoints`, `connect_progress`, `ingestion`, `sync_setups`, `configurations`, `queries`, `query_results`, `jobs`, `query_deletion_preview`, `connector_settings`, `activity`, `activity_entry`, `read` |
-| `edit_integrations` | Request a connection, relink an existing source, edit configuration, manage saved queries or start an import. Return the sign-in link to the person connecting the source. Verify the run with `inspect_integrations`. Confirm removal before deleting a source or query. | `request`, `connect`, `relink`, `share_link`, `turn_off_link`, `disconnect_slack`, `update`, `delete`, `delete_query`, `apply_query_templates`, `save_query`, `set_query_column_role`, `start_query`, `start_raw_sync`, `cancel_job`, `start_ingestion`, `ingest_csv`, `save_setup`, `delete_setup`, `select_source_tables`, `set_refresh_time`, `clear_refresh_time`, `set_accounting_basis`, `set_connector_settings` |
-| `inspect_connected_api` | Read one endpoint using `GET`, `HEAD` or `OPTIONS`. Check connection permissions and the returned status. Handle missing or withheld results explicitly. | `connection`, `endpoint`, `grantId`, `pathParams`, `query`, `headers`, `body` |
-| `edit_connected_api` | For a request that can change the connected service, check the endpoint, workspace permissions and approval status first. Use `inspect_connected_api` for `GET`, `HEAD` and `OPTIONS`. See [Connected API requests](#connected-api-requests) for approvals, evidence and recovery. | `connection`, `endpoint`, `grantId`, `pathParams`, `query`, `headers`, `body`, `previous_state` |
-
-#### Connected API requests
-
-Use `connection` and `endpoint` to identify the API and operation. Supply `pathParams`, `query`, `headers` and `body` as needed. The connection supplies its credentials. For an approved request with a `grantId`, set `connection` and `endpoint` to `null` and keep the approved arguments unchanged.
-
-For `edit_connected_api`, include `previous_state` only when you observed the earlier value. Put that JSON in `value` and include `observed_at` if known. cfo.ai stores this evidence with the activity record and never sends it to the provider.
-
-cfo.ai records the write before sending it and adds the outcome afterward. If the initial record cannot be saved, the request is not sent. Use `activity_id` with the activity records in `inspect_integrations` to check the result. If `history_warning` appears or the outcome is unknown, check the provider before doing anything else. Do not repeat the write.
+| `search_data_sources` | Find a source to connect. | `query`, `category`, `after` |
+| `create_connection_link` | Give the user the returned link to sign in. | `provider`, `integration_slug` |
+| `list_connections` | Check a link with its token alone or filter connections. | `token` or `provider`, `status`, `limit` |
+| `list_source_tables` | Check which tables sync. | `connection`, `search` |
+| `choose_sync_tables` | Change only the named tables. | `connection`, `turn_on`, `turn_off` |
+| `set_up_sync` | Describe a new import. | `connection`, `request` |
+| `run_sync` | Refresh an existing sync in Main. | `connection` |
+| `check_imports` | Check data readiness and jobs. Verify row counts and loaded tables before using imported data. | `connection`, `job`, `status`, `limit` |
+| `import_csv` | Import a complete CSV with headers. | `filename`, `csv_content`, `instructions`, `connection` |
+| `list_import_queries` | Find a saved query. | `connection`, `query`, `limit`, `after` |
+| `read_import_query_rows` | Read one saved query’s results. | `query` |
+| `save_import_query` | Create or change a query. | `connection`, `query`, `name`, `sql`, `purpose`, `force` |
+| `run_import_query` | Load query results into Main. | `query`, `reload` |
+| `remove_connection` | Confirm first. Removal stops imports and cannot be undone. | `connection` |
 
 ### Workspace, people, and automation
 
@@ -106,7 +112,8 @@ cfo.ai records the write before sending it and adds the outcome afterward. If th
 | `inspect_guides` | Use `include_content` for saved steps. Check `available` and `found_in` before using a target. | `query`, `include_content` |
 | `edit_guides` | An `update` replaces the title and steps together. Omit read-only `available` and `found_in`. Resolve unavailable targets or use `none` for narration. | `create`, `update`, `delete` |
 | `inspect_memory` | Search saved facts. Keep private results scoped to the requesting user. | `query`, `scope`, `tags`, `batch`, `include_superseded`, `limit` |
-| `edit_memory` | Save, replace or forget facts. Check the intended audience before saving a workspace fact. | `retain`, `retain_document`, `forget` |
+| `inspect_comments` | If you can start Ari chats, list discussions or read one by `target`. Use `before` for older replies. | `target`, `block`, `scenario`, `before`, `resolved` |
+| `edit_comments` | If you can start Ari chats, start a discussion on a block or cell. For a cell, supply the row and column references from the table read. | `create`, `reply`, `resolve`, `reopen`, `follow`, `mute`, `delete` |
 | `inspect_team` | Inspect people and invitations. Use [usage and access history](#usage-and-access-history) separately. | `query`, `target`, `ari_usage`, `access_history` |
 | `edit_team` | Get explicit confirmation. `invite` and `update_member` accept `admin` only. Verify the target before removal or cancellation, including a guest invited to a Page. | `invite`, `update_member`, `remove_member`, `cancel_invite` |
 | `inspect_agents` | Read workspace agents. Use `target` for saved instructions or pass `next_cursor` as `cursor` to continue. | `target`, `cursor` |
@@ -115,8 +122,6 @@ cfo.ai records the write before sending it and adds the outcome afterward. If th
 | `inspect_billing` | Read usage, plan and billing details. Send the user to `settings_link` to make changes. | `read` |
 | `inspect_profile` | Read the user’s profile, theme and workspace brand. Use `list_orgs` for other workspaces. | none |
 | `edit_profile` | Updates the user's display name, personal theme, or both. Theme colors are saved as given, as hex or `oklch(L C H)`; a theme with hard-to-read color pairs is refused, naming each pair. Sidebar colors come as a pair, `navSurface` and `navInk`. | `name`, `personal_theme` |
-| `notify_user` | Send a requested notification. Verify the destination and contents first. | `email`, `slack`, `in_app` |
-| `notify_engineering` | Report a product problem to cfo.ai engineering. | `summary`, `details` |
 | `inspect_documentation` | Read-only. Searches the cfo.ai documentation and reads whole pages. | `search`, `read` |
 
 #### Usage and access history
@@ -138,6 +143,11 @@ Two MCP-only tools let a client hand a question to Ari instead of calling tools 
 - **While Ari works.** `delivery` on `send` is `steer` by default, which ends the running turn after its current step and starts the next turn with the message; the work in progress carries into that turn with its saved progress, and the message is read as an addition to it unless it cancels or replaces it. `queue` waits for the turn to end. `request_id`, a UUID the client makes, makes a repeated `send` a `no_op` that returns the same `message_id`.
 - Only the chat owner can continue it. Sign-ins and confirmations must be completed by the user.
 
+## Choose a connection action
+
+- To rebuild Fivetran reports from current warehouse data, use `edit_integrations` with `start_full_refresh` and the connection as `target`. This skips source history and saved queries. Track progress using `inspect_integrations` with the `report_refresh` action, then check the figures.
+- For a delegated source fetch with `start_ingestion`, supply the full request in `user_intent` unless the previous run has instructions you want to reuse.
+
 ## Fields every tool accepts
 
 Every tool except `list_orgs` also accepts these two fields at the root. The server removes them before the tool runs.
@@ -145,7 +155,11 @@ Every tool except `list_orgs` also accepts these two fields at the root. The ser
 | Field | Meaning |
 | --- | --- |
 | `org_id` | The workspace, by ID or slug. Optional when the user belongs to one workspace. See [Choose the workspace](#choose-the-workspace). |
-| `_context` | What the person is working on, all optional: `scenario` (a Scenario name or reference as `inspect_scenarios` returns it; the Main Scenario when omitted), `page` (a Page reference as `inspect_pages` returns it), `timeZone` (such as `America/New_York`), and `utcOffset` (such as `-04:00`). Names and references only: the tools never return the IDs behind them, so a Page's UUID is read as a Page name and matches nothing. A value that names nothing, or several things, is refused before any tool runs, whether or not that tool reads `_context`; the refusal starts with the field, such as `_context.page:`, keeps any candidates the lookup found, and names the tool that lists valid values. Send `timeZone` or `utcOffset` when relative dates matter. They also set the clock of sync times: an `inspect_integrations` `connections`, `ingestion`, `jobs`, `queries`, `sync_setups`, or `query_results` read, an `edit_integrations` `save_setup` receipt, and the source health of a table read write their time fields, such as a job's `created_at`, `started_at`, and `completed_at`, a sync setup's `last_success_at`, and `last_synced_at`, in RFC 3339 with that zone's offset, as in `2026-11-20T18:04:12-08:00`, and in UTC when the call sends neither. It is the same instant either way, so a time passed back in a later call still selects the same job. A job's name, such as `Raw sync 2026-11-21T02:04:12Z#240`, keeps its UTC time, and so does a time inside a job's `metadata`. `inspect_history` reads on the same clock: a `changelog` entry's `created_at`, a time that an entry's headline quotes, and the `startChangeLogCreatedAtUserLocal` and `endChangeLogCreatedAtUserLocal` of `changes_between_points` use that zone, and UTC when the call sends neither. A `utcOffset` outside `-12:00` to `+14:00` is read as no offset. Any other key, including the retired `layerId` and `pageId`, is refused with **_context must contain only scenario, page, timeZone, and utcOffset**. |
+| `_context` | What the person is working on, all optional: `scenario` (a Scenario name or reference as `inspect_scenarios` returns it; the Main Scenario when omitted), `page` (a Page reference as `inspect_pages` returns it), `timeZone` (such as `America/New_York`), and `utcOffset` (such as `-04:00`). Names and references only: the tools never return the IDs behind them, so a Page's UUID is read as a Page name and matches nothing. A value that names nothing, or several things, is refused before any tool runs, whether or not that tool reads `_context`; the refusal starts with the field, such as `_context.page:`, keeps any candidates the lookup found, and names the tool that lists valid values. Send `timeZone` or `utcOffset` when relative dates matter. Other keys, including `layerId` and `pageId`, are refused. |
+
+Sync and history times use the requested zone or offset and default to UTC. For example, `check_imports` job timestamps and `inspect_history` changelog timestamps show the same instant with the requested offset. Job names and times in job metadata keep UTC. An offset outside `-12:00` to `+14:00` is ignored.
+
+On `validate_code_blocks`, `source_revision` replays the code and runtime from a saved revision. Set `as_of_point` to hold data, bindings and state fixed. Omit `source_revision` when testing a `draft`.
 
 ### The Scenario a call uses
 
@@ -161,12 +175,12 @@ A tool with several actions takes exactly one block named for the action, with t
 { "read": { "target": "Operating Plan", "rows": ["Revenue"] }, "scenario": "Main" }
 ```
 
-- Each tool's input schema says, in its description, which blocks exist and which fields sit beside them: "Fill exactly one action block: create, update. Fields beside the block apply to it: scenario, validate, visual_review." A field only some blocks take names them in parentheses, as in "readback (create, reshape, update)".
+- Each tool's input schema lists its blocks as fields and says, in its description, which fields sit beside them: "Fill exactly one action block. Shared fields: scenario, validate, visual_review." A field only some blocks take names them in parentheses, as in "readback (create, reshape, update)".
 - An empty block selects an action that needs no fields, such as `{"list": {}}`. A block set to `null` counts as not filled.
 - A `null` written for an optional field means the field was not given, on every tool that takes action blocks and at any depth inside objects. So `{"read": {"target": "Operating Plan", "grain": null}}` reads as if `grain` were left out. Four kinds of `null` keep their meaning or are refused: a field whose schema accepts `null`, where `null` clears a saved value; a required field; a field the schema does not declare; and a field whose presence selects a different form of the call, such as `variables` on a table `delete`, where `null` is refused and nothing is deleted. A `null` item inside a list is never removed.
-- Fields beside the block apply to it: `scenario` on most model tools, `as_of_point` on `inspect_scenarios`, `validate` and `visual_review` on `edit_canvas_blocks`, `readback` on the `create`, `update`, and `reshape` blocks of `edit_table_blocks`, `target` on `edit_dimension_mappings`, and `idempotency_key` on `edit_memory`. `scenario` and `readback` are also accepted inside a block that takes them; when both places carry the field, the two values must match. Every other such field is refused inside a block.
-- A field of the filled block that is written beside it moves into the block: `{"read": {"target": "Operating Plan"}, "comparison": "none"}` reads as `comparison` inside `read`. The same value in both places counts once, and a different value inside the block is refused as a duplicate. A `null` the field accepts is a value of its own, so `after_page: null` inside a block and a Page beside it conflict. On `notify_user`, a field beside the one delivery block the call fills moves into that block, such as `channel` beside `slack`.
-- Single-purpose tools take their fields directly at the root, as the table above shows. `notify_user` takes an `email` block, a `slack` block, an `in_app` block, or several of them.
+- Fields beside the block apply to it: `scenario` on most model tools, `as_of_point` on `inspect_scenarios`, `validate` and `visual_review` on `edit_canvas_blocks`, `readback` on the `create`, `update`, and `reshape` blocks of `edit_table_blocks` and `target` on `edit_dimension_mappings`. `scenario` and `readback` are also accepted inside a block that takes them; when both places carry the field, the two values must match. Every other such field is refused inside a block.
+- A field of the filled block that is written beside it moves into the block: `{"read": {"target": "Operating Plan"}, "comparison": "none"}` reads as `comparison` inside `read`. The same value in both places counts once, and a different value inside the block is refused as a duplicate. A `null` the field accepts is a value of its own, so `after_page: null` inside a block and a Page beside it conflict.
+- Single-purpose tools take their fields directly at the root, as the table above shows.
 - The schema root is a plain object, so every client can see the blocks. The rule that exactly one block is filled is enforced when the call runs.
 - Unknown fields and retired request shapes are refused before anything runs. Nothing is translated from an older shape.
 
@@ -293,7 +307,7 @@ An item whose status is `unknown` may or may not have landed. Read current state
 - A write the user's access does not allow is refused with a top-level `code` of `forbidden` beside `error`, whose own `code` is `blocked`: `{"code": "forbidden", "error": {"code": "blocked", "message": "You don't have access to create a page in the Main Scenario.", "transient": false, "hint": "Trying again will not help. A workspace admin can give you access."}, "state_changed": "no"}`. `forbidden` is never an `error.code`. The message says what the user may not do and, for something a Scenario holds, ends **in the Main Scenario** or **in this scenario**. It names no object and no ID, and some tools state the refusal in their own sentence. A tool can also put its own note first in the hint, such as **No mapping changed.** from `edit_dimension_mappings` or **No block was created.** from an `edit_pages` `add_text`. The same call will not succeed on a retry; tell the user that a workspace admin can give them access. When the user may create a Scenario, as a person who holds the Workspace member role may, and the refused write changes something a Scenario holds, the message continues **Make the change in a scenario of your own instead. You may create one, so do it now, with no need to ask first: edit_scenarios create (set based_on to this scenario to start from a copy of it), then make the change there. Afterwards say the change is in that scenario, by name, and that this scenario is unchanged.** and the hint reads **Trying again will not help. A workspace admin can also give you access here.**
 - `result_unavailable` reads **The call's outcome is unavailable. Read current state before repeating a write; repeating it could apply it again.**
 - A `not_found` for a name or `Name#hex` reference that only a removed connection or a deleted table carried says so, with the day in UTC: `"Stripe#aa9" named a connection that was removed from this workspace on 2026-10-05.` or `"Vendor breakdown" named a table that was deleted on 2026-08-12.` The table fact appears only when you could read that table just before it was deleted. A Scenario reference whose suffix belongs to a removed Scenario says `"Disposable#a17" named a scenario that was deleted on 2026-10-19.` or `merged into its parent scenario`, only for a user who could see that Scenario just before it was removed. Any `candidates` are objects that exist now, and the `hint` says each is a different object.
-- If a write fails, check `state_changed` and read the affected objects before trying again. Use any returned recovery instructions.
+- If a write fails, check `state_changed` and read the affected objects before trying again. A failure that carries only `error` with `message` and `transient`, such as one from the calculation service, has no `state_changed`: its absence does not mean nothing saved. Use any returned recovery instructions.
 - A result with `ok: false` and an `error_kind` is an answer, not a crash. Use its message and `hint` to choose the next call.
 - Refusals and fully rejected writes arrive with `isError: true`. A write that saved some items stays a success, with each item's status.
 - `transient: true` means the same call can succeed later without changes. A failure that knows whether it is retryable adds `Transient: true.` or `Transient: false.` to its text and `{"error": {"message", "transient"}}` to its structured content. The server runs a call again for you in a few cases: the one deadlock retry above; a write that waited behind a save with a later change number, such as a table write or a `map` that creates its target Dimension; and the second attempt a `save_query` gets when another change saved first. A failure that reaches you is not retried any further.
@@ -302,11 +316,11 @@ An item whose status is `unknown` may or may not have landed. Read current state
 
 A list cut short carries `truncation` and, when it can continue, `next`:
 
-- `truncation.by` says what cut it: `response_budget` (the next item did not fit one result), `count_limit` (the page reached the `limit` you set, or the most items the read loads, such as 100 jobs of each kind in an `inspect_integrations` `jobs` list), `row_limit`, or `depth`.
+- `truncation.by` says what cut it: `response_budget` (the next item did not fit one result), `count_limit` (the page reached the `limit` you set, or the most items the read loads), `row_limit`, or `depth`.
 - `truncation.shown` counts what came back, and `truncation.total`, when counted, what the selection matched. No `truncation` means the result is complete.
 - `next` holds the values that continue the read. Pass a cursor back unchanged, with the same tool, action, target, filters, and snapshot. An `inspect_table_blocks` cursor passed back beside a Scenario spelled differently from the cursor's own, such as `Base` beside `Base#52f`, still continues when both name one Scenario at the read's saved version.
 
-Use the continuation fields from the result for the same selection. A paged read can return a cursor, a position, or another request. For `query_results`, narrow the query if the complete result cannot be returned.
+Use the continuation fields from the result for the same selection. A paged read can return a cursor, a position, or another request. `read_import_query_rows` reads the saved SQL and takes only `query`. If the result is incomplete, use `list_import_queries` to find a narrower saved query.
 
 A later page of an `inspect_table_blocks` `read` or `compare` is checked against its first page. A save takes its change number before it finishes saving, so a save with a lower number can finish after the first page was read and change what the read's snapshot shows. When that happens, the later page returns no rows and is refused as `blocked` with `transient: false`: **A save at or below change [n] committed after the first page, so this page was refused and returned no rows. This `after` value will never be accepted again; a read without `after` starts at the first page and shows the current saved table.** Start the read again without `after`. An `after` value issued before this check existed is refused the same way, with **This `after` value comes from an earlier version of table reads that did not record what the first page saw. It returned no rows and will never be accepted; a read without `after` starts at the first page.** A read that fits one page has no later page to check.
 
@@ -367,14 +381,12 @@ Each tool carries standard MCP annotations, which clients use to decide which ca
 
 - `title`, the tool's own title, on every tool. A connector directory that reads a tool's listing name from its annotations shows that title.
 
-- `readOnlyHint: true` on every `inspect_*` tool, `inspect_chats` included, `validate_code_blocks`, and `list_orgs`.
-- `openWorldHint: true` on tools that can reach outside cfo.ai, notify a person, send an invitation, or change an outside integration: `edit_pages`, `edit_triggers`, `edit_profile`, `edit_integrations`, `edit_team`, `edit_org`, `edit_chats`, `inspect_connected_api`, `edit_connected_api`, `notify_user`, `notify_engineering`, and `validate_code_blocks`. `inspect_connected_api` carries both hints: it changes nothing, and it reaches a third-party API.
-- `destructiveHint` on every tool that is not read-only: `false` on `notify_user` and `notify_engineering`, which only add, and `true` on every other write. A read-only tool carries no `destructiveHint`.
+- `readOnlyHint: true` identifies every `inspect_*` tool, `validate_code_blocks`, `list_orgs`, `search_data_sources`, `list_connections`, `list_source_tables`, `check_imports`, `list_import_queries` and `read_import_query_rows`.
+- `openWorldHint: true` means the tool can reach outside cfo.ai. Examples include `edit_team`, which can invite people, and `save_import_query`. A read can carry this hint too, as `validate_code_blocks` does.
+- `destructiveHint: true` means a write can change or remove existing data, as `edit_scenarios` can when merging. Confirm the action first. Reads and writes that only add something, such as `create_connection_link`, have `destructiveHint: false`.
 
 ## What the server does not publish
 
 Use only actions offered to the signed-in client. For an interactive sign-in, a form, a spreadsheet download or a walkthrough, direct the user to cfo.ai. An agent can inspect a saved Guide without playing it.
 
 Use `list_orgs` to find an existing workspace. Workspace creation and starting a task in another workspace through `edit_org` are unavailable over MCP.
-
-`inspect_comments` and `edit_comments` may appear in the list but do not accept calls.

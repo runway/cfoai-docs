@@ -22,6 +22,14 @@ Use `inspect_table_blocks` with its `read` block and the table that holds the va
 
 To narrow a follow-up to a visible row, cell, or subtree, copy row and column references from the response into `rows` and `columns`, and use `depth` to include the items beneath a selected row. [Read and explain formulas](/agents/read-formulas) covers everything a read returns.
 
+If the visible rows don’t add up to the total, check [saved row filters](/agents/table-view-grammar#filter-rows-by-calculated-values) before changing a formula. Hidden rows still count.
+
+If a row is missing, check whether the read names a saved condition that excludes the item.
+
+A raw table ID outside the user’s access looks like an unknown ID. Check the Scenario and ask for a table the user can open. A lookup by name or `Name#hex` can report a deletion date for a table the user could read before deletion.
+
+Before ranking values, compare the requested periods with those returned and check the read notes for periods outside the table’s date range. Treat missing periods as unknown and report any gap in coverage.
+
 ## Compare or rank existing values
 
 - Use the saved table's existing Scenario or time comparison when it already answers the question.
@@ -35,7 +43,7 @@ To narrow a follow-up to a visible row, cell, or subtree, copy row and column re
 - The `compare` block shows how a table changed since a saved change. It takes the table as `target` and the earlier change as `before_change_log_id`, and returns the table's read with a `changes` object beside it. `changes.tables` is a list with one entry for the table. The entry holds `before` and `after`, each with the counts `rows`, `columns`, `nonempty_cells`, `formula_errors`, and `dependent_tables`; their difference under `value_delta`; the rows removed or added since then under `row_membership`; the cells whose value differs under `cell_changes`; and the saved changes in between under `operations`.
 - Compare `removed_row_count` and `added_row_count` with the rows included in `row_membership`. The examples in `removed_rows` and `added_rows` can be incomplete.
 - `before_change_log_id` must be earlier than the point the `compare` reads: the latest change, or `as_of_point` when you send one. When the table cannot be read at the earlier change, the entry carries `error` in place of `before`, `after`, and `value_delta`. A table created after the earlier change carries `error` and also `cell_changes`, compared against an empty table.
-- `cell_changes` gives each changed cell's earlier and later value: `count`, and under `cells` each cell's `row`, `row_name`, `column`, `column_name`, `before`, and `after`. A blank is `null`, so a value that went blank differs from one that became 0. When the list does not fit one result, `cell_changes.next` is a ready request, with `tool` and `arguments`, that returns the rest. `edit_dimension_mappings` returns the same `cell_changes` for each table a mapping affects whose comparison finished. A table whose comparison did not finish carries neither `cell_changes` nor `row_membership`; it carries a `note` and a `follow_up`, as [Deadlines and readbacks](/agents/validate-and-verify#deadlines-and-readbacks) describes.
+- `cell_changes` gives each changed cell's earlier and later value: `count`, and under `cells` each cell's `row`, `row_name`, `column`, `column_name`, `before`, and `after`. A blank is `null`, so a value that went blank differs from one that became 0. When the list does not fit one result, `cell_changes.next` is a ready request, with `tool` and `arguments`, that returns the rest. `edit_dimension_mappings` returns the same `cell_changes` for each table a mapping affects whose comparison finished. A table whose comparison did not finish carries neither `cell_changes` nor `row_membership`; it carries a `note` that says why and a `follow_up`, a ready request with `tool` and `arguments` that runs the comparison.
 
 ## Checking a proposed formula means saving it
 

@@ -147,12 +147,16 @@ For a choice such as a chart scale, read `viewState` in `Block` and call `emit({
 
 ## Save changes to a connected table
 
+For a draggable HTML or SVG control, call `useScrub({label, value, min, max, step, onChange})`. Spread the returned `mark` props on the handle and render `editor` in HTML. Drag or use the arrow keys to adjust the value. Tap or press Enter to type an exact value.
+
 On a Page, `Block` receives `model` outside form frames. Use `model.read` to fetch values and versions. Offer saves only when `model.mode` is `editable`. Keep drafts while access is `pending`. Check that each input has a version before editing it. Start the save directly from a button click.
 
 - To add a record to a manual list, call `model.create` with a unique item name and the bound table’s Dimension and field names. If you get `item_exists`, check the existing item before trying another name.
 - If a decision depends on another editable cell, include its address and original version with `check: true` in `model.commit`. This guards against a changed input without writing to it. Use distinct cells in one dataset and include at least one edit.
 
 ## Change a saved block
+
+A text edit can leave an existing undeclared dataset read in place. Declare the dataset before adding a new read.
 
 Keep the saved reference when a block is renamed. If a name matches several blocks, choose the reference for the intended block from the suggested matches.
 
@@ -193,6 +197,8 @@ Keep the saved reference when a block is renamed. If a name matches several bloc
 ```
 
 ## Check that a block renders
+
+Review the design separately from the interaction checks. Identify the element, screen size and state where a problem appears.
 
 Check each dataset’s `status` in the save receipt’s `dataset_evidence`. With `zero_only`, every usable value is zero. Blank cells can still be present. With `empty`, no values came through. A `locked` result can hide values, so don’t report it as zero.
 

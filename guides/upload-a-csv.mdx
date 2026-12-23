@@ -12,8 +12,8 @@ Upload a CSV when the numbers you need are not in a system cfo.ai connects to, s
 - Give every record the same number of fields as the line of column names. A quoted field may hold line breaks.
 - Separate fields with commas, semicolons, or tabs; cfo.ai reads which separator the file uses.
 - Use one table per file. Check the imported row count, especially if your export includes report titles or totals.
+- For eight-digit dates, use the heading `yyyyMMdd` and check that every nonblank value is a valid date. Check the column after import. For example, cfo.ai can recognize `20260105` as January 5, 2026 even under a heading such as `Buchungstag`. Updating a file keeps an existing numeric column numeric.
 - Check identifiers such as `00123` after import to make sure the leading zeros are intact.
-- Name a date column with the word "date", such as `Posting Date` or `invoice_date`, when the file writes dates as eight digits like `20260105` and every value that is not empty is a real calendar date. cfo.ai then loads the column as dates instead of numbers on its first load; a later upload keeps a column that first loaded as numbers. See [Dates in CSV files](/reference/imported-data#dates-in-csv-files).
 
 An upload uses no plan slot. [How imported data loads](/reference/imported-data#csv-files) lists how cfo.ai reads names, numbers, and dates.
 

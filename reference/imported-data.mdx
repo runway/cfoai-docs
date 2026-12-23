@@ -57,6 +57,10 @@ Unclassified amounts still count toward the total. Refunds and reversals reduce 
 
 A logo beside a Variable or Dimension identifies the integration it reads directly. A formula that combines sources may have no logo. Use [Show source](/reference/table-editing#show-source-where-a-cells-number-came-from) to trace a cell.
 
+## Why did the import stop at a repeated key?
+
+A source table can use one or more columns to identify each row. If a saved import repeats that key, even with identical values, the previous data stays in place. Check the source for duplicate records before retrying. For example, look for the same payment ID on two pages of results.
+
 ## Saved queries
 
 A saved query selects the rows and columns that feed the Model. It may filter out records or group them into totals. Ask Ari to compare its result with the source if rows seem to be missing.

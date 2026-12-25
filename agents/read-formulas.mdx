@@ -124,6 +124,7 @@ Use the same Scenario for the formula read and the table read. The saved formula
 
 ### Select rows and columns
 
+- Check `issues` for a `read_note` that says a selector **matched nothing in this read. The reason was not checked.** Use the returned values for the items shown. Don’t treat the missing item as zero.
 - On a timeless table, one whose window is `NO_GRANULARITY` and that has no Date row or column and no Dimension of dates, a month or day in `columns` reads every column, because the values are not split by period. The read adds one `read_note`: **This table is timeless, with no Date rows or columns, so its values are not split by period, and the columns selectors [selectors] read every column.** A `columns` selector that is not a period is still refused.
 - Select rows and columns by the references a read prints, by unambiguous names or full paths, or by coordinate predicates. A name in backticks selects the same row as the bare name, except a text item's name with a space at its start or end, which is a different item from the name without the space; see the bullet on spaces in a name, below.
 - An item row is selected by its path from its Variable or axis Dimension, one bracket per breakdown level, as a readback prints it: `Revenue[West]`, `Revenue[West][Enterprise]`, `Employee ID[E-207]`. The leading Variable may carry its reference suffix, `Revenue#a1b[West]`, which picks one of two same-named Variables; for rows made only of items, the first item's Dimension may lead the same way, `Employee ID#c2d[E-207]`. A selector that differs from exactly one saved coordinate only in whitespace or zero-width characters binds to it.
@@ -216,6 +217,8 @@ Receipts from `edit_table_blocks` carry no `figures`.
 - A row or column reference from a read with the comparison selects the same row or column in a read with `comparison: "none"`, and the other way round, in reads and in writes. A reference is refused as ambiguous when it could also select a compared Scenario's copy of that row or column, or a row or column of the same name that the table held before. Send the reference from a fresh read.
 
 ## List tables and their layouts
+
+A Scenario read shows the settings in effect, including dates inherited from its parent. Changing the layout alone leaves inherited settings under the parent’s control.
 
 - `list` without `limit` returns every table in the Scenario, and pages with `next.after` when the result ends early.
 - With `target`, it returns each named table's full saved layout. A table whose layout is larger than one result comes back as the summary entry a list without `target` returns, with a `layout_problem` note that states why; a `read` of that table pages through its rows and columns.

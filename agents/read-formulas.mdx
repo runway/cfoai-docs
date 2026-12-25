@@ -217,6 +217,8 @@ Receipts from `edit_table_blocks` carry no `figures`.
 
 ## List tables and their layouts
 
+A Scenario read shows the settings in effect, including dates inherited from its parent. Changing the layout alone leaves inherited settings under the parent’s control.
+
 - `list` without `limit` returns every table in the Scenario, and pages with `next.after` when the result ends early.
 - With `target`, it returns each named table's full saved layout. A table whose layout is larger than one result comes back as the summary entry a list without `target` returns, with a `layout_problem` note that states why; a `read` of that table pages through its rows and columns.
 
@@ -248,6 +250,8 @@ A read names a full-year Date column by its year. Its `ref` reads `2027#a3f` and
 A plain read of a table whose only column axis is Date, with no comparison and no saved query, calculates each run of consecutive requested periods on its own and merges the runs, so `2027-01`, `2027-12`, and `2028-08` calculate three months, not twenty. Consecutive periods still make one calculation. A comparison read, a table with dates on rows or nested with another column axis, and a read with a `where` predicate calculate the whole span as before.
 
 ## When the table cannot calculate
+
+If a read returns values but says it couldn’t check an item, use the returned values only for the items shown. A missing item doesn’t mean zero. On an undated table, asking for a month can return all columns.
 
 When the calculation service cannot compute a table, `read` still returns the saved configuration: the rows, their default formulas and formatting, and the saved column axes. No cells come back.
 

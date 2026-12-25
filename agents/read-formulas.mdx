@@ -124,6 +124,7 @@ Use the same Scenario for the formula read and the table read. The saved formula
 
 ### Select rows and columns
 
+- Check `issues` for a `read_note` that says a selector **matched nothing in this read. The reason was not checked.** Use the returned values for the items shown. Don’t treat the missing item as zero.
 - On a timeless table, one whose window is `NO_GRANULARITY` and that has no Date row or column and no Dimension of dates, a month or day in `columns` reads every column, because the values are not split by period. The read adds one `read_note`: **This table is timeless, with no Date rows or columns, so its values are not split by period, and the columns selectors [selectors] read every column.** A `columns` selector that is not a period is still refused.
 - Select rows and columns by the references a read prints, by unambiguous names or full paths, or by coordinate predicates. A name in backticks selects the same row as the bare name, except a text item's name with a space at its start or end, which is a different item from the name without the space; see the bullet on spaces in a name, below.
 - An item row is selected by its path from its Variable or axis Dimension, one bracket per breakdown level, as a readback prints it: `Revenue[West]`, `Revenue[West][Enterprise]`, `Employee ID[E-207]`. The leading Variable may carry its reference suffix, `Revenue#a1b[West]`, which picks one of two same-named Variables; for rows made only of items, the first item's Dimension may lead the same way, `Employee ID#c2d[E-207]`. A selector that differs from exactly one saved coordinate only in whitespace or zero-width characters binds to it.
@@ -250,8 +251,6 @@ A read names a full-year Date column by its year. Its `ref` reads `2027#a3f` and
 A plain read of a table whose only column axis is Date, with no comparison and no saved query, calculates each run of consecutive requested periods on its own and merges the runs, so `2027-01`, `2027-12`, and `2028-08` calculate three months, not twenty. Consecutive periods still make one calculation. A comparison read, a table with dates on rows or nested with another column axis, and a read with a `where` predicate calculate the whole span as before.
 
 ## When the table cannot calculate
-
-If a read returns values but says it couldn’t check an item, use the returned values only for the items shown. A missing item doesn’t mean zero. On an undated table, asking for a month can return all columns.
 
 When the calculation service cannot compute a table, `read` still returns the saved configuration: the rows, their default formulas and formatting, and the saved column axes. No cells come back.
 

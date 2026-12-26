@@ -44,7 +44,7 @@ Variables belong to the whole Model, not to one table. To use an existing Variab
 
 - Point at the left edge of a row and select the **+** button, **Insert row below**. A blank row opens with **Type a name or / to search**. Type a new name and press **Enter** to create a Variable there, or type `/` to search for an existing one. Below an item row, such as the Sales row of a Department breakdown, the name creates a new item of that Dimension instead.
 - Right-click a Variable's row name and choose **Insert above** or **Insert below**. On a Variable's column header, choose **Insert left** or **Insert right**. On a Dimension item, such as a date header or the Sales row, choose **[Dimension] dimension settings** first, such as **Date dimension settings**. The same search opens.
-- Open the table setup panel with the **Show table setup** button at the left of the table header, and select **Add** under **Rows** or **Columns**.
+- Open the table setup panel with the **Show table setup** button on the right of the table header, and select **Add** under **Rows** or **Columns**.
 
 A table can hold Variables in its rows or in its columns, not both. When Variables are in the rows, the column search offers only Dimensions, and the reverse.
 
@@ -105,12 +105,14 @@ Ask Ari to show years above months. Then choose **Quarterly** for the level belo
 
 ## Hide rows without changing totals
 
-Open **Table block settings** (**…**). Both settings stay with the table. Totals still include hidden rows.
+For a table of single values, ask Ari to hide helper rows when creating the table.
+
+Open **View** in the table header. Both settings stay with the table. Totals still include hidden rows.
 
 - Choose **Hide zero rows** to hide rows with only zeros or blanks across the displayed periods. A parent stays visible when a row beneath it has a nonzero value.
 - Choose **Filter rows by value…** to keep rows that meet a condition in one column. Choose the column and comparison, enter a value and select **Apply**. Blanks count as zero. Rows with errors stay visible.
 
-To bring rows back, turn off **Hide zero rows** or reopen **Filter rows by value…** and choose **Remove filter**.
+To bring rows back, turn off **Hide zero rows** or open **View → Row values** and choose **Remove filter**.
 
 ## Remove a row or delete a Variable
 

@@ -3,7 +3,7 @@ title: "Table block controls and messages"
 description: "Find the controls for a table’s layout, dates, filters and Scenario."
 ---
 
-Use **Show table setup** for rows and columns. Use **Table block settings** for display options. Editing requires a desktop browser and permission to edit the current Page.
+Use **Show table setup** for rows and columns. Use **View** for display options. Editing requires a desktop browser and permission to edit the current Page.
 
 - <a id="controls-in-the-grid"></a><a id="right-click-menus"></a><a id="removing-and-deleting"></a><a id="what-you-can-type-into-a-cell"></a>[Table editing and menus](/reference/table-editing)
 - <a id="format-and-display-options"></a><a id="date-formats"></a><a id="total-columns"></a><a id="column-sort"></a><a id="what-colors-and-marks-mean"></a>[Table formatting and sorting](/reference/table-formatting)
@@ -16,34 +16,33 @@ Use **Show table setup** for rows and columns. Use **Table block settings** for 
 | **Show table setup** | Opens the panel for layout, formulas, columns and rows. |
 | Table title | Rename the table or use **Regenerate title** for a suggestion. |
 | Date range and grain | Choose which dates appear and whether to show months, quarters or another period. |
-| **Compare** | Show other Scenarios or earlier periods alongside the current figures. Check the [variance direction](/guides/compare-scenarios) before interpreting a sign. |
+| Scenario menu → **Compare…** | Show other Scenarios or earlier periods alongside the current figures. Check the [variance direction](/guides/compare-scenarios) before interpreting a sign. |
 | **Mention table in chat** | Adds the table to your message for Ari. |
-| **Item filter** | Restricts the whole table to selected items. |
-| **Scenario this table shows** | Keeps one Scenario or Snapshot in view as the Page changes. |
+| Scenario menu | Keeps one Scenario or Snapshot in view as the Page changes. |
 
 ### Collapse a table to its title bar
 
 Use the arrow beside the title. Collapsing a table saves a cell you’re editing and hides the rows in your browser. It leaves the table visible to everyone else. Expand it to see updated numbers.
 
-## Table block settings menu
+## View menu
 
-Open **…** in the header.
+Open **View** in the header. A dot marks active filters. Editors can choose **Clear all** to remove the filters listed here for everyone. Filters set on individual Dimensions stay in place.
 
 | Control | What changes |
 | --- | --- |
-| **Show formula bar** | Displays the formula for the selection. |
-| **Subtotals below details** / **Total columns after details** | Puts group totals after the values they summarize. |
+| **Formula bar** | Displays the formula for the selection. |
+| **Row subtotals → Below** | Puts subtotals after the values they summarize. |
 | **Wrap column headings** | Shows long names on several lines. |
-| **Rows open to** / **Columns open to** | Sets how much detail everyone sees at first. |
-| **Show total columns** | Shows totals even in expanded groups. |
-| **Pin total columns** | Keeps leading total columns visible as you scroll. |
-| **Show dimension headers** | Labels groups of items with their Dimension. |
+| **Expand rows to** / **Expand columns to** | Sets how much detail everyone sees at first. |
+| **Column totals** | **Left** and **Right** move totals for everyone. **Hidden** hides them just for you. |
+| **Pin total columns** | Available when totals appear on the left. Keeps them visible as you scroll. |
+| **Dimension headers** | Labels groups of items with their Dimension. |
 | **Hide zero rows** | Hides rows with only zeros or blanks in the displayed periods. Totals stay the same. |
 | **Filter rows by value…** | Keeps rows that meet a comparison in one column and their parent rows. [Apply or remove a filter](/guides/build-a-table#hide-rows-without-changing-totals). |
 | **Filter items…** | Applies a filter across the table. |
 | **Color by sign** | Colors positive and negative values. |
 | **Auto-fit all columns** | Fits widths to the contents. |
-| **Show formula columns** | Puts formulas next to values. |
+| **Formula columns** | Puts formulas next to values. |
 
 ## Table setup panel
 
@@ -90,7 +89,7 @@ If row formula controls disappear, check for an item filter. [Filter and sort a 
 
 Check the Scenario name in the table header before editing. Edits go to the Scenario the table shows, even when the Page is open in another one. You need edit access to both the Page and the table in that Scenario.
 
-**Scenario this table shows** sets the choice for everyone. Choose **The page’s scenario** to follow the Page again. Use **Compare** to show two plans side by side.
+The Scenario menu sets the choice for everyone. Choose **The page’s scenario** to follow the Page again. Use **Compare…** to show two plans side by side.
 
 ## Why a table looks empty
 
@@ -109,4 +108,4 @@ Check the Scenario name in the table header before editing. Edits go to the Scen
 | The Variable or Dimension | Values, formulas, currency, date type and variance colors. |
 | Your browser | Open panels, formula bar, table height and groups you expanded or collapsed. |
 
-**Show total columns** and **Pin total columns** reset when you reopen the table. Some layout changes, including column widths, have no separate entry in version history.
+Hiding and pinning total columns reset when you reopen the table. Some layout changes, including column widths, have no separate entry in version history.

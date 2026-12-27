@@ -119,7 +119,7 @@ Before a merge, check `scenario_summary`. In `changes_between_points`, `changes`
 | `inspect_agents` | Read workspace agents. Use `target` for saved instructions or pass `next_cursor` as `cursor` to continue. | `target`, `cursor` |
 | `edit_agents` | Create, edit, archive or restore an agent with the caller’s permissions. | `create`, `update`, `archive`, `restore` |
 | `edit_org` | Change the workspace name, brand or negative number display. Check `org_id` before using `copy_from`. For `negative_numbers` use `display` of `MINUS` or `PARENTHESES`. | `rename`, `brand`, `negative_numbers` |
-| `inspect_billing` | Read usage, plan and billing details. Send the user to `settings_link` to make changes. | `read` |
+| `inspect_billing` | Read usage, plan and billing details. In the `usage` section, set `by_source` to `true` for [AI usage by chat and schedule](/reference/plans-and-billing#settings-usage). Send the user to `settings_link` to make changes. | `read` |
 | `inspect_profile` | Read the user’s profile, theme and workspace brand. Use `list_orgs` for other workspaces. | none |
 | `edit_profile` | Updates the user's display name, personal theme, or both. Theme colors are saved as given, as hex or `oklch(L C H)`; a theme with hard-to-read color pairs is refused, naming each pair. Sidebar colors come as a pair, `navSurface` and `navInk`. | `name`, `personal_theme` |
 | `inspect_documentation` | Read-only. Searches the cfo.ai documentation and reads whole pages. | `search`, `read` |

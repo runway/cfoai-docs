@@ -92,7 +92,7 @@ const questions = [
     "reference/chat",
     /Copy answer.*finished response/i,
     /email.*rich text.*tables keep their formatting/i,
-    /plain text.*Markdown/i,
+    /plain text get the answer as Markdown/i,
   ],
   [
     "How do I leave a comment on a table cell?",

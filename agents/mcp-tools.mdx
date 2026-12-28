@@ -35,6 +35,8 @@ The last column lists actions or, for a single-purpose tool, the fields to pass 
 
 Read the target and its existing keys first. Use `map.replaces_keys` to replace one lookup and its rules in a single save. Avoid overlapping inputs on the same source. A key with additional fields takes precedence over a less specific one. Date grain is part of the key.
 
+In each `map.rules` entry, give either a fixed `item` or a `formula`. For example, `this.Sender` uses the sender on each matching record as the client, including new senders. The `catch_all` fallback takes a fixed item.
+
 Check `warnings[]` for a `code` of `note` with a `message` beginning **The mapping saved. Comparisons finished for**. The counts tell you how many listed tables were compared. The effect on the remaining tables is unknown. Check those tables before reporting the impact.
 
 Removing the final lookup also clears its `catch_all`. Check `removed` and the returned fallback before reporting success. If a write saved but its receipt is missing, read the mapping again before considering another write.
@@ -145,6 +147,7 @@ Two MCP-only tools let a client hand a question to Ari instead of calling tools 
 
 ## Choose a connection action
 
+- To reload history for all selected tables on an existing Fivetran connection, set `full_history: true` in `edit_integrations`. Choose `start_raw_sync` for source data alone or `start_ingestion` to rerun saved queries too.
 - To rebuild Fivetran reports from current warehouse data, use `edit_integrations` with `start_full_refresh` and the connection as `target`. This skips source history and saved queries. Track progress using `inspect_integrations` with the `report_refresh` action, then check the figures.
 - For a delegated source fetch with `start_ingestion`, supply the full request in `user_intent` unless the previous run has instructions you want to reuse.
 

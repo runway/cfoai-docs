@@ -147,9 +147,10 @@ Two MCP-only tools let a client hand a question to Ari instead of calling tools 
 
 ## Choose a connection action
 
-- To reload history for all selected tables on an existing Fivetran connection, set `full_history: true` in `edit_integrations`. Choose `start_raw_sync` for source data alone or `start_ingestion` to rerun saved queries too.
-- To rebuild Fivetran reports from current warehouse data, use `edit_integrations` with `start_full_refresh` and the connection as `target`. This skips source history and saved queries. Track progress using `inspect_integrations` with the `report_refresh` action, then check the figures.
-- For a delegated source fetch with `start_ingestion`, supply the full request in `user_intent` unless the previous run has instructions you want to reuse.
+- To refresh an existing sync, pass the connection name or reference from `list_connections` to `run_sync` as `connection`. Check the result with `check_imports`.
+- To reload Fivetran history, use [`edit_chats`](#ari-chats) to ask Ari. Name the connection and specify whether to rerun saved queries. The reload covers all selected tables.
+- To rebuild Fivetran reports from current warehouse data, ask Ari to rebuild the reports only. This skips source history and saved queries.
+- To set up a new import, give `set_up_sync` the `connection` and describe the data, periods and breakdowns in `request`.
 
 ## Fields every tool accepts
 

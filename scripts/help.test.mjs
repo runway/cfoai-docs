@@ -88,6 +88,13 @@ test("Public help omits technical limits and fits a complete read", async () => 
 
 const questions = [
   [
+    "How do I copy a table from Ari’s answer into an email so it stays a table?",
+    "reference/chat",
+    /Copy answer.*finished response/i,
+    /email.*rich text.*tables keep their formatting/i,
+    /plain text.*Markdown/i,
+  ],
+  [
     "How do I leave a comment on a table cell?",
     "reference/glossary",
     /right-click.*Comment/i,

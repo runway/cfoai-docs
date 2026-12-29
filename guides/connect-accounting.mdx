@@ -10,9 +10,10 @@ Connect your books to use actual revenue, spending and cash balances in a foreca
 
 You need:
 
+- Permission to manage connections in cfo.ai. If **Connections** is missing, finish any setup prompts and ask a workspace admin to check your access.
 - Admin access to your accounting system, or a teammate who has it. The table below shows what each system asks for.
 - A started trial or an active plan with a free connection slot. QuickBooks Online, Xero, and Rillet are standard integrations. NetSuite is a premium integration and needs the Enterprise plan. See [Plans and billing](/reference/plans-and-billing).
-- Time for the first load, from a few minutes to a day or more, depending on the system and the size of your books. See [How long the first load takes](#how-long-the-first-load-takes).
+- Time for the first load. See [Check progress during the first load](#how-long-the-first-load-takes).
 
 | System | What you sign in with |
 | --- | --- |
@@ -39,7 +40,7 @@ If your accountant has the login, [send a connect link](/guides/send-a-connect-l
         In the sidebar, select **+** (**Add integration**) beside **Connections**.
       </Step>
       <Step title="Find your accounting system">
-        On the **Integrations** tab, QuickBooks Online, Xero, and Rillet are under **Featured**. Search for NetSuite; its card reads **NetSuite SuiteAnalytics**. Select **Connect** on the card.
+        On the **Integrations** tab, QuickBooks Online, Xero, and Rillet are under **Featured**. Search for NetSuite. Select **Connect** on the card.
       </Step>
       <Step title="Sign in and approve">
         For QuickBooks Online or Xero, a window opens. Sign in, choose the company or organisation, and approve access.
@@ -49,17 +50,18 @@ If your accountant has the login, [send a connect link](/guides/send-a-connect-l
         For Rillet, paste the API key into the card and select **Connect**. The card reads **Verifying API key…**, then **Connected**.
       </Step>
       <Step title="Check the sidebar">
-        The window closes, and the connection appears under **Connections** with a blinking orange dot while it syncs.
+        Look under **Connections** for the source and check its [sync status](/reference/connection-statuses).
       </Step>
     </Steps>
   </Tab>
 </Tabs>
 
-## How long the first load takes
+<a id="how-long-the-first-load-takes"></a>
 
-QuickBooks Online and Rillet often take minutes. Allow longer for a large Xero ledger or a NetSuite account with years of transactions. Recent months can appear before the rest of the history.
+## Check progress during the first load
 
-For an immediate report, check the dates you need before relying on the numbers.
+Ask Ari for the earliest and latest transaction dates and [check for missing months](/guides/check-imported-data#check-which-periods-loaded). A recent **Last synced** date alone doesn’t tell you whether the import covers the full period you need.
+
 ## What to do while it loads
 
 You can keep working, and you do not need to stay on the page.

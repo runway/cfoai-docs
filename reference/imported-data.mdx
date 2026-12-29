@@ -59,11 +59,17 @@ A logo beside a Variable or Dimension identifies the integration it reads direct
 
 ## Saved queries
 
+When you ask Ari to check import coverage, it checks all selected rows, even if the examples show only a few. If the warehouse cannot read a timestamp, check the date and time format in the source.
+
+Before removing a column from a saved query, ask Ari which Dimensions use it. If a shared Dimension still reads the column, Ari blocks the removal.
+
 A saved query selects the rows and columns that feed the Model. It may filter out records or group them into totals. Ask Ari to compare its result with the source if rows seem to be missing.
 
 A query change in Main affects ordinary Scenarios too. A Snapshot keeps the result it captured. Review the Variables, Dimensions and reports that would lose data before approving a change or removal. Formulas that read the source directly may need to change first.
 
 ## Refresh schedule
+
+Calculations use the last published result while a saved query refreshes. A new query has no result until its first successful publication.
 
 | Source | When to expect new data |
 | --- | --- |
@@ -81,6 +87,8 @@ QuickBooks Online and Xero normally start with January of last year. Recent mont
 If a report is missing a prior year or a correction to a closed month, ask Ari for a [full history refresh](/guides/refresh-data) starting in the year you need. Compare the opening balance with your books.
 
 ## Workbook imports
+
+If each row adds to the previous balance, check the last row after Ari recalculates the workbook. Compare it with the opening balance plus all the changes.
 
 Use the [workbook import](/guides/import-a-spreadsheet-model) summary to compare the rebuilt Model with your spreadsheet.
 

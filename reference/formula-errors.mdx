@@ -115,9 +115,11 @@ A valid formula can still read the wrong data. Ask Ari to show one calculation i
 - If moving Last close changed a value, compare the [Actuals and Forecast formulas](/guides/actuals-and-forecast-formulas) for that period.
 ## When Ari saves a formula
 
-Ari can flag amounts tied to a specific date or item inside a formula without blocking the save. Check whether an amount belongs in an editable cell.
+Ari can warn you after saving a formula that assigns a fixed amount to a date or item. For example, if the formula sets March rent to \$5,000, consider putting the rent amount in an input cell so you can change it without rewriting the formula.
 
-If a starting balance exists only in a Forecast formula, moving Last close through that month can leave the next month starting from zero. Check that Actuals supplies the opening balance too.
+Check the [date grain](/reference/formula-syntax#date-grains) before comparing periods. A previous period could mean a month or a quarter.
+
+If a starting balance exists only in a Forecast formula, moving Last close through that month can leave the next month starting from zero. Check that Actuals gives the correct closing balance for that month.
 
 If Ari can't find a Variable or Dimension, check which Scenario it searched before creating a new one.
 

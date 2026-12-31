@@ -113,6 +113,14 @@ A valid formula can still read the wrong data. Ask Ari to show one calculation i
 - If the result is zero, check that the filter matches an actual item and the source covers the selected dates.
 - If a total ignores an edit, check the calculation on the parent row.
 - If moving Last close changed a value, compare the [Actuals and Forecast formulas](/guides/actuals-and-forecast-formulas) for that period.
+## When Ari saves a formula
+
+Ari can flag amounts tied to a specific date or item inside a formula without blocking the save. Check whether an amount belongs in an editable cell.
+
+If a starting balance exists only in a Forecast formula, moving Last close through that month can leave the next month starting from zero. Check that Actuals supplies the opening balance too.
+
+If Ari can't find a Variable or Dimension, check which Scenario it searched before creating a new one.
+
 ## Table calculation notices
 
 When the table cannot load, check the notice above the grid.

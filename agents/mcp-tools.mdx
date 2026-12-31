@@ -95,7 +95,7 @@ Before a merge, check `scenario_summary`. In `changes_between_points`, `changes`
 | `check_imports` | Check data readiness and jobs. Verify row counts and loaded tables before using imported data. | `connection`, `job`, `status`, `limit` |
 | `import_csv` | Import a complete CSV with headers. | `filename`, `csv_content`, `instructions`, `connection` |
 | `list_import_queries` | Find a saved query. | `connection`, `query`, `limit`, `after` |
-| `read_import_query_rows` | Read one saved query’s results. | `query` |
+| `read_import_query_rows` | Read live results or rows already in the Model. | `query`, `source` |
 | `save_import_query` | Create or change a query. | `connection`, `query`, `name`, `sql`, `purpose`, `force` |
 | `run_import_query` | Load query results into Main. | `query`, `reload` |
 | `remove_connection` | Confirm first. Removal stops imports and cannot be undone. | `connection` |
@@ -111,7 +111,6 @@ Before a merge, check `scenario_summary`. In `changes_between_points`, `changes`
 | `edit_triggers` | Create, update, pause, resume, run or delete a Trigger. Confirm the schedule, time zone and audience before scheduling messages. A Trigger paused by billing reports `enabled: false` and `billing_pause_note`. Explicitly saving `enabled: false` prevents automatic restart. | `create`, `update`, `run`, `delete` |
 | `inspect_guides` | Use `include_content` for saved steps. Check `available` and `found_in` before using a target. | `query`, `include_content` |
 | `edit_guides` | An `update` replaces the title and steps together. Omit read-only `available` and `found_in`. Resolve unavailable targets or use `none` for narration. | `create`, `update`, `delete` |
-| `inspect_memory` | Search saved facts. Keep private results scoped to the requesting user. | `query`, `scope`, `tags`, `batch`, `include_superseded`, `limit` |
 | `inspect_comments` | If you can start Ari chats, list discussions or read one by `target`. Use `before` for older replies. | `target`, `block`, `scenario`, `before`, `resolved` |
 | `edit_comments` | If you can start Ari chats, start a discussion on a block or cell. For a cell, supply the row and column references from the table read. | `create`, `reply`, `resolve`, `reopen`, `follow`, `mute`, `delete` |
 | `inspect_team` | Inspect people and invitations. Use [usage and access history](#usage-and-access-history) separately. | `query`, `target`, `ari_usage`, `access_history` |
@@ -131,7 +130,7 @@ Use `inspect_team` with `ari_usage` for a date range (`from` and `to` in `YYYY-M
 Run `access_history` separately from `query`, `target` and `ari_usage`. Follow `next.access_history.after` if the list is truncated. The results exclude resources the caller cannot read. An empty list cannot establish that access never changed.
 ### Ari chats
 
-Two MCP-only tools let a client hand a question to Ari instead of calling tools itself. A chat a client starts is an ordinary Ari chat, with the same agent, billing, memory, and Skills, and the person can open it in the cfo.ai web app, where its entry in the chat list carries an **MCP chat** mark.
+Two MCP-only tools let a client hand a question to Ari instead of calling tools itself. A chat a client starts is an ordinary Ari chat, with the same agent, billing and Skills, and the person can open it in the cfo.ai web app, where its entry in the chat list carries an **MCP chat** mark.
 
 | Tool | What it does | Actions or fields |
 | --- | --- | --- |
@@ -320,7 +319,7 @@ A list cut short carries `truncation` and, when it can continue, `next`:
 - `truncation.shown` counts what came back, and `truncation.total`, when counted, what the selection matched. No `truncation` means the result is complete.
 - `next` holds the values that continue the read. Pass a cursor back unchanged, with the same tool, action, target, filters, and snapshot. An `inspect_table_blocks` cursor passed back beside a Scenario spelled differently from the cursor's own, such as `Base` beside `Base#52f`, still continues when both name one Scenario at the read's saved version.
 
-Use the continuation fields from the result for the same selection. A paged read can return a cursor, a position, or another request. `read_import_query_rows` reads the saved SQL and takes only `query`. If the result is incomplete, use `list_import_queries` to find a narrower saved query.
+Use the continuation fields from the result for the same selection. A paged read can return a cursor, a position, or another request. With `read_import_query_rows`, pass `query` and `source: "loaded"` to check the rows already in the Model. Omitting `source` runs the current saved SQL, which may have changed since the import. If the result is incomplete, use `list_import_queries` to find a narrower saved query.
 
 A later page of an `inspect_table_blocks` `read` or `compare` is checked against its first page. A save takes its change number before it finishes saving, so a save with a lower number can finish after the first page was read and change what the read's snapshot shows. When that happens, the later page returns no rows and is refused as `blocked` with `transient: false`: **A save at or below change [n] committed after the first page, so this page was refused and returned no rows. This `after` value will never be accepted again; a read without `after` starts at the first page and shows the current saved table.** Start the read again without `after`. An `after` value issued before this check existed is refused the same way, with **This `after` value comes from an earlier version of table reads that did not record what the first page saw. It returned no rows and will never be accepted; a read without `after` starts at the first page.** A read that fits one page has no later page to check.
 

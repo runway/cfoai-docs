@@ -38,10 +38,12 @@ Rippling's remote MCP server is not in the catalog; add it with **Add manually**
 
 ### APIs
 
-Each card says what Ari reads from the API, in the words below.
+To check AI spending, connect the Admin API for your provider with an organization admin key. A key for making model requests won’t work.
 
 | API | Sign-in | What Ari reads |
 | --- | --- | --- |
+| Anthropic Admin API | Organization admin key | Costs and usage by workspace |
+| OpenAI Admin API | Organization admin key | Costs and usage by project |
 | Stripe | API key (bearer) | Charges, invoices, subscriptions, customers, balance, and payouts |
 | Adyen Transfers, Adyen Management, Adyen Balance Platform | API key in the `X-API-Key` header | Transfers between balance accounts and the resulting transactions; company and merchant accounts, stores, and payout settings; embedded-finance account holders, balance accounts, payment instruments, and card issuing |
 | Increase | API key (bearer) | Accounts, ACH and wire transfers, cards, and the ledger of transactions |

@@ -27,7 +27,7 @@ The last column lists actions or, for a single-purpose tool, the fields to pass 
 | Tool | What it does | Actions or fields |
 | --- | --- | --- |
 | `inspect_table_blocks` | [Read values and formulas](/agents/read-formulas), filter coordinates or compare Scenarios. Reuse returned row and column references for edits. | `list`, `read`, `compare`, `variable`, `dimension`, `items`, `bounds` |
-| `edit_table_blocks` | Create, update, reshape, copy or delete a table. Read the saved layout before changing it. Check the [write receipt](/agents/validate-and-verify) and compare calculated values with the requested result. | `create`, `update`, `reshape`, `copy`, `delete`, `set_time_rollup`, `update_calendar` |
+| `edit_table_blocks` | Create, update, reshape, copy or delete a table. Read the saved layout before changing it. For `create`, `update` or `reshape`, list other affected tables in `readback.also` to check them in the same request. Check the [write receipt](/agents/validate-and-verify) and compare calculated values with the requested result. | `create`, `update`, `reshape`, `copy`, `delete`, `set_time_rollup`, `update_calendar` |
 | `inspect_dimension_mappings` | Check exact source keys. Inspect `pairs`, `item` or `formula` and `unreadable_rows` before editing a lookup. | `target`, `keys`, `limit`, `after`, `scenario`, `as_of_point` |
 | `edit_dimension_mappings` | Update [mapping rules](#changing-a-mapping) or combine and split compatible Dimensions. | `map`, `unmap`, `catch_all`, `clear_catch_all`, `drop_mapping`, `combine_dimension`, `split_dimension` |
 
